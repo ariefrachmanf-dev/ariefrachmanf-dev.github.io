@@ -178,6 +178,25 @@ footer{margin-top:72px;border-top:1px solid var(--line2);padding:30px 0 42px;col
 footer .wrap{display:grid;gap:8px}
 footer a{color:var(--mut)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* kafe-foto-riset-2026-12-14: SaaS hospitality — produk + foto real, sudut lancip */
+:root{--r:14px}
+.btn,.chip,.badge,.pill,.msg.sys{border-radius:10px}
+.window{border-radius:16px}.qitem,.step,.card,details{border-radius:14px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center}
+.hero-photo{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.hero-photo img{width:100%;height:100%;min-height:340px;object-fit:cover;display:block}
+.hero-photo figcaption{position:absolute;left:14px;bottom:14px;right:14px;background:rgba(7,17,38,.82);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13.5px;color:var(--mut)}
+.hero-photo figcaption strong{color:var(--ink);display:block;font-size:15px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:34px 0 0}
+.metric{border:1px solid var(--line2);background:rgba(255,255,255,.03);border-radius:14px;padding:16px}
+.metric b{display:block;font-size:24px;letter-spacing:-.02em;color:var(--teal)}
+.metric span{font-size:13px;color:var(--mut)}
+.photo-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.photo-strip figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line2);position:relative}
+.photo-strip img{width:100%;height:230px;object-fit:cover;display:block}
+.photo-strip figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;background:linear-gradient(transparent,rgba(4,10,24,.88));font-size:13.5px;font-weight:650}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}.photo-strip{grid-template-columns:1fr}.photo-strip img{height:200px}}
 </style>
 </head>
 <body>
@@ -208,6 +227,24 @@ footer a{color:var(--mut)}
       <a class="btn ghost" href="#harga">Lihat pilot 14 hari</a>
     </div>
     <p class="honest"><strong>Jujur dulu:</strong> halaman ini simulasi penuh di browser kamu. WhatsApp, Instagram, Gemini, dan n8n <strong>belum tersambung live</strong> di demo ini — tidak ada pesan yang terkirim ke mana pun. Koneksi resmi dibuat saat onboarding, memakai akun resmi usahamu.</p>
+    <div class="hero-grid" style="margin-top:34px">
+      <figure class="hero-photo" style="margin:0">
+        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1400&q=80" alt="Interior kafe sungguhan dengan meja dan pencahayaan hangat" loading="eager">
+        <figcaption><strong>Suasana kafe tetap manusiawi.</strong> Yang diotomatiskan hanya chat berulangnya — bukan sambutan ke pelanggan.</figcaption>
+      </figure>
+      <div>
+        <p class="eyebrow">Kenapa terasa beda</p>
+        <h2 style="font-size:clamp(26px,3.2vw,38px);font-weight:800;margin:10px 0 12px">Pelanggan merasa dilayani.<br>Admin tidak tenggelam di chat.</h2>
+        <p class="lead">Pertanyaan menu, jam buka, dan reservasi dijawab cepat dari data resmi. Begitu menyentuh promo, refund, atau komplain, sistem berhenti dan menyerahkan keputusan ke manusia.</p>
+        <div class="metrics" style="grid-template-columns:repeat(2,1fr)">
+          <div class="metric"><b>24/7</b><span>chat rutin tetap terjawab di luar jam admin</span></div>
+          <div class="metric"><b>0</b><span>promo/refund terkirim tanpa persetujuan</span></div>
+          <div class="metric"><b>1 inbox</b><span>WhatsApp, Instagram, website dalam satu antrean</span></div>
+          <div class="metric"><b>14 hari</b><span>pilot terukur sebelum lanjut paket penuh</span></div>
+        </div>
+      </div>
+    </div>
+
 
     <!-- PLAYGROUND: antarmuka produk ditampilkan apa adanya -->
     <div class="stage" id="playground">
@@ -325,6 +362,22 @@ footer a{color:var(--mut)}
   </div>
 </section>
 
+
+<section id="suasana">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Di balik layar kafe</p>
+      <h2>Teknologi yang tidak mengganggu rasa kafenya</h2>
+      <p class="lead">Barista tetap menyeduh, kasir tetap menyapa. Sistem hanya mengurus chat yang berulang dan mencatat keputusan penting.</p>
+    </div>
+    <div class="photo-strip">
+      <figure><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1000&q=80" alt="Barista menyeduh kopi di bar kafe" loading="lazy"><figcaption>Barista fokus ke seduhan, bukan membalas “buka jam berapa?”</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=1000&q=80" alt="Pelanggan duduk santai di kafe" loading="lazy"><figcaption>Reservasi tercatat rapi sebelum pelanggan datang</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1000&q=80" alt="Secangkir kopi latte art di meja kayu" loading="lazy"><figcaption>Menu &amp; harga dijawab persis dari data resmi</figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <!-- PRICING -->
 <section id="harga">
   <div class="wrap">
@@ -419,7 +472,7 @@ footer a{color:var(--mut)}
 <footer>
   <div class="wrap">
     <p><strong style="color:var(--mut)">Demo Otomatisasi Kafe</strong> oleh Arief Rachman Fikri · Kafe Senja, menu, harga menu, dan log di halaman ini adalah contoh fiktif untuk simulasi.</p>
-    <p>Catatan referensi tampilan (2026): pola halaman ini terinspirasi Linear (produk sebagai hero), Stripe (antarmuka ditampilkan apa adanya), dan Dropbox (playground interaktif yang bisa dicoba langsung). Bukan afiliasi atau endorsement dari ketiganya.</p>
+    <p>Catatan referensi tampilan (2026): pola halaman ini terinspirasi Linear (produk sebagai hero), Stripe (antarmuka ditampilkan apa adanya), Dropbox (playground interaktif), dan pola SaaS hospitality 2026: foto real, metrik konkret, workflow terlihat, pengecualian/approval paling menonjol. Foto: Unsplash. Bukan afiliasi atau endorsement dari ketiganya.</p>
     <p><a href="../../">← Kembali ke portofolio Arief Rachman Fikri</a></p>
   </div>
 </footer>
