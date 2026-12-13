@@ -2437,4 +2437,29 @@ start();
   addEventListener('hashchange',()=>{if(location.hash==='#beranda'){userMoved=false;pinTop()}});
 })();
 </script>
+
+<style id="hero-unconditional-visible-2026-12-13">
+/* Hero unconditional: no JS/reveal dependency, final override */
+#beranda{display:block!important;position:relative!important;z-index:2!important;opacity:1!important;visibility:visible!important;transform:none!important;filter:none!important;clip-path:none!important;min-height:0!important;padding-top:16px!important;overflow:visible!important}
+#beranda .hero-ad-grid{display:block!important;position:relative!important;opacity:1!important;visibility:visible!important;transform:none!important}
+#beranda .hero-stage{display:block!important;position:relative!important;width:100%!important;height:clamp(620px,calc(100svh - 104px),780px)!important;min-height:620px!important;max-height:780px!important;opacity:1!important;visibility:visible!important;transform:none!important;filter:none!important;animation:none!important;overflow:hidden!important}
+#beranda .hero-copy{display:block!important;position:absolute!important;z-index:30!important;left:clamp(26px,3.82vw,52px)!important;right:auto!important;top:50%!important;width:min(520px,42vw)!important;height:auto!important;max-height:none!important;opacity:1!important;visibility:visible!important;transform:translateY(-50%)!important;filter:none!important;animation:none!important;overflow:visible!important;pointer-events:auto!important}
+#beranda .hero-copy h1,#beranda .hero-copy h1 .line,#beranda .hero-copy h1 .word,#beranda .hero-copy .lead,#beranda .hero-copy .hero-problem-line{display:block!important;opacity:1!important;visibility:visible!important;transform:none!important;filter:none!important;animation:none!important}
+#beranda .hero-copy h1 .line{overflow:visible!important}
+#beranda .hero-carousel{opacity:1!important;visibility:visible!important}
+#beranda .demo-slide-card[data-offset="0"]{opacity:1!important;visibility:visible!important}
+@media(max-width:900px){
+ #beranda .hero-stage{height:700px!important;min-height:700px!important;max-height:700px!important}
+ #beranda .hero-copy{left:20px!important;right:20px!important;top:22px!important;width:auto!important;transform:none!important}
+ #beranda .hero-carousel{inset:auto 0 18px 0!important;height:248px!important}
+}
+</style>
+<script>
+/* hero-unconditional-visible-2026-12-13: Beranda instant top, no smooth-scroll interruption */
+(()=>{try{history.scrollRestoration='manual'}catch(e){}
+ const top=()=>{document.documentElement.style.scrollBehavior='auto';scrollTo(0,0)};
+ if(!location.hash||location.hash==='#beranda'){top();addEventListener('DOMContentLoaded',top,{once:true});addEventListener('load',top,{once:true});addEventListener('pageshow',top)}
+ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href="#beranda"]');if(!a)return;e.preventDefault();try{history.pushState(null,'',location.pathname+'#beranda')}catch(_){}top();document.querySelectorAll('header .nav a.link').forEach(x=>{const on=x.hash==='#beranda';x.classList.toggle('active',on);if(on)x.setAttribute('aria-current','true');else x.removeAttribute('aria-current')})},true);
+})();
+</script>
 </body></html>
