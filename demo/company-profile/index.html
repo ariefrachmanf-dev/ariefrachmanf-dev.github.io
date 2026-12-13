@@ -67,25 +67,51 @@ header .btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(29,26,22
 </main><footer><div><b>ARUNIKA KARYA</b><br><small>Demo fiktif untuk portofolio Arief Rachman Fikri.</small></div><small>Foto: Unsplash (ilustrasi). Referensi pola desain: Awwwards Architecture, CSS Design Awards, Webby UX/UI winners.</small><a href="../../">Kembali ke portofolio</a></footer>
 <!-- arunika-award-photo-rebuild-2026-12-14 -->
 <style>
-.ak-chat-btn{position:fixed;right:20px;bottom:20px;z-index:60;background:var(--clay);color:#fff;border:0;border-radius:6px;padding:14px 18px;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 10px 30px rgba(29,26,22,.28)}
-.ak-chat{position:fixed;right:20px;bottom:82px;z-index:60;width:min(380px,calc(100vw - 32px));max-height:min(620px,calc(100dvh - 110px));display:none;flex-direction:column;background:#fffaf2;border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 24px 60px rgba(29,26,22,.30)}
-.ak-chat.open{display:flex}.ak-head{background:var(--ink);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.ak-head b{display:block}.ak-head small{opacity:.82;line-height:1.35;display:block}.ak-del{background:transparent;border:1px solid rgba(255,255,255,.55);color:#fff;border-radius:6px;padding:7px 10px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
-.ak-msgs{padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;min-height:220px}.ak-msg{max-width:88%;padding:11px 13px;border-radius:10px;line-height:1.45;font-size:15px}.ak-bot{background:#efe4d2;align-self:flex-start}.ak-user{background:var(--clay);color:#fff;align-self:flex-end}.ak-typing{opacity:.7;font-style:italic}
-.ak-quick{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px}.ak-quick button{background:#fff;border:1px solid #cbbda6;color:var(--ink);border-radius:6px;padding:9px 11px;font:inherit;font-size:14px;cursor:pointer}
-.ak-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:#fff}.ak-form input{flex:1;min-width:0}.ak-form button{padding:12px 16px}.ak-note{padding:0 16px 12px;font-size:12.5px;opacity:.75;line-height:1.4}
-@media(max-width:520px){.ak-chat{right:16px;bottom:78px}.ak-chat-btn{right:16px;bottom:16px}}
+/* arunika-chat-award-ui-2026-12-14 : Intercom/Crisp/Drift/Zendesk patterns */
+.ak-chat-btn{position:fixed;right:20px;bottom:20px;z-index:80;display:flex;align-items:center;gap:9px;background:var(--clay);color:#fff;border:0;border-radius:8px;padding:13px 17px;font:inherit;font-weight:750;cursor:pointer;box-shadow:0 14px 34px rgba(29,26,22,.30);transition:transform .18s ease,box-shadow .18s ease}
+.ak-chat-btn:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(29,26,22,.34)}
+.ak-chat-btn:focus-visible,.ak-chat button:focus-visible,.ak-chat input:focus-visible{outline:3px solid rgba(180,85,45,.35);outline-offset:2px}
+.ak-chat{position:fixed;right:20px;bottom:84px;z-index:80;width:min(390px,calc(100vw - 32px));height:min(600px,calc(100dvh - 104px));min-height:430px;display:none;flex-direction:column;background:#fffaf2;border:1px solid #d8c8b2;border-radius:12px;overflow:hidden;box-shadow:0 28px 70px rgba(29,26,22,.32);font-size:15px}
+.ak-chat.open{display:flex;animation:akIn .22s ease both}
+@keyframes akIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+.ak-head{flex:0 0 auto;background:linear-gradient(135deg,#241f19,#3a2d22);color:#fff;padding:13px 14px;display:flex;align-items:center;gap:11px}
+.ak-avatar{width:40px;height:40px;flex:0 0 40px;border-radius:8px;background:var(--clay);display:grid;place-items:center;font-family:Georgia,serif;font-size:21px;position:relative}
+.ak-avatar:after{content:"";position:absolute;right:-3px;bottom:-3px;width:11px;height:11px;border-radius:50%;background:#58b368;border:2px solid #2b241d}
+.ak-head-copy{min-width:0;flex:1}.ak-head b{display:block;font-size:15px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ak-head small{display:block;opacity:.78;font-size:12px;line-height:1.3;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ak-actions{display:flex;gap:6px;flex:0 0 auto}.ak-icon-btn{width:36px;height:36px;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.20);color:#fff;border-radius:7px;padding:0;font:inherit;font-size:17px;cursor:pointer}
+.ak-icon-btn:hover{background:rgba(255,255,255,.16)}
+.ak-msgs{flex:1 1 auto;min-height:0;padding:16px 14px 10px;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:9px;scrollbar-width:thin;scrollbar-color:#c9b69b transparent}
+.ak-msg{max-width:82%;width:fit-content;padding:10px 12px;border-radius:10px;line-height:1.48;font-size:14.5px;overflow-wrap:anywhere;white-space:pre-wrap}
+.ak-bot{background:#efe4d2;align-self:flex-start;border-bottom-left-radius:3px}
+.ak-user{background:var(--clay);color:#fff;align-self:flex-end;border-bottom-right-radius:3px}
+.ak-typing{display:flex;gap:4px;align-items:center;padding:13px 14px}.ak-typing i{width:6px;height:6px;border-radius:50%;background:#8a7762;animation:akDot 1s infinite}.ak-typing i:nth-child(2){animation-delay:.15s}.ak-typing i:nth-child(3){animation-delay:.3s}
+@keyframes akDot{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-4px);opacity:1}}
+.ak-quick{flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:8px 14px 12px;background:#fffaf2}
+.ak-quick:empty{display:none}.ak-quick button{min-width:0;background:#fff;border:1px solid #d3c0a7;color:var(--ink);border-radius:7px;padding:9px 8px;font:inherit;font-size:13px;font-weight:650;line-height:1.25;cursor:pointer;white-space:normal}
+.ak-quick button:hover{border-color:var(--clay);color:var(--clay);background:#fff4e8}
+.ak-composer{flex:0 0 auto;padding:10px 12px 8px;border-top:1px solid var(--line);background:#fff}
+.ak-form{display:flex;align-items:center;gap:8px;margin:0;padding:0;border:0;background:transparent}
+.ak-form input{flex:1 1 auto;width:auto;min-width:0;height:44px;padding:10px 12px;border:1px solid #cbbda6;border-radius:8px;font:inherit;font-size:14.5px;background:#fff;color:var(--ink)}
+.ak-form input::placeholder{color:#8b7d6c}.ak-send{flex:0 0 44px;width:44px;height:44px;display:grid;place-items:center;background:var(--clay);color:#fff;border:0;border-radius:8px;padding:0;font:inherit;font-size:19px;cursor:pointer}
+.ak-send:hover{background:#9d4825}.ak-note{padding:7px 2px 0;font-size:11.5px;opacity:.68;line-height:1.35;text-align:center}
+@media(max-width:560px){
+ .ak-chat{left:8px;right:8px;bottom:76px;width:auto;height:min(72dvh,620px);min-height:420px;border-radius:12px}
+ .ak-chat-btn{right:14px;bottom:14px;padding:12px 15px}
+ .ak-msg{max-width:86%}.ak-quick{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){.ak-chat.open,.ak-typing i{animation:none}.ak-chat-btn{transition:none}}
 </style>
-<button class="ak-chat-btn" id="akChatBtn" aria-expanded="false" aria-controls="akChat">Chat demo</button>
+<button class="ak-chat-btn" id="akChatBtn" aria-expanded="false" aria-controls="akChat"><span aria-hidden="true">◐</span> Chat demo</button>
 <section class="ak-chat" id="akChat" aria-label="Live chat demo PT Arunika Karya">
-  <div class="ak-head"><div><b>Asisten demo Arunika</b><small>Ini asisten otomatis untuk demo, bukan manusia dan bukan admin beneran.</small></div><button class="ak-del" id="akDelete" type="button">Hapus chat</button></div>
+  <div class="ak-head"><div class="ak-avatar" aria-hidden="true">A</div><div class="ak-head-copy"><b>Asisten Arunika</b><small>Demo otomatis · biasanya balas sekejap</small></div><div class="ak-actions"><button class="ak-icon-btn" id="akDelete" type="button" title="Hapus chat" aria-label="Hapus chat">↺</button><button class="ak-icon-btn" id="akClose" type="button" title="Tutup chat" aria-label="Tutup chat">×</button></div></div>
   <div class="ak-msgs" id="akMsgs" aria-live="polite"></div>
-  <div class="ak-quick" id="akQuick"></div>
-  <form class="ak-form" id="akForm"><input id="akInput" autocomplete="off" placeholder="Tanya layanan, harga, proses..."><button type="submit">Kirim</button></form>
-  <div class="ak-note">Kalau butuh keputusan manusia — harga final, jadwal survei, atau kontrak — di versi asli chat ini diteruskan ke admin lewat WhatsApp.</div>
+  <div class="ak-quick" id="akQuick" aria-label="Pertanyaan cepat"></div>
+  <div class="ak-composer"><form class="ak-form" id="akForm"><input id="akInput" autocomplete="off" placeholder="Tulis pertanyaanmu…" aria-label="Tulis pertanyaan"><button class="ak-send" type="submit" title="Kirim" aria-label="Kirim pesan">➤</button></form><div class="ak-note">Demo otomatis, bukan admin. Harga final & survei diteruskan ke manusia.</div></div>
 </section>
 <script>
 (function(){
-  var btn=document.getElementById('akChatBtn'),panel=document.getElementById('akChat'),msgs=document.getElementById('akMsgs'),quick=document.getElementById('akQuick'),form=document.getElementById('akForm'),input=document.getElementById('akInput'),del=document.getElementById('akDelete');
+  var btn=document.getElementById('akChatBtn'),panel=document.getElementById('akChat'),msgs=document.getElementById('akMsgs'),quick=document.getElementById('akQuick'),form=document.getElementById('akForm'),input=document.getElementById('akInput'),del=document.getElementById('akDelete'),close=document.getElementById('akClose');
   var timer=null,lastText='',lastAt=0;
   var replies=[
     {label:'Layanan apa aja?',text:'Layanan apa aja?'},
@@ -110,14 +136,14 @@ header .btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(29,26,22
   function send(text){
     text=(text||'').trim();if(!text)return;
     var now=Date.now();if(text===lastText&&now-lastAt<350)return;lastText=text;lastAt=now;
-    add(text,'user');input.value='';input.focus();
-    var typing=add('Asisten lagi ngetik...','bot');typing.classList.add('ak-typing');
+    add(text,'user');quick.innerHTML='';input.value='';input.focus();
+    var typing=add('','bot');typing.classList.add('ak-typing');typing.innerHTML='<i></i><i></i><i></i>';typing.setAttribute('aria-label','Asisten lagi mengetik');
     clearTimeout(timer);
     timer=setTimeout(function(){typing.remove();add(answer(text),'bot');},650);
   }
   function reset(){
     clearTimeout(timer);msgs.innerHTML='';lastText='';
-    add('Halo, aku asisten otomatis demo Arunika. Bukan manusia ya, tapi aku bisa bantu jawab layanan, kisaran harga, dan prosesnya. Mau mulai dari mana?','bot');
+    add('Halo, aku asisten otomatis demo Arunika. Tanya layanan, harga, atau prosesnya — santai aja.','bot');
     quick.innerHTML='';
     replies.forEach(function(r){var b=document.createElement('button');b.type='button';b.textContent=r.label;b.onclick=function(){send(r.text);};quick.appendChild(b);});
   }
@@ -127,6 +153,8 @@ header .btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(29,26,22
   };
   form.onsubmit=function(e){e.preventDefault();send(input.value);};
   del.onclick=function(){reset();input.focus();};
+  close.onclick=function(){panel.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.focus();};
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&panel.classList.contains('open'))close.onclick();});
   reset();
 })();
 </script>
