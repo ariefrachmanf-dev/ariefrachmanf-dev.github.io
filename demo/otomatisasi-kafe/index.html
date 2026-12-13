@@ -1,25 +1,624 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Demo Otomatisasi Kafe — Arief Rachman Fikri</title><meta name="description" content="Demo simulasi produk otomatisasi kafe: chat, reservasi, persetujuan manusia, maintenance."><style>:root{--bg:#071126;--card:#0e1b38;--ink:#f6f1e7;--mut:#b9c4d6;--teal:#2dd4bf;--amber:#f5b86b}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#14532d55,transparent),var(--bg);color:var(--ink)}a{color:var(--teal)}.wrap{max-width:1080px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;gap:16px}.badge{display:inline-block;padding:6px 12px;border:1px solid #2dd4bf66;border-radius:999px;color:var(--teal);font-size:13px}h1{font-size:clamp(32px,5vw,54px);line-height:1.05;margin:18px 0 10px}.lead{color:var(--mut);max-width:680px;line-height:1.6}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:24px 0}.card{background:#0e1b38cc;border:1px solid #ffffff1f;border-radius:20px;padding:20px}.card p{color:var(--mut);line-height:1.55}button,.btn{background:var(--teal);color:#04211c;border:0;border-radius:999px;padding:11px 18px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}button.ghost{background:transparent;color:var(--ink);border:1px solid #ffffff33}input,select{width:100%;padding:12px;border-radius:12px;border:1px solid #ffffff2a;background:#08142e;color:var(--ink);margin:6px 0 12px;font-size:16px}label{font-size:14px;color:var(--mut)}.chat{height:300px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:6px}.msg{max-width:82%;padding:11px 14px;border-radius:16px;line-height:1.45}.bot{background:#17315e;align-self:flex-start}.me{background:var(--teal);color:#04211c;align-self:flex-end}.row{display:flex;gap:10px;flex-wrap:wrap}.price{color:var(--amber);font-weight:800}footer{color:var(--mut);padding:30px 0;font-size:14px}.note{border-left:3px solid var(--amber);padding:10px 14px;background:#f5b86b14;border-radius:0 12px 12px 0;color:var(--mut)}</style></head><body><div class="wrap">
-<header><strong>Arief.dev</strong><a href="../../">← Kembali ke portofolio</a></header>
-<span class="badge">Demo simulasi · bukan kafe nyata</span>
-<h1>Chat kafe rapi.<br>Admin tidak kewalahan.</h1>
-<p class="lead">Produk otomatisasi kafe buatan Arief: pertanyaan berulang dijawab dari data resmi, reservasi masuk antrean, dan hal sensitif tetap menunggu persetujuan manusia.</p>
-<p class="note">Jujur dulu: halaman ini simulasi di browser. WhatsApp, Instagram, Gemini, dan n8n belum tersambung live di demo ini — koneksi resmi dibuat saat onboarding klien.</p>
-<div class="grid">
-<section class="card"><h2>Simulasi chat pelanggan</h2><div class="chat" id="chat"><div class="msg bot">Halo! Saya asisten demo Kafe Senja. Tanya menu, jam buka, atau reservasi ya.</div></div>
-<div class="row"><button class="ghost" onclick="ask('Menu apa saja?')">Menu</button><button class="ghost" onclick="ask('Buka jam berapa?')">Jam buka</button><button class="ghost" onclick="ask('Bisa reservasi?')">Reservasi</button></div></section>
-<section class="card"><h2>Reservasi</h2><label>Nama<input id="nama" placeholder="Nama kamu"></label><label>Jumlah orang<select id="orang"><option>2 orang</option><option>4 orang</option><option>6 orang</option></select></label><label>Waktu<input id="waktu" type="time" value="19:00"></label><button onclick="reservasi()">Kirim ke antrean persetujuan</button><p id="hasil"></p></section>
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo Otomatisasi Kafe — Arief Rachman Fikri</title>
+<meta name="description" content="Demo simulasi interaktif otomatisasi kafe: chat pelanggan, reservasi, persetujuan manusia, dan maintenance Build Your Inbox Agent. Bukan koneksi live WhatsApp, Instagram, Gemini, atau n8n.">
+<style>
+:root{
+  --bg:#071126; --bg2:#0a1730; --panel:#0e1b38; --panel2:#12244a;
+  --ink:#f6f1e7; --mut:#b9c4d6; --dim:#8fa0ba;
+  --teal:#2dd4bf; --teal-d:#04211c; --amber:#f5b86b; --rose:#fb7185;
+  --line:rgba(255,255,255,.12); --line2:rgba(255,255,255,.07);
+  --r:18px; --max:1160px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+h1,h2,h3{line-height:1.12;letter-spacing:-.02em;margin:0}
+p{margin:0}
+.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.lead{color:var(--mut);font-size:17px;max-width:640px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--teal);color:var(--teal-d);border:0;border-radius:999px;padding:12px 22px;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(45,212,191,.28)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:rgba(255,255,255,.35);box-shadow:none}
+.btn.small{padding:8px 16px;font-size:13.5px}
+.btn.danger{background:transparent;color:var(--rose);border:1px solid rgba(251,113,133,.45)}
+.btn:disabled{opacity:.45;cursor:default;transform:none;box-shadow:none}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(7,17,38,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line2)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.brand{font-weight:800;letter-spacing:-.01em;text-decoration:none;color:var(--ink)}
+.brand span{color:var(--teal)}
+.nav nav{display:flex;gap:22px;align-items:center}
+.nav nav a{color:var(--mut);text-decoration:none;font-size:14.5px}
+.nav nav a:hover{color:var(--ink)}
+@media(max-width:720px){.nav nav a:not(.back){display:none}}
+
+/* hero — product as hero */
+.hero{position:relative;padding:64px 0 30px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-40% -10% auto;height:640px;background:radial-gradient(560px 320px at 22% 0%,rgba(45,212,191,.22),transparent 65%),radial-gradient(620px 340px at 82% 0%,rgba(245,184,107,.16),transparent 65%);pointer-events:none}
+.hero .wrap{position:relative}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid rgba(45,212,191,.4);border-radius:999px;color:var(--teal);font-size:13px;font-weight:600;background:rgba(45,212,191,.07)}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--amber);display:inline-block}
+h1{font-size:clamp(36px,5.6vw,62px);font-weight:800;margin:20px 0 16px;max-width:820px}
+h1 em{font-style:normal;background:linear-gradient(92deg,var(--teal),#7dd3fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 14px}
+.honest{border-left:3px solid var(--amber);background:rgba(245,184,107,.08);border-radius:0 12px 12px 0;padding:13px 16px;color:var(--mut);font-size:14.5px;max-width:760px}
+.honest strong{color:var(--amber)}
+
+/* product window */
+.stage{margin:44px auto 0;max-width:1040px;position:relative}
+.stage::before{content:"";position:absolute;inset:auto 6% -28px;height:70px;background:radial-gradient(50% 100% at 50% 0%,rgba(45,212,191,.35),transparent 70%);filter:blur(18px)}
+.window{position:relative;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;box-shadow:0 40px 90px rgba(0,0,0,.5);overflow:hidden}
+.win-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line2);font-size:13px;color:var(--dim)}
+.dot{width:11px;height:11px;border-radius:50%}
+.win-bar .url{margin-left:10px;background:rgba(255,255,255,.06);border:1px solid var(--line2);border-radius:8px;padding:3px 12px;font-size:12.5px}
+.win-bar .sim{margin-left:auto;color:var(--amber);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.app{display:grid;grid-template-columns:196px 1fr 288px;min-height:480px}
+.side{border-right:1px solid var(--line2);padding:18px 14px;font-size:14px}
+.side h4{margin:0 8px 10px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.chan{display:flex;align-items:center;gap:9px;padding:8px;border-radius:10px;color:var(--mut)}
+.chan.on{background:rgba(45,212,191,.12);color:var(--ink)}
+.chan .st{margin-left:auto;font-size:11px;color:var(--dim)}
+.chan .st.off{color:var(--amber)}
+.side .quota{margin:20px 8px 0;padding:12px;border:1px solid var(--line2);border-radius:12px;font-size:12.5px;color:var(--mut)}
+.bar{height:6px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin:8px 0 6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),#7dd3fc);border-radius:99px;transition:width .6s}
+.chatpane{display:flex;flex-direction:column;min-width:0}
+.chat-head{padding:15px 18px;border-bottom:1px solid var(--line2);display:flex;align-items:center;gap:12px}
+.avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--teal),#0ea5e9);display:grid;place-items:center;font-weight:800;color:var(--teal-d);flex:none}
+.chat-head small{display:block;color:var(--dim);font-size:12.5px}
+.chat{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px;max-height:380px;min-height:300px}
+.msg{max-width:84%;padding:11px 15px;border-radius:16px;line-height:1.5;font-size:14.5px;animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.msg.bot{background:#17315e;align-self:flex-start;border-bottom-left-radius:5px}
+.msg.me{background:var(--teal);color:var(--teal-d);align-self:flex-end;border-bottom-right-radius:5px;font-weight:550}
+.msg.sys{align-self:center;background:transparent;border:1px dashed rgba(245,184,107,.5);color:var(--amber);font-size:12.5px;padding:6px 12px;border-radius:999px}
+.msg .tag{display:block;font-size:11px;opacity:.75;margin-top:5px}
+.typing{display:inline-flex;gap:4px;padding:13px 16px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+.scenarios{padding:14px 18px 18px;border-top:1px solid var(--line2)}
+.scenarios p{font-size:12.5px;color:var(--dim);margin-bottom:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:rgba(255,255,255,.05);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:9px 15px;font-size:13.5px;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s}
+.chip:hover:not(:disabled){border-color:var(--teal);background:rgba(45,212,191,.1)}
+.chip:disabled{opacity:.45;cursor:default}
+.queue{border-left:1px solid var(--line2);padding:18px 16px;background:rgba(0,0,0,.16)}
+.queue h4{margin:0 0 4px;font-size:14px;display:flex;align-items:center;gap:8px}
+.count{background:var(--amber);color:#3a2403;border-radius:999px;font-size:11.5px;font-weight:800;padding:1px 8px}
+.queue .sub{font-size:12.5px;color:var(--dim);margin-bottom:14px}
+.qitem{border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:11px;background:rgba(255,255,255,.03)}
+.qitem strong{font-size:14px}
+.qitem p{font-size:13px;color:var(--mut);margin:4px 0 11px}
+.qitem .row{display:flex;gap:8px}
+.qitem.done{opacity:.62}
+.qitem .verdict{font-size:13px;font-weight:700}
+.verdict.ok{color:var(--teal)} .verdict.no{color:var(--rose)}
+.qempty{font-size:13.5px;color:var(--dim);border:1px dashed var(--line);border-radius:14px;padding:16px;text-align:center}
+@media(max-width:920px){.app{grid-template-columns:1fr}.side{display:none}.queue{border-left:0;border-top:1px solid var(--line2)}.chat{max-height:340px}}
+
+/* workflow */
+section{padding:72px 0 8px}
+.sec-head{max-width:680px;margin-bottom:34px}
+.sec-head h2{font-size:clamp(28px,3.6vw,40px);font-weight:800;margin:12px 0 12px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:860px){.flow{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.flow{grid-template-columns:1fr}}
+.step{border:1px solid var(--line2);border-radius:var(--r);padding:20px;background:var(--bg2);position:relative;transition:border-color .3s,background .3s,transform .3s}
+.step .num{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.07);font-weight:800;font-size:14px;color:var(--mut);margin-bottom:14px;transition:all .3s}
+.step h3{font-size:17px;margin-bottom:7px}
+.step p{font-size:14px;color:var(--mut)}
+.step.live{border-color:rgba(45,212,191,.65);background:rgba(45,212,191,.07);transform:translateY(-3px)}
+.step.live .num{background:var(--teal);color:var(--teal-d)}
+.step.done{border-color:rgba(45,212,191,.3)}
+.step.done .num{background:rgba(45,212,191,.18);color:var(--teal)}
+.log{margin-top:16px;border:1px solid var(--line2);border-radius:var(--r);background:#050d20;padding:18px 20px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+.log h4{margin:0 0 10px;font-family:inherit;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.log ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;color:var(--mut);max-height:168px;overflow-y:auto}
+.log li b{color:var(--teal);font-weight:600}
+.log li .t{color:var(--dim)}
+
+/* reservation + maintenance */
+.split{display:grid;grid-template-columns:1fr 1.25fr;gap:18px;align-items:start}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line2);border-radius:var(--r);padding:24px}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p{color:var(--mut);font-size:14.5px}
+label{display:block;font-size:13.5px;font-weight:600;color:var(--mut);margin:14px 0 6px}
+input,select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#08142e;color:var(--ink);font-size:16px;font-family:inherit}
+.formrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.result{margin-top:14px;font-size:14px;color:var(--teal);min-height:22px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+@media(max-width:640px){.tabs{grid-template-columns:repeat(2,1fr)}}
+.tab{text-align:left;background:var(--bg2);border:1px solid var(--line2);color:var(--ink);border-radius:14px;padding:15px;cursor:pointer;font-family:inherit;transition:border-color .2s,background .2s}
+.tab strong{display:block;font-size:15px;margin-bottom:3px}
+.tab span{font-size:12.5px;color:var(--dim)}
+.tab[aria-selected="true"]{border-color:rgba(45,212,191,.65);background:rgba(45,212,191,.08)}
+.panel-detail{min-height:196px}
+.panel-detail ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:9px}
+.panel-detail li{font-size:14.5px;color:var(--mut);padding-left:26px;position:relative}
+.panel-detail li::before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:800}
+.meter{margin-top:16px;font-size:13px;color:var(--mut)}
+.meter .bar{max-width:420px}
+
+/* pricing */
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+@media(max-width:860px){.prices{grid-template-columns:1fr}}
+.price-card{display:flex;flex-direction:column}
+.price-card.featured{border-color:rgba(45,212,191,.6);background:linear-gradient(180deg,rgba(45,212,191,.1),var(--panel))}
+.price{font-size:34px;font-weight:800;letter-spacing:-.02em;margin:14px 0 2px}
+.price small{font-size:14px;color:var(--dim);font-weight:600}
+.price-card ul{margin:16px 0 22px;padding:0;list-style:none;display:grid;gap:9px;flex:1}
+.price-card li{font-size:14.5px;color:var(--mut);padding-left:26px;position:relative}
+.price-card li::before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:800}
+.pill{align-self:flex-start;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-d);background:var(--teal);border-radius:999px;padding:3px 11px}
+
+/* faq */
+.faq{max-width:820px;display:grid;gap:10px}
+details{border:1px solid var(--line2);border-radius:14px;background:var(--bg2);padding:0 20px}
+summary{cursor:pointer;font-weight:700;font-size:16px;padding:17px 0;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--teal);font-size:22px;font-weight:400;flex:none}
+details[open] summary::after{content:"–"}
+details p{color:var(--mut);font-size:14.5px;padding:0 0 18px;max-width:700px}
+
+.cta{margin:72px 0 0;border:1px solid rgba(45,212,191,.35);border-radius:24px;padding:44px 34px;text-align:center;background:radial-gradient(520px 240px at 50% 0%,rgba(45,212,191,.16),transparent 70%),var(--bg2)}
+.cta h2{font-size:clamp(26px,3.4vw,38px);font-weight:800;margin-bottom:12px}
+.cta p{color:var(--mut);max-width:560px;margin:0 auto 24px}
+footer{margin-top:72px;border-top:1px solid var(--line2);padding:30px 0 42px;color:var(--dim);font-size:13.5px}
+footer .wrap{display:grid;gap:8px}
+footer a{color:var(--mut)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../../">Arief<span>.dev</span></a>
+    <nav aria-label="Navigasi demo">
+      <a href="#playground">Playground</a>
+      <a href="#alur">Alur kerja</a>
+      <a href="#maintenance">Maintenance</a>
+      <a href="#harga">Harga pilot</a>
+      <a href="#faq">FAQ</a>
+      <a class="back" href="../../">← Kembali ke portofolio</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- HERO: produk sebagai hero -->
+<div class="hero">
+  <div class="wrap">
+    <span class="badge"><i></i> Demo simulasi · Kafe Senja adalah contoh fiktif</span>
+    <h1>Chat kafe dijawab rapi.<br>Keputusan penting tetap <em>di tangan manusia.</em></h1>
+    <p class="lead">Otomatisasi inbox untuk kafe dan usaha kecil: pertanyaan berulang dijawab dari data resmi usahamu, reservasi masuk antrean, promo dan komplain menunggu persetujuanmu — semua tercatat.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#playground">Coba playground-nya ↓</a>
+      <a class="btn ghost" href="#harga">Lihat pilot 14 hari</a>
+    </div>
+    <p class="honest"><strong>Jujur dulu:</strong> halaman ini simulasi penuh di browser kamu. WhatsApp, Instagram, Gemini, dan n8n <strong>belum tersambung live</strong> di demo ini — tidak ada pesan yang terkirim ke mana pun. Koneksi resmi dibuat saat onboarding, memakai akun resmi usahamu.</p>
+
+    <!-- PLAYGROUND: antarmuka produk ditampilkan apa adanya -->
+    <div class="stage" id="playground">
+      <div class="window" role="region" aria-label="Simulasi antarmuka inbox otomatisasi kafe">
+        <div class="win-bar" aria-hidden="true">
+          <span class="dot" style="background:#fb7185"></span><span class="dot" style="background:#f5b86b"></span><span class="dot" style="background:#2dd4bf"></span>
+          <span class="url">inbox.kafesenja.demo</span>
+          <span class="sim">Mode simulasi</span>
+        </div>
+        <div class="app">
+          <aside class="side" aria-label="Kanal (contoh)">
+            <h4>Kanal masuk</h4>
+            <div class="chan on">💬 WhatsApp <span class="st off">belum live</span></div>
+            <div class="chan">📷 Instagram <span class="st off">belum live</span></div>
+            <div class="chan">🌐 Website <span class="st">demo ini</span></div>
+            <div class="quota">
+              Kuota AI bulan ini (contoh)
+              <div class="bar"><i id="quotaBar" style="width:32%"></i></div>
+              <span id="quotaText">32% terpakai — sisanya hemat, tugas repetitif pakai template</span>
+            </div>
+          </aside>
+
+          <div class="chatpane">
+            <div class="chat-head">
+              <div class="avatar" aria-hidden="true">S</div>
+              <div><strong>Asisten Kafe Senja</strong><small>Menjawab dari data resmi kafe · eskalasi ke admin manusia bila perlu</small></div>
+            </div>
+            <div class="chat" id="chat" aria-live="polite" aria-label="Percakapan simulasi">
+              <div class="msg bot">Halo! Saya asisten demo Kafe Senja. Coba tekan salah satu skenario di bawah — perhatikan alur kerja dan antrean persetujuan di samping ikut bergerak.<span class="tag">Sumber: data contoh kafe</span></div>
+            </div>
+            <div class="scenarios">
+              <p>Coba skenario pelanggan</p>
+              <div class="chips" id="chips">
+                <button class="chip" data-s="menu">🍽️ “Menu apa saja?”</button>
+                <button class="chip" data-s="jam">🕘 “Buka jam berapa?”</button>
+                <button class="chip" data-s="reservasi">🪑 “Reservasi 4 orang jam 19.00”</button>
+                <button class="chip" data-s="promo">🎁 “Ada promo nggak?”</button>
+                <button class="chip" data-s="komplain">😤 “Kopi saya tumpah, gimana ini?”</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="queue" aria-label="Antrean persetujuan manusia">
+            <h4>Persetujuan manusia <span class="count" id="qCount">1</span></h4>
+            <p class="sub">Promo, reservasi, refund &amp; komplain tidak pernah terkirim otomatis.</p>
+            <div id="queue"></div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
-<h2>Antrean persetujuan manusia</h2><div class="grid" id="antrean"><div class="card"><strong>Promo akhir pekan</strong><p>Draf promo menunggu pemilik kafe. Tidak terkirim otomatis.</p><button onclick="this.parentElement.querySelector('p').textContent='Disetujui (simulasi).'">Setujui</button></div></div>
-<h2>Maintenance — Build Your Inbox Agent</h2><div class="grid">
-<div class="card"><h3>Data Equity</h3><p>Menu, harga resmi, FAQ, dan izin data milik kafe. AI hanya menjawab dari data ini.</p></div>
-<div class="card"><h3>Blueprint</h3><p>Alur chat → reservasi → persetujuan → follow-up, dengan eskalasi ke admin manusia.</p></div>
-<div class="card"><h3>Schedule</h3><p>Laporan harian, pengingat reservasi, dan jadwal perawatan template.</p></div>
-<div class="card"><h3>Sensor</h3><p>Memantau chat masuk, komplain, kuota AI, dan error supaya cepat ditangani.</p></div></div>
-<p class="lead">Hemat kuota: tugas repetitif memakai template/cache/model lokal, kasus rumit diteruskan ke Gemini lewat n8n saat sudah tersambung.</p>
-<footer>Demo produk oleh Arief Rachman Fikri · Data contoh fiktif</footer></div>
+
+<!-- WORKFLOW -->
+<section id="alur">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Alur kerja</p>
+      <h2>Pesan masuk → dijawab → disetujui manusia → tercatat</h2>
+      <p class="lead">Empat langkah yang sama untuk setiap chat. Tekan skenario di playground dan lihat langkahnya menyala berurutan.</p>
+    </div>
+    <div class="flow" id="flow">
+      <div class="step" data-step="1"><div class="num">1</div><h3>Pesan masuk</h3><p>Chat pelanggan masuk ke satu inbox. Di versi live: WhatsApp / Instagram resmi usahamu. Di demo ini: tombol skenario.</p></div>
+      <div class="step" data-step="2"><div class="num">2</div><h3>Dijawab dari data resmi</h3><p>Pertanyaan berulang dijawab dari menu, harga, dan FAQ milikmu. Di luar data? Diteruskan ke admin, bukan dikarang.</p></div>
+      <div class="step" data-step="3"><div class="num">3</div><h3>Persetujuan manusia</h3><p>Reservasi, promo, refund, dan komplain berhenti di antrean. Kamu yang menekan Setujui atau Tolak.</p></div>
+      <div class="step" data-step="4"><div class="num">4</div><h3>Tercatat</h3><p>Setiap keputusan masuk log: siapa, kapan, apa hasilnya. Bisa diaudit, tidak hilang di chat pribadi admin.</p></div>
+    </div>
+    <div class="log" aria-label="Log tercatat (simulasi)">
+      <h4>Log tercatat — simulasi sesi ini</h4>
+      <ul id="log"><li><span class="t">--:--</span> Demo dibuka. Belum ada aktivitas.</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVASI + MAINTENANCE -->
+<section id="maintenance">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Maintenance</p>
+      <h2>Build Your Inbox Agent</h2>
+      <p class="lead">Sistemnya tidak “dilepas lalu ditinggal”. Empat fondasi ini yang dirawat supaya jawaban tetap akurat dan kuota tetap hemat.</p>
+    </div>
+    <div class="split">
+      <div class="card">
+        <h3>Coba form reservasi</h3>
+        <p>Isi lalu kirim — reservasi masuk antrean persetujuan di playground atas, bukan langsung terkonfirmasi.</p>
+        <form id="resForm">
+          <label for="nama">Nama</label>
+          <input id="nama" name="nama" placeholder="Nama kamu" autocomplete="name" maxlength="40">
+          <div class="formrow">
+            <div>
+              <label for="orang">Jumlah orang</label>
+              <select id="orang" name="orang"><option>2 orang</option><option selected>4 orang</option><option>6 orang</option><option>8+ orang</option></select>
+            </div>
+            <div>
+              <label for="waktu">Waktu</label>
+              <input id="waktu" name="waktu" type="time" value="19:00">
+            </div>
+          </div>
+          <p style="margin-top:18px"><button class="btn" type="submit">Kirim ke antrean persetujuan</button></p>
+          <p class="result" id="resResult" role="status"></p>
+        </form>
+      </div>
+
+      <div>
+        <div class="tabs" role="tablist" aria-label="Empat fondasi Build Your Inbox Agent">
+          <button class="tab" role="tab" aria-selected="true" data-tab="data"><strong>Data Equity</strong><span>Data milikmu</span></button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="blueprint"><strong>Blueprint</strong><span>Alur &amp; aturan</span></button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="schedule"><strong>Schedule</strong><span>Jadwal perawatan</span></button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="sensor"><strong>Sensor</strong><span>Pemantauan</span></button>
+        </div>
+        <div class="card panel-detail" id="tabPanel" role="tabpanel"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="harga">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Harga pilot</p>
+      <h2>Mulai kecil, buktikan dulu, baru lanjut</h2>
+      <p class="lead">Tidak langsung paket besar. Pilot berjalan sambil dicatat: kecepatan balas, reservasi yang masuk, dan berapa chat yang benar-benar terbantu.</p>
+    </div>
+    <div class="prices">
+      <div class="card price-card featured">
+        <span class="pill">Mulai di sini</span>
+        <h3 style="margin-top:12px">Pilot Otomatisasi 14 hari</h3>
+        <p class="price">Rp500.000 <small>sekali bayar</small></p>
+        <ul>
+          <li>Satu kanal chat usahamu, disambungkan saat onboarding</li>
+          <li>Template jawaban dari menu, harga &amp; FAQ resmimu</li>
+          <li>Antrean persetujuan manusia untuk reservasi &amp; promo</li>
+          <li>Laporan hasil pilot: yang terbantu, yang belum</li>
+        </ul>
+        <a class="btn" href="../../#kontak">Mulai pilot lewat portofolio</a>
+      </div>
+      <div class="card price-card">
+        <h3>Otomatisasi Kafe</h3>
+        <p class="price">Mulai Rp1.500.000 <small>setup</small></p>
+        <ul>
+          <li>Chat + reservasi dengan alur persetujuan lengkap</li>
+          <li>Build Your Inbox Agent: Data Equity, Blueprint, Schedule, Sensor</li>
+          <li>Hemat kuota: repetitif pakai template/cache/model lokal, rumit diteruskan ke AI cloud</li>
+          <li>Pelatihan singkat untuk adminmu</li>
+        </ul>
+        <a class="btn ghost" href="../../#kontak">Tanya dulu, gratis</a>
+      </div>
+      <div class="card price-card">
+        <h3>Setelah pilot</h3>
+        <p class="price">Sesuai kebutuhan <small>dibicarakan</small></p>
+        <ul>
+          <li>Perawatan template &amp; data saat menu/harga berubah</li>
+          <li>Tambah kanal (Instagram, website) bila pilot terbukti</li>
+          <li>Biaya perawatan disepakati tertulis sebelum lanjut</li>
+          <li>Tidak cocok? Berhenti di pilot, data tetap milikmu</li>
+        </ul>
+        <a class="btn ghost" href="../../#harga">Lihat paket lengkap</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">FAQ</p>
+      <h2>Yang sering ditanyakan</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Demo ini tersambung ke WhatsApp / Instagram beneran?</summary>
+        <p>Belum. Halaman ini simulasi penuh di browser — tidak ada pesan terkirim, tidak ada data tersimpan. WhatsApp, Instagram, Gemini, dan n8n baru disambungkan saat onboarding, memakai akun resmi usahamu, dan status “terhubung” hanya ditampilkan setelah tes kirim-terima benar-benar berhasil.</p>
+      </details>
+      <details>
+        <summary>Kalau AI-nya salah jawab gimana?</summary>
+        <p>AI hanya boleh menjawab dari data resmi yang kamu setujui (menu, harga, FAQ). Pertanyaan di luar data diteruskan ke admin manusia, bukan dikarang. Hal sensitif — promo, refund, komplain, konfirmasi reservasi — selalu berhenti di antrean persetujuanmu dulu.</p>
+      </details>
+      <details>
+        <summary>Kuota AI-nya boros nggak?</summary>
+        <p>Dirancang hemat untuk usaha kecil: pertanyaan repetitif dijawab template/cache/model lokal tanpa memanggil AI cloud. Hanya kasus rumit yang diteruskan ke model cloud (mis. Gemini lewat n8n) setelah tersambung. Pemakaian kuota dipantau lewat Sensor.</p>
+      </details>
+      <details>
+        <summary>Data pelanggan saya aman? Siapa pemiliknya?</summary>
+        <p>Data usaha dan pelanggan adalah milikmu (prinsip Data Equity). Sistem hanya membaca data yang kamu izinkan, dan setiap keputusan tercatat di log yang bisa kamu audit. Berhenti kerja sama pun, datamu tetap datamu.</p>
+      </details>
+      <details>
+        <summary>Pilot 14 hari itu ngapain saja?</summary>
+        <p>Kita sambungkan satu kanal, isi data resmi usahamu, lalu jalankan dua minggu sambil dicatat hasilnya: kecepatan balas, reservasi masuk, chat yang terbantu. Di akhir pilot kamu dapat laporan jujur — lanjut atau berhenti, keputusanmu, tanpa tekanan.</p>
+      </details>
+      <details>
+        <summary>Saya gaptek, bisa pakai?</summary>
+        <p>Bisa. Antarmukanya dibuat sesederhana chat: kamu cukup membaca antrean dan menekan Setujui/Tolak. Pengaturan teknis (model, jadwal, sensor) ada di tab Maintenance dan diurus saat perawatan, bukan tugas harianmu.</p>
+      </details>
+    </div>
+
+    <div class="cta">
+      <h2>Chat rapi, keputusan tetap milikmu.</h2>
+      <p>Mulai dari pilot 14 hari Rp500.000. Kalau hasilnya tidak terasa, berhenti di situ — data dan template tetap milikmu.</p>
+      <a class="btn" href="../../#kontak">Konsultasi lewat portofolio</a>
+      <a class="btn ghost" href="../../">← Kembali ke portofolio</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong style="color:var(--mut)">Demo Otomatisasi Kafe</strong> oleh Arief Rachman Fikri · Kafe Senja, menu, harga menu, dan log di halaman ini adalah contoh fiktif untuk simulasi.</p>
+    <p>Catatan referensi tampilan (2026): pola halaman ini terinspirasi Linear (produk sebagai hero), Stripe (antarmuka ditampilkan apa adanya), dan Dropbox (playground interaktif yang bisa dicoba langsung). Bukan afiliasi atau endorsement dari ketiganya.</p>
+    <p><a href="../../">← Kembali ke portofolio Arief Rachman Fikri</a></p>
+  </div>
+</footer>
+
 <script>
-const chat=document.getElementById('chat');
-function add(t,c){const d=document.createElement('div');d.className='msg '+c;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
-function ask(q){add(q,'me');let a='Pertanyaan itu di luar data demo, saya teruskan ke admin manusia ya.';if(q.includes('Menu'))a='Menu contoh: Kopi Susu Senja Rp18.000, Matcha Latte Rp22.000, Nasi Ayam Geprek Rp25.000.';if(q.includes('jam'))a='Kami buka setiap hari 09.00–22.00 (data contoh).';if(q.includes('reservasi'))a='Bisa. Isi form reservasi di samping, nanti admin yang mengonfirmasi.';setTimeout(()=>add(a,'bot'),450)}
-function reservasi(){const n=document.getElementById('nama').value||'Tamu';document.getElementById('hasil').textContent='Reservasi '+n+' masuk antrean persetujuan (simulasi, tidak terkirim ke mana pun).';const c=document.createElement('div');c.className='card';c.innerHTML='<strong>Reservasi '+n+'</strong><p>'+document.getElementById('orang').value+' · '+document.getElementById('waktu').value+' · menunggu admin</p>';document.getElementById('antrean').appendChild(c)}
-</script></body></html>
+(function(){
+  "use strict";
+  var chat = document.getElementById('chat');
+  var queueEl = document.getElementById('queue');
+  var qCount = document.getElementById('qCount');
+  var logEl = document.getElementById('log');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.step'));
+  var busy = false, quota = 32, logStarted = false;
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var wait = function(ms){ return new Promise(function(r){ setTimeout(r, reduced ? 60 : ms); }); };
+  var esc = function(s){ var d=document.createElement('div'); d.textContent=s; return d.innerHTML; };
+  var now = function(){ var d=new Date(); return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); };
+
+  function addMsg(text, cls, tag){
+    var d = document.createElement('div');
+    d.className = 'msg ' + cls;
+    d.textContent = text;
+    if(tag){ var t=document.createElement('span'); t.className='tag'; t.textContent=tag; d.appendChild(t); }
+    chat.appendChild(d);
+    chat.scrollTop = chat.scrollHeight;
+    return d;
+  }
+  function log(html){
+    if(!logStarted){ logEl.innerHTML=''; logStarted=true; }
+    var li=document.createElement('li');
+    li.innerHTML = '<span class="t">'+now()+'</span> ' + html;
+    logEl.appendChild(li);
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+  function setStep(n){
+    steps.forEach(function(s){
+      var i = +s.getAttribute('data-step');
+      s.classList.toggle('live', i===n);
+      s.classList.toggle('done', i<n);
+    });
+  }
+  function bumpQuota(n){
+    quota = Math.min(96, quota + n);
+    document.getElementById('quotaBar').style.width = quota + '%';
+    document.getElementById('quotaText').textContent = quota + '% terpakai (contoh) — tugas repetitif tidak memakan kuota cloud';
+  }
+  function refreshCount(){
+    var pending = queueEl.querySelectorAll('.qitem:not(.done)').length;
+    qCount.textContent = pending;
+    qCount.style.display = pending ? '' : 'none';
+    if(!queueEl.children.length){
+      queueEl.innerHTML = '<div class="qempty">Antrean kosong.<br>Coba skenario reservasi / promo / komplain.</div>';
+    }
+  }
+  function addQueue(title, desc, onVerdict){
+    var empty = queueEl.querySelector('.qempty');
+    if(empty) empty.remove();
+    var item = document.createElement('div');
+    item.className = 'qitem';
+    item.innerHTML = '<strong>'+esc(title)+'</strong><p>'+esc(desc)+'</p>' +
+      '<div class="row"><button class="btn small" type="button">Setujui</button>' +
+      '<button class="btn small danger" type="button">Tolak</button></div>';
+    var btns = item.querySelectorAll('button');
+    btns[0].addEventListener('click', function(){ verdict(true); });
+    btns[1].addEventListener('click', function(){ verdict(false); });
+    function verdict(ok){
+      item.classList.add('done');
+      item.querySelector('.row').outerHTML =
+        '<p class="verdict '+(ok?'ok':'no')+'">'+(ok?'✓ Disetujui manusia — tercatat di log':'✕ Ditolak manusia — tercatat di log')+'</p>';
+      setStep(4);
+      log('<b>Tercatat:</b> “'+esc(title)+'” '+(ok?'disetujui':'ditolak')+' oleh manusia (simulasi).');
+      refreshCount();
+      if(onVerdict) onVerdict(ok);
+    }
+    queueEl.prepend(item);
+    refreshCount();
+    return item;
+  }
+
+  var scenarios = {
+    menu: { q:'Menu apa saja?', needsApproval:false,
+      a:'Menu contoh Kafe Senja: Kopi Susu Senja Rp18.000, Croissant Rp22.000, Nasi Ayam Sambal Matah Rp28.000. Mau saya bantu reservasi?',
+      tag:'Sumber: data menu resmi (contoh) · dijawab template, tanpa kuota cloud', quota:0 },
+    jam: { q:'Buka jam berapa?', needsApproval:false,
+      a:'Kami buka setiap hari pukul 09.00–22.00. Dapur tutup 21.30 ya.',
+      tag:'Sumber: FAQ resmi (contoh) · dijawab template, tanpa kuota cloud', quota:0 },
+    reservasi: { q:'Reservasi 4 orang jam 19.00 bisa?', needsApproval:true,
+      a:'Bisa, saya catat dulu ya: 4 orang, pukul 19.00. Admin kami yang mengonfirmasi ketersediaan meja — mohon tunggu sebentar.',
+      tag:'Menunggu persetujuan manusia sebelum terkonfirmasi', quota:1,
+      queue:['Reservasi — 4 orang, 19.00','Dari chat pelanggan (simulasi). Cek meja kosong sebelum menyetujui.'],
+      okMsg:'Reservasi terkonfirmasi oleh admin. Sampai jumpa pukul 19.00!',
+      noMsg:'Maaf, meja pukul 19.00 penuh. Admin akan menawarkan jam lain.' },
+    promo: { q:'Ada promo nggak hari ini?', needsApproval:true,
+      a:'Ada draf promo akhir pekan, tapi belum disetujui pemilik kafe, jadi belum boleh saya umumkan. Saya teruskan ke antrean persetujuan ya.',
+      tag:'Promo tidak pernah terkirim tanpa persetujuan pemilik', quota:1,
+      queue:['Promo akhir pekan — draf','“Beli 1 gratis 1 Kopi Susu Senja, Sabtu–Minggu 15.00–18.00.” Belum terkirim ke pelanggan.'],
+      okMsg:'Kabar baik: promo akhir pekan disetujui pemilik. Beli 1 gratis 1 Kopi Susu Senja, Sabtu–Minggu 15.00–18.00.',
+      noMsg:'Promo minggu ini belum jadi ya. Menu reguler tetap tersedia seperti biasa.' },
+    komplain: { q:'Kopi saya tumpah, gimana ini?', needsApproval:true,
+      a:'Mohon maaf atas ketidaknyamanannya. Komplain saya teruskan ke admin manusia sekarang juga — keputusan penggantian/refund bukan wewenang saya.',
+      tag:'Eskalasi ke manusia · AI tidak menjanjikan refund sendiri', quota:2,
+      queue:['Komplain — kopi tumpah','Pelanggan menunggu tindak lanjut. Setujui = admin menghubungi & menawarkan penggantian.'],
+      okMsg:'Admin sudah menghubungi pelanggan dan menawarkan kopi pengganti. Terima kasih sudah melapor.',
+      noMsg:'Komplain dicatat tanpa penggantian. Admin tetap membalas pelanggan secara sopan.' }
+  };
+
+  async function runScenario(key){
+    if(busy) return;
+    var s = scenarios[key];
+    busy = true;
+    chips.forEach(function(c){ c.disabled = true; });
+    setStep(1);
+    addMsg(s.q, 'me');
+    log('<b>Pesan masuk:</b> “'+esc(s.q)+'” (simulasi)');
+    await wait(650);
+    setStep(2);
+    var typing = addMsg('', 'bot typing');
+    typing.innerHTML = '<i></i><i></i><i></i>';
+    chat.scrollTop = chat.scrollHeight;
+    await wait(900);
+    typing.remove();
+    addMsg(s.a, 'bot', s.tag);
+    if(s.quota) bumpQuota(s.quota);
+    log('<b>Dijawab</b> dari data resmi kafe'+(s.quota?'':' (template, 0 kuota cloud)')+'.');
+    await wait(500);
+    if(s.needsApproval){
+      setStep(3);
+      addMsg('⏳ Menunggu persetujuan manusia di panel samping →', 'sys');
+      log('<b>Persetujuan manusia:</b> “'+esc(s.queue[0])+'” masuk antrean.');
+      addQueue(s.queue[0], s.queue[1], function(ok){
+        addMsg(ok ? s.okMsg : s.noMsg, 'bot', 'Hasil keputusan manusia · tercatat di log');
+      });
+    } else {
+      setStep(4);
+      log('<b>Tercatat:</b> pertanyaan umum selesai tanpa perlu persetujuan.');
+    }
+    chips.forEach(function(c){ c.disabled = false; });
+    busy = false;
+  }
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){ runScenario(c.getAttribute('data-s')); });
+  });
+
+  // antrean awal: satu draf promo menunggu
+  addQueue('Promo akhir pekan — draf awal',
+    'Contoh antrean saat demo dibuka. Setujui/Tolak untuk melihat log bergerak.',
+    function(ok){ addMsg(ok ? 'Promo draf awal disetujui (simulasi).' : 'Promo draf awal ditolak (simulasi).', 'bot', 'Keputusan manusia · tercatat'); });
+
+  // form reservasi
+  document.getElementById('resForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var nama = (document.getElementById('nama').value || 'Tamu').trim() || 'Tamu';
+    var orang = document.getElementById('orang').value;
+    var waktu = document.getElementById('waktu').value || '19:00';
+    setStep(3);
+    addQueue('Reservasi — ' + nama, orang + ' · pukul ' + waktu + ' · dari form demo. Belum terkonfirmasi.',
+      function(ok){
+        addMsg(ok ? 'Reservasi atas nama '+nama+' terkonfirmasi (simulasi).'
+                  : 'Reservasi atas nama '+nama+' belum bisa dikonfirmasi (simulasi).',
+               'bot', 'Keputusan manusia · tercatat di log');
+      });
+    document.getElementById('resResult').textContent =
+      'Reservasi ' + nama + ' (' + orang + ', ' + waktu + ') masuk antrean persetujuan di playground atas. Simulasi — tidak terkirim ke mana pun.';
+    log('<b>Persetujuan manusia:</b> reservasi form “'+esc(nama)+'” masuk antrean.');
+    document.getElementById('playground').scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block:'center'});
+  });
+
+  // maintenance tabs
+  var tabsData = {
+    data: { title:'Data Equity — data milikmu, bukan milik vendor',
+      body:'Menu, harga resmi, FAQ, dan izin data adalah aset usahamu. AI hanya boleh menjawab dari data ini — tidak mengarang harga, tidak menjanjikan yang tidak ada.',
+      points:['Sumber jawaban tunggal: data resmi yang kamu setujui','Harga/menu berubah? Update sekali, semua jawaban ikut','Berhenti kerja sama: data & template tetap milikmu'] },
+    blueprint: { title:'Blueprint — alur dan aturan main yang jelas',
+      body:'Peta alur chat → reservasi → persetujuan → follow-up, lengkap dengan titik eskalasi ke admin manusia. Aturan sensitif ditulis, bukan ditebak AI.',
+      points:['Promo, refund, komplain: wajib persetujuan manusia','Di luar data resmi: diteruskan ke admin, bukan dikarang','Template bisa dirawat tanpa mengubah kode'] },
+    schedule: { title:'Schedule — perawatan terjadwal, bukan tambal sulam',
+      body:'Laporan harian, pengingat reservasi, dan jadwal meninjau template supaya jawaban tidak basi saat menu atau jam buka berubah.',
+      points:['Ringkasan chat & reservasi tiap hari','Pengingat reservasi untuk pelanggan dan admin','Tinjauan template berkala bersama pemilik'] },
+    sensor: { title:'Sensor — ketahuan sebelum jadi masalah',
+      body:'Memantau chat masuk, komplain, pemakaian kuota AI, dan error sambungan. Ada yang aneh, kamu tahu duluan — bukan dari pelanggan yang marah.',
+      points:['Komplain & chat tak terjawab terdeteksi cepat','Kuota AI dipantau: repetitif pakai template/cache/model lokal','Kasus rumit diteruskan ke AI cloud (Gemini via n8n) setelah tersambung live'],
+      meter:true }
+  };
+  var panel = document.getElementById('tabPanel');
+  var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  function showTab(key){
+    var d = tabsData[key];
+    tabBtns.forEach(function(b){ b.setAttribute('aria-selected', b.getAttribute('data-tab')===key ? 'true' : 'false'); });
+    panel.innerHTML = '<h3>'+esc(d.title)+'</h3><p>'+esc(d.body)+'</p><ul>' +
+      d.points.map(function(p){ return '<li>'+esc(p)+'</li>'; }).join('') + '</ul>' +
+      (d.meter ? '<div class="meter">Contoh pemakaian kuota cloud bulan ini<div class="bar"><i style="width:'+quota+'%"></i></div>'+quota+'% — sisanya ditangani template/cache/model lokal.</div>' : '');
+  }
+  tabBtns.forEach(function(b){
+    b.addEventListener('click', function(){ showTab(b.getAttribute('data-tab')); });
+  });
+  showTab('data');
+  refreshCount();
+})();
+</script>
+</body>
+</html>
