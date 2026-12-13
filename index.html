@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#FFF7EA"><script>(()=>{try{const saved=localStorage.getItem('arief-theme');const theme=saved==='dark'||saved==='light'?saved:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=theme;document.querySelector('meta[name="theme-color"]').content=theme==='dark'?'#071126':'#FFF7EA'}catch(e){document.documentElement.dataset.theme='light'}})();</script><script>(()=>{try{if('scrollRestoration' in history)history.scrollRestoration='manual';const u=new URL(location.href),stale=u.searchParams.has('v');if(stale&&u.hash){history.replaceState(null,'',u.pathname);addEventListener('DOMContentLoaded',()=>scrollTo(0,0),{once:true})}else if(!u.hash){addEventListener('DOMContentLoaded',()=>scrollTo(0,0),{once:true})}}catch(e){}})();</script><meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#FFF7EA"><script>(()=>{try{const saved=localStorage.getItem('arief-theme');const theme=saved==='dark'||saved==='light'?saved:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=theme;document.querySelector('meta[name="theme-color"]').content=theme==='dark'?'#071126':'#FFF7EA'}catch(e){document.documentElement.dataset.theme='light'}})();</script><meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <title>Arief Rachman Fikri — Website & Otomatisasi AI untuk Usaha</title>
 
 <meta name="description" content="Arief membantu usaha Indonesia tampil meyakinkan lewat website, dan menjawab chat serta reservasi lebih rapi. Harga tertulis, demo bisa dicoba.">
@@ -65,7 +65,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .panel{aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:center}
 #demo-template .card{display:flex;flex-direction:column}#demo-template .card .btn{margin-top:auto;align-self:flex-start}
 @media(max-width:1024px){.cards3{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr 1fr;gap:32px}.panel{aspect-ratio:auto}}
-@media(max-width:820px){.wrap{padding-inline:16px}.grid2,.cards,.cards3,.steps{grid-template-columns:1fr}h1{font-size:clamp(2.35rem,11vw,3.4rem)}h2{font-size:clamp(1.9rem,8vw,2.6rem)}body{padding-bottom:0}.panel{padding:20px}}
+@media(max-width:820px){.wrap{padding-inline:16px}.grid2,.cards,.cards3,.steps{grid-template-columns:1fr}h1{font-size:clamp(2.35rem,11vw,3.4rem)}h2{font-size:clamp(1.9rem,8vw,2.6rem)}body{padding-bottom:76px}.panel{padding:20px}}
 @media(max-width:420px){.wrap{padding-inline:16px}.card{padding:22px}.btn{width:100%}.nav .btn{width:auto;padding-inline:14px}.cta .btn{width:auto;flex:1 1 150px}}
 
 /* Polish +10%: rasa hidup terukur, gerak maks 14px/3deg, durasi 180-700ms */
@@ -1706,21 +1706,55 @@ html,body,main{overflow-anchor:none}
 .mojang-open-overlay:focus-visible{outline:3px solid #7DE8C3;outline-offset:-3px}
 .mojang-cta-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:4px}
 @media(max-width:820px){.mojang-frame{min-height:0}.mojang-stage{aspect-ratio:4/5;max-height:520px}.mojang-fallback .mf-nav span:last-child{display:none}}
-footer{box-shadow:0 100vh 0 0 var(--dark)}html{background:var(--dark)}</style></head><body><a class="skip-link" href="#atas">Lewati ke konten</a><div class="static-vibrant-bg" aria-hidden="true"></div><div class="stable-parallax-bg" aria-hidden="true"></div><div class="top-theme-block" aria-hidden="true"></div>
+</style><style id="hero-clean-2026-12-14">
+.hc{padding:16px clamp(10px,2vw,28px) 0;background:var(--bg)}
+html[data-theme="light"] .hc{background:#FFF7EA}html[data-theme="dark"] .hc{background:#071126}
+.hc-stage{position:relative;display:grid;grid-template-columns:minmax(0,38.2%) minmax(0,61.8%);align-items:center;min-height:640px;border-radius:36px;overflow:hidden;isolation:isolate;border:1px solid rgba(255,255,255,.25);box-shadow:0 28px 70px rgba(0,0,0,.24)}
+.hc-stage:before{content:"";position:absolute;inset:-20%;z-index:0;pointer-events:none;filter:blur(50px);opacity:.95;animation:hcFluid 22s ease-in-out infinite alternate}
+html[data-theme="light"] .hc-stage{background:linear-gradient(150deg,#F6D9C3,#EAF0DF 55%,#DDEBF2)}
+html[data-theme="light"] .hc-stage:before{background:radial-gradient(42% 55% at 18% 28%,rgba(255,170,120,.85),transparent 70%),radial-gradient(45% 60% at 82% 22%,rgba(120,200,190,.8),transparent 70%),radial-gradient(50% 65% at 62% 88%,rgba(240,150,190,.65),transparent 72%)}
+html[data-theme="dark"] .hc-stage{background:linear-gradient(150deg,#070E22,#0C1834 55%,#141033)}
+html[data-theme="dark"] .hc-stage:before{background:radial-gradient(42% 55% at 18% 28%,rgba(45,212,191,.55),transparent 70%),radial-gradient(45% 60% at 82% 22%,rgba(99,102,241,.6),transparent 70%),radial-gradient(50% 65% at 62% 88%,rgba(217,70,180,.45),transparent 72%)}
+@keyframes hcFluid{from{transform:translate(-2%,-1%) scale(1)}to{transform:translate(2%,2%) scale(1.12)}}
+.hc-copy{position:relative;z-index:2;padding:clamp(28px,3.4vw,56px);color:#fff}
+html[data-theme="light"] .hc-copy{color:rgb(35,43,38)}
+.hc-copy h1{font-size:clamp(2.8rem,4.6vw,4.6rem);line-height:.96;letter-spacing:-.04em;margin:0 0 .35em;text-transform:uppercase;background:none;color:inherit}
+.hc-copy h1 span{color:#7DE8C3}html[data-theme="light"] .hc-copy h1 span{color:rgb(0,105,92)}
+.hc-lead{font-size:1.02rem;line-height:1.6;margin:0;max-width:34rem}
+.hc-problem{margin:20px 0 0;font-weight:650}.hc-problem span{opacity:.8;font-weight:500}
+.hc-carousel{position:relative;z-index:2;height:560px;overflow:hidden}
+.hc-card{position:absolute;left:50%;top:50%;width:min(320px,72%);background:#FFFDF8;color:rgb(35,43,38);border-radius:24px;padding:14px;text-decoration:none;box-shadow:0 24px 60px rgba(0,0,0,.28);transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .55s}
+.hc-card[data-offset="0"]{transform:translate(-50%,-50%) scale(1);opacity:1;z-index:5}
+.hc-card[data-offset="1"]{transform:translate(8%,-50%) scale(.86);opacity:.75;z-index:4}
+.hc-card[data-offset="-1"]{transform:translate(-108%,-50%) scale(.86);opacity:.75;z-index:4}
+.hc-card[data-offset="2"]{transform:translate(52%,-50%) scale(.72);opacity:.45;z-index:3}
+.hc-card[data-offset="-2"]{transform:translate(-152%,-50%) scale(.72);opacity:.45;z-index:3}
+.hc-browser{display:flex;gap:6px;align-items:center;font-size:.72rem;color:#667;margin-bottom:10px}.hc-browser i{width:8px;height:8px;border-radius:50%;background:#CBD5CE;display:block}
+.hc-scene{height:170px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(140deg,#B85C38,#E8A33D)}
+.hc-card:nth-child(2) .hc-scene{background:linear-gradient(140deg,#7D9B76,#B9C9A8)}.hc-card:nth-child(3) .hc-scene{background:linear-gradient(140deg,#7FA8C9,#BFD9EA)}.hc-card:nth-child(4) .hc-scene{background:linear-gradient(140deg,#8A5A43,#C98B5E)}.hc-card:nth-child(5) .hc-scene{background:linear-gradient(140deg,#6E7A9B,#A8B4D8)}
+.hc-scene svg{width:84px;height:84px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.hc-card-copy{padding:12px 4px 4px}.hc-card-title{font-weight:800;margin:8px 0 2px}.hc-card-copy p{margin:0}
+.hc-marquee{margin:26px auto 0;width:min(1200px,100%);border-radius:14px;overflow:hidden;transform:rotate(-.7deg);background:linear-gradient(90deg,#FFF3DF,#DFF0E7,#FBE3D3);color:rgb(35,43,38)}
+html[data-theme="dark"] .hc-marquee{background:linear-gradient(90deg,#0A1830,#123B4F,#241A4D);color:#F7F3E8}
+.hc-marquee-track{display:flex;width:max-content;animation:hcMarquee 24s linear infinite}.hc-marquee span{padding:13px 22px;white-space:nowrap;font:800 .82rem ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}.hc-marquee b{color:rgb(0,105,92)}html[data-theme="dark"] .hc-marquee b{color:#7DE8C3}
+@keyframes hcMarquee{to{transform:translateX(-50%)}}
+@media(max-width:900px){.hc-stage{display:flex;flex-direction:column;align-items:stretch;min-height:0}.hc-copy{padding:28px 24px 8px}.hc-carousel{height:430px;flex:none}.hc-card{width:min(300px,76%)}}
+@media(prefers-reduced-motion:reduce){.hc-stage:before,.hc-marquee-track{animation:none}.hc-card{transition:none}}
+</style></head><body><a class="skip-link" href="#atas">Lewati ke konten</a><div class="static-vibrant-bg" aria-hidden="true"></div><div class="stable-parallax-bg" aria-hidden="true"></div><div class="top-theme-block" aria-hidden="true"></div>
 <header><!-- header-expo-modern-2026-12-13 | beranda-hero-2026-12-13 | header-tanpa-konsultasi-2026-12-13 --><div class="wrap nav"><a class="brand" href="#beranda" aria-label="Arief Rachman Fikri, kembali ke Beranda"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 4 27 25h-6.2L16 14.8 11.2 25H5L16 4Z" fill="currentColor"/><circle cx="23.5" cy="8.5" r="2.4" fill="currentColor" opacity=".72"/></svg></span><span class="brand-text"><span class="brand-name">Arief<span class="brand-dot">.</span>dev</span><span class="brand-sub">Website &amp; Otomatisasi AI</span></span></a>
 <nav class="nav-links" id="primary-nav" aria-label="Navigasi utama"><a class="link active" href="#beranda" aria-current="true">Beranda</a><a class="link" href="#layanan">Layanan</a><a class="link" href="#demo">Demo</a><a class="link" href="#proses">Proses</a><a class="link" href="#harga">Harga</a><a class="link" href="#faq">FAQ</a><a class="link" href="#kontak">Kontak</a></nav>
 <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="primary-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><!-- toggle-ikon-2026-12-13 --><div class="theme-toggle" role="group" aria-label="Pilih tema tampilan"><button type="button" data-theme-choice="light" aria-pressed="true" aria-label="Tema terang, rumah hangat" title="Tema terang — rumah hangat"><svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"/></svg></button><button type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Tema gelap, langit malam aurora" title="Tema gelap — langit malam aurora"><svg class="theme-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.6 14.8A8.8 8.8 0 1 1 9.2 3.4a7.2 7.2 0 0 0 11.4 11.4Z"/></svg></button></div></div></header>
 <main id="atas" tabindex="-1">
-<!-- hero-demo-fullscreen-2026-12-13 | hero-teks-kiri-seamless-2026-12-13 | hero-bersih-tanpa-tombol-chat-2026-12-13 | hero-klik-demo-saja-2026-12-13 | tanpa-kartu-bab-tiga-2026-12-13 | tanpa-blok-untuk-bps-2026-12-13 | hero-animasi-lembut-2026-12-13 | hero-tanpa-lingkaran-kuning-2026-12-13 | bab-satu-ke-hero-2026-12-13 | beranda-fluid-kembali-2026-12-13 --><section class="hero hero-ad" id="beranda" style="height:auto;min-height:760px;max-height:none;margin:0;overflow:visible" aria-label="Beranda, perkenalan Arief dan demo website"><div class="wrap hero-ad-grid" style="height:auto;min-height:720px;max-height:none;margin-top:0;margin-bottom:0;overflow:visible">
-<div class="hero-stage" id="hero-stage" aria-roledescription="carousel" aria-label="Demo website">
-<div class="hero-copy">
-<h1><span class="line"><span class="word">Capek jawab</span></span><span class="line"><span class="word">hal yang sama?</span></span><span class="line"><span class="word">Sistemkan.</span></span></h1>
-<p class="lead">Chat masuk terus. Pertanyaannya itu-itu lagi. Saya <b>Arief Rachman Fikri</b>. Saya bantu usaha Anda tampil meyakinkan lewat website, dan menjawab chat serta reservasi lebih rapi — tanpa admin kewalahan.</p>
-<p class="hero-problem-line">Chat menumpuk. Catatan reservasi tercecer. <span>Admin yang capek.</span></p>
+<!-- hero-demo-fullscreen-2026-12-13 | hero-teks-kiri-seamless-2026-12-13 | hero-bersih-tanpa-tombol-chat-2026-12-13 | hero-klik-demo-saja-2026-12-13 | tanpa-kartu-bab-tiga-2026-12-13 | tanpa-blok-untuk-bps-2026-12-13 | hero-animasi-lembut-2026-12-13 | hero-tanpa-lingkaran-kuning-2026-12-13 | bab-satu-ke-hero-2026-12-13 | beranda-fluid-kembali-2026-12-13 --><section class="hc" id="beranda" aria-label="Beranda, perkenalan Arief dan demo website">
+<div class="hc-stage">
+<div class="hc-copy">
+<h1>Capek jawab<br>hal yang sama?<br><span>Sistemkan.</span></h1>
+<p class="hc-lead">Chat masuk terus. Pertanyaannya itu-itu lagi. Saya <b>Arief Rachman Fikri</b>. Saya bantu usaha Anda tampil meyakinkan lewat website, dan menjawab chat serta reservasi lebih rapi — tanpa admin kewalahan.</p>
+<p class="hc-problem">Chat menumpuk. Catatan reservasi tercecer. <span>Admin yang capek.</span></p>
 </div>
-<div class="hero-carousel" id="hero-carousel"><a class="demo-slide-card is-active" data-offset="0" href="#demo-template" data-demo-title="Website Kafe" data-demo-desc="Menu, reservasi, chatbot FAQ" aria-label="Lihat Website Kafe, demo template"><div class="demo-browser"><i></i><i></i><i></i><span>kafe.demo</span></div><div class="demo-scene scene-kafe"><svg viewBox="0 0 72 72" aria-hidden="true"><path d="M12 28h38l-4 34H16z M50 34h8a10 10 0 1 1 0 20h-10 M22 18c0-6 8-6 8-12 M38 18c0-6 8-6 8-12"/></svg></div><div class="demo-card-copy"><span class="badge">Demo/Template</span><p class="demo-card-title">Website Kafe</p><p>Menu, reservasi, chatbot FAQ</p></div></a><a class="demo-slide-card" data-offset="1" href="#demo-template" data-demo-title="Company Profile" data-demo-desc="Profil, layanan, tim, kontak" aria-label="Lihat Company Profile, demo template"><div class="demo-browser"><i></i><i></i><i></i><span>company.demo</span></div><div class="demo-scene scene-company"><svg viewBox="0 0 72 72" aria-hidden="true"><path d="M14 66V24l22-12 22 12v42 M26 66V44h20v22 M24 30h6 M42 30h6"/></svg></div><div class="demo-card-copy"><span class="badge">Demo/Template</span><p class="demo-card-title">Company Profile</p><p>Profil, layanan, tim, kontak</p></div></a><a class="demo-slide-card" data-offset="2" href="#demo-template" data-demo-title="Klinik / Salon / Barber" data-demo-desc="Katalog layanan & jadwal" aria-label="Lihat Klinik / Salon / Barber, demo template"><div class="demo-browser"><i></i><i></i><i></i><span>booking.demo</span></div><div class="demo-scene scene-klinik"><svg viewBox="0 0 72 72" aria-hidden="true"><path d="M20 14v42 M20 14c18 0 24 12 24 24 M44 14c-16 8-18 22-8 36 M14 66h44"/></svg></div><div class="demo-card-copy"><span class="badge">Demo/Template</span><p class="demo-card-title">Klinik / Salon / Barber</p><p>Katalog layanan & jadwal</p></div></a><a class="demo-slide-card" data-offset="-2" href="#demo-template" data-demo-title="Bengkel / Detailing" data-demo-desc="Paket servis & booking slot" aria-label="Lihat Bengkel / Detailing, demo template"><div class="demo-browser"><i></i><i></i><i></i><span>bengkel.demo</span></div><div class="demo-scene scene-bengkel"><svg viewBox="0 0 72 72" aria-hidden="true"><path d="M44 12a16 16 0 0 0-15 22L12 51a9 9 0 1 0 13 13l17-17a16 16 0 0 0 22-15l-13 13-11-3-3-11z"/></svg></div><div class="demo-card-copy"><span class="badge">Demo/Template</span><p class="demo-card-title">Bengkel / Detailing</p><p>Paket servis & booking slot</p></div></a><a class="demo-slide-card" data-offset="-1" href="#demo-template" data-demo-title="Studio Foto / Kursus" data-demo-desc="Galeri, paket, jadwal sesi" aria-label="Lihat Studio Foto / Kursus, demo template"><div class="demo-browser"><i></i><i></i><i></i><span>studio.demo</span></div><div class="demo-scene scene-studio"><svg viewBox="0 0 72 72" aria-hidden="true"><path d="M10 26h14l6-9h12l6 9h14v36H10z M36 34a11 11 0 1 0 0 22 11 11 0 0 0 0-22"/></svg></div><div class="demo-card-copy"><span class="badge">Demo/Template</span><p class="demo-card-title">Studio Foto / Kursus</p><p>Galeri, paket, jadwal sesi</p></div></a></div>
-</div></div>
-<div class="hero-marquee" aria-hidden="true"><div class="hero-marquee-track"><span>Chat menumpuk <b>→</b></span><span>Reservasi tercecer <b>→</b></span><span>Dibantu sistem <b>→</b></span><span>Admin bernapas <b>✦</b></span><span>Keputusan tetap di Anda <b>✦</b></span><span>Chat menumpuk <b>→</b></span><span>Reservasi tercecer <b>→</b></span><span>Dibantu sistem <b>→</b></span><span>Admin bernapas <b>✦</b></span><span>Keputusan tetap di Anda <b>✦</b></span></div></div>
+<div class="hc-carousel" aria-label="Demo website"><a class="hc-card is-active" data-offset="0" href="#demo-template" data-demo-title="Website Kafe" data-demo-desc="Menu, reservasi, chatbot FAQ" aria-label="Lihat Website Kafe, demo template"><div class="hc-browser"><i></i><i></i><i></i><span>kafe.demo</span></div><div class="hc-scene scene-kafe"><svg viewBox="0 0 72 72" aria-hidden="true"><path d="M12 28h38l-4 34H16z M50 34h8a10 10 0 1 1 0 20h-10 M22 18c0-6 8-6 8-12 M38 18c0-6 8-6 8-12"/></svg></div><div class="hc-card-copy"><span class="badge">Demo/Template</span><p class="hc-card-title">Website Kafe</p><p>Menu, reservasi, chatbot FAQ</p></div></a><a class="hc-card" data-offset="1" href="#demo-template" data-demo-title="Company Profile" data-demo-desc="Profil, layanan, tim, kontak" aria-label="Lihat Company Profile, demo template"><div class="hc-browser"><i></i><i></i><i></i><span>company.demo</span></div><div class="hc-scene scene-company"><svg viewBox="0 0 72 72" aria-hidden="true"><path d="M14 66V24l22-12 22 12v42 M26 66V44h20v22 M24 30h6 M42 30h6"/></svg></div><div class="hc-card-copy"><span class="badge">Demo/Template</span><p class="hc-card-title">Company Profile</p><p>Profil, layanan, tim, kontak</p></div></a><a class="hc-card" data-offset="2" href="#demo-template" data-demo-title="Klinik / Salon / Barber" data-demo-desc="Katalog layanan & jadwal" aria-label="Lihat Klinik / Salon / Barber, demo template"><div class="hc-browser"><i></i><i></i><i></i><span>booking.demo</span></div><div class="hc-scene scene-klinik"><svg viewBox="0 0 72 72" aria-hidden="true"><path d="M20 14v42 M20 14c18 0 24 12 24 24 M44 14c-16 8-18 22-8 36 M14 66h44"/></svg></div><div class="hc-card-copy"><span class="badge">Demo/Template</span><p class="hc-card-title">Klinik / Salon / Barber</p><p>Katalog layanan & jadwal</p></div></a><a class="hc-card" data-offset="-2" href="#demo-template" data-demo-title="Bengkel / Detailing" data-demo-desc="Paket servis & booking slot" aria-label="Lihat Bengkel / Detailing, demo template"><div class="hc-browser"><i></i><i></i><i></i><span>bengkel.demo</span></div><div class="hc-scene scene-bengkel"><svg viewBox="0 0 72 72" aria-hidden="true"><path d="M44 12a16 16 0 0 0-15 22L12 51a9 9 0 1 0 13 13l17-17a16 16 0 0 0 22-15l-13 13-11-3-3-11z"/></svg></div><div class="hc-card-copy"><span class="badge">Demo/Template</span><p class="hc-card-title">Bengkel / Detailing</p><p>Paket servis & booking slot</p></div></a><a class="hc-card" data-offset="-1" href="#demo-template" data-demo-title="Studio Foto / Kursus" data-demo-desc="Galeri, paket, jadwal sesi" aria-label="Lihat Studio Foto / Kursus, demo template"><div class="hc-browser"><i></i><i></i><i></i><span>studio.demo</span></div><div class="hc-scene scene-studio"><svg viewBox="0 0 72 72" aria-hidden="true"><path d="M10 26h14l6-9h12l6 9h14v36H10z M36 34a11 11 0 1 0 0 22 11 11 0 0 0 0-22"/></svg></div><div class="hc-card-copy"><span class="badge">Demo/Template</span><p class="hc-card-title">Studio Foto / Kursus</p><p>Galeri, paket, jadwal sesi</p></div></a></div>
+</div>
+<div class="hc-marquee" aria-hidden="true"><div class="hc-marquee-track"><span>Chat menumpuk <b>→</b></span><span>Reservasi tercecer <b>→</b></span><span>Dibantu sistem <b>→</b></span><span>Admin bernapas <b>✦</b></span><span>Keputusan tetap di Anda <b>✦</b></span><span>Chat menumpuk <b>→</b></span><span>Reservasi tercecer <b>→</b></span><span>Dibantu sistem <b>→</b></span><span>Admin bernapas <b>✦</b></span><span>Keputusan tetap di Anda <b>✦</b></span></div></div>
 </section>
 
 <section id="layanan"><!-- layanan-tanpa-bab-jelas-2026-12-13 --><div class="wrap reveal"><p class="mono story-label">Layanan</p><h2>Dua cara mulai. Pilih yang paling terasa.</h2><p class="lead">Belum perlu semuanya. Mulai dari masalah yang paling sering bikin capek.</p>
@@ -2021,27 +2055,12 @@ document.querySelectorAll('[data-lc-q]').forEach(b=>b.addEventListener('click',(
 })();
 </script>
 <script>
-(()=>{const stage=document.getElementById('hero-stage'),track=document.getElementById('hero-carousel');if(!stage||!track)return;
-const cards=[...track.querySelectorAll('.demo-slide-card')];
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,saveData=!!(navigator.connection&&navigator.connection.saveData);
-let active=0,timer=0,paused=false,drag=null,suppressClickUntil=0;
-function offset(i){let o=i-active;if(o>cards.length/2)o-=cards.length;if(o<-cards.length/2)o+=cards.length;return o}
-function render(){try{if(!cards.length)return;if(!Number.isFinite(active))active=0;active=((active%cards.length)+cards.length)%cards.length;cards.forEach((c,i)=>{const o=offset(i);c.dataset.offset=String(o);c.classList.toggle('is-active',o===0);c.removeAttribute('style');c.removeAttribute('aria-hidden');c.tabIndex=0;c.setAttribute('aria-current',o===0?'true':'false')});}catch(e){cards.forEach((c,i)=>{c.dataset.offset=String(offset(i));c.classList.toggle('is-active',i===active)})}}
-function go(i){if(!Number.isFinite(i))return;active=((i%cards.length)+cards.length)%cards.length;render()}
-function stop(){if(timer)clearInterval(timer);timer=0}
-function start(){stop();if(reduced||paused||document.hidden)return;timer=setInterval(()=>go(active+1),5200)}
-function restart(){start()}
-cards.forEach((c,i)=>{c.addEventListener('focus',()=>{if(i!==active){go(i);restart()}});c.addEventListener('click',e=>{if(Date.now()<suppressClickUntil){e.preventDefault();return}if(i!==active){e.preventDefault();go(i);restart()}})});
-stage.addEventListener('mouseenter',()=>{paused=true;stop()});stage.addEventListener('mouseleave',()=>{paused=false;start()});
-stage.addEventListener('focusin',()=>{paused=true;stop()});stage.addEventListener('focusout',e=>{if(stage.contains(e.relatedTarget))return;paused=false;start()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else{render();start()}});
-stage.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){go(active-1);restart()}if(e.key==='ArrowRight'){go(active+1);restart()}});
-track.addEventListener('pointerdown',e=>{drag={id:e.pointerId,x:e.clientX,moved:false};try{track.setPointerCapture(e.pointerId)}catch(_){}});
-track.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;if(Math.abs(e.clientX-drag.x)>8){drag.moved=true;track.classList.add('dragging')}});
-const end=e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x;track.classList.remove('dragging');if(Math.abs(dx)>42){suppressClickUntil=Date.now()+450;go(active+(dx<0?1:-1));restart()}drag=null};
-track.addEventListener('pointerup',end);track.addEventListener('pointercancel',end);
-const heal=()=>{document.querySelectorAll('#beranda .lift,#beranda .reveal').forEach(el=>el.classList.remove('lift','lift-in','lift-fast','lift-from-below','lift-from-above'));render()};
-addEventListener('pageshow',heal);addEventListener('resize',heal,{passive:true});setInterval(()=>{if(!document.hidden)heal()},4000);
+/* hero-clean-2026-12-14: carousel hanya ganti kartu aktif, tidak menyembunyikan hero */
+(()=>{const cards=[...document.querySelectorAll('.hc-card')];if(!cards.length)return;let active=0,timer=0;
+const render=()=>cards.forEach((c,i)=>{let o=i-active;if(o>2)o-=cards.length;if(o<-2)o+=cards.length;c.dataset.offset=String(o);c.classList.toggle('is-active',o===0)});
+const go=i=>{active=(i+cards.length)%cards.length;render()};
+const start=()=>{clearInterval(timer);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>go(active+1),5200)};
+cards.forEach((c,i)=>c.addEventListener('click',e=>{if(i!==active){e.preventDefault();go(i);start()}}));
 render();start();})();
 </script>
 
@@ -2383,115 +2402,6 @@ start();
 (()=>{const sync=()=>document.body.classList.toggle('global-fluid-paused',document.hidden||!!(navigator.connection&&navigator.connection.saveData));document.addEventListener('visibilitychange',sync);sync();})();
 </script>
 <!-- copywriting-storytelling-2026-12-13 -->
-<script>
-/* hero-persist-refresh-2026-12-13
-   Akar masalah: script awal hanya memaksa ke atas untuk URL tanpa hash atau
-   ?v=...#hash. Refresh #beranda diserahkan ke anchor bawaan + smooth scroll,
-   lalu scroll anchoring/pergeseran layout animasi lift membuat browser
-   menetap di Layanan walau hero sempat terlihat. Perbaikan: untuk #beranda
-   (dan tanpa hash) kunci posisi ke atas sampai load selesai, batal bila user
-   sengaja scroll; klik Beranda eksplisit scroll ke atas. */
-(() => {
-  const root=document.documentElement;
-  let userMoved=false;
-  const cancel=()=>{userMoved=true};
-  addEventListener('wheel',cancel,{passive:true,once:true});
-  addEventListener('touchmove',cancel,{passive:true,once:true});
-  addEventListener('keydown',e=>{if(['ArrowDown','ArrowUp','PageDown','PageUp','End','Home',' '].includes(e.key))cancel()},{once:true});
-  const setBerandaActive=()=>{
-    document.querySelectorAll('header .nav a.link').forEach(a=>{
-      const on=a.hash==='#beranda';
-      a.classList.toggle('active',on);
-      if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');
-    });
-  };
-  const pinTop=()=>{
-    if(userMoved)return;
-    if(location.hash && location.hash!=='#beranda')return;
-    const prev=root.style.scrollBehavior;
-    root.style.scrollBehavior='auto';
-    scrollTo(0,0);
-    root.style.scrollBehavior=prev;
-    if(location.hash==='#beranda')setBerandaActive();
-  };
-  if(!location.hash || location.hash==='#beranda'){
-    pinTop();
-    requestAnimationFrame(pinTop);
-    addEventListener('DOMContentLoaded',pinTop,{once:true});
-    addEventListener('load',()=>{pinTop();setTimeout(pinTop,120);setTimeout(pinTop,450)},{once:true});
-    addEventListener('pageshow',pinTop);
-    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(pinTop).catch(()=>{});
-  }
-  document.addEventListener('click',e=>{
-    const a=e.target.closest&&e.target.closest('a[href="#beranda"]');
-    if(!a)return;
-    e.preventDefault();
-    userMoved=false;
-    setBerandaActive();
-    const nav=document.getElementById('primary-nav'),btn=document.getElementById('menu-toggle');
-    if(nav)nav.classList.remove('is-open');
-    if(btn){btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label','Buka menu navigasi')}
-    try{history.pushState(null,'',location.pathname+location.search+'#beranda')}catch(_){}
-    scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
-  });
-  addEventListener('hashchange',()=>{if(location.hash==='#beranda'){userMoved=false;pinTop()}});
-})();
-</script>
-
-<style id="hero-unconditional-visible-2026-12-13">
-/* Hero unconditional: no JS/reveal dependency, final override */
-#beranda{display:block!important;position:relative!important;z-index:2!important;opacity:1!important;visibility:visible!important;transform:none!important;filter:none!important;clip-path:none!important;min-height:0!important;padding-top:16px!important;overflow:visible!important}
-#beranda .hero-ad-grid{display:block!important;position:relative!important;opacity:1!important;visibility:visible!important;transform:none!important}
-#beranda .hero-stage{display:block!important;position:relative!important;width:100%!important;height:clamp(620px,calc(100svh - 104px),780px)!important;min-height:620px!important;max-height:780px!important;opacity:1!important;visibility:visible!important;transform:none!important;filter:none!important;animation:none!important;overflow:hidden!important}
-#beranda .hero-copy{display:block!important;position:absolute!important;z-index:30!important;left:clamp(26px,3.82vw,52px)!important;right:auto!important;top:50%!important;width:min(520px,42vw)!important;height:auto!important;max-height:none!important;opacity:1!important;visibility:visible!important;transform:translateY(-50%)!important;filter:none!important;animation:none!important;overflow:visible!important;pointer-events:auto!important}
-#beranda .hero-copy h1,#beranda .hero-copy h1 .line,#beranda .hero-copy h1 .word,#beranda .hero-copy .lead,#beranda .hero-copy .hero-problem-line{display:block!important;opacity:1!important;visibility:visible!important;transform:none!important;filter:none!important;animation:none!important}
-#beranda .hero-copy h1 .line{overflow:visible!important}
-#beranda .hero-carousel{opacity:1!important;visibility:visible!important}
-#beranda .demo-slide-card[data-offset="0"]{opacity:1!important;visibility:visible!important}
-@media(max-width:900px){
- #beranda .hero-stage{height:700px!important;min-height:700px!important;max-height:700px!important}
- #beranda .hero-copy{left:20px!important;right:20px!important;top:22px!important;width:auto!important;transform:none!important}
- #beranda .hero-carousel{inset:auto 0 18px 0!important;height:248px!important}
-}
-</style>
-<script>
-/* hero-unconditional-visible-2026-12-13: Beranda instant top, no smooth-scroll interruption */
-(()=>{try{history.scrollRestoration='manual'}catch(e){}
- const top=()=>{document.documentElement.style.scrollBehavior='auto';scrollTo(0,0)};
- if(!location.hash||location.hash==='#beranda'){top();addEventListener('DOMContentLoaded',top,{once:true});addEventListener('load',top,{once:true});addEventListener('pageshow',top)}
- document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href="#beranda"]');if(!a)return;e.preventDefault();try{history.pushState(null,'',location.pathname+'#beranda')}catch(_){}top();document.querySelectorAll('header .nav a.link').forEach(x=>{const on=x.hash==='#beranda';x.classList.toggle('active',on);if(on)x.setAttribute('aria-current','true');else x.removeAttribute('aria-current')})},true);
-})();
-</script>
-<style id="hero-collapse-fix-2026-12-13">
-/* Root fix: section/grid box itself must occupy layout height, not only stage */
-html body main #beranda{height:auto!important;min-height:760px!important;max-height:none!important;margin:0!important;top:auto!important;bottom:auto!important;overflow:visible!important;contain:none!important;content-visibility:visible!important}
-html body main #beranda .hero-ad-grid{height:auto!important;min-height:720px!important;max-height:none!important;margin-top:0!important;margin-bottom:0!important;top:auto!important;bottom:auto!important;overflow:visible!important;contain:none!important;content-visibility:visible!important}
-html body main #beranda .hero-stage{height:clamp(620px,calc(100svh - 104px),780px)!important;min-height:620px!important;max-height:780px!important;margin:0!important;top:auto!important}
-@media(max-width:900px){html body main #beranda{min-height:760px!important}html body main #beranda .hero-ad-grid{min-height:720px!important}html body main #beranda .hero-stage{height:700px!important;min-height:700px!important;max-height:700px!important}}
-</style>
-<style id="hero-content-visible-2026-12-14">
-/* Root fix: hero content in normal grid flow inside stage; no absolute copy/carousel
-   that stacked legacy overrides can clip or push off-stage. Fluid stays behind. */
-html body main #beranda .hero-stage{display:grid!important;grid-template-columns:minmax(0,38.2%) minmax(0,61.8%)!important;align-items:center!important;position:relative!important;isolation:isolate!important;overflow:hidden!important}
-html body main #beranda .hero-stage:before{inset:0!important;z-index:0!important;pointer-events:none!important}
-html body main #beranda .hero-stage:after{z-index:1!important;pointer-events:none!important}
-html body main #beranda .hero-copy{position:relative!important;z-index:5!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;margin:0!important;padding:clamp(24px,3.2vw,52px)!important;transform:none!important;translate:none!important;opacity:1!important;visibility:visible!important;filter:none!important;animation:none!important;overflow:visible!important;clip-path:none!important;color:#fff!important;background:transparent!important;border:0!important;box-shadow:none!important}
-html body main #beranda .hero-copy h1,html body main #beranda .hero-copy h1 .line,html body main #beranda .hero-copy h1 .word,html body main #beranda .hero-copy .lead,html body main #beranda .hero-copy .hero-problem-line{display:block!important;position:relative!important;z-index:6!important;opacity:1!important;visibility:visible!important;transform:none!important;translate:none!important;filter:none!important;animation:none!important;overflow:visible!important;clip-path:none!important}
-html body main #beranda .hero-copy h1{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#fff!important}
-html body main #beranda .hero-copy h1 .word{color:#fff!important}
-html body main #beranda .hero-copy h1 .line:last-child .word{color:#7DE8C3!important}
-html[data-theme="light"] body main #beranda .hero-copy,html[data-theme="light"] body main #beranda .hero-copy h1,html[data-theme="light"] body main #beranda .hero-copy h1 .word{color:rgb(35,43,38)!important}
-html[data-theme="light"] body main #beranda .hero-copy h1 .line:last-child .word{color:rgb(0,105,92)!important}
-html body main #beranda .hero-copy .lead,html body main #beranda .hero-copy .hero-problem-line{color:inherit!important}
-html body main #beranda .hero-carousel{position:relative!important;z-index:4!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;width:100%!important;height:100%!important;min-height:520px!important;margin:0!important;opacity:1!important;visibility:visible!important;transform:none!important;filter:none!important;animation:none!important;overflow:hidden!important;clip-path:none!important}
-html body main #beranda .demo-slide-card{position:absolute!important;left:50%!important;top:50%!important;opacity:1;visibility:visible!important;filter:none!important;clip-path:none!important}
-html body main #beranda .demo-slide-card[data-offset="0"]{transform:translate(-50%,-50%) scale(1)!important;opacity:1!important;z-index:20!important}
-@media(max-width:900px){
- html body main #beranda .hero-stage{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;height:760px!important;min-height:760px!important;max-height:760px!important}
- html body main #beranda .hero-copy{flex:0 0 auto!important;padding:24px 22px 8px!important}
- html body main #beranda .hero-carousel{flex:1 1 auto!important;height:auto!important;min-height:300px!important}
-}
-</style>
 <style id="mojang-card-fit-image-2026-12-14">
 /* Card fits Mojang image: no stretched green empty area below stage */
 html body main #proyek-nyata .real-project{align-items:start!important}
