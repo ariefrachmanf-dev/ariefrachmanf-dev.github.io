@@ -11,9 +11,33 @@ section{padding:90px 5vw}.head{display:grid;grid-template-columns:1fr 1fr;gap:40
 form{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:#fffaf2;border:1px solid var(--line);padding:28px;border-radius:10px}label{font-weight:600;font-size:14px}input,select,textarea{width:100%;padding:13px;border:1px solid #cbbda6;border-radius:6px;font:inherit;background:#fff}.full{grid-column:1/-1}button{background:var(--clay);color:#fff;border:0;padding:15px 22px;border-radius:6px;font:inherit;font-weight:700;cursor:pointer}
 footer{padding:50px 5vw;background:var(--ink);color:#eee;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}small{opacity:.75}
 @media(max-width:850px){nav{display:none}.hero,.head,.material,.ba{grid-template-columns:1fr}.hero-img{min-height:420px}.grid,.services,.process,.pricing{grid-template-columns:1fr}form{grid-template-columns:1fr}section{padding:64px 20px}.hero-copy{padding:56px 20px}}
+html{scroll-behavior:smooth}section[id],.hero{scroll-margin-top:84px}
+header{transition:padding .25s ease,background .25s ease,box-shadow .25s ease;will-change:padding}
+header.scrolled{padding-top:9px;padding-bottom:9px;background:rgba(246,241,232,.86);box-shadow:0 12px 34px rgba(29,26,22,.12)}
+header nav a{position:relative;padding:6px 2px;transition:color .2s ease,transform .18s ease}
+header nav a:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--clay);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+header nav a:hover,header nav a.active{color:var(--clay)}
+header nav a:hover:after,header nav a.active:after{transform:scaleX(1)}
+header .btn{transition:transform .18s ease,background .2s ease,box-shadow .2s ease}
+header .btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(29,26,22,.18)}
+.ak-menu-btn{display:none;background:var(--ink);color:#fff;border:0;border-radius:6px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer}
+.ak-nav-cta{display:none}
+@media(max-width:850px){
+  header{padding:12px 20px}
+  header.scrolled{padding-top:8px;padding-bottom:8px}
+  header .btn{display:none}
+  .ak-menu-btn{display:block}
+  header nav{display:none;position:absolute;top:100%;left:16px;right:16px;flex-direction:column;gap:4px;background:rgba(255,250,242,.97);border:1px solid var(--line);border-radius:10px;padding:12px;box-shadow:0 22px 48px rgba(29,26,22,.20)}
+  header nav.open{display:flex}
+  header nav a{padding:11px 10px;border-radius:6px}
+  header nav a.active{background:#efe4d2}
+  .ak-nav-cta{display:block;background:var(--clay);color:#fff!important;font-weight:700;text-align:center;margin-top:6px}
+  .ak-nav-cta:after{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}header,header nav a,header nav a:after,header .btn{transition:none}}
 </style></head><body>
 <div class="top"><span>Demo / template — PT Arunika Karya adalah perusahaan fiktif</span><a href="../../">← Kembali ke portofolio Arief</a></div>
-<header><b>ARUNIKA KARYA</b><nav><a href="#proyek">Proyek</a><a href="#layanan">Layanan</a><a href="#proses">Proses</a><a href="#harga">Harga</a><a href="#faq">FAQ</a></nav><a class="btn" href="#konsultasi">Konsultasi</a></header>
+<header id="akHeader"><b>ARUNIKA KARYA</b><nav id="akNav" aria-label="Navigasi Arunika"><a href="#proyek">Proyek</a><a href="#layanan">Layanan</a><a href="#proses">Proses</a><a href="#harga">Harga</a><a href="#faq">FAQ</a><a class="ak-nav-cta" href="#konsultasi">Konsultasi</a></nav><a class="btn" href="#konsultasi">Konsultasi</a><button class="ak-menu-btn" id="akMenuBtn" type="button" aria-expanded="false" aria-controls="akNav">Menu</button></header>
 <main>
 <div class="hero"><div class="hero-copy"><p class="kicker">Interior & renovasi</p><h1>Rumah lama, <em>rasa baru.</em></h1><p class="lead">Kami bantu beresin ruang yang tiap hari kamu pakai — dapur yang sempit, kamar yang sumpek, ruang keluarga yang berantakan. Pelan, jelas biayanya, dan nggak asal bongkar.</p><p><a class="btn" href="#konsultasi">Cerita dulu, gratis</a><a class="btn alt" href="#proyek">Lihat contoh ruang</a></p><small>Foto di halaman ini ilustrasi dari Unsplash, bukan proyek klien nyata.</small></div><figure class="hero-img"><img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=2000&q=80" alt="Ruang keluarga terang hasil interior modern"><figcaption>Contoh visual ruang keluarga</figcaption></figure></div>
 <section id="proyek"><div class="head"><div><p class="kicker">Galeri contoh</p><h2>Ruang yang enak dilihat, enak dipakai.</h2></div><p>Ini bukan janji muluk. Ini contoh arah visual yang bisa kita sesuaikan dengan ukuran rumah dan budget kamu. Semua foto ilustrasi, diberi label jelas.</p></div><div class="grid"><article class="project"><figure><img loading="lazy" src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=80" alt="Ruang keluarga yang akhirnya napas"><figcaption>Renovasi ruang tinggal · contoh visual</figcaption></figure><h3>Ruang keluarga yang akhirnya napas</h3><p>Sofa lama tetap dipakai, dinding dibuat terang, jalur jalan dibuka. Kadang yang dibutuhkan bukan barang baru, tapi ruang yang beres.</p></article><article class="project"><figure><img loading="lazy" src="https://images.unsplash.com/photo-1556912167-f556f1f39fdf?auto=format&fit=crop&w=1200&q=80" alt="Dapur buat masak beneran"><figcaption>Kitchen set · contoh visual</figcaption></figure><h3>Dapur buat masak beneran</h3><p>Kompor, wastafel, dan kulkas dibuat segaris kerja. Masak nggak lagi muter-muter nyari tempat naruh piring.</p></article><article class="project"><figure><img loading="lazy" src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1200&q=80" alt="Kamar mandi kecil, rasa lega"><figcaption>Renovasi kamar mandi · contoh visual</figcaption></figure><h3>Kamar mandi kecil, rasa lega</h3><p>Cermin besar, keramik terang, dan shower rapi. Kecil tetap kecil, tapi nggak sumpek.</p></article><article class="project"><figure><img loading="lazy" src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1200&q=80" alt="Kamar tidur yang tenang"><figcaption>Interior kamar · contoh visual</figcaption></figure><h3>Kamar tidur yang tenang</h3><p>Warna lembut, lampu hangat, lemari nempel dinding. Masuk kamar langsung pengin rebahan.</p></article><article class="project"><figure><img loading="lazy" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80" alt="Apartemen studio, semua muat"><figcaption>Interior apartemen · contoh visual</figcaption></figure><h3>Apartemen studio, semua muat</h3><p>Tempat tidur, meja kerja, dan ruang santai dibagi tanpa sekat permanen.</p></article><article class="project"><figure><img loading="lazy" src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=80" alt="Rumah lama, wajah baru"><figcaption>Renovasi rumah · contoh visual</figcaption></figure><h3>Rumah lama, wajah baru</h3><p>Struktur lama dipertahankan, tampilan dan pencahayaan dibenahi pelan-pelan.</p></article></div></section>
@@ -42,4 +66,111 @@ footer{padding:50px 5vw;background:var(--ink);color:#eee;display:flex;justify-co
 <button class="full">Kirim simulasi</button><p id="ok" class="full" aria-live="polite"></p></form></section>
 </main><footer><div><b>ARUNIKA KARYA</b><br><small>Demo fiktif untuk portofolio Arief Rachman Fikri.</small></div><small>Foto: Unsplash (ilustrasi). Referensi pola desain: Awwwards Architecture, CSS Design Awards, Webby UX/UI winners.</small><a href="../../">Kembali ke portofolio</a></footer>
 <!-- arunika-award-photo-rebuild-2026-12-14 -->
+<style>
+.ak-chat-btn{position:fixed;right:20px;bottom:20px;z-index:60;background:var(--clay);color:#fff;border:0;border-radius:6px;padding:14px 18px;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 10px 30px rgba(29,26,22,.28)}
+.ak-chat{position:fixed;right:20px;bottom:82px;z-index:60;width:min(380px,calc(100vw - 32px));max-height:min(620px,calc(100dvh - 110px));display:none;flex-direction:column;background:#fffaf2;border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 24px 60px rgba(29,26,22,.30)}
+.ak-chat.open{display:flex}.ak-head{background:var(--ink);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.ak-head b{display:block}.ak-head small{opacity:.82;line-height:1.35;display:block}.ak-del{background:transparent;border:1px solid rgba(255,255,255,.55);color:#fff;border-radius:6px;padding:7px 10px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+.ak-msgs{padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;min-height:220px}.ak-msg{max-width:88%;padding:11px 13px;border-radius:10px;line-height:1.45;font-size:15px}.ak-bot{background:#efe4d2;align-self:flex-start}.ak-user{background:var(--clay);color:#fff;align-self:flex-end}.ak-typing{opacity:.7;font-style:italic}
+.ak-quick{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px}.ak-quick button{background:#fff;border:1px solid #cbbda6;color:var(--ink);border-radius:6px;padding:9px 11px;font:inherit;font-size:14px;cursor:pointer}
+.ak-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:#fff}.ak-form input{flex:1;min-width:0}.ak-form button{padding:12px 16px}.ak-note{padding:0 16px 12px;font-size:12.5px;opacity:.75;line-height:1.4}
+@media(max-width:520px){.ak-chat{right:16px;bottom:78px}.ak-chat-btn{right:16px;bottom:16px}}
+</style>
+<button class="ak-chat-btn" id="akChatBtn" aria-expanded="false" aria-controls="akChat">Chat demo</button>
+<section class="ak-chat" id="akChat" aria-label="Live chat demo PT Arunika Karya">
+  <div class="ak-head"><div><b>Asisten demo Arunika</b><small>Ini asisten otomatis untuk demo, bukan manusia dan bukan admin beneran.</small></div><button class="ak-del" id="akDelete" type="button">Hapus chat</button></div>
+  <div class="ak-msgs" id="akMsgs" aria-live="polite"></div>
+  <div class="ak-quick" id="akQuick"></div>
+  <form class="ak-form" id="akForm"><input id="akInput" autocomplete="off" placeholder="Tanya layanan, harga, proses..."><button type="submit">Kirim</button></form>
+  <div class="ak-note">Kalau butuh keputusan manusia — harga final, jadwal survei, atau kontrak — di versi asli chat ini diteruskan ke admin lewat WhatsApp.</div>
+</section>
+<script>
+(function(){
+  var btn=document.getElementById('akChatBtn'),panel=document.getElementById('akChat'),msgs=document.getElementById('akMsgs'),quick=document.getElementById('akQuick'),form=document.getElementById('akForm'),input=document.getElementById('akInput'),del=document.getElementById('akDelete');
+  var timer=null,lastText='',lastAt=0;
+  var replies=[
+    {label:'Layanan apa aja?',text:'Layanan apa aja?'},
+    {label:'Kisaran harga',text:'Kisaran harganya gimana?'},
+    {label:'Prosesnya gimana?',text:'Prosesnya gimana?'},
+    {label:'Mau konsultasi',text:'Aku mau konsultasi'}
+  ];
+  function add(text,who){
+    var d=document.createElement('div');d.className='ak-msg '+(who==='user'?'ak-user':'ak-bot');d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;
+  }
+  function answer(q){
+    q=q.toLowerCase();
+    if(/harga|biaya|budget|mahal|murah/.test(q))return 'Buat gambaran demo: refresh satu ruang mulai Rp7,5 jt, kitchen set mulai Rp2,8 jt per meter. Harga asli tergantung ukuran dan material, jadi tetap perlu survei dulu biar nggak asal tebak.';
+    if(/proses|tahap|langkah|lama|jadwal/.test(q))return 'Alurnya simpel: dengar kebutuhanmu, bikin desain dan RAB, lalu pengerjaan dengan foto progres. Pembayaran bertahap, dan kamu tahu uangnya buat apa.';
+    if(/konsultasi|survei|wa|whatsapp|admin|hubungi/.test(q))return 'Boleh, cerita dulu aja ruang mana yang paling mengganggu. Di versi asli, bagian ini diteruskan ke admin manusia lewat WhatsApp buat atur survei. Di demo ini belum tersambung, jadi belum ada yang benar-benar terkirim.';
+    if(/dapur|kitchen/.test(q))return 'Dapur bisa dimulai dari alur masaknya dulu: kompor, wastafel, kulkas dibuat enak dipakai. Kitchen set contohnya mulai Rp2,8 jt per meter di demo ini.';
+    if(/kamar mandi|toilet/.test(q))return 'Kamar mandi kecil juga bisa dibikin lega: keramik terang, cermin besar, shower rapi. Biasanya ini proyek pertama yang paling kerasa bedanya.';
+    if(/layanan|bisa apa|interior|renovasi/.test(q))return 'Kami contohkan tiga layanan: interior satu ruang, kitchen set dan dapur, sama renovasi rumah bertahap. Mulai dari satu ruang juga boleh, nggak harus total.';
+    if(/halo|hai|pagi|siang|malam/.test(q))return 'Halo, santai aja. Ruang mana yang lagi pengin kamu beresin duluan?';
+    return 'Aku catat ya. Buat hal yang butuh penilaian manusia, di versi asli pertanyaanmu diteruskan ke admin. Sambil itu, kamu bisa tanya layanan, harga, atau prosesnya di sini.';
+  }
+  function send(text){
+    text=(text||'').trim();if(!text)return;
+    var now=Date.now();if(text===lastText&&now-lastAt<350)return;lastText=text;lastAt=now;
+    add(text,'user');input.value='';input.focus();
+    var typing=add('Asisten lagi ngetik...','bot');typing.classList.add('ak-typing');
+    clearTimeout(timer);
+    timer=setTimeout(function(){typing.remove();add(answer(text),'bot');},650);
+  }
+  function reset(){
+    clearTimeout(timer);msgs.innerHTML='';lastText='';
+    add('Halo, aku asisten otomatis demo Arunika. Bukan manusia ya, tapi aku bisa bantu jawab layanan, kisaran harga, dan prosesnya. Mau mulai dari mana?','bot');
+    quick.innerHTML='';
+    replies.forEach(function(r){var b=document.createElement('button');b.type='button';b.textContent=r.label;b.onclick=function(){send(r.text);};quick.appendChild(b);});
+  }
+  btn.onclick=function(){
+    var open=panel.classList.toggle('open');btn.setAttribute('aria-expanded',open?'true':'false');
+    if(open)input.focus();
+  };
+  form.onsubmit=function(e){e.preventDefault();send(input.value);};
+  del.onclick=function(){reset();input.focus();};
+  reset();
+})();
+</script>
+<script>
+(function(){
+  var header=document.getElementById('akHeader'),nav=document.getElementById('akNav'),menu=document.getElementById('akMenuBtn');
+  if(!header||!nav||!menu)return;
+  var links=[].slice.call(nav.querySelectorAll('a[href^="#"]'));
+  var sections=links.map(function(a){return document.querySelector(a.getAttribute('href'));}).filter(Boolean);
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function closeMenu(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');}
+  function setActive(id){
+    links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+id);});
+  }
+  function onScroll(){
+    header.classList.toggle('scrolled',window.scrollY>24);
+    var y=window.scrollY+140,current='';
+    sections.forEach(function(s){if(s.offsetTop<=y)current=s.id;});
+    if(current)setActive(current);
+    else links.forEach(function(a){a.classList.remove('active');});
+  }
+  menu.onclick=function(e){
+    e.stopPropagation();
+    var open=nav.classList.toggle('open');
+    menu.setAttribute('aria-expanded',open?'true':'false');
+  };
+  links.forEach(function(a){
+    a.addEventListener('click',function(){setActive(a.getAttribute('href').slice(1));closeMenu();});
+    if(!reduced&&window.matchMedia('(hover:hover)').matches){
+      a.addEventListener('mousemove',function(e){
+        var r=a.getBoundingClientRect();
+        var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+        a.style.transform='translate('+(x*3)+'px,'+(y*2)+'px)';
+      });
+      a.addEventListener('mouseleave',function(){a.style.transform='';});
+    }
+  });
+  document.addEventListener('click',function(e){if(!header.contains(e.target))closeMenu();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu();});
+  window.addEventListener('resize',function(){if(window.innerWidth>850)closeMenu();});
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+})();
+</script>
+<!-- arunika-interactive-header-2026-12-14 -->
+<!-- arunika-live-chat-demo-2026-12-14 -->
 </body></html>
