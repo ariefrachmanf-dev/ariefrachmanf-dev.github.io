@@ -201,4 +201,19 @@ header .btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(29,26,22
 </script>
 <!-- arunika-interactive-header-2026-12-14 -->
 <!-- arunika-live-chat-demo-2026-12-14 -->
-</body></html>
+<!-- livechat-riset-2026-12-14 --><style>
+.ak-chat-btn{min-height:52px;padding:14px 18px;border-radius:10px}
+.ak-chat{width:min(400px,calc(100vw - 32px));height:min(620px,calc(100dvh - 104px));border-radius:14px}
+.ak-head{padding:14px 16px}.ak-icon-btn{width:40px;height:40px}
+.ak-msgs{padding:16px 16px 10px;gap:10px}.ak-msg{max-width:84%;font-size:15px;line-height:1.55;padding:11px 13px}
+.ak-quick{gap:8px;padding:10px 16px 12px}.ak-quick button{min-height:44px;padding:10px 10px;font-size:13.5px}
+.ak-composer{padding:12px 14px calc(10px + env(safe-area-inset-bottom))}.ak-form input{height:48px;font-size:16px}.ak-send{flex-basis:48px;width:48px;height:48px}
+@media(max-width:560px){.ak-chat{left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));width:auto;height:min(82dvh,640px)}.ak-quick{padding-inline:12px}.ak-msgs{padding-inline:12px}}
+@media(prefers-reduced-motion:reduce){.ak-chat.open,.ak-typing i{animation:none}.ak-chat-btn{transition:none}}
+</style><script>
+(()=>{const panel=document.getElementById('akChat'),msgs=document.getElementById('akMsgs'),input=document.getElementById('akInput'),btn=document.getElementById('akChatBtn'),closeBtn=document.getElementById('akClose');if(!panel)return;
+if(msgs){msgs.setAttribute('role','log');msgs.setAttribute('aria-live','polite');msgs.setAttribute('aria-relevant','additions text');}
+if(input)input.setAttribute('enterkeyhint','send');
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('open')){closeBtn&&closeBtn.click();btn&&btn.focus();}});
+})();
+</script></body></html>

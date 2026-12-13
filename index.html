@@ -2481,4 +2481,28 @@ const b=document.createElement('button');b.type='button';b.id='lc-clear';b.class
 head.insertBefore(b,closeBtn);
 b.addEventListener('click',()=>{msgs.innerHTML=initial;msgs.scrollTop=0;const i=document.getElementById('lc-input');if(i)i.value='';});
 })();
+</script><!-- livechat-riset-2026-12-14 --><style>
+/* Riset Intercom/Crisp/Drift/Zendesk + pola award-level: panel 392, tap 44+, AI disclosure, human handoff, mobile sheet */
+.lc-fab{width:56px!important;height:56px!important;min-width:56px!important}
+.lc-panel{width:min(392px,calc(100dvw - 28px))!important;max-height:min(620px,calc(100dvh - 96px))!important;border-radius:16px!important;box-shadow:0 24px 64px rgba(16,35,28,.30)!important}
+.lc-head{padding:12px 14px!important}.lc-avatar{width:40px!important;height:40px!important}
+.lc-close,.lc-clear{width:40px!important;height:40px!important;min-width:40px!important}
+.lc-messages{max-height:min(320px,42dvh)!important;padding:16px 16px 10px!important;gap:10px!important}
+.lc-msg{max-width:85%!important;font-size:.94rem!important;line-height:1.55!important;padding:11px 14px!important}
+.lc-msg.user{max-width:78%!important}
+.lc-quick{gap:8px!important;padding:10px 16px 10px!important}
+.lc-quick button{min-height:44px!important;padding:10px 13px!important;font-size:.84rem!important}
+.lc-handoff{min-height:46px!important;margin-inline:16px!important}
+.lc-form{padding:12px 14px calc(14px + env(safe-area-inset-bottom))!important}
+.lc-form input{min-height:48px!important;font-size:16px!important}
+.lc-send{width:48px!important;height:48px!important;min-width:48px!important}
+.lc-panel button:focus-visible,.lc-panel input:focus-visible,.lc-fab:focus-visible{outline:3px solid rgba(11,107,79,.45)!important;outline-offset:2px!important}
+@media(max-width:560px){.lc-panel{left:max(8px,env(safe-area-inset-left))!important;right:max(8px,env(safe-area-inset-right))!important;width:auto!important;bottom:calc(80px + env(safe-area-inset-bottom))!important;max-height:calc(100dvh - 92px)!important;border-radius:16px!important}.lc-messages{max-height:min(300px,40dvh)!important}.lc-quick{padding-inline:12px!important}.lc-handoff{margin-inline:12px!important}}
+@media(prefers-reduced-motion:reduce){.lc-panel,.lc-fab,.lc-msg{transition:none!important;animation:none!important}}
+</style><script>
+(()=>{const panel=document.getElementById('lc-panel'),msgs=document.getElementById('lc-messages'),input=document.getElementById('lc-input'),fab=document.getElementById('lc-fab'),closeBtn=document.getElementById('lc-close');if(!panel)return;
+if(msgs){msgs.setAttribute('role','log');msgs.setAttribute('aria-relevant','additions text');}
+if(input){input.setAttribute('enterkeyhint','send');input.setAttribute('aria-describedby','lc-privacy-note');}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('open')){closeBtn&&closeBtn.click();fab&&fab.focus();}});
+})();
 </script></body></html>
