@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PT Arunika Karya — Demo Company Profile</title>
+<meta name="description" content="Demo company profile fiktif buatan Arief Rachman Fikri. Bukan klien nyata.">
+<meta name="robots" content="noindex,follow">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<style>
+:root{--navy:#0b2239;--navy2:#12365a;--teal:#0e7c6b;--teal2:#14a58c;--amber:#e8a33d;--cream:#fff8ec;--paper:#fffdf8;--ink:#1d2b33;--muted:#5c6d72;--line:#e5ddcf;--radius:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;overflow-x:hidden}
+a{color:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin-inline:auto}
+.demo-bar{background:var(--amber);color:#3d2a08;text-align:center;font-size:.86rem;font-weight:700;padding:.55rem 1rem}
+.demo-bar a{text-decoration:underline;text-underline-offset:3px}
+header{position:sticky;top:0;z-index:20;background:rgba(255,248,236,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;font-weight:850;letter-spacing:-.02em}
+.mark{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,var(--teal),var(--navy));font-size:1.15rem}
+.brand small{display:block;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700}
+nav{display:flex;gap:1.35rem;font-size:.94rem;font-weight:650}nav a{text-decoration:none;color:#38505a}nav a:hover{color:var(--teal)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.75rem 1.25rem;border-radius:999px;border:1px solid transparent;background:var(--teal);color:#fff;text-decoration:none;font-weight:800;cursor:pointer;font:inherit}
+.btn:hover{background:#0a6657}.btn.ghost{background:transparent;color:var(--navy);border-color:#c9d8d2}
+.hero{padding:clamp(4rem,9vw,7.5rem) 0 clamp(3.5rem,7vw,6rem);background:radial-gradient(720px 460px at 88% 8%,rgba(20,165,140,.28),transparent 65%),radial-gradient(620px 420px at 8% 95%,rgba(232,163,61,.28),transparent 65%),linear-gradient(160deg,#fff8ec,#eef6f1)}
+.eyebrow{color:var(--teal);font-weight:850;letter-spacing:.16em;text-transform:uppercase;font-size:.78rem}
+h1,h2,h3{line-height:1.08;letter-spacing:-.035em;margin:0}h1{font-size:clamp(2.7rem,7vw,5.4rem);max-width:12ch;color:var(--navy)}h1 em{font-style:normal;color:var(--teal)}
+h2{font-size:clamp(2rem,4.6vw,3.4rem);color:var(--navy);max-width:18ch}h3{font-size:1.25rem;color:var(--navy)}
+.lead{font-size:clamp(1.05rem,2vw,1.25rem);color:#43565e;max-width:58ch}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+.actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.6rem;max-width:640px}
+.stat b{display:block;font-size:1.55rem;color:var(--navy);line-height:1}.stat span{font-size:.86rem;color:var(--muted)}
+.hero-card{background:var(--navy);color:#fff;border-radius:30px;padding:clamp(1.5rem,4vw,2.4rem);box-shadow:0 28px 70px rgba(11,34,57,.24);transform:rotate(1.2deg)}
+.hero-card .tag{display:inline-block;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);padding:.35rem .7rem;border-radius:999px;font-size:.78rem;font-weight:750}
+.hero-card h2{color:#fff;font-size:clamp(1.7rem,3.5vw,2.5rem);margin-top:1.2rem}.hero-card p{color:#d6e4e8}
+.checks{list-style:none;padding:0;margin:1.4rem 0 0;display:grid;gap:.75rem}.checks li{display:flex;gap:.65rem}.checks li::before{content:"✓";color:#5ee0c3;font-weight:900}
+section{padding:clamp(4rem,8vw,6.5rem) 0;scroll-margin-top:84px}.section-head{display:grid;grid-template-columns:1fr .8fr;gap:2rem;align-items:end;margin-bottom:2.4rem}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem;box-shadow:0 12px 34px rgba(61,74,68,.07)}
+.icon{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:#e2f2ed;color:var(--teal);font-size:1.35rem;margin-bottom:1.1rem}
+.card p,.muted{color:var(--muted)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+.panel{border-radius:30px;padding:clamp(1.6rem,4vw,2.6rem);background:linear-gradient(150deg,var(--navy),var(--navy2));color:#fff}
+.panel h2{color:#fff}.steps{display:grid;gap:1rem;margin-top:1.6rem}.step{display:flex;gap:1rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);border-radius:18px;padding:1rem}
+.num{flex:0 0 38px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--amber);color:#3d2a08;font-weight:900}
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}.person{background:#fff;border:1px solid var(--line);border-radius:22px;padding:1.3rem;text-align:center}
+.avatar{width:76px;height:76px;margin:0 auto 1rem;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:1.35rem;background:linear-gradient(145deg,var(--teal2),var(--navy))}
+.person:nth-child(2) .avatar{background:linear-gradient(145deg,var(--amber),#b96a1b)}.person:nth-child(3) .avatar{background:linear-gradient(145deg,#5b7fc4,var(--navy))}.person:nth-child(4) .avatar{background:linear-gradient(145deg,#9a6bc0,#51306e)}
+.person p{color:var(--muted);margin:.3rem 0 0;font-size:.92rem}
+.quote{background:#eef6f1}.quote-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem}blockquote{margin:0;background:#fff;border-radius:24px;padding:1.7rem;border:1px solid #dbe9e2;font-size:1.08rem}blockquote footer{margin-top:1rem;color:var(--muted);font-size:.9rem}
+details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.1rem 1.3rem;margin-bottom:.8rem}summary{cursor:pointer;font-weight:800;color:var(--navy)}details p{color:var(--muted)}
+.contact{background:var(--navy);color:#fff}.contact h2{color:#fff}.contact .lead{color:#d6e4e8}
+form{display:grid;gap:1rem;background:#fff;color:var(--ink);border-radius:26px;padding:clamp(1.4rem,4vw,2.2rem)}
+label{font-weight:750;font-size:.92rem}input,select,textarea{width:100%;margin-top:.35rem;padding:.85rem 1rem;font-size:16px;border:1px solid #cfd9d4;border-radius:14px;font:inherit;background:#fffdf8}textarea{min-height:120px;resize:vertical}
+.form-note{font-size:.88rem;color:var(--muted);margin:0}.success{display:none;background:#e2f2ed;color:#07594c;border-radius:14px;padding:1rem;font-weight:750}
+footer.site{background:#07182a;color:#c8d6dd;padding:2.4rem 0}.foot{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap}.foot a{color:#fff}
+@media(max-width:860px){nav{display:none}.hero-grid,.split,.section-head{grid-template-columns:1fr}.cards,.team{grid-template-columns:1fr 1fr}.hero-card{transform:none}}
+@media(max-width:560px){.wrap{width:calc(100% - 32px)}.cards,.team,.quote-grid{grid-template-columns:1fr}.stats{gap:.6rem}.stat b{font-size:1.25rem}.nav .btn{min-height:44px;padding:.6rem .9rem}h1{font-size:2.75rem}.actions .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo-bar">Demo / Template — PT Arunika Karya adalah perusahaan fiktif. Bukan klien nyata. <a href="/">Kembali ke portofolio Arief</a></div>
+<header><div class="wrap nav">
+<a class="brand" href="#atas"><span class="mark">A</span><span>Arunika Karya<small>Interior &amp; Renovasi</small></span></a>
+<nav aria-label="Navigasi demo"><a href="#tentang">Tentang</a><a href="#layanan">Layanan</a><a href="#proses">Proses</a><a href="#tim">Tim</a><a href="#faq">FAQ</a></nav>
+<a class="btn" href="#kontak">Minta Penawaran</a>
+</div></header>
+<main id="atas">
+<section class="hero"><div class="wrap hero-grid">
+<div>
+<p class="eyebrow">PT Arunika Karya · Contoh</p>
+<h1>Ruang kerja rapi. <em>Tim lebih fokus.</em></h1>
+<p class="lead">Kami membantu kantor dan usaha merenovasi ruang tanpa drama: kebutuhan didengar, biaya ditulis jelas, pengerjaan terjadwal.</p>
+<div class="actions"><a class="btn" href="#kontak">Ceritakan kebutuhan Anda</a><a class="btn ghost" href="#layanan">Lihat layanan</a></div>
+<div class="stats" aria-label="Angka contoh"><div class="stat"><b>120+</b><span>proyek contoh</span></div><div class="stat"><b>14 hari</b><span>rata-rata renovasi kecil</span></div><div class="stat"><b>1 tim</b><span>dari survei sampai serah terima</span></div></div>
+</div>
+<aside class="hero-card"><span class="tag">Kenapa pelanggan memilih kami</span><h2>Tidak ada biaya siluman.</h2><p>Sebelum mulai, Anda tahu apa yang dikerjakan, berapa biayanya, dan kapan selesai.</p>
+<ul class="checks"><li>Survei dan konsultasi awal</li><li>Rincian biaya tertulis</li><li>Foto progres tiap tahap</li><li>Garansi pengerjaan contoh 90 hari</li></ul></aside>
+</div></section>
+<section id="tentang"><div class="wrap split">
+<div><p class="eyebrow">Tentang kami</p><h2>Berawal dari bengkel kecil. Tumbuh karena dipercaya.</h2></div>
+<div><p class="lead">Arunika Karya adalah contoh perusahaan jasa interior dan renovasi untuk kantor, kafe, dan ruang usaha.</p><p class="muted">Ceritanya sederhana: pelanggan capek menghadapi tukang yang sulit dihubungi dan biaya yang berubah di tengah jalan. Karena itu kami bekerja dengan satu penanggung jawab, jadwal tertulis, dan laporan progres yang mudah dipahami.</p></div>
+</div></section>
+<section id="layanan" style="background:#fff"><div class="wrap">
+<div class="section-head"><div><p class="eyebrow">Layanan</p><h2>Pilih yang paling terasa manfaatnya.</h2></div><p class="lead">Mulai dari satu ruangan dulu juga bisa. Tidak harus renovasi total.</p></div>
+<div class="cards">
+<article class="card"><div class="icon">▦</div><h3>Interior Kantor</h3><p>Ruang kerja, ruang meeting, dan area penerima tamu yang membuat tim nyaman dan pelanggan percaya.</p></article>
+<article class="card"><div class="icon">✦</div><h3>Renovasi Usaha</h3><p>Kafe, klinik, salon, dan toko diperbarui bertahap agar usaha tetap bisa berjalan.</p></article>
+<article class="card"><div class="icon">⬡</div><h3>Perawatan Berkala</h3><p>Cat, plafon, lantai, dan furnitur dicek rutin. Masalah kecil selesai sebelum jadi mahal.</p></article>
+</div></div></section>
+<section id="proses"><div class="wrap split">
+<div><p class="eyebrow">Cara kerja</p><h2>Anda selalu tahu sedang di mana.</h2><p class="lead">Empat langkah. Tidak ada istilah rumit. Tidak ada keputusan sepihak.</p><a class="btn ghost" href="#kontak">Mulai dari survei</a></div>
+<div class="panel"><h2>Dari cerita jadi ruang baru.</h2><div class="steps">
+<div class="step"><span class="num">1</span><div><b>Dengarkan</b><br><span>Anda cerita kebutuhan dan batas biayanya.</span></div></div>
+<div class="step"><span class="num">2</span><div><b>Survei &amp; hitung</b><br><span>Kami ukur lokasi lalu kirim rincian tertulis.</span></div></div>
+<div class="step"><span class="num">3</span><div><b>Kerjakan</b><br><span>Progres difoto dan dilaporkan tiap tahap.</span></div></div>
+<div class="step"><span class="num">4</span><div><b>Serah terima</b><br><span>Kita cek bersama. Yang kurang, kami bereskan.</span></div></div>
+</div></div>
+</div></section>
+<section id="tim" style="background:#fff"><div class="wrap">
+<div class="section-head"><div><p class="eyebrow">Tim contoh</p><h2>Orang-orang di balik pekerjaan.</h2></div><p class="lead">Nama dan peran di bawah ini fiktif, hanya untuk menunjukkan tampilan company profile.</p></div>
+<div class="team">
+<article class="person"><div class="avatar">RP</div><h3>Raka Pradana</h3><p>Direktur Operasional</p></article>
+<article class="person"><div class="avatar">SM</div><h3>Sari Maheswari</h3><p>Desainer Interior</p></article>
+<article class="person"><div class="avatar">BA</div><h3>Bima Aditya</h3><p>Pengawas Lapangan</p></article>
+<article class="person"><div class="avatar">NA</div><h3>Nadia Anjani</h3><p>Hubungan Pelanggan</p></article>
+</div></div></section>
+<section class="quote"><div class="wrap">
+<div class="section-head"><div><p class="eyebrow">Contoh testimoni</p><h2>Beginilah bukti kepercayaan ditampilkan.</h2></div><p class="lead">Kutipan ini contoh tampilan, bukan testimoni pelanggan nyata.</p></div>
+<div class="quote-grid">
+<blockquote>“Biayanya jelas dari awal. Setiap tahap ada fotonya, jadi saya tidak perlu datang tiap hari.”<footer>Contoh — Pemilik kafe, Jakarta</footer></blockquote>
+<blockquote>“Ruang meeting selesai sesuai jadwal. Tim kami bisa langsung pakai keesokan harinya.”<footer>Contoh — Manajer kantor, Depok</footer></blockquote>
+</div></div></section>
+<section id="faq"><div class="wrap split">
+<div><p class="eyebrow">Pertanyaan umum</p><h2>Yang sering ditanyakan.</h2><p class="lead">Jawaban singkat, tanpa bahasa teknis.</p></div>
+<div>
+<details><summary>Apakah survei berbayar?</summary><p>Dalam contoh ini, survei awal di Jabodetabek gratis. Di luar area itu, biayanya disepakati sebelum berangkat.</p></details>
+<details><summary>Bisa renovasi bertahap?</summary><p>Bisa. Kita mulai dari ruangan yang paling mengganggu pekerjaan, lalu lanjut saat anggaran siap.</p></details>
+<details><summary>Bagaimana kalau biaya berubah?</summary><p>Tidak ada tambahan tanpa persetujuan tertulis dari Anda.</p></details>
+<details><summary>Berapa lama pengerjaannya?</summary><p>Renovasi kecil contohnya 7–14 hari. Jadwal pasti ditulis setelah survei.</p></details>
+</div></div></section>
+<section class="contact" id="kontak"><div class="wrap split">
+<div><p class="eyebrow" style="color:#5ee0c3">Kontak demo</p><h2>Ceritakan ruang yang ingin Anda benahi.</h2><p class="lead">Formulir ini hanya demo dan tidak mengirim data ke mana pun.</p><p>Contoh alamat: Jl. Contoh Raya No. 1, Jakarta<br>Contoh email: halo@arunika-karya.example<br>Contoh telepon: 021-0000-0000</p></div>
+<form id="demo-form">
+<label>Nama Anda<input name="nama" autocomplete="name" placeholder="Nama lengkap" required></label>
+<label>Kebutuhan<select name="kebutuhan"><option>Interior kantor</option><option>Renovasi usaha</option><option>Perawatan berkala</option><option>Lainnya</option></select></label>
+<label>Ceritakan singkat<textarea name="pesan" placeholder="Contoh: ruang meeting untuk 8 orang, ingin selesai bulan depan."></textarea></label>
+<button class="btn" type="submit">Kirim permintaan demo</button>
+<p class="success" id="success" role="status" aria-live="polite" tabindex="-1">Terima kasih. Ini demo, jadi data Anda tidak dikirim atau disimpan.</p>
+<p class="form-note">Di website sungguhan, tombol ini bisa terhubung ke WhatsApp atau email perusahaan.</p>
+</form>
+</div></section>
+</main>
+<footer class="site"><div class="wrap foot">
+<div><b style="color:#fff">PT Arunika Karya</b><br>Perusahaan fiktif untuk demo company profile.</div>
+<div><a href="/">← Kembali ke portofolio Arief</a><br><span>Dibuat sebagai Demo/Template, bukan klien nyata.</span></div>
+</div></footer>
+<script>
+document.getElementById('demo-form').addEventListener('submit',function(e){e.preventDefault();const ok=document.getElementById('success');ok.style.display='block';this.reset();ok.focus({preventScroll:true});});
+</script>
+<!-- demo-company-profile-2026-12-13 --><!-- perbaiki-bug-2026-12-13 -->
+</body>
+</html>
