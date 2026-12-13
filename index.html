@@ -1765,7 +1765,39 @@ header .nav-pill,header nav{border-radius:999px!important}
 .real-demo-btn{position:absolute;right:12px;bottom:12px;background:var(--acc,#0f766e);color:#fff;font-weight:800;padding:10px 14px;border-radius:6px;box-shadow:0 8px 20px rgba(0,0,0,.22)}
 .real-demo-preview:hover .real-demo-btn{filter:brightness(1.08)}
 @media(max-width:640px){.real-demo-viewport{aspect-ratio:4/3}.real-demo-viewport iframe{width:250%;height:250%;transform:scale(.4)}}
-</style></head><body><a class="skip-link" href="#atas">Lewati ke konten</a><div class="static-vibrant-bg" aria-hidden="true"></div><div class="stable-parallax-bg" aria-hidden="true"></div><div class="top-theme-block" aria-hidden="true"></div>
+</style><style id="header-rapi-2026-12-14">
+/* header-rapi-2026-12-14: audit header — pill bulat bertumpuk (bar 999 + wadah nav 999 + link 999 + toggle 999)
+   diganti sudut lancip sesuai preferensi Arief; nav di tengah, brand kiri, toggle kanan;
+   proporsi dan padding diseragamkan; sticky tetap, tidak menutupi headline. */
+header{top:12px;margin-top:12px}
+header .nav{height:60px;padding:6px 8px 6px 12px;gap:14px;border-radius:14px!important;box-shadow:0 14px 36px var(--shadow),inset 0 1px 0 rgba(255,255,255,.4)}
+header .brand{gap:10px;min-height:44px;margin-right:0;flex:0 0 auto}
+header .brand-mark{width:40px;height:40px;flex:0 0 40px;border-radius:10px;box-shadow:0 8px 18px var(--shadow),inset 0 1px 0 rgba(255,255,255,.35)}
+header .brand-mark svg{width:24px;height:24px}
+header .brand-text{gap:1px}
+header .brand-name{font-size:1.02rem;line-height:1.1}
+header .brand-sub{font-size:.58rem;letter-spacing:.14em}
+header .nav-links{margin-inline:auto;gap:2px;padding:0;border:0;background:transparent;border-radius:10px!important}
+header .nav a.link{min-height:40px;padding:9px 12px;border-radius:8px;font-size:.9rem;font-weight:600;line-height:1}
+header .nav a.link:hover{background:color-mix(in srgb,var(--soft) 80%,transparent)}
+header .nav a.link:focus-visible,header .brand:focus-visible{outline:3px solid var(--pri);outline-offset:2px;border-radius:8px}
+header .theme-toggle{flex:0 0 auto;gap:2px;padding:3px;border-radius:10px}
+header .theme-toggle button{width:38px;min-width:38px;height:38px;min-height:38px;border-radius:7px}
+header .theme-toggle .theme-icon{width:19px;height:19px;flex-basis:19px}
+header .menu-toggle{width:42px;height:42px;min-width:42px;border-radius:10px}
+section[id]{scroll-margin-top:96px}
+#beranda{scroll-margin-top:0!important}
+@media(max-width:1100px){header .nav{gap:10px}header .nav a.link{padding-inline:9px;font-size:.86rem}header .brand-sub{display:none}}
+@media(max-width:980px){
+ header .nav-links{display:none;margin-inline:0;top:calc(100% + 8px);right:0;width:min(300px,calc(100dvw - 32px));padding:8px;gap:2px;border:1px solid var(--bor);border-radius:14px!important;background:var(--surface);box-shadow:0 24px 56px var(--shadow)}
+ header .nav-links.is-open{display:flex}
+ header .nav-links a.link{display:flex;align-items:center;min-height:44px;padding:10px 12px;border-radius:8px;font-size:.95rem}
+ header .brand{margin-right:auto}
+}
+@media(max-width:640px){header{top:10px;margin-top:10px}header .nav{height:56px;padding:5px 6px 5px 10px;gap:8px}header .brand-mark{width:38px;height:38px;flex-basis:38px}header .brand-name{font-size:.98rem}header .theme-toggle button{width:36px;min-width:36px;height:36px;min-height:36px}header .menu-toggle{width:40px;height:40px;min-width:40px;flex:0 0 40px}section[id]{scroll-margin-top:88px}#beranda{scroll-margin-top:0!important}}
+@media(max-width:380px){header .brand{gap:8px}header .brand-name{font-size:.92rem}header .nav{gap:6px}}
+</style>
+</head><body><a class="skip-link" href="#atas">Lewati ke konten</a><div class="static-vibrant-bg" aria-hidden="true"></div><div class="stable-parallax-bg" aria-hidden="true"></div><div class="top-theme-block" aria-hidden="true"></div>
 <header><!-- header-expo-modern-2026-12-13 | beranda-hero-2026-12-13 | header-tanpa-konsultasi-2026-12-13 --><div class="wrap nav"><a class="brand" href="#beranda" aria-label="Arief Rachman Fikri, kembali ke Beranda"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 4 27 25h-6.2L16 14.8 11.2 25H5L16 4Z" fill="currentColor"/><circle cx="23.5" cy="8.5" r="2.4" fill="currentColor" opacity=".72"/></svg></span><span class="brand-text"><span class="brand-name">Arief<span class="brand-dot">.</span>dev</span><span class="brand-sub">Website &amp; Otomatisasi AI</span></span></a>
 <nav class="nav-links" id="primary-nav" aria-label="Navigasi utama"><a class="link active" href="#beranda" aria-current="true">Beranda</a><a class="link" href="#layanan">Layanan</a><a class="link" href="#demo">Demo</a><a class="link" href="#proses">Proses</a><a class="link" href="#harga">Harga</a><a class="link" href="#faq">FAQ</a><a class="link" href="#kontak">Kontak</a></nav>
 <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="primary-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><!-- toggle-ikon-2026-12-13 --><div class="theme-toggle" role="group" aria-label="Pilih tema tampilan"><button type="button" data-theme-choice="light" aria-pressed="true" aria-label="Tema terang, rumah hangat" title="Tema terang — rumah hangat"><svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"/></svg></button><button type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Tema gelap, langit malam aurora" title="Tema gelap — langit malam aurora"><svg class="theme-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.6 14.8A8.8 8.8 0 1 1 9.2 3.4a7.2 7.2 0 0 0 11.4 11.4Z"/></svg></button></div></div></header>
