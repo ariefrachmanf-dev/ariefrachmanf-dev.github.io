@@ -1984,70 +1984,6 @@ html[data-theme="dark"] .hc-orbit-btn{background:rgba(10,24,48,.85);color:#7DE8C
 }
 </style>
 
-<style id="primovia-orbit-pintu-2026-12-15">
-/* Orbit mini preview Pintu 1 & 2, selaras orbit hero. */
-.door-orbit{display:block}
-.door-orbit-stage{display:block;position:relative;overflow:hidden;touch-action:pan-y}
-.door-orbit-ring{position:absolute;left:50%;top:50%;width:92%;aspect-ratio:2.6/1;
- transform:translate(-50%,-56%);border:1.5px dashed rgba(0,105,92,.32);border-radius:50%;
- pointer-events:none;z-index:0}
-html[data-theme="dark"] .door-orbit-ring{border-color:rgba(125,232,195,.32)}
-.door-orbit-slide{position:absolute;left:50%;top:50%;width:min(330px,66%);z-index:2;
- text-decoration:none;border-radius:14px;overflow:hidden;background:#FFFDF8;
- box-shadow:0 18px 42px rgba(0,0,0,.26);will-change:transform,opacity;
- transform:translate(-50%,-50%)}
-.door-orbit-slide.is-front{box-shadow:0 22px 50px rgba(0,0,0,.3),0 0 0 2px rgba(45,212,191,.55)}
-.door-orbit-slide:focus-visible{outline:3px solid #E8A33D;outline-offset:3px}
-.door-scene{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;
- aspect-ratio:16/10;padding:14px;text-align:left;overflow:hidden}
-.door-scene small{font:700 8.5px ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase;opacity:.88}
-.door-scene b{font-size:19px;line-height:1.18;display:block}
-.door-scene>span{font-size:11px;line-height:1.4}
-.door-scene-badge{position:absolute;top:10px;right:10px;padding:3px 9px;border-radius:999px;
- background:rgba(255,253,248,.9);color:rgb(0,80,70);font-size:9.5px;font-weight:800}
-.door-scene-arunika{background:linear-gradient(180deg,rgba(23,19,16,.04),rgba(23,19,16,.7));color:#FFF8EE}
-.door-scene-arunika b{font-family:Georgia,serif;font-weight:500;font-size:23px}
-.door-scene-arunika b em{color:#FFD9B8}
-.door-scene-dentum{background:radial-gradient(70% 60% at 85% 0%,rgba(217,4,41,.36),transparent 70%),#0B0B0D;
- color:#F2EFE9;justify-content:flex-start}
-.door-scene-dentum small em,.door-scene-dentum b em{color:#FF6B5E;font-style:normal}
-.door-scene-dentum b{text-transform:uppercase}
-.door-scene-dentum>span{color:#C7C2B8}
-.door-scene-mojang{padding:0}
-.door-scene-mojang img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.door-scene-primovia{background:linear-gradient(120deg,#F6C79B,#F3E9D2 45%,#9AD6C5);color:#17352B}
-.door-scene-primovia b em{color:rgb(0,105,92)}
-.door-scene-kafe{background:linear-gradient(180deg,rgba(43,26,14,.05),rgba(43,26,14,.74)),
- url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80') center/cover;color:#FFF6E9}
-.door-orbit-controls{position:absolute;left:10px;bottom:10px;z-index:20;display:flex;gap:6px}
-.door-orbit-btn{width:36px;height:36px;border-radius:50%;border:1px solid rgba(0,105,92,.35);
- background:rgba(255,253,248,.9);color:rgb(0,80,70);font-size:18px;line-height:1;cursor:pointer;
- display:grid;place-items:center;backdrop-filter:blur(6px);
- transition:transform .16s cubic-bezier(.23,1,.32,1),background .16s}
-.door-orbit-btn:hover{transform:translateY(-1px);background:#fff}
-.door-orbit-btn:active{transform:scale(.94)}
-.door-orbit-btn:focus-visible{outline:3px solid #E8A33D;outline-offset:3px}
-.door-orbit-pause{font-size:10px;letter-spacing:1px}
-html[data-theme="dark"] .door-orbit-btn{background:rgba(10,24,48,.88);color:#7DE8C3;border-color:rgba(125,232,195,.4)}
-@media(max-width:640px){
- .door-orbit-slide{width:min(280px,68%)}
- .door-scene{padding:11px}.door-scene b{font-size:16px}.door-scene-arunika b{font-size:19px}
- .door-orbit-btn{width:38px;height:38px}
-}
-@media(prefers-reduced-motion:reduce){.door-orbit-btn{transition:none}}
-</style>
-<style id="primovia-orbit-duo-2026-12-15">
-/* Orbit lebar bagian Bengkel/Studio, selaras orbit hero & Pintu 1/2. */
-.duo-orbit{margin-top:22px}
-.duo-orbit .door-orbit-stage{aspect-ratio:16/7;background:linear-gradient(120deg,rgba(154,214,197,.35),rgba(246,199,155,.3))}
-.duo-orbit .door-orbit-slide{width:min(430px,60%)}
-.duo-orbit .door-orbit-ring{width:86%}
-.door-scene-bengkel{background:linear-gradient(180deg,rgba(10,20,24,.05),rgba(10,20,24,.78));color:#F2FBF8}
-.door-scene-studio{background:linear-gradient(180deg,rgba(11,11,13,.05),rgba(11,11,13,.8));color:#F2EFE9}
-html[data-theme="dark"] .duo-orbit .door-orbit-stage{background:linear-gradient(120deg,rgba(10,24,48,.9),rgba(20,40,50,.9))}
-@media(max-width:640px){.duo-orbit .door-orbit-stage{aspect-ratio:4/3.6}.duo-orbit .door-orbit-slide{width:min(300px,70%)}}
-@media(prefers-reduced-motion:reduce){.duo-orbit .door-orbit-btn{transition:none}}
-</style>
 <style id="primovia-orbit-hero-asli-2026-12-15">
 /* Visual kartu orbit = hero beranda asli tiap web:
    Arunika = poster video hero Arunika; DENTUM = poster video hero DENTUM;
@@ -3686,5 +3622,21 @@ footer h3,footer .brand-name{color:#F3EEDF!important}
 .footer-links a{color:#C9C2B2!important}
 html[data-theme="light"] ::selection{background:#0D2D50;color:#F3EEDF}
 html[data-theme="dark"] ::selection{background:#C8A961;color:#171106}
+</style>
+<style id="primovia-pintu-sejajar-2026-12-15">
+/* Pintu 1/2: satu gambar hero, sejajar. Tanpa orbit selain hero.
+   Latar pelangi lama dimatikan total, palet navy-emas saja. */
+html,body{background:var(--bg)!important;background-image:none!important}
+.static-vibrant-bg,.stable-parallax-bg{display:none!important}
+body:before,body:after,.hc-stage:before,.hc-stage:after{background:none!important;content:none!important}
+#layanan .doors{align-items:stretch}
+#layanan .door{display:flex;flex-direction:column;height:100%}
+#layanan .door-top{min-height:54px;align-items:flex-start}
+#layanan .door h3{min-height:1.2em}
+#layanan .door-problem{min-height:76px}
+#layanan .door-single{margin-top:0}
+#layanan .door-single-link{aspect-ratio:16/10;width:100%}
+#layanan .door-results{flex:1}
+@media(max-width:900px){#layanan .door-top,#layanan .door-problem{min-height:0}}
 </style>
 </body></html>
