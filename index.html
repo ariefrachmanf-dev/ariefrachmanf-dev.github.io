@@ -4042,4 +4042,15 @@ button,input,select,textarea,.btn,.nav a{font-family:var(--font-sans)}
 /* Jaring pengaman: bila animasi scroll gagal, semua konten dimunculkan. */
 setTimeout(function(){document.querySelectorAll('.lift').forEach(function(el){el.classList.add('lift-in')});document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')})},2500);
 </script>
+<style id="primovia-startup-smooth-2026-12-15">
+/* startup smooth: hilangkan penyebab jank awal */
+.card,details,footer,.hero-copy,.hero .grid2>div:first-child,.lc-panel{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+header{backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!important}
+.reveal{filter:none!important;transition:opacity .45s ease,transform .45s cubic-bezier(.22,1,.36,1)!important}
+.ambient-aurora,.panel:before,.hero-stage:before,.flow-line,.flow-wave{animation:none!important}
+.hero-ad h1 .word{animation-duration:.45s!important}
+.demo-slide-card{will-change:auto!important;box-shadow:0 14px 34px rgba(0,0,0,.22)!important}
+main>section{content-visibility:auto;contain-intrinsic-size:auto 720px}
+img{content-visibility:auto}
+</style>
 </body></html>
