@@ -11,7 +11,7 @@
 - Beranda: https://ariefrachmanf-dev.github.io/
 - Demo company profile: https://ariefrachmanf-dev.github.io/demo/company-profile/
 - Demo otomatisasi kafe: https://ariefrachmanf-dev.github.io/demo/otomatisasi-kafe/
-- Demo booking studio musik: https://ariefrachmanf-dev.github.io/demo/studio-musik/
+- Demo booking studio musik: https://ariefrachmanf-dev.github.io/studio-musik/
 
 ## Kontak
 - WhatsApp: https://wa.me/6281254581345
