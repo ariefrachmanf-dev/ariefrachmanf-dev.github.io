@@ -718,4 +718,55 @@ if('IntersectionObserver' in window){new IntersectionObserver(function(es){visib
 document.addEventListener('visibilitychange',sync);
 v.addEventListener('error',function(){v.style.display='none';},true);
 sync();})();
-</script></body></html>
+</script><!-- hide-livechat-musik-2026-12-15: tombol sembunyikan live chat & musik lobi -->
+<style>
+.hw-hide{position:fixed;z-index:95;width:28px;height:28px;min-width:28px;padding:0;border-radius:999px;cursor:pointer;font:700 15px/1 inherit;display:grid;place-items:center;color:#F6F1E7;background:#3A2818;border:1px solid #E8A33D;box-shadow:0 8px 22px rgba(0,0,0,.35);opacity:.92}
+.hw-hide:hover{opacity:1;transform:scale(1.08)}
+.hw-hide:focus-visible,.hw-restore:focus-visible{outline:3px solid #E8A33D;outline-offset:2px}
+.hw-restore{position:fixed;z-index:95;bottom:calc(18px + env(safe-area-inset-bottom));min-height:44px;padding:10px 8px;cursor:pointer;font:700 11px/1.1 inherit;letter-spacing:.08em;text-transform:uppercase;writing-mode:vertical-rl;color:#F6F1E7;background:#3A2818;border:1px solid #E8A33D;box-shadow:0 10px 26px rgba(0,0,0,.32)}
+.hw-restore[data-side="left"]{left:0;border-left:0;border-radius:0 12px 12px 0}
+.hw-restore[data-side="right"]{right:0;border-right:0;border-radius:12px 0 0 12px}
+.hw-restore .hw-dot{display:none;width:7px;height:7px;border-radius:50%;background:#E8A33D;margin:6px auto 0}
+.hw-restore.playing .hw-dot{display:block}
+[hidden].hw-target{display:none!important}
+@media(prefers-reduced-motion:reduce){.hw-hide{transition:none}.hw-hide:hover{transform:none}}
+</style>
+<script>
+(function(){
+"use strict";
+var KEY="arunika-hide-widgets";
+var saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}}
+function setup(name,label,btnSel,panelSel,side){
+ var btn=document.querySelector(btnSel);if(!btn)return;
+ var panel=panelSel?document.querySelector(panelSel):null;
+ var wrap=btn.closest(".musik-lobi-wrap")||btn;
+ btn.classList.add("hw-target");if(panel)panel.classList.add("hw-target");if(wrap!==btn)wrap.classList.add("hw-target");
+ var hide=document.createElement("button");hide.type="button";hide.className="hw-hide";hide.textContent="\u00d7";
+ hide.setAttribute("aria-label","Sembunyikan "+label);hide.title="Sembunyikan "+label;
+ var restore=document.createElement("button");restore.type="button";restore.className="hw-restore";restore.dataset.side=side;
+ restore.innerHTML=label+'<span class="hw-dot" aria-hidden="true"></span>';
+ restore.setAttribute("aria-label","Tampilkan lagi "+label);restore.title="Tampilkan lagi "+label;
+ document.body.appendChild(hide);document.body.appendChild(restore);
+ function place(){var r=btn.getBoundingClientRect();hide.style.left=(r.right-14)+"px";hide.style.top=(r.top-14)+"px";}
+ function apply(focus){
+   var off=!!saved[name];
+   btn.hidden=off;if(wrap!==btn)wrap.hidden=off;if(panel&&off)panel.hidden=true;else if(panel)panel.hidden=false;
+   hide.hidden=off;restore.hidden=!off;
+   if(!off)place();
+   if(focus){(off?restore:hide).focus();}
+ }
+ hide.addEventListener("click",function(){saved[name]=true;save();apply(true);});
+ restore.addEventListener("click",function(){saved[name]=false;save();apply(true);});
+ window.addEventListener("resize",function(){if(!saved[name])place();});
+ if(name==="musik"){
+   var sync=function(){restore.classList.toggle("playing",btn.getAttribute("aria-pressed")==="true");};
+   new MutationObserver(sync).observe(btn,{attributes:true,attributeFilter:["aria-pressed"]});sync();
+ }
+ apply(false);
+}
+setup("chat","live chat","#akChatBtn","#akChat","right");
+setup("musik","musik lobi","#musikArunika",null,"left");
+})();
+</script>
+</body></html>
