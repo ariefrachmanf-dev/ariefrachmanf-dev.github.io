@@ -2460,41 +2460,56 @@ footer p,footer li,footer .footer-note,footer .footer-bottom{color:var(--mut)!im
 footer a,.footer-links a{color:var(--mut)!important}
 footer a:hover,.footer-links a:hover{color:var(--acc)!important}</style>
 
-<style id="primovia-arus-naik-2026-12-15">
-/* Editorial River Grid 'Arus Naik': nomor margin = titik nol, garis aksen
-   tipis menghubungkan = air yang sama, kartu membesar/bergeser = tumbuh.
-   Bentuk bermakna tetap: sudut lembut 21px tiga sisi (aman), satu sudut
-   tegas 5px kanan-bawah (nu metal tipis), titik bara = fajar dari nol. */
+<style id="primovia-arus-rapi-2026-12-15">
+/* Editorial River Grid 'Arus Naik' rapi: dua jalur tetap (kiri 1/9,
+   kanan 5/13, lebar 1/13), gutter dan jarak antarbaris konsisten 21px,
+   baseline atas tiap baris sejajar, nomor margin sejajar garis aksen,
+   scene semua rasio 16/10. Makna tetap: nomor = titik nol, garis =
+   air yang sama, kartu bergeser jalur = tumbuh; sudut lembut tiga
+   sisi (aman) + satu sudut tegas kanan-bawah (nu metal tipis). */
 .arus{position:relative;margin:8px clamp(10px,3vw,34px) 30px;padding-left:52px}
-.arus::before{content:"";position:absolute;left:17px;top:64px;bottom:24px;width:2px;
+.arus::before{content:"";position:absolute;left:17px;top:72px;bottom:24px;width:2px;
  background:linear-gradient(180deg,transparent,var(--acc,#BC5527) 12%,var(--acc,#BC5527) 88%,transparent);opacity:.55}
-.arus-kepala{max-width:640px;margin:6px 0 20px}
-.arus-sub{color:var(--mut);margin:6px 0 0}
-.arus-item{position:relative;display:grid;grid-template-columns:repeat(12,1fr);margin-bottom:22px}
-.arus-nomor{position:absolute;left:-52px;top:14px;width:36px;text-align:center;
+.arus-kepala{max-width:640px;margin:0 0 21px}
+.arus-kepala .story-label{margin:0}
+.arus-sub{color:var(--mut);margin:8px 0 0;max-width:52ch;line-height:1.618}
+.arus-item{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));
+ column-gap:21px;align-items:start;margin:0 0 21px}
+.arus-item:last-child{margin-bottom:0}
+.arus-nomor{position:absolute;left:-52px;top:16px;width:36px;text-align:center;
  font:700 .82rem/1 "Plus Jakarta Sans",sans-serif;letter-spacing:.08em;color:var(--acc,#BC5527)}
 .arus-nomor::after{content:"";display:block;width:7px;height:7px;margin:8px auto 0;border-radius:50%;
  background:var(--acc,#BC5527)}
-.arus-card{position:relative;grid-column:1/8;background:var(--surface);color:var(--ink);
+.arus-card{position:relative;grid-column:1/9;display:flex;flex-direction:column;
+ background:var(--surface);color:var(--ink);
  border:1px solid var(--bor-strong,rgba(34,37,43,.28));border-radius:21px 21px 5px 21px;
- padding:14px;overflow:hidden}
+ padding:16px;overflow:hidden}
 .arus-card::before{content:"";position:absolute;inset:0 0 auto;height:2px;
  background:linear-gradient(90deg,transparent,var(--acc,#BC5527),transparent);opacity:.7}
-.arus-item .arus-kecil{grid-column:6/13}
-.arus-item .arus-lebar{grid-column:2/12}
-.arus-turun{margin-top:34px}
-.arus-sektor{font-weight:700;margin:2px 0 4px}
-.arus-card .hc-open{display:inline-flex;margin-top:10px;font-weight:800;color:var(--acc,#BC5527)}
+.arus-item .arus-kecil{grid-column:5/13}
+.arus-item .arus-lebar{grid-column:1/13}
+.arus-turun{margin-top:0}
+.arus-card .hc-browser{margin:0 0 13px}
+.arus-card .hc-scene{width:100%;aspect-ratio:16/10;height:auto;margin:0}
+.arus-card .hc-card-copy{display:flex;flex-direction:column;align-items:flex-start;
+ gap:6px;padding:13px 2px 2px}
+.arus-card .hc-card-copy .badge{margin:0}
+.arus-card .hc-card-title{margin:0;line-height:1.272}
+.arus-sektor{font-weight:700;margin:0;line-height:1.5}
+.arus-card .hc-card-copy p{margin:0;line-height:1.618}
+.arus-card .hc-open{display:inline-flex;margin-top:auto;padding-top:10px;
+ font-weight:800;color:var(--acc,#BC5527)}
 .arus-card .hc-open::after{content:"";position:absolute;inset:0}
 .arus-card:focus-within{outline:3px solid var(--acc,#BC5527);outline-offset:3px}
 .arus-anim .arus-item{opacity:0;transform:translateY(18px)}
 .arus-anim .arus-item.is-in{opacity:1;transform:none;transition:opacity .7s ease-out,transform .7s ease-out}
 @media (max-width:760px){
- .arus{padding-left:40px}.arus::before{left:13px}
- .arus-nomor{left:-40px;width:28px}
- .arus-item{display:block;margin-bottom:18px}
- .arus-item:nth-child(even) .arus-card{margin-left:24px}
- .arus-turun{margin-top:0}
+ .arus{padding-left:40px}
+ .arus::before{left:13px;top:72px}
+ .arus-nomor{left:-40px;width:28px;top:16px}
+ .arus-item{display:block;margin:0 0 18px}
+ .arus-item:last-child{margin-bottom:0}
+ .arus-card{padding:13px}
 }
 @media (prefers-reduced-motion:reduce){
  .arus-anim .arus-item{opacity:1;transform:none;transition:none}
