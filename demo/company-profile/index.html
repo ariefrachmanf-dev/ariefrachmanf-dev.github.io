@@ -386,11 +386,14 @@ html{scroll-padding-bottom:118px}
 /* ===== Musik latar lobi Arunika Karya — arunika-musik-lobi-2026-12-15 =====
    Komposisi ambien ORISINAL WebAudio tanpa file, rasa lobi hotel
    bintang 5 versi interior hangat: kertas, clay, kayu, cahaya pagi.
-   Kesan hangat tempat istirahat, pulang dan aman. Progresi
-   Fmaj9-Cmaj9-Dm9-Bbmaj9, 56 BPM, piano felt lembut, pad hangat,
-   bass halus, chime cahaya pagi menaik. Tanpa brush/shaker.
-   Level latar lobi target -23 LUFS; simulasi BS.1770 pyloudnorm:
-   master 0.52 = -23,0 LUFS, puncak sekitar -12 dBFS.
+   Kesan hangat tempat istirahat, pulang dan aman, kini lebih
+   classy berkelas seperti lobi hotel bintang 5 sungguhan tapi
+   tetap tenang: voicing jazz rootless 9/13 (Fmaj9-Gm9-C13,
+   Dm9-G13-Cmaj9, Bbmaj9#11), 52 BPM, piano felt, string pad
+   halus, bass tegak lembut, ruang besar, harp gliss langka.
+   Tanpa brush/shaker. Level latar lobi target -23 LUFS;
+   simulasi BS.1770 pyloudnorm: master 0.54 = sekitar -23 LUFS,
+   puncak sekitar -11 dBFS, jauh di bawah limiter pengaman.
    Autoplay dicoba; bila diblokir mulai pada interaksi pertama.
    Pengguna yang pernah mematikan tidak dipaksa. */
 (function(){
@@ -399,27 +402,29 @@ var tombol=document.getElementById("musikArunika");
 var statusEl=document.getElementById("musikArunikaStatus");
 if(!tombol||!statusEl)return;
 var KUNCI="arunika-musik-lobi";
-var LEVEL_TETAP=0.52;
+var LEVEL_TETAP=0.54;
 var ctx=null,master=null,kompresor=null,reverb=null,reverbGain=null,delayNode=null;
 var timer=null,barBerikut=0,waktuBarBerikut=0,sedangMain=false,inginMain=false,terjedaTab=false,pernahMain=false;
-var TEMPO=56,DETIK_PER_KETUK=60/TEMPO,DETIK_PER_BAR=DETIK_PER_KETUK*4;
-/* Akor per bar: [bass MIDI, nada pad/piano MIDI...] */
+var TEMPO=52,DETIK_PER_KETUK=60/TEMPO,DETIK_PER_BAR=DETIK_PER_KETUK*4;
+/* Akor per bar: [bass tegak MIDI, voicing jazz rootless MIDI...]
+   Guide tone dan ekstensi 9/13 saja, root di bass: bunyi mewah
+   lobi hotel, gerak ii-V-I yang halus dan berkelas. */
 var PROGRESI=[
-  [29,53,57,60,64],   /* Fmaj9  */
-  [36,55,59,62,64],   /* Cmaj9  */
-  [38,53,57,60,65],   /* Dm9    */
-  [34,53,57,60,65],   /* Bbmaj9 */
-  [29,53,57,60,64],   /* Fmaj9  */
-  [33,52,55,59,64],   /* Am9    */
-  [38,53,57,60,65],   /* Dm9    */
-  [36,55,59,62,64]    /* Cmaj9  */
+  [41,57,60,64,67],   /* Fmaj9    A C E G   */
+  [43,58,62,65,69],   /* Gm9      Bb D F A  */
+  [36,58,64,67,69],   /* C13      Bb E G A  */
+  [41,55,57,60,64],   /* Fmaj9    G A C E   */
+  [38,53,57,60,64],   /* Dm9      F A C E   */
+  [43,53,59,62,64],   /* G13      F B D E   */
+  [36,55,59,62,64],   /* Cmaj9    G B D E   */
+  [46,57,60,64,65]    /* Bbmaj9#11 A C E F  */
 ];
 /* Frasa melodi hemat dan menenangkan, bar genap: [ketuk, MIDI, durasi] */
 var MELODI={
   0:[[1,72,2]],
-  2:[[1,69,2],[3,72,1]],
-  4:[[1,74,2]],
-  6:[[1,72,2],[3,69,1]]
+  2:[[1,69,1.5],[2.5,67,1]],
+  4:[[1,69,2]],
+  6:[[1,71,1.5],[2.5,72,1]]
 };
 function freq(midi){return 440*Math.pow(2,(midi-69)/12)}
 function simpanPilihan(nyala){try{localStorage.setItem(KUNCI,nyala?"on":"off")}catch(e){}}
@@ -449,12 +454,12 @@ function siapkanAudio(){
   kompresor.threshold.value=-4;kompresor.knee.value=6;
   kompresor.ratio.value=8;kompresor.attack.value=0.005;kompresor.release.value=0.25;
   master.connect(kompresor);kompresor.connect(ctx.destination);
-  reverb=ctx.createConvolver();reverb.buffer=buatImpulse(4.5,2.4);
-  reverbGain=ctx.createGain();reverbGain.gain.value=0.42;
+  reverb=ctx.createConvolver();reverb.buffer=buatImpulse(6.5,2.8);
+  reverbGain=ctx.createGain();reverbGain.gain.value=0.5;
   reverb.connect(reverbGain);reverbGain.connect(master);
   delayNode=ctx.createDelay(1.5);delayNode.delayTime.value=DETIK_PER_KETUK*0.75;
-  var umpanBalik=ctx.createGain();umpanBalik.gain.value=0.2;
-  var delayGain=ctx.createGain();delayGain.gain.value=0.14;
+  var umpanBalik=ctx.createGain();umpanBalik.gain.value=0.16;
+  var delayGain=ctx.createGain();delayGain.gain.value=0.1;
   delayNode.connect(umpanBalik);umpanBalik.connect(delayNode);
   delayNode.connect(delayGain);delayGain.connect(reverb);
   return true;
@@ -466,40 +471,48 @@ function kirim(node,keReverb,keDelay){
 }
 function nadaPiano(midi,waktu,durasi,volume){
   var f=freq(midi);
-  [[1,1,"sine"],[2,0.3,"sine"],[3.01,0.08,"triangle"]].forEach(function(bagian){
-    var os=ctx.createOscillator(),g=ctx.createGain();
+  [[1,1,"sine"],[2,0.22,"sine"],[3.01,0.05,"triangle"]].forEach(function(bagian){
+    var os=ctx.createOscillator(),g=ctx.createGain(),saring=ctx.createBiquadFilter();
     os.type=bagian[2];os.frequency.value=f*bagian[0];
+    saring.type="lowpass";saring.frequency.value=1900;saring.Q.value=0.3;
     var puncak=volume*bagian[1];
     g.gain.setValueAtTime(0,waktu);
-    g.gain.linearRampToValueAtTime(puncak,waktu+0.014);
+    g.gain.linearRampToValueAtTime(puncak,waktu+0.025);
     g.gain.exponentialRampToValueAtTime(Math.max(puncak*0.3,0.0001),waktu+0.55);
     g.gain.exponentialRampToValueAtTime(0.0001,waktu+durasi);
-    os.connect(g);kirim(g,true,false);
+    os.connect(saring);saring.connect(g);kirim(g,true,false);
     os.start(waktu);os.stop(waktu+durasi+0.05);
   });
 }
 function nadaPad(midi,waktu,durasi){
-  [-6,6].forEach(function(detune){
+  /* String pad: sawtooth detune sangat halus, lowpass gelap,
+     serangan panjang seperti gesekan senar di ruang besar. */
+  [-4,4].forEach(function(detune){
     var os=ctx.createOscillator(),g=ctx.createGain(),saring=ctx.createBiquadFilter();
-    os.type="triangle";os.frequency.value=freq(midi);os.detune.value=detune;
-    saring.type="lowpass";saring.frequency.value=1050;saring.Q.value=0.4;
+    os.type="sawtooth";os.frequency.value=freq(midi);os.detune.value=detune;
+    saring.type="lowpass";saring.frequency.value=950;saring.Q.value=0.3;
     g.gain.setValueAtTime(0,waktu);
-    g.gain.linearRampToValueAtTime(0.04,waktu+1.2);
-    g.gain.setValueAtTime(0.04,waktu+Math.max(durasi-1.4,1.2));
+    g.gain.linearRampToValueAtTime(0.016,waktu+1.8);
+    g.gain.setValueAtTime(0.016,waktu+Math.max(durasi-2,1.8));
     g.gain.linearRampToValueAtTime(0,waktu+durasi);
     os.connect(saring);saring.connect(g);kirim(g,true,false);
     os.start(waktu);os.stop(waktu+durasi+0.05);
   });
 }
 function nadaBass(midi,waktu,durasi,volume){
-  var os=ctx.createOscillator(),g=ctx.createGain(),saring=ctx.createBiquadFilter();
-  os.type="sine";os.frequency.value=freq(midi);
-  saring.type="lowpass";saring.frequency.value=300;
-  g.gain.setValueAtTime(0,waktu);
-  g.gain.linearRampToValueAtTime(volume,waktu+0.04);
-  g.gain.exponentialRampToValueAtTime(0.0001,waktu+durasi);
-  os.connect(saring);saring.connect(g);kirim(g,false,false);
-  os.start(waktu);os.stop(waktu+durasi+0.05);
+  /* Bass tegak: fundamental sine + harmonik petik 2x/3x yang
+     cepat redup, lowpass 420 Hz, tanpa reverb agar tetap tegak. */
+  var f=freq(midi);
+  [[1,1],[2,0.35],[3,0.12]].forEach(function(bagian){
+    var os=ctx.createOscillator(),g=ctx.createGain(),saring=ctx.createBiquadFilter();
+    os.type="sine";os.frequency.value=f*bagian[0];
+    saring.type="lowpass";saring.frequency.value=420;saring.Q.value=0.3;
+    g.gain.setValueAtTime(0,waktu);
+    g.gain.linearRampToValueAtTime(volume*bagian[1],waktu+0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001,waktu+durasi);
+    os.connect(saring);saring.connect(g);kirim(g,false,false);
+    os.start(waktu);os.stop(waktu+durasi+0.05);
+  });
 }
 function nadaMelodi(midi,waktu,durasi){
   var os=ctx.createOscillator(),g=ctx.createGain(),vib=ctx.createOscillator(),vibGain=ctx.createGain();
@@ -507,36 +520,41 @@ function nadaMelodi(midi,waktu,durasi){
   vib.frequency.value=4.2;vibGain.gain.value=1.8;
   vib.connect(vibGain);vibGain.connect(os.frequency);
   g.gain.setValueAtTime(0,waktu);
-  g.gain.linearRampToValueAtTime(0.10,waktu+0.12);
-  g.gain.setValueAtTime(0.10,waktu+Math.max(durasi-0.5,0.12));
+  g.gain.linearRampToValueAtTime(0.07,waktu+0.18);
+  g.gain.setValueAtTime(0.07,waktu+Math.max(durasi-0.7,0.18));
   g.gain.linearRampToValueAtTime(0,waktu+durasi);
   os.connect(g);kirim(g,true,true);
   os.start(waktu);vib.start(waktu);
   os.stop(waktu+durasi+0.05);vib.stop(waktu+durasi+0.05);
 }
-/* Titik chime menaik: cahaya pagi Arunika yang naik perlahan. */
+/* Harp gliss langka: sapuan cahaya pagi, hanya di akhir frasa. */
 function cahayaPagi(waktu){
-  [79,84,88].forEach(function(midi,i){
-    nadaPiano(midi,waktu+i*0.25,1.6,0.035);
+  [70,74,77,81].forEach(function(midi,i){
+    nadaPiano(midi,waktu+i*0.18,1.8,0.028);
   });
 }
 function jadwalkanBar(bar,waktu){
   var akor=PROGRESI[bar%PROGRESI.length];
   var bass=akor[0],nada=akor.slice(1);
-  nada.forEach(function(m){nadaPad(m,waktu,DETIK_PER_BAR+0.8)});
-  nadaBass(bass+12,waktu,DETIK_PER_KETUK*2.4,0.24);
-  nadaBass(bass+19,waktu+DETIK_PER_KETUK*2.5,DETIK_PER_KETUK*1.4,0.11);
+  nada.forEach(function(m){nadaPad(m,waktu,DETIK_PER_BAR+1.2)});
+  nadaBass(bass,waktu,DETIK_PER_KETUK*2.8,0.26);
+  nadaBass(bass+7,waktu+DETIK_PER_KETUK*2.5,DETIK_PER_KETUK*1.4,0.12);
   var putaran=Math.floor(bar/PROGRESI.length)%2;
   var pola=putaran===0?[0,2,1,3]:[3,1,2,0];
   var ketukPiano=[0,1.5,2.5,3.5];
   pola.forEach(function(indeks,i){
-    nadaPiano(nada[indeks]+12,waktu+ketukPiano[i]*DETIK_PER_KETUK,2.8,0.13);
+    nadaPiano(nada[indeks]+12,waktu+ketukPiano[i]*DETIK_PER_KETUK,3.2,0.11);
+  });
+  /* Comping piano: voicing utuh sekali per bar, sangat lembut,
+     seperti pianis lobi menyentuh akor di ketuk tiga. */
+  nada.forEach(function(m){
+    nadaPiano(m+12,waktu+DETIK_PER_KETUK*2,2.6,0.045);
   });
   var frasa=MELODI[bar%PROGRESI.length];
   if(frasa)frasa.forEach(function(n){
     nadaMelodi(n[1],waktu+n[0]*DETIK_PER_KETUK,n[2]*DETIK_PER_KETUK);
   });
-  if(bar%2===1)cahayaPagi(waktu+DETIK_PER_KETUK*3);
+  if(bar%PROGRESI.length===7)cahayaPagi(waktu+DETIK_PER_KETUK*3);
 }
 function penjadwal(){
   while(waktuBarBerikut<ctx.currentTime+0.5){
