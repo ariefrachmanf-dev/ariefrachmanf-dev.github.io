@@ -3741,4 +3741,43 @@ footer a:hover{color:#DCC084!important}
 .hero-gallery-bar i{background:var(--bor-strong)!important}
 .hero-gallery-bar i:first-child{background:#C8A961!important}
 </style>
+<style id="primovia-galeri-rata-2026-12-15">
+/* Galeri hero rata: semua kartu tinggi sama, pratinjau 16/10,
+   teks rapi tidak bertumpuk. Mojang tidak memanjang. */
+.hero-gallery{align-items:stretch!important;grid-auto-rows:1fr}
+.hero-gallery-card{height:100%!important;display:flex!important;flex-direction:column!important}
+.hero-gallery-bar{height:36px;flex:none;box-sizing:border-box}
+.hero-gallery-card .door-scene{position:relative!important;aspect-ratio:16/10!important;width:100%;flex:none;
+ display:flex!important;flex-direction:column;justify-content:flex-end;gap:6px;
+ padding:16px;box-sizing:border-box;overflow:hidden;text-align:left;
+ background-size:cover!important;background-position:center!important;color:#F3EEDF}
+.hero-gallery-card .door-scene>small{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.9;line-height:1.35}
+.hero-gallery-card .door-scene>b{font-size:clamp(17px,1.6vw,21px);line-height:1.2;display:block;text-wrap:balance}
+.hero-gallery-card .door-scene>span:not(.door-scene-badge):not(.hc-hero-tag):not(.hc-hero-cta){font-size:12px;line-height:1.45;opacity:.92;display:block;max-width:92%}
+.hero-gallery-card .hc-hero-cta{align-self:flex-start;margin-top:4px;padding:6px 12px;border-radius:999px;
+ background:#C8A961;color:#171106;font-size:11px;font-weight:800;line-height:1}
+.hero-gallery-card .door-scene-badge{position:absolute;top:12px;right:12px;z-index:3;padding:5px 10px;border-radius:999px;
+ background:rgba(4,13,24,.82);border:1px solid rgba(200,169,97,.5);color:#F3EEDF;font-size:10px;font-weight:800;line-height:1}
+.hero-gallery-card .door-scene-primovia{background:radial-gradient(420px 220px at 85% 0%,rgba(200,169,97,.28),transparent 62%),linear-gradient(150deg,#030B16,#0A2340 62%,#16283C)!important}
+.hero-gallery-card .door-scene-kafe{background:linear-gradient(180deg,rgba(4,13,24,.08),rgba(4,13,24,.78)),url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80') center/cover!important}
+.hero-gallery-card .hc-chat-bubble{max-width:88%;padding:7px 11px;border-radius:14px;font-size:12px;line-height:1.4}
+.hero-gallery-card .hc-chat-in{background:rgba(252,253,254,.94);color:#081A2E;align-self:flex-start}
+.hero-gallery-card .hc-chat-out{background:#0D2D50;color:#F3EEDF;align-self:flex-end;border:1px solid rgba(200,169,97,.45)}
+.hero-gallery-card .door-scene-mojang{padding:0;background:#07172E!important}
+.hero-gallery-card .door-scene-mojang img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block}
+.hero-gallery-card .hc-hero-tag{position:absolute;left:12px;bottom:12px;z-index:3;padding:5px 10px;border-radius:999px;
+ background:rgba(4,13,24,.82);border:1px solid rgba(200,169,97,.5);color:#F3EEDF;font-size:10px;font-weight:800;line-height:1}
+.hero-gallery-card .hc-eq{height:20px;flex:none}
+.hero-gallery-foot{min-height:52px;box-sizing:border-box;margin-top:auto;flex:none}
+</style>
+<style id="primovia-tanpa-krem-2026-12-15">
+/* Background krem lama (#FFF7EA) bukan palet Primovia.
+   Demo playground dan section lain: pearl tema terang,
+   charcoal-navy tema gelap. */
+main>section:not(.lc-panel){background:var(--bg)!important;background-image:none!important;color:var(--ink)!important}
+#demo,#proses,#demo-template{background:var(--bg)!important;background-image:none!important}
+#demo h2,#demo .lead,#demo .small{color:var(--ink)!important}
+#demo .lead,#demo .small{color:var(--mut)!important}
+#demo .story-label{color:var(--acc)!important}
+</style>
 </body></html>
