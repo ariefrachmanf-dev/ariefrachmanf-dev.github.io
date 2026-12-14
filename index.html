@@ -3849,4 +3849,40 @@ html[data-theme="dark"] .hero-copy .lead{color:#D8D2C0!important}
 #kontak,#kontak .closing-card,#kontak .contact-strip{background:var(--surface)!important;background-image:none!important;color:var(--ink)!important;border-color:var(--bor)!important}
 #kontak .closing-lead{color:var(--mut)!important}
 </style>
+
+<style id="primovia-golden-ratio-2026-12-15">
+/* Skala golden ratio phi=1.618 — terukur:
+   Tipografi (rem, basis 1rem): 0.618 / 1 / 1.618 / 2.618 / 4.236 (tiap langkah x phi),
+   langkah setengah sqrt(phi)=1.272 untuk lead/h3 agar tidak melompat.
+   Spacing Fibonacci ~phi: 8 / 13 / 21 / 34 / 55 / 89 px.
+   Kolom hero & grid2: 61.8% / 38.2% (phi dan 1/phi). Media: aspect-ratio 1.618/1.
+   Line-height teks: 1.618 (=phi). */
+:root{--phi:1.618;--phi-inv:.618;--sp-1:8px;--sp-2:13px;--sp-3:21px;--sp-4:34px;--sp-5:55px;--sp-6:89px}
+body{font-size:1rem;line-height:1.618}
+p,li,.small{line-height:1.618}
+.lead{font-size:1.272rem;line-height:1.618}
+.small,.proof{font-size:.9rem}
+.mono,.badge{font-size:.764rem;letter-spacing:.1em}
+h3{font-size:1.272rem;line-height:1.272;margin:.618em 0 .382em}
+h2{font-size:clamp(2.058rem,4.236vw,2.618rem);line-height:1.1;margin:.382em 0 .618em}
+.hero-ad h1,h1{font-size:clamp(2.618rem,5.236vw,4.236rem);line-height:1.0;margin:.382em 0}
+.price-amount,.price{font-size:1.618rem;line-height:1.272}
+section{padding:var(--sp-6) 0}
+.hero-ad{padding:var(--sp-5) 0 0!important}
+.hero-ad-grid{grid-template-columns:61.8fr 38.2fr!important;gap:var(--sp-4)!important}
+.grid2{grid-template-columns:61.8fr 38.2fr;gap:var(--sp-4)}
+.hero-copy{padding:var(--sp-4)!important;border-radius:var(--sp-3)}
+.hero-copy .cta{margin:var(--sp-4) 0 var(--sp-3);gap:var(--sp-2)}
+.btn{min-height:var(--sp-5);padding:var(--sp-2) var(--sp-3);border-radius:var(--sp-2)}
+.cards,.cards3,.steps{gap:var(--sp-3)}
+.card,.panel,.price-card{padding:var(--sp-4);border-radius:var(--sp-3)}
+.hero-gallery-card,.door-single,.real-photo-wide{border-radius:var(--sp-3)}
+.hero-gallery-card img,.door-single img,.door-preview img,.real-photo-wide img,.real-photos img{aspect-ratio:1.618/1;object-fit:cover;width:100%}
+.door-scene,.hc-scene{aspect-ratio:1.618/1}
+.hero-marquee{margin-top:var(--sp-5)}
+.wrap{padding-inline:var(--sp-4)}
+@media(max-width:1024px){.hero-ad-grid{grid-template-columns:61.8fr 38.2fr!important;gap:var(--sp-3)!important}.hero-copy{padding:var(--sp-4)!important}}
+@media(max-width:820px){section{padding:var(--sp-5) 0}.hero-ad{padding-top:var(--sp-4)!important}.hero-ad-grid,.grid2{grid-template-columns:1fr!important;gap:var(--sp-3)!important}.hero-copy{padding:var(--sp-3)!important}.wrap{padding-inline:var(--sp-3)}.card,.panel,.price-card{padding:var(--sp-3)}}
+@media(max-width:480px){.hero-ad h1,h1{font-size:2.618rem}.lead{font-size:1.1rem}.hero-copy{padding:var(--sp-3)!important;border-radius:var(--sp-3)}.btn{min-height:55px}}
+</style>
 </body></html>
