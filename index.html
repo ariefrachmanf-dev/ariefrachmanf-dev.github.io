@@ -4031,4 +4031,15 @@ button,input,select,textarea,.btn,.nav a{font-family:var(--font-sans)}
 .mono,.hero-kicker,.section-label,.story-label,.process-index b,.process-num,.price-eyebrow,.cert-eyebrow,.closing-num,#beranda .hc-marquee span{font-family:var(--font-sans)!important;font-weight:650;letter-spacing:.07em}
 .price,.price-amount,.price-card strong,.price-table td,.price-table th{font-variant-numeric:tabular-nums}
 </style>
+<style id="primovia-bug-tabir-2026-12-15">
+/* Perbaikan bug: tabir sambutan .dunia-baru menutupi seluruh halaman
+   karena animasi memudarnya dimatikan aturan global animation:none.
+   Konten harus terlihat walau animasi/JS gagal: tabir dimatikan total. */
+.dunia-baru{display:none!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+.reveal,.hero-copy,.hero-stage{opacity:1!important;visibility:visible!important;filter:none!important}
+</style>
+<script>
+/* Jaring pengaman: bila animasi scroll gagal, semua konten dimunculkan. */
+setTimeout(function(){document.querySelectorAll('.lift').forEach(function(el){el.classList.add('lift-in')});document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')})},2500);
+</script>
 </body></html>
