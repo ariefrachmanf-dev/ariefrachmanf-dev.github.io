@@ -91,6 +91,22 @@ dialog::backdrop{background:rgba(7,17,38,.55);backdrop-filter:blur(4px)}
 @media(max-width:820px){main.wrap{padding:0 20px;margin-top:16px}main>section{padding:32px 0}footer{padding:28px 20px}.studio-fluid:before{animation-duration:12s}.studio-fluid:after{animation-duration:15s}}
 @media(max-width:560px){.bar{gap:10px;padding:10px 0}.brand{font-size:16px}.brand small{font-size:10px;letter-spacing:.06em}.back{font-size:13px}.back-long{display:none}.bar nav{gap:8px}.theme-toggle button{padding:6px 7px}.stats{grid-template-columns:1fr 1fr}.stat b{font-size:26px}}
 </style>
+<style>/* admin-tampilan-nyambung-2026-12-14 */
+.lihat-btn{display:inline-flex;align-items:center;background:var(--teal);color:#fff!important;font-weight:700;font-size:15px;text-decoration:none;padding:9px 16px;border-radius:10px;white-space:nowrap}
+html[data-theme="dark"] .lihat-btn{color:#04211C!important}
+.tampil-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.tampil-grid .full{grid-column:1/-1}
+.tampil-grid label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.kat-rows{display:grid;gap:12px;margin-top:8px}
+.kat-row{display:grid;grid-template-columns:1fr 180px;gap:12px;align-items:end}
+.kat-row label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.preview-mini{border:1px dashed color-mix(in srgb,var(--teal) 55%,transparent);border-radius:14px;padding:24px;margin-top:24px}
+.preview-mini .pm-badge{display:inline-block;padding:4px 12px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:700;color:var(--mut)}
+.preview-mini h3{font-size:28px;letter-spacing:-.02em;margin:12px 0 6px}
+.preview-mini p{color:var(--mut);margin:0 0 8px}
+.tampil-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+@media(max-width:700px){.tampil-grid{grid-template-columns:1fr}.kat-row{grid-template-columns:1fr 130px}.back{display:none}.lihat-btn{font-size:13px;padding:8px 12px}}
+</style>
 </head>
 <body>
 <div class="studio-fluid" aria-hidden="true"></div>
@@ -99,6 +115,7 @@ dialog::backdrop{background:rgba(7,17,38,.55);backdrop-filter:blur(4px)}
     <a class="brand" href="../" aria-label="StudioMusik admin, kembali ke demo"><span class="brand-name">Studio<span>Musik</span></span><small>Admin · Demo Primovia</small></a>
     <nav aria-label="Navigasi admin">
       <a class="back" href="../">← <span class="back-long">Kembali ke </span>demo</a>
+      <a class="lihat-btn" href="../">Lihat Website</a>
       <div class="theme-toggle" role="group" aria-label="Pilih tema tampilan"><button type="button" data-theme-choice="light" aria-pressed="false" aria-label="Mode siang" title="Mode siang"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"/></svg></button><button type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Mode malam" title="Mode malam"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M20.6 14.8A8.8 8.8 0 1 1 9.2 3.4a7.2 7.2 0 0 0 11.4 11.4Z"/></svg></button></div>
     </nav>
   </div>
@@ -132,6 +149,40 @@ dialog::backdrop{background:rgba(7,17,38,.55);backdrop-filter:blur(4px)}
       <div class="empty" id="empty" hidden>Tidak ada data yang cocok. Coba kata kunci lain, atau tambah data baru.</div>
     </div>
     <p class="note" id="jumlahBaris"></p>
+  </section>
+
+
+  <section aria-labelledby="judulTampilan">
+    <p class="eyebrow">Tampilan &amp; Konten Website</p>
+    <h2 id="judulTampilan">Ngotak-atik tampilan StudioMusik.</h2>
+    <p class="sub">Ubah nama studio, tagline, teks hero, kontak, dan nama + harga katalog. Simpan, lalu buka website — perubahannya langsung kelihatan, termasuk hitung harga booking.</p>
+    <p class="demo-label"><strong>Mode demo:</strong> edit tampilan ini tersimpan di browser ini saja. Versi nyambung beneran untuk semua pengunjung lewat backend XAMPP/MySQL (folder <code>api/</code>) saat jalan di laptop/server.</p>
+    <form id="formTampilan" novalidate>
+      <div class="tampil-grid">
+        <div><label for="tNama">Nama studio</label><input id="tNama" type="text" maxlength="60"></div>
+        <div><label for="tTagline">Tagline (label di hero)</label><input id="tTagline" type="text" maxlength="80"></div>
+        <div class="full"><label for="tHeroJudul">Judul hero</label><input id="tHeroJudul" type="text" maxlength="120"></div>
+        <div class="full"><label for="tHeroTeks">Teks hero</label><textarea id="tHeroTeks" rows="3" maxlength="320"></textarea></div>
+        <div><label for="tWa">Nomor WhatsApp</label><input id="tWa" type="tel" maxlength="20" placeholder="08xxxxxxxxxx"></div>
+        <div><label for="tJam">Jam buka</label><input id="tJam" type="text" maxlength="40"></div>
+        <div class="full"><label for="tAlamat">Alamat</label><input id="tAlamat" type="text" maxlength="120"></div>
+      </div>
+      <h3 style="margin:32px 0 4px">Katalog — nama &amp; harga</h3>
+      <p class="sub" style="font-size:15px">Harga ini yang dipakai katalog, tabel harga, dan hitung booking di halaman utama.</p>
+      <div class="kat-rows" id="katRows"></div>
+      <div class="preview-mini" aria-label="Preview mini tampilan">
+        <span class="pm-badge" id="pmBadge">—</span>
+        <h3 id="pmJudul">—</h3>
+        <p id="pmTeks">—</p>
+        <p id="pmInfo" style="font-weight:600">—</p>
+      </div>
+      <div class="tampil-acts">
+        <button type="submit" class="btn">Simpan tampilan</button>
+        <a class="btn ghost" href="../" target="_blank" rel="noopener">Buka website ↗</a>
+        <button type="button" class="btn danger" id="btnResetTampilan">Reset ke bawaan</button>
+      </div>
+      <p class="note" id="tampilNote"></p>
+    </form>
   </section>
 
   <section aria-labelledby="judulKoneksi">
@@ -360,5 +411,90 @@ btns.forEach(function(b){b.addEventListener("click",function(){
 syncTema();
 })();
 </script>
-<!-- dashboard-admin-studiomusik-2026-12-14 --></body>
+<!-- dashboard-admin-studiomusik-2026-12-14 -->
+<script>
+(function(){
+"use strict";
+/* admin-tampilan-nyambung-2026-12-14 — key bersama dengan halaman utama */
+var KEY="studiomusik-tampilan-v1";
+var KATALOG=[
+ {id:"studio-a",nama:"Studio A — Band Lengkap",harga:60000,unit:"jam"},
+ {id:"studio-b",nama:"Studio B — Akustik & Vokal",harga:40000,unit:"jam"},
+ {id:"gitar-akustik",nama:"Gitar Akustik",harga:50000,unit:"hari"},
+ {id:"keyboard",nama:"Keyboard 61 Tuts",harga:75000,unit:"hari"},
+ {id:"drum-elektrik",nama:"Drum Elektrik",harga:100000,unit:"hari"},
+ {id:"bass",nama:"Bass Elektrik",harga:60000,unit:"hari"}
+];
+var BAWAAN={namaStudio:"StudioMusik",tagline:"Demo proyek ujian · data contoh",
+ heroJudul:"Rental studio & alat musik, tanpa ribet.",
+ heroTeks:"StudioMusik menyatukan katalog ruangan, alat musik, booking, dan member dalam satu sistem. Pilih, lihat harga jelas di depan, dapat kode booking.",
+ wa:"0812-3456-7890",alamat:"Depok, Jawa Barat (contoh)",jamBuka:"09.00–21.00 WIB",katalog:{}};
+KATALOG.forEach(function(k){BAWAAN.katalog[k.id]={nama:k.nama,harga:k.harga}});
+var $=function(id){return document.getElementById(id)};
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var rp=function(n){return "Rp"+Number(n||0).toLocaleString("id-ID")};
+function muat(){
+ var o=null; try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+ var d=JSON.parse(JSON.stringify(BAWAAN));
+ if(o&&typeof o==="object"){
+  ["namaStudio","tagline","heroJudul","heroTeks","wa","alamat","jamBuka"].forEach(function(k){if(typeof o[k]==="string"&&o[k].trim())d[k]=o[k]});
+  if(o.katalog)KATALOG.forEach(function(k){var v=o.katalog[k.id];if(!v)return;
+   if(typeof v.nama==="string"&&v.nama.trim())d.katalog[k.id].nama=v.nama;
+   var h=Number(v.harga); if(isFinite(h)&&h>0)d.katalog[k.id].harga=Math.round(h);});
+ }
+ return d;
+}
+function isiForm(d){
+ $("tNama").value=d.namaStudio;$("tTagline").value=d.tagline;
+ $("tHeroJudul").value=d.heroJudul;$("tHeroTeks").value=d.heroTeks;
+ $("tWa").value=d.wa;$("tAlamat").value=d.alamat;$("tJam").value=d.jamBuka;
+ $("katRows").innerHTML=KATALOG.map(function(k){
+  var v=d.katalog[k.id];
+  return '<div class="kat-row"><div><label for="kat-nama-'+k.id+'">Nama — '+esc(k.nama)+'</label>'
+   +'<input id="kat-nama-'+k.id+'" data-kat-nama="'+k.id+'" type="text" maxlength="80" value="'+esc(v.nama)+'"></div>'
+   +'<div><label for="kat-harga-'+k.id+'">Harga / '+k.unit+' (Rp)</label>'
+   +'<input id="kat-harga-'+k.id+'" data-kat-harga="'+k.id+'" type="number" min="1" step="500" value="'+v.harga+'"></div></div>';
+ }).join("");
+ preview();
+}
+function bacaForm(){
+ var d={namaStudio:$("tNama").value.trim(),tagline:$("tTagline").value.trim(),
+  heroJudul:$("tHeroJudul").value.trim(),heroTeks:$("tHeroTeks").value.trim(),
+  wa:$("tWa").value.trim(),alamat:$("tAlamat").value.trim(),jamBuka:$("tJam").value.trim(),katalog:{}};
+ KATALOG.forEach(function(k){
+  var n=document.querySelector('[data-kat-nama="'+k.id+'"]');
+  var h=document.querySelector('[data-kat-harga="'+k.id+'"]');
+  d.katalog[k.id]={nama:n?n.value.trim():"",harga:h?Number(h.value):0};
+ });
+ return d;
+}
+function preview(){
+ var d=bacaForm();
+ $("pmBadge").textContent=d.tagline||"—";
+ $("pmJudul").textContent=d.heroJudul||"—";
+ $("pmTeks").textContent=d.heroTeks||"—";
+ var a=d.katalog["studio-a"];
+ $("pmInfo").textContent=(d.namaStudio||"Studio")+" · "+(d.alamat||"")+" · "+(d.jamBuka||"")+" · WA "+(d.wa||"")+(a?" · "+a.nama+" "+rp(a.harga)+"/jam":"");
+}
+$("formTampilan").addEventListener("input",preview);
+$("formTampilan").addEventListener("submit",function(e){
+ e.preventDefault();
+ var d=bacaForm();
+ if(!d.namaStudio||!d.heroJudul){$("tampilNote").textContent="Nama studio dan judul hero wajib diisi ya.";return}
+ for(var i=0;i<KATALOG.length;i++){var k=KATALOG[i],v=d.katalog[k.id];
+  if(!v.nama||!(v.harga>0)){$("tampilNote").textContent="Katalog "+k.nama+": nama dan harga (di atas 0) wajib diisi.";return}}
+ try{localStorage.setItem(KEY,JSON.stringify(d))}catch(err){$("tampilNote").textContent="Gagal menyimpan di browser ini.";return}
+ $("tampilNote").textContent="Tersimpan ✓ Sekarang klik “Buka website” — tampilan dan harga booking sudah mengikuti editanmu (di browser ini).";
+ var t=$("toast"); if(t){t.textContent="Tampilan StudioMusik tersimpan.";t.classList.add("show");setTimeout(function(){t.classList.remove("show")},2600)}
+});
+$("btnResetTampilan").addEventListener("click",function(){
+ if(!confirm("Reset tampilan website ke bawaan? Editan tampilan di browser ini akan hilang."))return;
+ try{localStorage.removeItem(KEY)}catch(e){}
+ isiForm(JSON.parse(JSON.stringify(BAWAAN)));
+ $("tampilNote").textContent="Sudah direset ke bawaan. Buka website untuk melihatnya.";
+});
+isiForm(muat());
+})();
+</script>
+<!-- admin-tampilan-nyambung-2026-12-14 --></body>
 </html>

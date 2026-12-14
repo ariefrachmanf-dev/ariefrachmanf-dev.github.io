@@ -267,15 +267,26 @@ header a.brand{display:flex;flex-direction:column;align-items:flex-start;justify
  .theme-toggle button{min-width:34px;padding:6px 7px}
 }
 </style>
+
+<style>/* admin-tampilan-nyambung-2026-12-14 */
+.admin-btn{display:inline-flex;align-items:center;gap:6px;background:var(--teal);color:#fff!important;font-weight:700;font-size:15px;text-decoration:none;padding:9px 16px;border-radius:10px;white-space:nowrap}
+html[data-theme="dark"] .admin-btn{color:#04211C!important}
+.admin-btn:hover{filter:brightness(1.07)}
+.hero-info{display:flex;flex-wrap:wrap;gap:8px 20px;margin:20px 0 0;color:var(--mut);font-size:15px;font-weight:600}
+.hero-info a{color:var(--teal-strong);text-decoration:none}
+html[data-theme="dark"] .hero-info a{color:var(--teal)}
+@media(max-width:560px){.back{display:none}.admin-btn{font-size:13px;padding:8px 12px}}
+</style>
 </head>
 <body>
 <div class="studio-fluid" aria-hidden="true"></div>
 <a class="skip" href="#katalog">Lewati ke katalog</a>
 <header>
   <div class="wrap bar">
-    <a class="brand" href="../../" aria-label="StudioMusik, demo Primovia, kembali ke portofolio"><span class="brand-name">Studio<span>Musik</span></span><small>Demo Primovia</small></a>
+    <a class="brand" href="../../" aria-label="StudioMusik, demo Primovia, kembali ke portofolio"><span class="brand-name" id="brandName">Studio<span>Musik</span></span><small>Demo Primovia</small></a>
     <nav aria-label="Navigasi demo">
       <a class="back" href="../../">← <span class="back-long">Kembali ke </span>portofolio</a>
+      <a class="admin-btn" href="admin/" aria-label="Masuk ke dashboard admin StudioMusik">Masuk Admin</a>
       <!-- mode-siang-malam-semua-2026-12-14 --><div class="theme-toggle" role="group" aria-label="Pilih tema tampilan"><button type="button" data-theme-choice="light" aria-pressed="false" aria-label="Mode siang" title="Mode siang"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"/></svg></button><button type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Mode malam" title="Mode malam"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M20.6 14.8A8.8 8.8 0 1 1 9.2 3.4a7.2 7.2 0 0 0 11.4 11.4Z"/></svg></button></div>
     </nav>
   </div>
@@ -284,13 +295,14 @@ header a.brand{display:flex;flex-direction:column;align-items:flex-start;justify
 <main class="wrap">
   <!-- HERO -->
   <div class="hero">
-    <span class="badge">Demo proyek ujian · data contoh</span>
-    <h1>Rental studio &amp; alat musik, tanpa ribet.</h1>
-    <p class="lead">StudioMusik menyatukan katalog ruangan, alat musik, booking, dan member dalam satu sistem. Pilih, lihat harga jelas di depan, dapat kode booking.</p>
+    <span class="badge" id="heroBadge">Demo proyek ujian · data contoh</span>
+    <h1 id="heroTitle">Rental studio &amp; alat musik, tanpa ribet.</h1>
+    <p class="lead" id="heroLead">StudioMusik menyatukan katalog ruangan, alat musik, booking, dan member dalam satu sistem. Pilih, lihat harga jelas di depan, dapat kode booking.</p>
     <div class="hero-cta">
       <a class="btn" href="#booking">Booking sekarang</a>
       <a class="btn ghost" href="#katalog">Lihat katalog</a>
     </div>
+    <p class="hero-info"><span>📍 <span id="infoAlamat">Depok, Jawa Barat (contoh)</span></span><span>🕘 <span id="infoJam">09.00–21.00 WIB</span></span><span>WhatsApp: <a id="infoWa" href="https://wa.me/6281234567890" target="_blank" rel="noopener">0812-3456-7890</a></span></p>
     <div class="eq" aria-hidden="true">
       <i style="height:38%"></i><i style="height:62%;animation-delay:.15s"></i><i style="height:88%;animation-delay:.3s"></i><i style="height:55%;animation-delay:.45s"></i><i style="height:100%;animation-delay:.6s"></i><i style="height:70%;animation-delay:.75s"></i><i style="height:92%;animation-delay:.9s"></i><i style="height:48%;animation-delay:1.05s"></i><i style="height:76%;animation-delay:1.2s"></i><i style="height:40%;animation-delay:1.35s"></i>
     </div>
@@ -452,9 +464,9 @@ header a.brand{display:flex;flex-direction:column;align-items:flex-start;justify
 <footer>
   <div class="wrap cols">
     <div>
-      <p><strong style="color:var(--ink)">StudioMusik — demo proyek ujian</strong></p>
+      <p><strong style="color:var(--ink)"><span id="footName">StudioMusik</span> — demo proyek ujian</strong></p>
       <p>Dibuat oleh Arief Rachman Fikri. Harga, ketersediaan, dan data di halaman ini contoh; booking simulasi tidak tersimpan.</p>
-      <p><a href="../../">← Kembali ke portofolio</a> · <a href="admin/">Dashboard Admin (demo)</a></p>
+      <p><a href="../../">← Kembali ke portofolio</a> · <a href="admin/">Masuk Admin</a></p>
     </div>
     <p>Referensi desain 2026: kejelasan katalog &amp; booking ala Airbnb, fokus visual ala Apple, dan harga/aturan dekat tombol aksi ala Stripe. Demo ini tidak berafiliasi dengan perusahaan-perusahaan tersebut.</p>
   </div>
@@ -475,6 +487,26 @@ var bookings={}; /* simulasi di memori saja — sengaja tidak disimpan */
 var $=function(id){return document.getElementById(id)};
 var rp=function(n){return "Rp"+n.toLocaleString("id-ID")};
 var byId=function(id){for(var i=0;i<ITEMS.length;i++)if(ITEMS[i].id===id)return ITEMS[i];return ITEMS[0]};
+/* admin-tampilan-nyambung-2026-12-14: override dari dashboard admin (key bersama) */
+var TAMPILAN_KEY="studiomusik-tampilan-v1";
+(function(){
+  var o=null; try{o=JSON.parse(localStorage.getItem(TAMPILAN_KEY))}catch(e){}
+  if(!o||typeof o!=="object")return;
+  var bersih=function(v){return typeof v==="string"?v.replace(/[<>"']/g,"").trim():""};
+  var set=function(id,v){var el=$(id);var t=bersih(v);if(el&&t)el.textContent=t};
+  set("brandName",o.namaStudio); set("footName",o.namaStudio); set("chatName",o.namaStudio);
+  set("heroBadge",o.tagline); set("heroTitle",o.heroJudul); set("heroLead",o.heroTeks);
+  set("infoAlamat",o.alamat); set("infoJam",o.jamBuka);
+  var wa=bersih(o.wa), waEl=$("infoWa");
+  if(wa&&waEl){waEl.textContent=wa;var d=wa.replace(/\D/g,"");if(d.indexOf("0")===0)d="62"+d.slice(1);if(d)waEl.href="https://wa.me/"+d}
+  if(o.katalog&&typeof o.katalog==="object"){
+    ITEMS.forEach(function(it){var k=o.katalog[it.id];if(!k)return;
+      var n=bersih(k.nama); if(n)it.name=n;
+      var h=Number(k.harga); if(isFinite(h)&&h>0)it.price=Math.round(h);});
+  }
+  if(bersih(o.namaStudio))document.title=bersih(o.namaStudio)+" — Demo Booking Studio Musik | Primovia";
+})();
+window.__smItems=ITEMS; window.__smRp=rp;
 
 
 
@@ -622,7 +654,7 @@ $("kode").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDe
 <script>/* mode-siang-malam-semua-2026-12-14 */(()=>{const b=[...document.querySelectorAll('[data-theme-choice]')],m=document.querySelector('meta[name="theme-color"]');const sync=()=>b.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.themeChoice===document.documentElement.dataset.theme)));b.forEach(x=>x.addEventListener('click',()=>{const t=x.dataset.themeChoice;document.documentElement.dataset.theme=t;if(m)m.content=t==='dark'?'#071126':'#FFF7EA';try{localStorage.setItem('arief-theme',t)}catch(e){}sync()}));sync()})();</script>
 <button class="chat-launcher" id="chatOpen" type="button" aria-label="Buka live chat demo StudioMusik" aria-expanded="false">💬</button>
 <section class="chat-panel" id="chatPanel" aria-label="Live chat demo StudioMusik">
- <div class="chat-head"><b>StudioMusik<small>Asisten otomatis · demo, bukan admin</small></b>
+ <div class="chat-head"><b><span id="chatName">StudioMusik</span><small>Asisten otomatis · demo, bukan admin</small></b>
  <button type="button" id="chatReset" aria-label="Ulangi chat">↻</button>
  <button type="button" id="chatClose" aria-label="Tutup chat">×</button></div>
  <div class="chat-msgs" id="chatMsgs" role="log" aria-live="polite"></div>
@@ -635,7 +667,7 @@ $("kode").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDe
  <form class="chat-form" id="chatForm"><input id="chatInput" type="text" placeholder="Tulis pertanyaan…" aria-label="Tulis pertanyaan" enterkeyhint="send" autocomplete="off"><button type="submit" aria-label="Kirim pesan">➤</button></form>
 </section>
 <script>(()=>{const p=document.getElementById('chatPanel'),o=document.getElementById('chatOpen'),m=document.getElementById('chatMsgs'),f=document.getElementById('chatForm'),i=document.getElementById('chatInput');
-const ans=q=>{q=q.toLowerCase();if(q.includes('harga'))return 'Studio A Rp60.000/jam, Studio B Rp40.000/jam. Harga alat mulai Rp50.000/hari. Semua tertulis di katalog.';if(q.includes('booking'))return 'Pilih ruangan atau alat di katalog, isi form booking, harga langsung terhitung, lalu kamu dapat kode booking simulasi.';if(q.includes('dp'))return 'DP 50% untuk mengunci jadwal, sisanya dibayar di tempat saat hari-H.';if(q.includes('member'))return 'Member dapat badge khusus, riwayat booking rapi, dan diskon contoh 10%.';return 'Ini demo otomatis. Coba tanya harga, cara booking, DP, atau member ya.'};
+const ans=q=>{q=q.toLowerCase();if(q.includes('harga')){const it=window.__smItems||[];const a=it.find(x=>x.id==='studio-a'),b=it.find(x=>x.id==='studio-b');const rp=window.__smRp||(n=>'Rp'+n);return (a?a.name+' '+rp(a.price)+'/jam':'')+(b?', '+b.name+' '+rp(b.price)+'/jam':'')+'. Semua harga tertulis di katalog.'}if(q.includes('booking'))return 'Pilih ruangan atau alat di katalog, isi form booking, harga langsung terhitung, lalu kamu dapat kode booking simulasi.';if(q.includes('dp'))return 'DP 50% untuk mengunci jadwal, sisanya dibayar di tempat saat hari-H.';if(q.includes('member'))return 'Member dapat badge khusus, riwayat booking rapi, dan diskon contoh 10%.';return 'Ini demo otomatis. Coba tanya harga, cara booking, DP, atau member ya.'};
 const add=(txt,me)=>{const d=document.createElement('div');d.className='bubble'+(me?' me':'');d.textContent=txt;m.appendChild(d);m.scrollTop=m.scrollHeight};
 const greet=()=>{m.innerHTML='';add('Halo, aku asisten otomatis demo StudioMusik. Mau tanya harga, booking, atau DP?')};greet();
 const toggle=v=>{p.classList.toggle('open',v);o.setAttribute('aria-expanded',v);if(v)i.focus()};
@@ -647,5 +679,5 @@ const ask=q=>{if(!q.trim())return;add(q,true);setTimeout(()=>add(ans(q)),250)};
 p.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>ask(b.dataset.q));
 f.onsubmit=e=>{e.preventDefault();ask(i.value);i.value=''};
 const sync=()=>document.body.classList.toggle('fluid-paused',document.hidden);document.addEventListener('visibilitychange',sync);sync();})();</script>
-<!-- gambar-katalog-unsplash-2026-12-14 --></body>
+<!-- gambar-katalog-unsplash-2026-12-14 --><!-- admin-tampilan-nyambung-2026-12-14 --></body>
 </html>
