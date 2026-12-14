@@ -1,0 +1,19 @@
+# Primovia
+
+> Primovia adalah jasa pembuatan website usaha dan otomatisasi AI untuk chat serta reservasi UMKM di Depok dan Indonesia. Didirikan oleh Arief Rachman Fikri. Harga tertulis dan demo ditandai jujur sebagai demo, bukan klien nyata.
+
+## Layanan dan harga
+- Website Starter: mulai Rp1.500.000 sekali bayar.
+- Pilot Otomatisasi: Rp500.000 untuk 14 hari, satu alur.
+- Website + Otomatisasi: Rp5.900.000 pembuatan awal + Rp750.000/bulan perawatan.
+
+## Halaman utama
+- Beranda: https://ariefrachmanf-dev.github.io/
+- Demo company profile: https://ariefrachmanf-dev.github.io/demo/company-profile/
+- Demo otomatisasi kafe: https://ariefrachmanf-dev.github.io/demo/otomatisasi-kafe/
+- Demo booking studio musik: https://ariefrachmanf-dev.github.io/demo/studio-musik/
+
+## Kontak
+- WhatsApp: https://wa.me/6281254581345
+- Email: ariefrachmanfikri@gmail.com
+- Instagram: https://www.instagram.com/ariefrachmanfikri.dev
