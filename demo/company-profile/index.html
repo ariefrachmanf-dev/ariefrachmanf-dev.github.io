@@ -69,9 +69,49 @@ html[data-theme="dark"] .ak-composer{background:#1c1611}
 html[data-theme="dark"] .ak-form input{background:#171310;border-color:#5a4a3a;color:var(--ink)}
 html[data-theme="dark"] .ak-form input::placeholder{color:#c4b096}
 html[data-theme="dark"] img{filter:brightness(.94)}
-</style></head><body>
+</style>
+<style>/* header-arunika-rapi-2026-12-14 */
+.top{align-items:center;min-height:36px}
+.top a{text-decoration:none;font-weight:600;white-space:nowrap}
+.top a:hover{text-decoration:underline}
+header#akHeader{gap:28px;min-height:72px;padding-top:12px;padding-bottom:12px}
+header#akHeader.scrolled{min-height:58px;padding-top:8px;padding-bottom:8px}
+.ak-brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;flex:0 0 auto;line-height:1.15}
+.ak-brand-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:8px;background:var(--clay);color:#fff8ec;font-family:Georgia,serif;font-size:22px;transition:width .25s ease,height .25s ease}
+header#akHeader.scrolled .ak-brand-mark{width:36px;height:36px}
+.ak-brand-text{display:flex;flex-direction:column;gap:2px}
+.ak-brand-text b{letter-spacing:.14em;font-size:15px;white-space:nowrap}
+.ak-brand-text small{letter-spacing:.18em;text-transform:uppercase;font-size:9.5px;opacity:.68;font-weight:700;white-space:nowrap}
+header#akHeader nav{margin-inline:auto;gap:6px;align-items:center}
+header#akHeader nav a{padding:9px 11px;border-radius:6px;font-weight:600;white-space:nowrap}
+header#akHeader nav a:after{left:11px;right:11px;bottom:4px}
+.ak-actions{display:inline-flex;align-items:center;gap:10px;flex:0 0 auto}
+header#akHeader .ak-actions .btn{margin:0;padding:11px 18px;border-radius:8px;font-weight:700;font-size:14px;white-space:nowrap}
+header#akHeader .theme-toggle{border-radius:8px;padding:3px;background:rgba(255,250,242,.75)}
+header#akHeader .theme-toggle button{min-width:36px;min-height:34px;border-radius:6px;padding:6px 8px}
+.ak-menu-btn{border-radius:8px;padding:10px 14px;min-height:42px}
+.ak-brand:focus-visible,header#akHeader nav a:focus-visible,header#akHeader .btn:focus-visible,.ak-menu-btn:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+html[data-theme="dark"] .ak-brand-mark{background:#d97e4e;color:#2a1408}
+html[data-theme="dark"] header#akHeader .theme-toggle{background:rgba(33,26,21,.85)}
+html[data-theme="dark"] header#akHeader nav a.active{background:#33281e}
+@media(max-width:1020px){header#akHeader{gap:16px}header#akHeader nav a{padding:9px 8px}header#akHeader nav a:after{left:8px;right:8px}}
+@media(max-width:850px){
+ header#akHeader{min-height:64px;padding:10px 16px;gap:12px}
+ header#akHeader.scrolled{min-height:56px;padding-top:8px;padding-bottom:8px}
+ header#akHeader nav{margin:0;top:calc(100% + 8px);left:12px;right:12px;border-radius:8px;padding:10px}
+ header#akHeader nav a{padding:12px 12px;min-height:44px;display:flex;align-items:center}
+ header#akHeader nav a:after{display:none}
+ header#akHeader nav a.active{background:#efe4d2}
+ .ak-actions{margin-left:auto;gap:8px}
+ header#akHeader .ak-actions .btn{display:none}
+ .ak-brand-mark{width:38px;height:38px}
+}
+@media(max-width:460px){.ak-brand-text small{display:none}.ak-brand-text b{font-size:13px;letter-spacing:.1em}header#akHeader .theme-toggle button{min-width:33px}.ak-menu-btn{padding:9px 11px}}
+@media(prefers-reduced-motion:reduce){.ak-brand-mark{transition:none}}
+</style>
+</head><body>
 <div class="top"><span>Demo / template — PT Arunika Karya adalah perusahaan fiktif</span><a href="../../">← Kembali ke portofolio Arief</a></div>
-<header id="akHeader"><b>ARUNIKA KARYA</b><nav id="akNav" aria-label="Navigasi Arunika"><a href="#proyek">Proyek</a><a href="#layanan">Layanan</a><a href="#proses">Proses</a><a href="#harga">Harga</a><a href="#faq">FAQ</a><a class="ak-nav-cta" href="#konsultasi">Konsultasi</a></nav><a class="btn" href="#konsultasi">Konsultasi</a><!-- mode-siang-malam-semua-2026-12-14 --><div class="theme-toggle" role="group" aria-label="Pilih tema tampilan"><button type="button" data-theme-choice="light" aria-pressed="false" aria-label="Mode siang" title="Mode siang"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"/></svg></button><button type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Mode malam" title="Mode malam"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M20.6 14.8A8.8 8.8 0 1 1 9.2 3.4a7.2 7.2 0 0 0 11.4 11.4Z"/></svg></button></div><button class="ak-menu-btn" id="akMenuBtn" type="button" aria-expanded="false" aria-controls="akNav">Menu</button></header>
+<header id="akHeader"><a class="ak-brand" href="#" aria-label="PT Arunika Karya — kembali ke atas"><span class="ak-brand-mark" aria-hidden="true">A</span><span class="ak-brand-text"><b>ARUNIKA KARYA</b><small>Interior &amp; Renovasi</small></span></a><nav id="akNav" aria-label="Navigasi Arunika"><a href="#proyek">Proyek</a><a href="#layanan">Layanan</a><a href="#proses">Proses</a><a href="#harga">Harga</a><a href="#faq">FAQ</a><a class="ak-nav-cta" href="#konsultasi">Konsultasi</a></nav><div class="ak-actions"><a class="btn" href="#konsultasi">Konsultasi</a><!-- mode-siang-malam-semua-2026-12-14 --><div class="theme-toggle" role="group" aria-label="Pilih tema tampilan"><button type="button" data-theme-choice="light" aria-pressed="false" aria-label="Mode siang" title="Mode siang"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"/></svg></button><button type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Mode malam" title="Mode malam"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M20.6 14.8A8.8 8.8 0 1 1 9.2 3.4a7.2 7.2 0 0 0 11.4 11.4Z"/></svg></button></div><button class="ak-menu-btn" id="akMenuBtn" type="button" aria-expanded="false" aria-controls="akNav">Menu</button></div></header>
 <main>
 <div class="hero"><div class="hero-copy"><p class="kicker">Interior & renovasi</p><h1>Rumah lama, <em>rasa baru.</em></h1><p class="lead">Kami bantu beresin ruang yang tiap hari kamu pakai — dapur yang sempit, kamar yang sumpek, ruang keluarga yang berantakan. Pelan, jelas biayanya, dan nggak asal bongkar.</p><p><a class="btn" href="#konsultasi">Cerita dulu, gratis</a><a class="btn alt" href="#proyek">Lihat contoh ruang</a></p><small>Foto di halaman ini ilustrasi dari Unsplash, bukan proyek klien nyata.</small></div><figure class="hero-img"><img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=2000&q=80" alt="Ruang keluarga terang hasil interior modern"><figcaption>Contoh visual ruang keluarga</figcaption></figure></div>
 <section id="proyek"><div class="head"><div><p class="kicker">Galeri contoh</p><h2>Ruang yang enak dilihat, enak dipakai.</h2></div><p>Ini bukan janji muluk. Ini contoh arah visual yang bisa kita sesuaikan dengan ukuran rumah dan budget kamu. Semua foto ilustrasi, diberi label jelas.</p></div><div class="grid"><article class="project"><figure><img loading="lazy" src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=80" alt="Ruang keluarga yang akhirnya napas"><figcaption>Renovasi ruang tinggal · contoh visual</figcaption></figure><h3>Ruang keluarga yang akhirnya napas</h3><p>Sofa lama tetap dipakai, dinding dibuat terang, jalur jalan dibuka. Kadang yang dibutuhkan bukan barang baru, tapi ruang yang beres.</p></article><article class="project"><figure><img loading="lazy" src="https://images.unsplash.com/photo-1556912167-f556f1f39fdf?auto=format&fit=crop&w=1200&q=80" alt="Dapur buat masak beneran"><figcaption>Kitchen set · contoh visual</figcaption></figure><h3>Dapur buat masak beneran</h3><p>Kompor, wastafel, dan kulkas dibuat segaris kerja. Masak nggak lagi muter-muter nyari tempat naruh piring.</p></article><article class="project"><figure><img loading="lazy" src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1200&q=80" alt="Kamar mandi kecil, rasa lega"><figcaption>Renovasi kamar mandi · contoh visual</figcaption></figure><h3>Kamar mandi kecil, rasa lega</h3><p>Cermin besar, keramik terang, dan shower rapi. Kecil tetap kecil, tapi nggak sumpek.</p></article><article class="project"><figure><img loading="lazy" src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1200&q=80" alt="Kamar tidur yang tenang"><figcaption>Interior kamar · contoh visual</figcaption></figure><h3>Kamar tidur yang tenang</h3><p>Warna lembut, lampu hangat, lemari nempel dinding. Masuk kamar langsung pengin rebahan.</p></article><article class="project"><figure><img loading="lazy" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80" alt="Apartemen studio, semua muat"><figcaption>Interior apartemen · contoh visual</figcaption></figure><h3>Apartemen studio, semua muat</h3><p>Tempat tidur, meja kerja, dan ruang santai dibagi tanpa sekat permanen.</p></article><article class="project"><figure><img loading="lazy" src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=80" alt="Rumah lama, wajah baru"><figcaption>Renovasi rumah · contoh visual</figcaption></figure><h3>Rumah lama, wajah baru</h3><p>Struktur lama dipertahankan, tampilan dan pencahayaan dibenahi pelan-pelan.</p></article></div></section>
