@@ -2501,9 +2501,9 @@ footer a:hover,.footer-links a:hover{color:var(--acc)!important}</style>
 }
 </style>
 
-<style id="primovia-hero-abstrak-2026-12-15">
+<style id="primovia-hero-mengalir-2026-12-15">
 /* Hero sejajar bermakna, spacing golden ratio (8/13/21/34/55):
-   kolom kiri 38,2% = fondasi (logo, headline, abstrak, tombol),
+   kolom kiri 38,2% = fondasi (logo, headline, teks mengalir, tombol),
    kolom kanan 61,8% = Arus Naik karya. Satu garis kiri bersama. */
 #beranda .hc-stage{display:grid;grid-template-columns:minmax(0,38.2%) minmax(0,61.8%);
  align-items:start;column-gap:34px}
@@ -2512,29 +2512,20 @@ footer a:hover,.footer-links a:hover{color:var(--acc)!important}</style>
 #beranda .hc-copy .hero-mark{margin:0}
 #beranda .hc-copy .story-label{margin:0}
 #beranda .hc-copy h1{margin:0}
-/* Blok abstrak: persegi panjang bersih, justify rata kiri-kanan seperti
-   abstrak skripsi, sudut lembut tiga sisi (aman) + satu sudut tegas
-   kanan-bawah (nu metal tipis), garis aliran bara di tepi atas. */
-#beranda .hc-abstrak{position:relative;margin:0;max-width:42ch;
- background:var(--surface);color:var(--ink);
- border:1px solid var(--bor-strong);border-radius:21px 21px 5px 21px;
- padding:21px 21px 21px 26px;
- font-size:1rem;line-height:1.618;text-align:justify;text-justify:inter-word;
- hyphens:auto;-webkit-hyphens:auto}
-#beranda .hc-abstrak::before{content:"";position:absolute;left:0;top:21px;bottom:21px;
- width:3px;border-radius:3px;background:var(--terra,#BC5527)}
-#beranda .hc-abstrak::after{content:"";position:absolute;left:21px;right:21px;top:-1px;
- height:2px;background:linear-gradient(90deg,transparent,var(--terra,#BC5527),transparent);
- opacity:.55;pointer-events:none}
-#beranda .hc-abstrak b{font-weight:800}
+/* Teks hero mengalir bebas tanpa kotak, referensi Apple: hierarki
+   tipografi bersih, line-height lega, lebar terukur, latar satu warna. */
+#beranda .hc-abstrak{margin:0;max-width:40ch;color:var(--mut);
+ font-size:clamp(1.02rem,1.35vw,1.125rem);line-height:1.65;
+ letter-spacing:-.01em;text-align:left}
+#beranda .hc-abstrak b{color:var(--ink);font-weight:700}
 #beranda .ux-hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:13px;
- margin:0;max-width:42ch}
+ margin:0;max-width:40ch}
 #beranda .ux-hero-actions .btn{width:100%;text-align:center}
 #beranda .arus{margin:34px clamp(10px,3vw,34px) 34px 0}
 @media(max-width:900px){
  #beranda .hc-stage{display:grid;grid-template-columns:minmax(0,1fr);column-gap:0}
  #beranda .hc-copy{padding:21px clamp(10px,4vw,21px) 13px;gap:13px}
- #beranda .hc-abstrak{max-width:none;padding:21px 21px 21px 24px}
+ #beranda .hc-abstrak{max-width:52ch}
  #beranda .ux-hero-actions{grid-template-columns:minmax(0,1fr);max-width:none}
  #beranda .arus{margin:21px clamp(10px,3vw,34px) 21px 0}
 }
