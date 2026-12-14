@@ -175,12 +175,66 @@ html[data-theme="dark"] img{filter:brightness(.94)}
 html[data-theme="dark"] .btn.ghost{color:#E8FFF8!important;border-color:rgba(45,212,191,.55)!important;background:rgba(45,212,191,.08)!important}
 html[data-theme="dark"] .btn.ghost:hover{background:rgba(45,212,191,.18)!important}
 header a{min-height:40px;display:inline-flex;align-items:center}
-</style><meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="https://ariefrachmanf-dev.github.io/demo/studio-musik/"><meta property="og:type" content="website"><meta property="og:locale" content="id_ID"><meta property="og:site_name" content="Primovia"><meta property="og:title" content="Demo Website Booking Studio Musik | Primovia"><meta property="og:description" content="Demo website booking studio dan rental alat musik oleh Primovia: katalog, hitung harga, kode booking, dan lacak status. Data contoh, tidak tersimpan."><meta property="og:url" content="https://ariefrachmanf-dev.github.io/demo/studio-musik/"><meta property="og:image" content="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=80"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Peralatan rekaman studio musik pada demo website booking Primovia"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Demo Website Booking Studio Musik | Primovia"><meta name="twitter:description" content="Demo website booking studio dan rental alat musik oleh Primovia: katalog, hitung harga, kode booking, dan lacak status. Data contoh, tidak tersimpan."><meta name="twitter:image" content="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=80"><meta name="twitter:image:alt" content="Peralatan rekaman studio musik pada demo website booking Primovia"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.svg"><link rel="manifest" href="/site.webmanifest"><!-- favicon-primovia-2026-12-14 --><!-- seo-award-2026-12-14 --></head>
+</style><meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="https://ariefrachmanf-dev.github.io/demo/studio-musik/"><meta property="og:type" content="website"><meta property="og:locale" content="id_ID"><meta property="og:site_name" content="Primovia"><meta property="og:title" content="Demo Website Booking Studio Musik | Primovia"><meta property="og:description" content="Demo website booking studio dan rental alat musik oleh Primovia: katalog, hitung harga, kode booking, dan lacak status. Data contoh, tidak tersimpan."><meta property="og:url" content="https://ariefrachmanf-dev.github.io/demo/studio-musik/"><meta property="og:image" content="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=80"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Peralatan rekaman studio musik pada demo website booking Primovia"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Demo Website Booking Studio Musik | Primovia"><meta name="twitter:description" content="Demo website booking studio dan rental alat musik oleh Primovia: katalog, hitung harga, kode booking, dan lacak status. Data contoh, tidak tersimpan."><meta name="twitter:image" content="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=80"><meta name="twitter:image:alt" content="Peralatan rekaman studio musik pada demo website booking Primovia"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.svg"><link rel="manifest" href="/site.webmanifest"><!-- favicon-primovia-2026-12-14 --><!-- seo-award-2026-12-14 -->
+<style>/* metode-primovia-studiomusik-2026-12-14
+ Layout: container 1120px; booking grid golden ratio 61.8/38.2 (1.618fr/1fr);
+ spacing system 8pt (8/16/24/32/48/64); type scale Inter 1.25 modular;
+ radius lancip 14/10; fluid fixed viewport; blok gradasi tepi tipis 56px;
+ footer solid tegas mentok; header seamless blur satu permukaan. */
+:root{--radius:14px;--violet:#7C3AED;--pink:#DB2777}
+body{background:var(--bg);position:relative;overflow-x:hidden}
+.studio-fluid{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.studio-fluid:before,.studio-fluid:after{content:"";position:absolute;inset:-25%;will-change:transform,opacity}
+.studio-fluid:before{background:radial-gradient(46% 42% at 16% 22%,rgba(124,58,237,.50),transparent 70%),radial-gradient(42% 40% at 84% 18%,rgba(245,158,11,.48),transparent 70%),radial-gradient(48% 44% at 72% 86%,rgba(20,184,166,.46),transparent 72%),radial-gradient(38% 36% at 24% 88%,rgba(219,39,119,.40),transparent 70%);filter:blur(52px) saturate(1.32);animation:studioFluidA 15s ease-in-out infinite alternate}
+.studio-fluid:after{background:radial-gradient(44% 40% at 78% 34%,rgba(59,130,246,.44),transparent 70%),radial-gradient(40% 38% at 30% 58%,rgba(45,212,191,.42),transparent 70%),radial-gradient(36% 34% at 58% 8%,rgba(251,191,36,.38),transparent 70%);filter:blur(58px) saturate(1.24);animation:studioFluidB 20s ease-in-out infinite alternate-reverse}
+html[data-theme="dark"] .studio-fluid:before{background:radial-gradient(46% 42% at 16% 22%,rgba(139,92,246,.58),transparent 70%),radial-gradient(42% 40% at 84% 18%,rgba(245,158,11,.44),transparent 70%),radial-gradient(48% 44% at 72% 86%,rgba(20,184,166,.52),transparent 72%),radial-gradient(38% 36% at 24% 88%,rgba(236,72,153,.46),transparent 70%)}
+html[data-theme="dark"] .studio-fluid:after{background:radial-gradient(44% 40% at 78% 34%,rgba(45,212,191,.48),transparent 70%),radial-gradient(40% 38% at 30% 58%,rgba(124,92,255,.50),transparent 70%),radial-gradient(36% 34% at 58% 8%,rgba(125,232,195,.38),transparent 70%)}
+@keyframes studioFluidA{0%{transform:translate3d(-7%,3%,0) scale(1.06) rotate(-3deg);opacity:.92}50%{transform:translate3d(5%,-5%,0) scale(1.22) rotate(2deg);opacity:1}100%{transform:translate3d(8%,5%,0) scale(1.14) rotate(4deg);opacity:.96}}
+@keyframes studioFluidB{0%{transform:translate3d(7%,-4%,0) scale(1.12) rotate(3deg);opacity:.88}55%{transform:translate3d(-5%,5%,0) scale(1.05) rotate(-2deg);opacity:1}100%{transform:translate3d(-8%,-5%,0) scale(1.24) rotate(-4deg);opacity:.94}}
+body.fluid-paused .studio-fluid:before,body.fluid-paused .studio-fluid:after{animation-play-state:paused}
+header,main,footer{position:relative;z-index:1}
+header{background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.brand small{display:block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.btn,.filters button,.pick,.badge,.theme-toggle,.theme-toggle button,.avail,.specs li,.status-pill{border-radius:10px}
+.card,.panel,.rule,details,.table-wrap{border-radius:14px}
+.booking-grid{grid-template-columns:1.618fr 1fr}
+.hero,main>section{background:color-mix(in srgb,var(--surface) 84%,transparent);border:1px solid color-mix(in srgb,var(--line) 75%,transparent);border-radius:14px;padding:48px 32px;margin:24px 0;box-shadow:var(--shadow);
+ -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 56px,#000 calc(100% - 56px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 56px,#000 calc(100% - 56px),transparent 100%)}
+.hero{margin-top:24px}
+.photo-strip{display:grid;grid-template-columns:1.618fr 1fr 1fr;gap:16px;margin:32px 0 0}
+.photo-strip figure{margin:0;border-radius:14px;overflow:hidden;position:relative;aspect-ratio:16/10;background:var(--surface-2)}
+.photo-strip img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-strip figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 16px 12px;color:#fff;font-weight:700;font-size:14px;text-align:left;background:linear-gradient(180deg,transparent,rgba(0,0,0,.72))}
+footer{margin-top:48px;background:#14202B;color:#E9E2D5;border-top:0;padding:40px 0 48px}
+html[data-theme="dark"] footer{background:#0B1730;color:#C9D4E8}
+footer strong{color:#fff!important}footer a{color:#5EEAD4}
+.chat-launcher{position:fixed;right:20px;bottom:20px;z-index:40;width:56px;height:56px;border:0;border-radius:14px;background:var(--teal);color:#fff;font-size:24px;cursor:pointer;box-shadow:var(--shadow)}
+.chat-panel{position:fixed;right:20px;bottom:88px;z-index:40;width:min(392px,calc(100vw - 32px));max-height:min(640px,82dvh);display:none;flex-direction:column;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.chat-panel.open{display:flex}
+.chat-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.chat-head b{flex:1}.chat-head small{display:block;color:var(--mut);font-weight:500}
+.chat-head button{width:38px;height:38px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--ink);cursor:pointer}
+.chat-msgs{padding:16px;overflow-y:auto;display:grid;gap:10px;align-content:start}
+.bubble{max-width:85%;padding:10px 14px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line);font-size:15px;line-height:1.55}
+.bubble.me{justify-self:end;background:var(--teal);color:#fff;border-color:transparent}
+html[data-theme="dark"] .bubble.me{color:#04211C}
+.chat-quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 16px 12px}
+.chat-quick button{min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.chat-form{display:flex;gap:8px;padding:12px 16px 16px;border-top:1px solid var(--line)}
+.chat-form input{flex:1}.chat-form button{width:48px;border:0;border-radius:10px;background:var(--teal);color:#fff;font-size:18px;cursor:pointer}
+@media(max-width:820px){.studio-fluid:before{filter:blur(40px) saturate(1.26);animation-duration:19s}.studio-fluid:after{filter:blur(48px) saturate(1.18);animation-duration:25s}
+ .hero,main>section{padding:40px 20px;margin:16px 0}.photo-strip{grid-template-columns:1fr}.photo-strip figure{aspect-ratio:16/9}
+ .booking-grid{grid-template-columns:1fr}.chat-panel{right:16px;bottom:84px}}
+@media(prefers-reduced-motion:reduce){.studio-fluid:before,.studio-fluid:after{animation:none}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Demo Website Booking Studio Musik | Primovia","url":"https://ariefrachmanf-dev.github.io/demo/studio-musik/","inLanguage":"id-ID","isPartOf":{"@type":"WebSite","name":"Primovia","url":"https://ariefrachmanf-dev.github.io/"},"about":"Demo booking studio dan rental alat musik, data contoh"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Apakah booking di halaman ini sungguhan?","acceptedAnswer":{"@type":"Answer","text":"Tidak. Ini demo statis, booking hanya simulasi di browser dan tidak tersimpan."}},{"@type":"Question","name":"Kenapa harus DP 50%?","acceptedAnswer":{"@type":"Answer","text":"Supaya jadwal yang dikunci tidak kosong karena pembatalan mendadak. Sisa dibayar di tempat saat hari-H."}}]}]}</script>
+</head>
 <body>
+<div class="studio-fluid" aria-hidden="true"></div>
 <a class="skip" href="#katalog">Lewati ke katalog</a>
 <header>
   <div class="wrap bar">
-    <a class="brand" href="../../">Arief<span>.dev</span></a>
+    <a class="brand" href="../../">Studio<span>Musik</span><small>Demo Primovia</small></a>
     <nav aria-label="Navigasi demo">
       <a class="back" href="../../">← Kembali ke portofolio</a>
       <!-- mode-siang-malam-semua-2026-12-14 --><div class="theme-toggle" role="group" aria-label="Pilih tema tampilan"><button type="button" data-theme-choice="light" aria-pressed="false" aria-label="Mode siang" title="Mode siang"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"/></svg></button><button type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Mode malam" title="Mode malam"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M20.6 14.8A8.8 8.8 0 1 1 9.2 3.4a7.2 7.2 0 0 0 11.4 11.4Z"/></svg></button></div>
@@ -200,6 +254,11 @@ header a{min-height:40px;display:inline-flex;align-items:center}
     </div>
     <div class="eq" aria-hidden="true">
       <i style="height:38%"></i><i style="height:62%;animation-delay:.15s"></i><i style="height:88%;animation-delay:.3s"></i><i style="height:55%;animation-delay:.45s"></i><i style="height:100%;animation-delay:.6s"></i><i style="height:70%;animation-delay:.75s"></i><i style="height:92%;animation-delay:.9s"></i><i style="height:48%;animation-delay:1.05s"></i><i style="height:76%;animation-delay:1.2s"></i><i style="height:40%;animation-delay:1.35s"></i>
+    </div>
+    <div class="photo-strip" aria-label="Foto ilustrasi studio musik">
+      <figure><img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Peralatan rekaman di studio musik" loading="lazy" decoding="async" width="1200" height="750"><figcaption>Ruangan rekaman siap pakai</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Gitar elektrik untuk rental alat musik" loading="lazy" decoding="async" width="800" height="500"><figcaption>Rental gitar &amp; alat band</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Drum di ruang latihan studio musik" loading="lazy" decoding="async" width="800" height="500"><figcaption>Latihan band tanpa bawa alat</figcaption></figure>
     </div>
     <p class="honest"><strong>Jujur dulu:</strong> ini demo statis dari proyek ujian praktikum Arief (Manajemen Studio Musik). Semua harga dan data di halaman ini contoh. Booking hanya simulasi di browser kamu — <strong>tidak tersimpan</strong> ke database, dan hilang saat halaman dimuat ulang.</p>
   </div>
@@ -521,5 +580,33 @@ $("trackBtn").addEventListener("click",track);
 $("kode").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();track()}});
 })();
 </script>
-<script>/* mode-siang-malam-semua-2026-12-14 */(()=>{const b=[...document.querySelectorAll('[data-theme-choice]')],m=document.querySelector('meta[name="theme-color"]');const sync=()=>b.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.themeChoice===document.documentElement.dataset.theme)));b.forEach(x=>x.addEventListener('click',()=>{const t=x.dataset.themeChoice;document.documentElement.dataset.theme=t;if(m)m.content=t==='dark'?'#071126':'#FFF7EA';try{localStorage.setItem('arief-theme',t)}catch(e){}sync()}));sync()})();</script></body>
+<script>/* mode-siang-malam-semua-2026-12-14 */(()=>{const b=[...document.querySelectorAll('[data-theme-choice]')],m=document.querySelector('meta[name="theme-color"]');const sync=()=>b.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.themeChoice===document.documentElement.dataset.theme)));b.forEach(x=>x.addEventListener('click',()=>{const t=x.dataset.themeChoice;document.documentElement.dataset.theme=t;if(m)m.content=t==='dark'?'#071126':'#FFF7EA';try{localStorage.setItem('arief-theme',t)}catch(e){}sync()}));sync()})();</script>
+<button class="chat-launcher" id="chatOpen" type="button" aria-label="Buka live chat demo StudioMusik" aria-expanded="false">💬</button>
+<section class="chat-panel" id="chatPanel" aria-label="Live chat demo StudioMusik">
+ <div class="chat-head"><b>StudioMusik<small>Asisten otomatis · demo, bukan admin</small></b>
+ <button type="button" id="chatReset" aria-label="Ulangi chat">↻</button>
+ <button type="button" id="chatClose" aria-label="Tutup chat">×</button></div>
+ <div class="chat-msgs" id="chatMsgs" role="log" aria-live="polite"></div>
+ <div class="chat-quick">
+  <button type="button" data-q="Harga studio berapa?">Harga studio</button>
+  <button type="button" data-q="Cara booking gimana?">Cara booking</button>
+  <button type="button" data-q="DP-nya berapa?">DP berapa?</button>
+  <button type="button" data-q="Member dapat apa?">Keuntungan member</button>
+ </div>
+ <form class="chat-form" id="chatForm"><input id="chatInput" type="text" placeholder="Tulis pertanyaan…" aria-label="Tulis pertanyaan" enterkeyhint="send" autocomplete="off"><button type="submit" aria-label="Kirim pesan">➤</button></form>
+</section>
+<script>(()=>{const p=document.getElementById('chatPanel'),o=document.getElementById('chatOpen'),m=document.getElementById('chatMsgs'),f=document.getElementById('chatForm'),i=document.getElementById('chatInput');
+const ans=q=>{q=q.toLowerCase();if(q.includes('harga'))return 'Studio A Rp60.000/jam, Studio B Rp40.000/jam. Harga alat mulai Rp50.000/hari. Semua tertulis di katalog.';if(q.includes('booking'))return 'Pilih ruangan atau alat di katalog, isi form booking, harga langsung terhitung, lalu kamu dapat kode booking simulasi.';if(q.includes('dp'))return 'DP 50% untuk mengunci jadwal, sisanya dibayar di tempat saat hari-H.';if(q.includes('member'))return 'Member dapat badge khusus, riwayat booking rapi, dan diskon contoh 10%.';return 'Ini demo otomatis. Coba tanya harga, cara booking, DP, atau member ya.'};
+const add=(txt,me)=>{const d=document.createElement('div');d.className='bubble'+(me?' me':'');d.textContent=txt;m.appendChild(d);m.scrollTop=m.scrollHeight};
+const greet=()=>{m.innerHTML='';add('Halo, aku asisten otomatis demo StudioMusik. Mau tanya harga, booking, atau DP?')};greet();
+const toggle=v=>{p.classList.toggle('open',v);o.setAttribute('aria-expanded',v);if(v)i.focus()};
+o.onclick=()=>toggle(!p.classList.contains('open'));
+document.getElementById('chatClose').onclick=()=>{toggle(false);o.focus()};
+document.getElementById('chatReset').onclick=greet;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&p.classList.contains('open')){toggle(false);o.focus()}});
+const ask=q=>{if(!q.trim())return;add(q,true);setTimeout(()=>add(ans(q)),250)};
+p.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>ask(b.dataset.q));
+f.onsubmit=e=>{e.preventDefault();ask(i.value);i.value=''};
+const sync=()=>document.body.classList.toggle('fluid-paused',document.hidden);document.addEventListener('visibilitychange',sync);sync();})();</script>
+</body>
 </html>
