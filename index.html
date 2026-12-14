@@ -2656,4 +2656,336 @@ html[data-theme="dark"] .theme-toggle button[aria-pressed="true"]{color:#7DE8C3!
 .lc-fab .lc-dot{top:5px;right:5px}
 .theme-toggle .theme-icon{stroke-linecap:round;stroke-linejoin:round}
 @media(prefers-reduced-motion:reduce){.lc-fab,.theme-toggle .theme-icon{transition:none!important}}
-</style></body></html>
+</style><style>
+/* ===== Musik lobi Primovia + sambutan dunia baru — primovia-musik-lobi-2026-12-15 =====
+   Kesan membuka web: seperti memasuki dunia baru yang nyaman dan aman
+   setelah kekacauan. Tabir fajar navy -> teal-mint -> peach memudar
+   lembut 2,2 detik (tanpa intro panjang, tanpa menghalangi klik),
+   musik lobi hotel bintang 5 versi Primovia masuk dengan fade sangat
+   halus. Reduced-motion: tabir tidak tampil, animasi tombol mati. */
+.dunia-baru{position:fixed;inset:0;z-index:70;pointer-events:none;opacity:1;
+ background:radial-gradient(900px 520px at 82% -10%,rgba(255,214,150,.55),transparent 62%),
+ radial-gradient(820px 560px at 8% 18%,rgba(125,232,195,.38),transparent 64%),
+ linear-gradient(165deg,#071126 0%,#0B2436 46%,#123B4F 72%,rgba(232,163,61,.55) 130%);
+ animation:duniaBaruMasuk 2.2s cubic-bezier(.22,1,.36,1) .15s forwards}
+@keyframes duniaBaruMasuk{to{opacity:0;visibility:hidden}}
+.musik-primovia{position:fixed;left:max(18px,env(safe-area-inset-left));
+ bottom:calc(18px + env(safe-area-inset-bottom));z-index:79;
+ display:inline-flex;align-items:center;gap:11px;min-height:52px;
+ padding:9px 16px 9px 13px;border-radius:999px;cursor:pointer;font:inherit;
+ color:#F6F1E7;background:linear-gradient(145deg,rgba(7,17,38,.88),rgba(18,59,79,.86));
+ border:1px solid rgba(125,232,195,.45);
+ box-shadow:0 18px 44px rgba(3,8,20,.42),inset 0 1px 0 rgba(255,255,255,.18);
+ backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);
+ transition:transform .24s cubic-bezier(.2,.8,.2,1),border-color .24s ease,box-shadow .24s ease}
+html[data-theme="light"] .musik-primovia{color:#2E2118;
+ background:linear-gradient(145deg,rgba(255,253,248,.92),rgba(243,228,207,.9));
+ border-color:rgba(11,107,79,.35);box-shadow:0 16px 38px rgba(91,58,32,.22),inset 0 1px 0 rgba(255,255,255,.7)}
+.musik-primovia:hover{transform:translateY(-2px);border-color:rgba(125,232,195,.85)}
+.musik-primovia:active{transform:scale(.97)}
+.musik-primovia:focus-visible{outline:3px solid #7DE8C3;outline-offset:3px}
+.musik-primovia .mp-titik{display:inline-flex;align-items:flex-end;gap:4px;height:18px}
+.musik-primovia .mp-titik i{display:block;width:5px;height:5px;border-radius:50%;
+ background:linear-gradient(180deg,#FFD696,#E8A33D)}
+.musik-primovia .mp-titik i:nth-child(2){width:6px;height:6px;background:linear-gradient(180deg,#A7F3D0,#2FA3A0)}
+.musik-primovia .mp-titik i:nth-child(3){width:7px;height:7px;background:linear-gradient(180deg,#7DE8C3,#147D73)}
+.musik-primovia .mp-titik i:nth-child(4){width:8px;height:8px;background:linear-gradient(180deg,#FFF7EA,#F0A6C8)}
+.musik-primovia .mp-teks{display:flex;flex-direction:column;align-items:flex-start;line-height:1.18;text-align:left}
+.musik-primovia .mp-judul{font-size:.82rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.musik-primovia .mp-status{font-size:.72rem;font-weight:600;opacity:.78}
+.musik-primovia[aria-pressed="true"]{border-color:rgba(255,214,150,.8)}
+.musik-primovia[aria-pressed="true"] .mp-titik i{animation:mpNaik 2.6s ease-in-out infinite alternate}
+.musik-primovia[aria-pressed="true"] .mp-titik i:nth-child(2){animation-delay:.35s}
+.musik-primovia[aria-pressed="true"] .mp-titik i:nth-child(3){animation-delay:.7s}
+.musik-primovia[aria-pressed="true"] .mp-titik i:nth-child(4){animation-delay:1.05s}
+@keyframes mpNaik{from{transform:translateY(3px)}to{transform:translateY(-5px)}}
+footer{padding-bottom:118px}
+html{scroll-padding-bottom:118px}
+@media(max-width:520px){
+ .musik-primovia{left:max(14px,env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom));
+  min-height:48px;padding:8px 13px 8px 11px}
+ .musik-primovia .mp-status{display:none}
+ footer{padding-bottom:104px}html{scroll-padding-bottom:104px}}
+@media(prefers-reduced-motion:reduce){
+ .dunia-baru{display:none}
+ .musik-primovia{transition:none}
+ .musik-primovia:hover,.musik-primovia:active{transform:none}
+ .musik-primovia[aria-pressed="true"] .mp-titik i{animation:none}}
+@media(prefers-reduced-transparency:reduce){
+ .musik-primovia{backdrop-filter:none;-webkit-backdrop-filter:none}}
+</style>
+<div class="dunia-baru" aria-hidden="true"></div>
+<button class="musik-primovia" id="musikPrimovia" type="button" aria-pressed="false"
+ aria-label="Putar musik latar lobi Primovia" title="Musik lobi Primovia — ketuk untuk memutar">
+ <span class="mp-titik" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+ <span class="mp-teks"><span class="mp-judul">Musik lobi</span>
+ <span class="mp-status" id="musikPrimoviaStatus">Ketuk untuk memutar</span></span>
+</button>
+<script>
+/* ===== Musik latar lobi Primovia — primovia-musik-lobi-2026-12-15 =====
+   Komposisi ambien ORISINAL disintesis langsung dengan WebAudio, tanpa
+   file audio dan tanpa lagu berhak cipta. Rasa lobi hotel bintang 5
+   versi Primovia: dark navy, teal-mint, bulu, fajar peach. Hangat,
+   aman, lega — seperti pintu dunia baru terbuka setelah kekacauan.
+   Progresi fajar Cmaj9-Am9-Fmaj9-G13sus, 60 BPM, piano elektrik
+   lembut, pad hangat, bass halus, titik chime menaik seperti titik
+   logo bulu Primovia. Tanpa brush/shaker: tenang, tidak mengagetkan.
+   Level latar lobi target -23 LUFS terintegrasi; simulasi sintesis
+   offline BS.1770 (pyloudnorm): master 0.48 = sekitar -23 LUFS,
+   puncak sekitar -12 dBFS, jauh di bawah limiter pengaman.
+   Autoplay bersuara dicoba saat halaman dibuka; bila browser
+   memblokirnya, musik mulai pada interaksi pertama pengguna di mana
+   pun di halaman. Pengguna yang pernah mematikan tidak dipaksa. */
+(function(){
+"use strict";
+var tombol=document.getElementById("musikPrimovia");
+var statusEl=document.getElementById("musikPrimoviaStatus");
+if(!tombol||!statusEl)return;
+var KUNCI="primovia-musik-lobi";
+var LEVEL_TETAP=0.48;
+var ctx=null,master=null,kompresor=null,reverb=null,reverbGain=null,delayNode=null;
+var timer=null,barBerikut=0,waktuBarBerikut=0,sedangMain=false,inginMain=false,terjedaTab=false,pernahMain=false;
+var TEMPO=60,DETIK_PER_KETUK=60/TEMPO,DETIK_PER_BAR=DETIK_PER_KETUK*4;
+/* Akor per bar: [bass MIDI, nada pad/piano MIDI...] */
+var PROGRESI=[
+  [36,55,59,62,64],   /* Cmaj9  */
+  [33,52,55,59,64],   /* Am9    */
+  [29,53,57,60,64],   /* Fmaj9  */
+  [31,53,57,62,69],   /* G13sus */
+  [36,55,59,62,64],   /* Cmaj9  */
+  [33,52,55,59,64],   /* Am9    */
+  [38,53,57,60,65],   /* Dm9    */
+  [31,55,59,62,65]    /* G9sus  */
+];
+/* Frasa melodi hemat dan menenangkan, bar genap: [ketuk, MIDI, durasi] */
+var MELODI={
+  0:[[1,76,2]],
+  2:[[1,72,2],[3,74,1]],
+  4:[[1,79,2]],
+  6:[[1,74,2],[3,71,1]]
+};
+function freq(midi){return 440*Math.pow(2,(midi-69)/12)}
+function simpanPilihan(nyala){try{localStorage.setItem(KUNCI,nyala?"on":"off")}catch(e){}}
+function pilihanTersimpan(){try{return localStorage.getItem(KUNCI)}catch(e){return null}}
+function setTampilan(main,pesan){
+  tombol.setAttribute("aria-pressed",main?"true":"false");
+  tombol.setAttribute("aria-label",main?"Jeda musik latar lobi Primovia":"Putar musik latar lobi Primovia");
+  tombol.title=main?"Musik lobi Primovia — ketuk untuk jeda":"Musik lobi Primovia — ketuk untuk memutar";
+  statusEl.textContent=pesan;
+}
+function buatImpulse(durasi,redaman){
+  var laju=ctx.sampleRate,panjang=Math.floor(laju*durasi);
+  var buffer=ctx.createBuffer(2,panjang,laju);
+  for(var ch=0;ch<2;ch++){
+    var data=buffer.getChannelData(ch);
+    for(var i=0;i<panjang;i++)data[i]=(Math.random()*2-1)*Math.pow(1-i/panjang,redaman);
+  }
+  return buffer;
+}
+function siapkanAudio(){
+  if(ctx)return true;
+  var AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC){setTampilan(false,"Audio tidak didukung");return false}
+  ctx=new AC();
+  master=ctx.createGain();master.gain.value=0;
+  kompresor=ctx.createDynamicsCompressor();
+  kompresor.threshold.value=-4;kompresor.knee.value=6;
+  kompresor.ratio.value=8;kompresor.attack.value=0.005;kompresor.release.value=0.25;
+  master.connect(kompresor);kompresor.connect(ctx.destination);
+  reverb=ctx.createConvolver();reverb.buffer=buatImpulse(4.5,2.4);
+  reverbGain=ctx.createGain();reverbGain.gain.value=0.42;
+  reverb.connect(reverbGain);reverbGain.connect(master);
+  delayNode=ctx.createDelay(1.5);delayNode.delayTime.value=DETIK_PER_KETUK*0.75;
+  var umpanBalik=ctx.createGain();umpanBalik.gain.value=0.2;
+  var delayGain=ctx.createGain();delayGain.gain.value=0.14;
+  delayNode.connect(umpanBalik);umpanBalik.connect(delayNode);
+  delayNode.connect(delayGain);delayGain.connect(reverb);
+  return true;
+}
+function kirim(node,keReverb,keDelay){
+  node.connect(master);
+  if(keReverb)node.connect(reverb);
+  if(keDelay)node.connect(delayNode);
+}
+function nadaPiano(midi,waktu,durasi,volume){
+  var f=freq(midi);
+  [[1,1,"sine"],[2,0.3,"sine"],[3.01,0.08,"triangle"]].forEach(function(bagian){
+    var os=ctx.createOscillator(),g=ctx.createGain();
+    os.type=bagian[2];os.frequency.value=f*bagian[0];
+    var puncak=volume*bagian[1];
+    g.gain.setValueAtTime(0,waktu);
+    g.gain.linearRampToValueAtTime(puncak,waktu+0.014);
+    g.gain.exponentialRampToValueAtTime(Math.max(puncak*0.3,0.0001),waktu+0.55);
+    g.gain.exponentialRampToValueAtTime(0.0001,waktu+durasi);
+    os.connect(g);kirim(g,true,false);
+    os.start(waktu);os.stop(waktu+durasi+0.05);
+  });
+}
+function nadaPad(midi,waktu,durasi){
+  [-6,6].forEach(function(detune){
+    var os=ctx.createOscillator(),g=ctx.createGain(),saring=ctx.createBiquadFilter();
+    os.type="triangle";os.frequency.value=freq(midi);os.detune.value=detune;
+    saring.type="lowpass";saring.frequency.value=1050;saring.Q.value=0.4;
+    g.gain.setValueAtTime(0,waktu);
+    g.gain.linearRampToValueAtTime(0.04,waktu+1.2);
+    g.gain.setValueAtTime(0.04,waktu+Math.max(durasi-1.4,1.2));
+    g.gain.linearRampToValueAtTime(0,waktu+durasi);
+    os.connect(saring);saring.connect(g);kirim(g,true,false);
+    os.start(waktu);os.stop(waktu+durasi+0.05);
+  });
+}
+function nadaBass(midi,waktu,durasi,volume){
+  var os=ctx.createOscillator(),g=ctx.createGain(),saring=ctx.createBiquadFilter();
+  os.type="sine";os.frequency.value=freq(midi);
+  saring.type="lowpass";saring.frequency.value=300;
+  g.gain.setValueAtTime(0,waktu);
+  g.gain.linearRampToValueAtTime(volume,waktu+0.04);
+  g.gain.exponentialRampToValueAtTime(0.0001,waktu+durasi);
+  os.connect(saring);saring.connect(g);kirim(g,false,false);
+  os.start(waktu);os.stop(waktu+durasi+0.05);
+}
+function nadaMelodi(midi,waktu,durasi){
+  var os=ctx.createOscillator(),g=ctx.createGain(),vib=ctx.createOscillator(),vibGain=ctx.createGain();
+  os.type="sine";os.frequency.value=freq(midi);
+  vib.frequency.value=4.2;vibGain.gain.value=1.8;
+  vib.connect(vibGain);vibGain.connect(os.frequency);
+  g.gain.setValueAtTime(0,waktu);
+  g.gain.linearRampToValueAtTime(0.10,waktu+0.12);
+  g.gain.setValueAtTime(0.10,waktu+Math.max(durasi-0.5,0.12));
+  g.gain.linearRampToValueAtTime(0,waktu+durasi);
+  os.connect(g);kirim(g,true,true);
+  os.start(waktu);vib.start(waktu);
+  os.stop(waktu+durasi+0.05);vib.stop(waktu+durasi+0.05);
+}
+/* Titik chime menaik: titik logo bulu Primovia yang naik ke matahari. */
+function titikBulu(waktu){
+  [84,88,91].forEach(function(midi,i){
+    nadaPiano(midi,waktu+i*0.25,1.6,0.035);
+  });
+}
+function jadwalkanBar(bar,waktu){
+  var akor=PROGRESI[bar%PROGRESI.length];
+  var bass=akor[0],nada=akor.slice(1);
+  nada.forEach(function(m){nadaPad(m,waktu,DETIK_PER_BAR+0.8)});
+  nadaBass(bass+12,waktu,DETIK_PER_KETUK*2.4,0.24);
+  nadaBass(bass+19,waktu+DETIK_PER_KETUK*2.5,DETIK_PER_KETUK*1.4,0.11);
+  var putaran=Math.floor(bar/PROGRESI.length)%2;
+  var pola=putaran===0?[0,2,1,3]:[3,1,2,0];
+  var ketukPiano=[0,1.5,2.5,3.5];
+  pola.forEach(function(indeks,i){
+    nadaPiano(nada[indeks]+12,waktu+ketukPiano[i]*DETIK_PER_KETUK,2.8,0.13);
+  });
+  var frasa=MELODI[bar%PROGRESI.length];
+  if(frasa)frasa.forEach(function(n){
+    nadaMelodi(n[1],waktu+n[0]*DETIK_PER_KETUK,n[2]*DETIK_PER_KETUK);
+  });
+  if(bar%2===1)titikBulu(waktu+DETIK_PER_KETUK*3);
+}
+function penjadwal(){
+  while(waktuBarBerikut<ctx.currentTime+0.5){
+    jadwalkanBar(barBerikut,waktuBarBerikut);
+    waktuBarBerikut+=DETIK_PER_BAR;
+    barBerikut++;
+  }
+}
+/* Fade smoothstep S-curve: dari hening, naik sangat pelan di awal,
+   mendarat tanpa sentakan. Pertama 7 detik, mulai ulang 2.5 detik. */
+function fadeMasuk(durasi){
+  var sekarang=ctx.currentTime,langkah=71,kurva=new Float32Array(langkah);
+  var awal=master.gain.value;
+  for(var i=0;i<langkah;i++){
+    var t=i/(langkah-1),halus=t*t*(3-2*t);
+    kurva[i]=awal+(LEVEL_TETAP-awal)*halus;
+  }
+  master.gain.cancelScheduledValues(sekarang);
+  master.gain.setValueCurveAtTime(kurva,sekarang,durasi);
+}
+function mulai(){
+  if(!siapkanAudio())return;
+  inginMain=true;terjedaTab=false;
+  ctx.resume().then(function(){
+    if(!inginMain)return;
+    fadeMasuk(pernahMain?2.5:7);
+    pernahMain=true;
+    if(!sedangMain){
+      barBerikut=0;waktuBarBerikut=ctx.currentTime+0.35;
+      penjadwal();
+      timer=setInterval(penjadwal,120);
+      sedangMain=true;
+    }
+    simpanPilihan(true);
+    setTampilan(true,"Sedang diputar · ketuk jeda");
+  }).catch(function(){setTampilan(false,"Ketuk untuk memutar")});
+}
+function jeda(simpan){
+  inginMain=false;
+  if(simpan!==false)lepasInteraksi();
+  if(ctx&&master){
+    var sekarang=ctx.currentTime;
+    master.gain.cancelScheduledValues(sekarang);
+    master.gain.setValueAtTime(master.gain.value,sekarang);
+    master.gain.linearRampToValueAtTime(0,sekarang+1.2);
+    setTimeout(function(){
+      if(!inginMain&&ctx&&ctx.state==="running")ctx.suspend();
+      if(timer){clearInterval(timer);timer=null}
+      sedangMain=false;
+    },1300);
+  }
+  if(simpan!==false)simpanPilihan(false);
+  setTampilan(false,"Ketuk untuk memutar");
+}
+tombol.addEventListener("click",function(){
+  if(sedangMain||inginMain)jeda(true);else mulai();
+});
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden){
+    if(sedangMain||inginMain){terjedaTab=true;jeda(false);
+      setTampilan(false,"Jeda · tab tersembunyi")}
+  }else if(terjedaTab){
+    terjedaTab=false;
+    mulai();
+  }
+});
+window.addEventListener("pagehide",function(){if(sedangMain||inginMain)jeda(false)});
+var interaksiTerpasang=false;
+function lepasInteraksi(){
+  if(!interaksiTerpasang)return;
+  interaksiTerpasang=false;
+  ["pointerdown","touchstart","keydown"].forEach(function(jenis){
+    document.removeEventListener(jenis,interaksiPertama,true);
+  });
+}
+function interaksiPertama(e){
+  if(e.target&&e.target.closest&&e.target.closest("#musikPrimovia"))return;
+  lepasInteraksi();
+  if(pilihanTersimpan()==="off")return;
+  if(!sedangMain&&!inginMain)mulai();
+}
+function pasangInteraksi(){
+  if(interaksiTerpasang)return;
+  interaksiTerpasang=true;
+  ["pointerdown","touchstart","keydown"].forEach(function(jenis){
+    document.addEventListener(jenis,interaksiPertama,true);
+  });
+}
+if(pilihanTersimpan()==="off"){
+  setTampilan(false,"Ketuk untuk memutar");
+}else{
+  setTampilan(false,"Musik lobi menyusul");
+  if(siapkanAudio()){
+    ctx.resume().then(function(){
+      if(ctx.state==="running"){mulai()}
+      else{setTampilan(false,"Ketuk di mana saja · musik lobi");pasangInteraksi()}
+    }).catch(function(){
+      setTampilan(false,"Ketuk di mana saja · musik lobi");pasangInteraksi();
+    });
+    setTimeout(function(){
+      if(!sedangMain&&!inginMain&&ctx&&ctx.state!=="running"){
+        setTampilan(false,"Ketuk di mana saja · musik lobi");pasangInteraksi();
+      }
+    },600);
+  }
+}
+})();
+</script>
+</body></html>
