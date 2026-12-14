@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="Primovia — Jasa Website &amp; Otomatisasi AI untuk UMKM">
 <meta name="twitter:description" content="Primovia membantu UMKM di Depok dan Indonesia membuat website usaha serta otomatisasi AI untuk chat dan reservasi. Harga tertulis, demo bisa dicoba dulu.">
 <meta name="twitter:image" content="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=80"><meta name="twitter:image:alt" content="Suasana kafe sebagai contoh usaha yang dibantu website dan otomatisasi AI Primovia">
-<!-- seo-award-2026-12-14 | logo-flat-tanpa-shadow-2026-12-14 | logo-penutup-2026-12-14 | orbit-swipe-2026-12-14 | logo-final-langkah-cahaya-2026-12-14 | primovia-logo-2026-12-14 | paket-pertama-audit-2026-12-13 -->
+<!-- seo-award-2026-12-14 | logo-flat-tanpa-shadow-2026-12-14 | logo-penutup-2026-12-14 | orbit-swipe-tanpa-geser-2026-12-14 | orbit-swipe-2026-12-14 | logo-final-langkah-cahaya-2026-12-14 | primovia-logo-2026-12-14 | paket-pertama-audit-2026-12-13 -->
 <!-- profesional-freelancer-demo-template-2026-12-13 | perhitungan-desain-terukur-2026-12-13 | polish-plus-10-persen-2026-12-13 | background-developer-ambient-2026-12-13 | aksen-mengalir-scroll-2026-12-13 | background-video-sistem-2026-12-13 | header-footer-stabil-2026-12-13 | golden-ratio-1618-2026-12-13 | brand-header-fix-2026-12-13 | live-chat-2026-12-13 | live-chat-intro-arief-2026-12-13 | live-chat-kelebihan-kekurangan-pricelist-2026-12-13 | live-chat-golden-lega-2026-12-13 | live-chat-nyaman-screenshot-2026-12-13 | quick-reply-geser-2026-12-13 | hero-iklan-demo-berputar-2026-12-13 | storytelling-sistem-rapi-2026-12-13 | hero-visible-viewport-2026-12-13 | hero-stabil-tidak-hilang-2026-12-13 | tema-rumah-hangat-aurora-2026-12-13 | hero-paling-atas-persisten-2026-12-13 | background-statis-vibrant-blur-hero-root-2026-12-13 | scroll-dua-arah-rapi-2026-12-13 | harga-faq-stripe-2026-12-13 | rumah-teal-inter-2026-12-13 | tombol-lembut-2026-12-13 | hero-terang-fluid-lembut-2026-12-13 | hero-fluid-diperkuat-2026-12-13 -->
 <link rel="preconnect" href="https://images.unsplash.com"><link rel="preconnect" href="https://moka-bogor-preview-c2bzldcwt-portofolioku-dev.vercel.app"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400..600&family=Inter:wght@400..800&display=swap" rel="stylesheet">
 <style>
@@ -2110,15 +2110,15 @@ const go=i=>{active=(i+cards.length)%cards.length;render()};
 const start=()=>{clearInterval(timer);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>go(active+1),5200)};
 let suppressClick=false;
 cards.forEach((c,i)=>{c.addEventListener('click',e=>{if(e.target.closest('.hc-open'))return;e.preventDefault();if(suppressClick)return;go(i);start()});c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(i);start()}})});
-/* orbit-swipe-2026-12-14: drag horizontal mengikuti jari, snap ke kartu, scroll vertikal tetap native (touch-action:pan-y) */
+/* orbit-swipe-tanpa-geser-2026-12-14: swipe hanya dideteksi arahnya, orbit TIDAK ikut kegeser mengikuti jari, kartu langsung ganti; scroll vertikal tetap native (touch-action:pan-y) */
 const car=document.querySelector('.hc-carousel');
-if(car){let sx=0,sy=0,dx=0,t0=0,dragging=false,locked=false,pid=null;
-const reset=()=>{car.style.transition='transform .45s cubic-bezier(.2,.8,.2,1)';car.style.transform='';car.classList.remove('is-dragging');dragging=false;locked=false;pid=null};
-car.addEventListener('pointerdown',e=>{if(e.target.closest('.hc-open'))return;if(e.pointerType==='mouse'&&e.button!==0)return;sx=e.clientX;sy=e.clientY;dx=0;t0=performance.now();dragging=true;locked=false;pid=e.pointerId;clearInterval(timer)});
-car.addEventListener('pointermove',e=>{if(!dragging||e.pointerId!==pid)return;const mx=e.clientX-sx,my=e.clientY-sy;
-if(!locked){if(Math.abs(my)>Math.abs(mx)&&Math.abs(my)>10){dragging=false;pid=null;start();return}if(Math.abs(mx)>8)locked=true;else return}
-dx=mx;car.classList.add('is-dragging');car.style.transition='none';car.style.transform='translateX('+(dx*.62)+'px)';if(e.cancelable)e.preventDefault()});
-const end=e=>{if(!dragging||e.pointerId!==pid)return;const dt=Math.max(1,performance.now()-t0),vel=dx/dt;
+if(car){let sx=0,sy=0,dx=0,t0=0,tracking=false,locked=false,pid=null;
+const reset=()=>{tracking=false;locked=false;pid=null};
+car.addEventListener('pointerdown',e=>{if(e.target.closest('.hc-open'))return;if(e.pointerType==='mouse'&&e.button!==0)return;sx=e.clientX;sy=e.clientY;dx=0;t0=performance.now();tracking=true;locked=false;pid=e.pointerId;clearInterval(timer)});
+car.addEventListener('pointermove',e=>{if(!tracking||e.pointerId!==pid)return;const mx=e.clientX-sx,my=e.clientY-sy;
+if(!locked){if(Math.abs(my)>Math.abs(mx)&&Math.abs(my)>10){tracking=false;pid=null;start();return}if(Math.abs(mx)>8)locked=true;else return}
+dx=mx});
+const end=e=>{if(!tracking||e.pointerId!==pid)return;const dt=Math.max(1,performance.now()-t0),vel=dx/dt;
 if(locked&&Math.abs(dx)>10){suppressClick=true;setTimeout(()=>suppressClick=false,350);
 if(dx<-48||vel<-.45)go(active+1);else if(dx>48||vel>.45)go(active-1)}
 reset();start()};
