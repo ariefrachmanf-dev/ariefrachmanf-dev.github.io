@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#FFF7EA">
+<meta name="robots" content="noindex,nofollow">
+<script>(()=>{try{const s=localStorage.getItem('arief-theme');const t=s==='dark'||s==='light'?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;document.querySelector('meta[name="theme-color"]').content=t==='dark'?'#071126':'#FFF7EA'}catch(e){document.documentElement.dataset.theme='light'}})();</script>
+<title>Dashboard Admin StudioMusik | Demo Primovia</title>
+<meta name="description" content="Dashboard admin demo StudioMusik: kelola alat musik, member, studio, dan booking. Mode demo, data contoh tersimpan di browser, belum terhubung MySQL.">
+<style>
+:root{--bg:#FFF7EA;--surface:#FFFFFF;--surface-2:#FFFDF7;--ink:#14202B;--mut:#5B6B78;--line:#E7DCC8;--teal:#0F766E;--teal-strong:#0B5F58;--teal-soft:#E2F3F0;--amber:#B45309;--amber-soft:#FDF0DC;--ok:#15803D;--ok-soft:#E5F4E9;--bad:#B91C1C;--bad-soft:#FDECEC;--shadow:0 18px 44px rgba(20,32,43,.10);--radius:14px}
+html[data-theme="dark"]{--bg:#071126;--surface:#0E1B38;--surface-2:#0B1730;--ink:#F6F1E7;--mut:#B9C4D6;--line:#FFFFFF26;--teal:#2DD4BF;--teal-strong:#5EEAD4;--teal-soft:#2DD4BF1F;--amber:#F5B86B;--amber-soft:#F5B86B1A;--ok:#4ADE80;--ok-soft:#4ADE801F;--bad:#FCA5A5;--bad-soft:#FCA5A51F;--shadow:0 18px 44px rgba(0,0,0,.42)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative}
+a{color:var(--teal-strong)}html[data-theme="dark"] a{color:var(--teal)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px;border-radius:6px}
+.studio-fluid{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.studio-fluid:before,.studio-fluid:after{content:"";position:absolute;inset:-25%;will-change:transform,opacity}
+.studio-fluid:before{background:radial-gradient(46% 42% at 16% 22%,rgba(124,58,237,.50),transparent 70%),radial-gradient(42% 40% at 84% 18%,rgba(245,158,11,.48),transparent 70%),radial-gradient(48% 44% at 72% 86%,rgba(20,184,166,.46),transparent 72%),radial-gradient(38% 36% at 24% 88%,rgba(219,39,119,.40),transparent 70%);filter:blur(44px) saturate(1.45);animation:studioFluidA 10s ease-in-out infinite alternate}
+.studio-fluid:after{background:radial-gradient(44% 40% at 78% 34%,rgba(59,130,246,.44),transparent 70%),radial-gradient(40% 38% at 30% 58%,rgba(45,212,191,.42),transparent 70%),radial-gradient(36% 34% at 58% 8%,rgba(251,191,36,.38),transparent 70%);filter:blur(50px) saturate(1.38);animation:studioFluidB 13s ease-in-out infinite alternate-reverse}
+html[data-theme="dark"] .studio-fluid:before{background:radial-gradient(46% 42% at 16% 22%,rgba(139,92,246,.58),transparent 70%),radial-gradient(42% 40% at 84% 18%,rgba(245,158,11,.44),transparent 70%),radial-gradient(48% 44% at 72% 86%,rgba(20,184,166,.52),transparent 72%),radial-gradient(38% 36% at 24% 88%,rgba(236,72,153,.46),transparent 70%)}
+html[data-theme="dark"] .studio-fluid:after{background:radial-gradient(44% 40% at 78% 34%,rgba(45,212,191,.48),transparent 70%),radial-gradient(40% 38% at 30% 58%,rgba(124,92,255,.50),transparent 70%),radial-gradient(36% 34% at 58% 8%,rgba(125,232,195,.38),transparent 70%)}
+@keyframes studioFluidA{0%{transform:translate3d(-12%,5%,0) scale(1.08) rotate(-4deg);opacity:.95}50%{transform:translate3d(8%,-8%,0) scale(1.28) rotate(3deg);opacity:1}100%{transform:translate3d(13%,8%,0) scale(1.16) rotate(5deg);opacity:.97}}
+@keyframes studioFluidB{0%{transform:translate3d(12%,-6%,0) scale(1.16) rotate(4deg);opacity:.92}55%{transform:translate3d(-9%,8%,0) scale(1.06) rotate(-3deg);opacity:1}100%{transform:translate3d(-13%,-8%,0) scale(1.3) rotate(-5deg);opacity:.96}}
+@media(prefers-reduced-motion:reduce){.studio-fluid:before,.studio-fluid:after{animation:none}}
+header,main,footer{position:relative;z-index:1}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+header a.brand{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;flex:0 0 auto;line-height:1.15;text-decoration:none;color:var(--ink);font-weight:800;letter-spacing:-.02em;font-size:18px}
+.brand-name{white-space:nowrap}.brand-name span{color:var(--teal)}
+.brand small{display:block;margin:0;white-space:nowrap;line-height:1.2;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.bar nav{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;min-width:0}
+.back{font-weight:600;text-decoration:none;font-size:15px;white-space:nowrap}
+.theme-toggle{display:flex;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px}
+.theme-toggle button{border:0;background:transparent;color:var(--ink);border-radius:7px;padding:6px 9px;cursor:pointer;display:grid;place-items:center}
+.theme-toggle button[aria-pressed="true"]{background:var(--amber-soft);color:var(--amber)}
+main.wrap{background:color-mix(in srgb,var(--surface) 82%,transparent);border:1px solid color-mix(in srgb,var(--line) 80%,transparent);border-bottom:0;border-radius:14px 14px 0 0;padding:0 32px;margin-top:24px;box-shadow:var(--shadow)}
+main>section{padding:40px 0;border-top:1px solid color-mix(in srgb,var(--line) 90%,transparent)}
+main>section:first-child{border-top:0}
+.eyebrow{color:var(--teal-strong);font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 6px}
+html[data-theme="dark"] .eyebrow{color:var(--teal)}
+h1{font-size:clamp(30px,4.6vw,46px);line-height:1.08;letter-spacing:-.03em;margin:0 0 10px}
+h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.02em;margin:0 0 6px}
+.sub{color:var(--mut);max-width:680px;margin:0}
+.demo-label{display:inline-block;margin-top:16px;padding:8px 14px;border:1px solid var(--amber);border-radius:10px;background:var(--amber-soft);color:var(--ink);font-size:14px;font-weight:600}
+.demo-label strong{color:var(--amber)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-top:28px}
+.stat{border:1px solid color-mix(in srgb,var(--line) 90%,transparent);border-radius:14px;padding:20px;background:transparent}
+.stat small{display:block;color:var(--mut);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.stat b{display:block;font-size:32px;letter-spacing:-.02em;margin-top:4px}
+.stat span{color:var(--mut);font-size:14px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+.tabs button{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px 18px;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.toolbar .grow{flex:1;min-width:180px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:11px 14px}
+.toolbar select{width:auto}
+.btn{display:inline-block;background:var(--teal);color:#FFF;border:0;border-radius:10px;padding:11px 20px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none}
+html[data-theme="dark"] .btn{color:#04211C}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.small{padding:7px 12px;font-size:14px}
+.btn.danger{background:transparent;color:var(--bad);border:1px solid color-mix(in srgb,var(--bad) 55%,transparent)}
+.table-wrap{overflow-x:auto;border:1px solid color-mix(in srgb,var(--line) 90%,transparent);border-radius:14px}
+table{width:100%;border-collapse:collapse;min-width:640px;font-size:15px}
+th,td{text-align:left;padding:13px 16px;border-top:1px solid color-mix(in srgb,var(--line) 80%,transparent);vertical-align:middle}
+thead th{border-top:0;color:var(--mut);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+tbody tr:hover{background:color-mix(in srgb,var(--teal-soft) 45%,transparent)}
+td .acts{display:flex;gap:8px;flex-wrap:wrap}
+.pill{display:inline-block;padding:4px 11px;border-radius:999px;font-size:13px;font-weight:700;background:var(--teal-soft);color:var(--teal-strong)}
+html[data-theme="dark"] .pill{color:var(--teal)}
+.pill.warn{background:var(--amber-soft);color:var(--amber)}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+td select{width:auto;padding:7px 10px;font-size:14px}
+.empty{padding:32px 16px;text-align:center;color:var(--mut)}
+.note{color:var(--mut);font-size:14px;margin-top:14px}
+footer{max-width:1120px;margin:0 auto;background:color-mix(in srgb,var(--surface) 82%,transparent);color:var(--mut);border:1px solid color-mix(in srgb,var(--line) 80%,transparent);border-top:1px solid color-mix(in srgb,var(--line) 90%,transparent);border-radius:0 0 14px 14px;padding:32px;font-size:14px}
+footer p{margin:4px 0}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);padding:0;width:min(520px,calc(100vw - 32px));box-shadow:var(--shadow)}
+dialog::backdrop{background:rgba(7,17,38,.55);backdrop-filter:blur(4px)}
+.dlg-body{padding:28px}
+.dlg-body h2{margin-bottom:18px}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.dlg-acts{display:flex;gap:10px;justify-content:flex-end;margin-top:22px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);z-index:60;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:10px;font-weight:600;box-shadow:var(--shadow);transition:transform .25s ease;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:820px){main.wrap{padding:0 20px;margin-top:16px}main>section{padding:32px 0}footer{padding:28px 20px}.studio-fluid:before{animation-duration:12s}.studio-fluid:after{animation-duration:15s}}
+@media(max-width:560px){.bar{gap:10px;padding:10px 0}.brand{font-size:16px}.brand small{font-size:10px;letter-spacing:.06em}.back{font-size:13px}.back-long{display:none}.bar nav{gap:8px}.theme-toggle button{padding:6px 7px}.stats{grid-template-columns:1fr 1fr}.stat b{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="studio-fluid" aria-hidden="true"></div>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="../" aria-label="StudioMusik admin, kembali ke demo"><span class="brand-name">Studio<span>Musik</span></span><small>Admin · Demo Primovia</small></a>
+    <nav aria-label="Navigasi admin">
+      <a class="back" href="../">← <span class="back-long">Kembali ke </span>demo</a>
+      <div class="theme-toggle" role="group" aria-label="Pilih tema tampilan"><button type="button" data-theme-choice="light" aria-pressed="false" aria-label="Mode siang" title="Mode siang"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"/></svg></button><button type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Mode malam" title="Mode malam"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M20.6 14.8A8.8 8.8 0 1 1 9.2 3.4a7.2 7.2 0 0 0 11.4 11.4Z"/></svg></button></div>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section aria-labelledby="judulAdmin">
+    <p class="eyebrow">Dashboard Admin</p>
+    <h1 id="judulAdmin">Kelola studio dari satu tempat.</h1>
+    <p class="sub">Alat musik, member, studio, dan booking — tambah, ubah, hapus, cari, dan atur status booking.</p>
+    <p class="demo-label"><strong>Mode demo:</strong> data contoh tersimpan di browser kamu (localStorage), <strong>belum terhubung MySQL</strong>. Versi XAMPP-nya disiapkan di folder <code>api/</code>.</p>
+    <div class="stats" id="stats" aria-label="Ringkasan statistik"></div>
+  </section>
+
+  <section aria-labelledby="judulData">
+    <p class="eyebrow">Data</p>
+    <h2 id="judulData">CRUD StudioMusik</h2>
+    <p class="sub" style="margin-bottom:24px">Pilih kategori, lalu kelola datanya. Perubahan langsung tersimpan di browser ini.</p>
+    <div class="tabs" id="tabs" role="group" aria-label="Kategori data"></div>
+    <div class="toolbar">
+      <div class="grow"><input type="search" id="cari" placeholder="Cari nama, kode, atau keterangan…" aria-label="Cari data"></div>
+      <select id="filterStatus" aria-label="Filter status"></select>
+      <button type="button" class="btn" id="btnTambah">+ Tambah</button>
+      <button type="button" class="btn ghost" id="btnReset">Reset data contoh</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead id="thead"></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <div class="empty" id="empty" hidden>Tidak ada data yang cocok. Coba kata kunci lain, atau tambah data baru.</div>
+    </div>
+    <p class="note" id="jumlahBaris"></p>
+  </section>
+
+  <section aria-labelledby="judulKoneksi">
+    <p class="eyebrow">Koneksi Database</p>
+    <h2 id="judulKoneksi">Nanti nyambung ke XAMPP kamu.</h2>
+    <p class="sub">Struktur koneksinya sudah disiapkan: folder <code>api/</code> berisi koneksi PDO ke MySQL <code>db_studio_musik</code> dan endpoint CRUD dasar, plus file SQL untuk diimpor lewat phpMyAdmin. File PHP tidak jalan di GitHub Pages — itu normal. Jalankan di laptop lewat XAMPP (folder <code>htdocs</code>), panduannya ada di <code>api/README.md</code>.</p>
+  </section>
+</main>
+
+<footer>
+  <p><strong>StudioMusik — dashboard admin demo</strong></p>
+  <p>Dibuat oleh Arief Rachman Fikri · Primovia. Data di halaman ini contoh dan hanya tersimpan di browser kamu.</p>
+  <p><a href="../">← Kembali ke demo StudioMusik</a></p>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlgJudul">
+  <form method="dialog" id="dlgForm" novalidate>
+    <div class="dlg-body">
+      <h2 id="dlgJudul">Tambah data</h2>
+      <div id="dlgFields"></div>
+      <div class="dlg-acts">
+        <button type="button" class="btn ghost" id="dlgBatal">Batal</button>
+        <button type="submit" class="btn" id="dlgSimpan">Simpan</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+/* dashboard-admin-studiomusik-2026-12-14 */
+var KEY="studiomusik-admin-demo-v1";
+var rp=function(n){return "Rp"+Number(n||0).toLocaleString("id-ID")};
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+
+var SEED={
+ alat:[
+  {id:"a1",nama:"Gitar Akustik Yamaha F310",kategori:"Gitar",harga:50000,stok:3,kondisi:"Baik"},
+  {id:"a2",nama:"Gitar Elektrik Ibanez GRX40",kategori:"Gitar",harga:75000,stok:2,kondisi:"Baik"},
+  {id:"a3",nama:"Bass Elektrik Cort Action",kategori:"Bass",harga:75000,stok:1,kondisi:"Baik"},
+  {id:"a4",nama:"Keyboard 61 Tuts",kategori:"Keyboard",harga:75000,stok:2,kondisi:"Baik"},
+  {id:"a5",nama:"Drum Elektrik Alesis Nitro",kategori:"Drum",harga:100000,stok:1,kondisi:"Perlu servis"},
+  {id:"a6",nama:"Mikrofon Kondenser",kategori:"Audio",harga:40000,stok:4,kondisi:"Baik"}
+ ],
+ member:[
+  {id:"m1",nama:"Raka Pratama",telepon:"0812-3456-7890",email:"raka@contoh.id",status:"Aktif",bergabung:"2026-09-12"},
+  {id:"m2",nama:"Sari Wulandari",telepon:"0813-9876-5432",email:"sari@contoh.id",status:"Aktif",bergabung:"2026-10-03"},
+  {id:"m3",nama:"Budi Santoso",telepon:"0857-1122-3344",email:"budi@contoh.id",status:"Aktif",bergabung:"2026-11-18"},
+  {id:"m4",nama:"Dewi Lestari",telepon:"0821-5566-7788",email:"dewi@contoh.id",status:"Nonaktif",bergabung:"2026-08-25"}
+ ],
+ studio:[
+  {id:"s1",nama:"Studio A — Band Lengkap",kapasitas:6,harga:60000,fasilitas:"Drum akustik, 2 ampli gitar, 1 ampli bass, mixer",status:"Tersedia"},
+  {id:"s2",nama:"Studio B — Akustik & Vokal",kapasitas:3,harga:40000,fasilitas:"Piano akustik, mic kondenser, peredam suara",status:"Tersedia"},
+  {id:"s3",nama:"Studio C — Rekaman",kapasitas:4,harga:90000,fasilitas:"Audio interface, monitor speaker, booth vokal",status:"Maintenance"}
+ ],
+ booking:[
+  {id:"b1",kode:"SM-240101",member:"Raka Pratama",item:"Studio A — Band Lengkap",tanggal:"2026-12-15",jam:"19:00",durasi:2,total:120000,status:"Disetujui"},
+  {id:"b2",kode:"SM-240102",member:"Sari Wulandari",item:"Gitar Akustik Yamaha F310",tanggal:"2026-12-16",jam:"10:00",durasi:1,total:50000,status:"Menunggu"},
+  {id:"b3",kode:"SM-240103",member:"Budi Santoso",item:"Studio B — Akustik & Vokal",tanggal:"2026-12-14",jam:"16:00",durasi:2,total:80000,status:"Selesai"},
+  {id:"b4",kode:"SM-240104",member:"Dewi Lestari",item:"Keyboard 61 Tuts",tanggal:"2026-12-17",jam:"13:00",durasi:1,total:75000,status:"Menunggu"},
+  {id:"b5",kode:"SM-240105",member:"Raka Pratama",item:"Studio A — Band Lengkap",tanggal:"2026-12-12",jam:"20:00",durasi:3,total:180000,status:"Selesai"},
+  {id:"b6",kode:"SM-240106",member:"Sari Wulandari",item:"Studio B — Akustik & Vokal",tanggal:"2026-12-11",jam:"15:00",durasi:1,total:40000,status:"Batal"}
+ ]
+};
+
+var CONFIG={
+ alat:{label:"Alat Musik",statusField:"kondisi",statusOptions:["Baik","Perlu servis","Rusak"],
+  cols:[["nama","Nama alat"],["kategori","Kategori"],["harga","Harga / hari","rp"],["stok","Stok"],["kondisi","Kondisi","pill"]],
+  fields:[["nama","Nama alat","text",1],["kategori","Kategori","text",1],["harga","Harga per hari (Rp)","number",1],["stok","Stok","number",1],["kondisi","Kondisi","select",["Baik","Perlu servis","Rusak"]]]},
+ member:{label:"Member",statusField:"status",statusOptions:["Aktif","Nonaktif"],
+  cols:[["nama","Nama"],["telepon","Telepon"],["email","Email"],["bergabung","Bergabung","tgl"],["status","Status","pill"]],
+  fields:[["nama","Nama member","text",1],["telepon","Nomor telepon","tel",1],["email","Email","email",0],["bergabung","Tanggal bergabung","date",1],["status","Status","select",["Aktif","Nonaktif"]]]},
+ studio:{label:"Studio",statusField:"status",statusOptions:["Tersedia","Maintenance"],
+  cols:[["nama","Nama studio"],["kapasitas","Kapasitas"],["harga","Harga / jam","rp"],["fasilitas","Fasilitas"],["status","Status","pill"]],
+  fields:[["nama","Nama studio","text",1],["kapasitas","Kapasitas (orang)","number",1],["harga","Harga per jam (Rp)","number",1],["fasilitas","Fasilitas","text",0],["status","Status","select",["Tersedia","Maintenance"]]]},
+ booking:{label:"Booking",statusField:"status",statusOptions:["Menunggu","Disetujui","Selesai","Batal"],
+  cols:[["kode","Kode"],["member","Member"],["item","Studio / alat"],["tanggal","Tanggal","tgl"],["jam","Jam"],["durasi","Durasi"],["total","Total","rp"],["status","Status","statusSelect"]],
+  fields:[["kode","Kode booking","text",1],["member","Nama member","text",1],["item","Studio / alat","text",1],["tanggal","Tanggal","date",1],["jam","Jam mulai","time",1],["durasi","Durasi (jam/hari)","number",1],["total","Total (Rp)","number",1],["status","Status","select",["Menunggu","Disetujui","Selesai","Batal"]]]}
+};
+var ORDER=["alat","member","studio","booking"];
+var aktif="booking";
+var db;
+try{db=JSON.parse(localStorage.getItem(KEY))||null}catch(e){db=null}
+if(!db||!db.alat){db=JSON.parse(JSON.stringify(SEED));simpan()}
+function simpan(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
+
+var $=function(id){return document.getElementById(id)};
+var toastTimer;
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2600)}
+function pillClass(v){
+ if(["Baik","Aktif","Tersedia","Disetujui","Selesai"].indexOf(v)>-1)return"pill ok";
+ if(["Perlu servis","Maintenance","Menunggu"].indexOf(v)>-1)return"pill warn";
+ if(["Rusak","Nonaktif","Batal"].indexOf(v)>-1)return"pill bad";
+ return"pill";
+}
+function fmtTgl(s){if(!s)return"-";var d=new Date(s+"T00:00:00");return isNaN(d)?esc(s):d.toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"})}
+
+function renderStats(){
+ var pendapatan=db.booking.filter(function(b){return b.status==="Disetujui"||b.status==="Selesai"}).reduce(function(a,b){return a+Number(b.total||0)},0);
+ var menunggu=db.booking.filter(function(b){return b.status==="Menunggu"}).length;
+ var cards=[
+  ["Total alat musik",db.alat.length,db.alat.reduce(function(a,x){return a+Number(x.stok||0)},0)+" unit stok"],
+  ["Member",db.member.length,db.member.filter(function(m){return m.status==="Aktif"}).length+" aktif"],
+  ["Studio",db.studio.length,db.studio.filter(function(s){return s.status==="Tersedia"}).length+" tersedia"],
+  ["Booking",db.booking.length,menunggu+" menunggu persetujuan"],
+  ["Pendapatan contoh",rp(pendapatan),"dari booking disetujui + selesai"]
+ ];
+ $("stats").innerHTML=cards.map(function(c){return'<div class="stat"><small>'+esc(c[0])+'</small><b>'+esc(c[1])+'</b><span>'+esc(c[2])+'</span></div>'}).join("");
+}
+function renderTabs(){
+ $("tabs").innerHTML=ORDER.map(function(k){return'<button type="button" data-tab="'+k+'" aria-pressed="'+(k===aktif)+'">'+CONFIG[k].label+' ('+db[k].length+')</button>'}).join("");
+ Array.prototype.forEach.call($("tabs").querySelectorAll("button"),function(b){
+  b.addEventListener("click",function(){aktif=b.dataset.tab;$("cari").value="";renderAll()});
+ });
+ var cfg=CONFIG[aktif];
+ $("filterStatus").innerHTML='<option value="">Semua '+esc(cfg.statusField)+'</option>'+cfg.statusOptions.map(function(o){return'<option>'+esc(o)+'</option>'}).join("");
+ $("btnTambah").textContent="+ Tambah "+cfg.label;
+}
+function renderTable(){
+ var cfg=CONFIG[aktif];
+ var q=$("cari").value.trim().toLowerCase();
+ var f=$("filterStatus").value;
+ var rows=db[aktif].filter(function(r){
+  if(f&&r[cfg.statusField]!==f)return false;
+  if(!q)return true;
+  return cfg.cols.some(function(c){return String(r[c[0]]||"").toLowerCase().indexOf(q)>-1});
+ });
+ $("thead").innerHTML="<tr>"+cfg.cols.map(function(c){return"<th>"+esc(c[1])+"</th>"}).join("")+"<th>Aksi</th></tr>";
+ $("tbody").innerHTML=rows.map(function(r){
+  var tds=cfg.cols.map(function(c){
+   var v=r[c[0]];
+   if(c[2]==="rp")return"<td>"+rp(v)+"</td>";
+   if(c[2]==="tgl")return"<td>"+fmtTgl(v)+"</td>";
+   if(c[2]==="pill")return'<td><span class="'+pillClass(v)+'">'+esc(v)+"</span></td>";
+   if(c[2]==="statusSelect"){
+    return'<td><select data-status="'+esc(r.id)+'" aria-label="Ubah status booking '+esc(r.kode)+'">'+cfg.statusOptions.map(function(o){return'<option'+(o===v?" selected":"")+'>'+esc(o)+"</option>"}).join("")+"</select></td>";
+   }
+   return"<td>"+esc(v==null||v===""?"-":v)+"</td>";
+  }).join("");
+  return"<tr>"+tds+'<td><div class="acts"><button type="button" class="btn ghost small" data-ubah="'+esc(r.id)+'">Ubah</button><button type="button" class="btn danger small" data-hapus="'+esc(r.id)+'">Hapus</button></div></td></tr>';
+ }).join("");
+ $("empty").hidden=rows.length>0;
+ $("jumlahBaris").textContent="Menampilkan "+rows.length+" dari "+db[aktif].length+" "+cfg.label.toLowerCase()+".";
+ Array.prototype.forEach.call($("tbody").querySelectorAll("[data-ubah]"),function(b){b.addEventListener("click",function(){bukaForm(b.dataset.ubah)})});
+ Array.prototype.forEach.call($("tbody").querySelectorAll("[data-hapus]"),function(b){b.addEventListener("click",function(){hapus(b.dataset.hapus)})});
+ Array.prototype.forEach.call($("tbody").querySelectorAll("[data-status]"),function(s){s.addEventListener("change",function(){
+  var r=db.booking.find(function(x){return x.id===s.dataset.status});
+  if(r){r.status=s.value;simpan();renderStats();toast("Status booking "+r.kode+" jadi "+s.value+".")}
+ })});
+}
+function renderAll(){renderStats();renderTabs();renderTable()}
+
+var editId=null;
+function bukaForm(id){
+ var cfg=CONFIG[aktif];
+ editId=id||null;
+ var data=id?db[aktif].find(function(r){return r.id===id}):{};
+ $("dlgJudul").textContent=(id?"Ubah ":"Tambah ")+cfg.label;
+ $("dlgFields").innerHTML=cfg.fields.map(function(f){
+  var v=data[f[0]]==null?"":data[f[0]];
+  var input;
+  if(f[2]==="select"){
+   input='<select name="'+f[0]+'">'+f[3].map(function(o){return'<option'+(o===v?" selected":"")+'>'+esc(o)+"</option>"}).join("")+"</select>";
+  }else{
+   input='<input name="'+f[0]+'" type="'+f[2]+'" value="'+esc(v)+'"'+(f[3]?" required":"")+(f[2]==="number"?' min="0" step="any"':"")+">";
+  }
+  return'<div class="field"><label for="f-'+f[0]+'">'+esc(f[1])+'</label>'+input.replace('name=','id="f-'+f[0]+'" name=')+"</div>";
+ }).join("");
+ var dlg=$("dlg");
+ if(typeof dlg.showModal==="function")dlg.showModal();else dlg.setAttribute("open","");
+ var first=$("dlgFields").querySelector("input,select");if(first)first.focus();
+}
+function tutupForm(){var dlg=$("dlg");if(dlg.open)dlg.close();editId=null}
+$("dlgBatal").addEventListener("click",tutupForm);
+$("dlgForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ var cfg=CONFIG[aktif];
+ var fd=new FormData(e.target);
+ var obj={};
+ for(var i=0;i<cfg.fields.length;i++){
+  var f=cfg.fields[i],v=String(fd.get(f[0])||"").trim();
+  if(f[3]&&!v){toast(f[1]+" wajib diisi.");return}
+  obj[f[0]]=f[2]==="number"?Number(v||0):v;
+ }
+ if(editId){
+  var r=db[aktif].find(function(x){return x.id===editId});
+  if(r)Object.assign(r,obj);
+  toast(cfg.label+" diperbarui.");
+ }else{
+  obj.id=aktif[0]+Date.now().toString(36);
+  db[aktif].unshift(obj);
+  toast(cfg.label+" ditambahkan.");
+ }
+ simpan();tutupForm();renderAll();
+});
+function hapus(id){
+ var cfg=CONFIG[aktif];
+ var r=db[aktif].find(function(x){return x.id===id});
+ if(!r)return;
+ var nama=r.nama||r.kode||"data ini";
+ if(!confirm("Hapus "+cfg.label.toLowerCase()+" \""+nama+"\"?"))return;
+ db[aktif]=db[aktif].filter(function(x){return x.id!==id});
+ simpan();renderAll();toast(cfg.label+" dihapus.");
+}
+$("btnTambah").addEventListener("click",function(){bukaForm(null)});
+$("btnReset").addEventListener("click",function(){
+ if(!confirm("Reset semua data ke contoh awal? Perubahan kamu di browser ini akan hilang."))return;
+ db=JSON.parse(JSON.stringify(SEED));simpan();renderAll();toast("Data contoh direset.");
+});
+$("cari").addEventListener("input",renderTable);
+$("filterStatus").addEventListener("change",renderTable);
+renderAll();
+
+/* Tema siang/malam, preferensi sama dengan halaman demo */
+var btns=Array.prototype.slice.call(document.querySelectorAll("[data-theme-choice]"));
+var meta=document.querySelector('meta[name="theme-color"]');
+function syncTema(){btns.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.themeChoice===document.documentElement.dataset.theme))})}
+btns.forEach(function(b){b.addEventListener("click",function(){
+ var t=b.dataset.themeChoice;document.documentElement.dataset.theme=t;
+ if(meta)meta.content=t==="dark"?"#071126":"#FFF7EA";
+ try{localStorage.setItem("arief-theme",t)}catch(e){}
+ syncTema();
+})});
+syncTema();
+})();
+</script>
+<!-- dashboard-admin-studiomusik-2026-12-14 --></body>
+</html>
