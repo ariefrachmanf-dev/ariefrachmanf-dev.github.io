@@ -171,7 +171,11 @@ html[data-theme="dark"] .theme-toggle button[aria-pressed="true"]{color:#241207}
 @media(prefers-reduced-motion:no-preference){body,header,.card,details{transition:background-color .25s ease,color .25s ease,border-color .25s ease}}
 html[data-theme="dark"] img{filter:brightness(.94)}
 </style>
-</head>
+<style>/* audit-uiux-2026-12-14 */
+html[data-theme="dark"] .btn.ghost{color:#E8FFF8!important;border-color:rgba(45,212,191,.55)!important;background:rgba(45,212,191,.08)!important}
+html[data-theme="dark"] .btn.ghost:hover{background:rgba(45,212,191,.18)!important}
+header a{min-height:40px;display:inline-flex;align-items:center}
+</style></head>
 <body>
 <a class="skip" href="#katalog">Lewati ke katalog</a>
 <header>

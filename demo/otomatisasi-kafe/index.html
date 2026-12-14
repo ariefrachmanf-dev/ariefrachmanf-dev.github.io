@@ -310,7 +310,10 @@ html[data-theme="dark"] .cta{background:radial-gradient(520px 240px at 50% 0%,rg
 html[data-theme="dark"] img{filter:brightness(.94)}
 @media(max-width:720px){.nav nav .theme-toggle{display:inline-flex}}
 </style>
-</head>
+<style>/* audit-uiux-2026-12-14 */
+header nav a,header>a{min-height:40px;display:inline-flex;align-items:center;padding:6px 4px}
+@media(max-width:640px){header nav a[href^='#']{display:none!important}header .back{font-size:12px;white-space:nowrap}header .brand{font-size:16px}header .wrap{padding-left:12px;padding-right:12px;gap:8px}}
+</style></head>
 <body>
 
 <header>
