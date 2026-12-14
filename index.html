@@ -302,19 +302,15 @@ section{padding:84px 0}.hero{padding:76px 0 64px}
 .hero-arrow:hover{background:rgba(255,255,255,.22)}.hero-arrow:focus-visible,.hero-dot:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 .hero-caption{flex:1;min-width:0}.hero-caption b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hero-caption span{font-size:.78rem;color:#C9D8CE}
 .hero-dots{display:flex;gap:7px;justify-content:center;margin-top:7px}.hero-dot{width:26px;height:26px;border:0;background:transparent;cursor:pointer;position:relative}.hero-dot:before{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45);transform:translate(-50%,-50%);transition:transform .25s ease,background .25s ease}.hero-dot[aria-current="true"]:before{background:var(--acc);transform:translate(-50%,-50%) scale(1.45)}
-.hero-marquee{position:relative;z-index:2;margin-top:46px;border-block:1px solid rgba(11,107,79,.24);background:rgba(16,35,28,.94);color:#fff;overflow:hidden;transform:rotate(-1deg) scale(1.02)}
-.hero-marquee-track{display:flex;width:max-content;animation:adMarquee 24s linear infinite}
-.hero-marquee span{padding:13px 22px;white-space:nowrap;font:800 .82rem ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}.hero-marquee b{color:var(--acc)}
-@keyframes adMarquee{to{transform:translateX(-50%)}}
+
 .hero-chat-wrap{padding-top:44px}.hero-chat-wrap .panel{aspect-ratio:auto}
 @media(max-width:1024px){.hero-ad-grid{grid-template-columns:1.25fr 1fr;gap:28px}.hero-stage{min-height:520px}}
-@media(max-width:820px){.hero-ad{padding-top:42px}.hero-ad-grid{grid-template-columns:1fr}.hero-copy{padding:24px}.hero-stage{min-height:500px}.hero-ad:before{display:none}.demo-slide-card{width:min(272px,70%)}.hero-marquee{margin-top:34px}}
+@media(max-width:820px){.hero-ad{padding-top:42px}.hero-ad-grid{grid-template-columns:1fr}.hero-copy{padding:24px}.hero-stage{min-height:500px}.hero-ad:before{display:none}.demo-slide-card{width:min(272px,70%)}}
 @media(max-width:420px){.hero-copy{padding:20px}.hero-stage{min-height:470px;border-radius:26px}.hero-carousel{inset:68px 0 88px}.demo-slide-card{width:72%}.hero-stage-head{left:16px;right:16px}.hero-controls{left:14px;right:14px;bottom:14px}}
-@media(prefers-reduced-motion:reduce){
- .hero-ad h1 .word,.hero-kicker i,.hero-marquee-track{animation:none!important}
+@media(prefers-reduced-motion:reduce){.hero-ad h1 .word,.hero-kicker i{animation:none!important}
  .hero-stage{min-height:auto;padding:76px 16px 20px}.hero-carousel{position:relative;inset:auto;display:grid;grid-template-columns:repeat(2,1fr);gap:14px;cursor:default}
  .demo-slide-card{position:relative;left:auto;top:auto;width:auto;transform:none!important;opacity:1!important;transition:none}
- .hero-controls{display:none}.hero-marquee-track{transform:none;flex-wrap:wrap;width:auto}
+ .hero-controls{display:none}
 }
 /* Storytelling: usaha capek -> sistem rapi */
 .story-label{display:inline-flex;align-items:center;gap:10px}.story-label:before{content:"";width:34px;height:1px;background:currentColor;opacity:.55}
@@ -397,7 +393,6 @@ html[data-theme="dark"] .scene-kafe{background:linear-gradient(145deg,#123B4F,#2
 .story-line{background:var(--soft);border-left-color:var(--acc);color:var(--ink)}section .wrap>h2,section .wrap>.mono,.mono{text-shadow:none}.mono{color:var(--pri)}html[data-theme="dark"] .mono{color:var(--acc)}
 input,select,textarea{background:var(--surface);color:var(--ink);border-color:var(--bor)}
 footer{background:var(--dark);color:#E8DCC8}html[data-theme="dark"] footer{color:#C7CEE6;border-top:1px solid rgba(125,232,195,.30)}footer h3,footer .brand-name{color:#F7EED6}.footer-links a{color:#E8DCC8}html[data-theme="dark"] .footer-links a{color:#C7CEE6}
-.hero-marquee{background:var(--dark);color:#F7EED6;border-block-color:var(--acc)}
 .lc-panel{background:var(--glass);border-color:var(--bor);color:var(--ink);box-shadow:0 24px 56px var(--shadow)}
 .lc-head{background:var(--glass2);color:var(--ink);border-bottom-color:var(--bor)}.lc-head p{color:var(--mut)}.lc-close{background:var(--soft);color:var(--ink)}
 .lc-msg.bot{background:var(--surface);border-color:var(--bor);color:var(--ink)}.lc-msg.user{background:var(--pri);color:#fff}
@@ -544,7 +539,6 @@ header .theme-toggle{flex:0 0 auto}
 #beranda .hero-copy,#beranda .hero-stage{min-width:0;max-width:100%}
 #beranda .hero-stage{width:100%;overflow:hidden}
 #beranda .hero-carousel{max-width:100%;overflow:hidden}
-#beranda .hero-marquee{width:min(1200px,calc(100% - 40px));max-width:calc(100% - 40px);margin-inline:auto;transform:rotate(-.7deg);border-radius:14px}
 .grid2,.cards,.cards3,.steps,.story-transform,.footer-grid{min-width:0;max-width:100%}
 .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
 .cards3,.steps,.story-transform{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -564,10 +558,8 @@ header .theme-toggle{flex:0 0 auto}
  .grid2,.cards,.cards3,.steps,.story-transform,.footer-grid,.hero .grid2{grid-template-columns:minmax(0,1fr)}
  #beranda .hero-ad-grid{display:flex;flex-direction:column;max-width:100%}
  #beranda .hero-copy,#beranda .hero-stage{width:100%}
- #beranda .hero-marquee{width:calc(100% - 24px);max-width:calc(100% - 24px)}
  .lc-panel{left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));width:auto;max-width:none}
 }
-@media(max-width:420px){#beranda .hero-marquee{width:calc(100% - 20px);max-width:calc(100% - 20px)}}
 
 /* paket-hero-linear-lando-2026-12-13: produk sebagai bukti + editorial besar, tanpa meniru brand */
 #beranda{padding-top:34px}
@@ -593,7 +585,6 @@ header .theme-toggle{flex:0 0 auto}
 #beranda .hero-typing i{width:6px;height:6px;border-radius:50%;background:#FFD08A;animation:dot 1s infinite}
 #beranda .hero-typing i:nth-child(2){animation-delay:.15s}#beranda .hero-typing i:nth-child(3){animation-delay:.3s}
 #beranda .hero-stage-head .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;font-size:.68rem}
-#beranda .hero-marquee{margin-top:34px}
 @media(max-width:820px){#beranda{padding-top:22px}#beranda .hero-copy{padding:24px}#beranda .hero-copy:before{display:none}#beranda h1{font-size:clamp(2.7rem,13vw,4rem)}#beranda .lead{font-size:1rem}}
 @media(max-width:420px){#beranda .hero-copy{padding:20px}#beranda .hero-mini-bubble{max-width:92%}#beranda .cta .btn{flex:1 1 100%;justify-content:center;text-align:center}}
 @media(prefers-reduced-motion:reduce){#beranda .hero-mini-status i,#beranda .hero-typing i{animation:none!important}}
@@ -614,7 +605,6 @@ header .theme-toggle{flex:0 0 auto}
 #beranda .demo-slide-card.is-active,#beranda .demo-slide-card[data-offset="0"]{opacity:1!important;visibility:visible!important}
 #beranda .hero-controls{left:auto;right:24px;width:min(520px,44vw);bottom:22px}
 #beranda .hero-stage-head{left:28px;right:28px;top:22px}
-#beranda .hero-marquee{width:calc(100% - 40px);max-width:calc(100% - 40px)}
 @media(max-width:1100px){#beranda .hero-copy{width:min(500px,48vw);left:28px;padding:24px}#beranda .demo-slide-card{left:73%;width:min(285px,31vw)}#beranda h1{font-size:clamp(2.7rem,5vw,4.2rem)}}
 @media(max-width:820px){
  #beranda{padding-top:10px}#beranda .hero-ad-grid{padding-inline:10px}
@@ -627,7 +617,6 @@ header .theme-toggle{flex:0 0 auto}
  #beranda .demo-slide-card{left:50%;width:min(272px,72%)}
  #beranda .hero-controls{left:16px;right:16px;width:auto;bottom:16px}
  #beranda .hero-stage-head{display:none}
- #beranda .hero-marquee{width:calc(100% - 20px);max-width:calc(100% - 20px)}
 }
 @media(max-width:420px){
  #beranda .hero-stage{height:920px;min-height:920px;max-height:920px}
@@ -1360,7 +1349,6 @@ html,body{background-attachment:fixed!important}
  #beranda .hero-problem-line{margin-top:10px;font-size:.9rem;line-height:1.45}
  #beranda .hero-carousel{inset:auto 0 18px 0!important;height:248px;overflow:hidden}
  #beranda .demo-slide-card{width:min(400px,72%)!important;max-height:248px}
- #beranda .hero-marquee{width:calc(100% - 24px);max-width:calc(100% - 24px)}
  /* Header/hamburger */
  header .nav{height:60px;padding:7px 8px 7px 10px;gap:7px}
  header .nav-links{width:min(320px,calc(100dvw - 32px));max-height:calc(100dvh - 96px);overflow-y:auto}
@@ -1505,22 +1493,6 @@ body:before{content:none!important;display:none!important}
 html[data-theme="dark"] .top-theme-block{background:#071126;background-image:none}
 @media(max-width:900px){.top-theme-block{height:70px}}
 
-/* marquee-tema-rumah-teal-2026-12-13: strip marquee menyatu tema Rumah Teal, bukan strip hitam keras di mode terang */
-#beranda .hero-marquee{
- background:linear-gradient(90deg,rgb(255,247,234) 0%,rgb(231,243,236) 34%,rgb(214,239,229) 62%,rgb(255,241,214) 100%)!important;
- color:rgb(35,67,58)!important;
- border:1px solid rgba(0,105,92,.30)!important;
- box-shadow:0 14px 34px rgba(35,67,58,.12),inset 0 1px 0 rgba(255,255,255,.72)!important;
-}
-#beranda .hero-marquee b{color:rgb(0,105,92)!important}
-html[data-theme="dark"] #beranda .hero-marquee{
- background:linear-gradient(90deg,rgb(7,17,38) 0%,rgb(11,35,58) 36%,rgb(14,58,66) 64%,rgb(27,36,80) 100%)!important;
- color:rgb(246,241,231)!important;
- border-color:rgba(125,232,195,.38)!important;
- box-shadow:0 16px 38px rgba(0,0,0,.34),inset 0 1px 0 rgba(125,232,195,.16)!important;
-}
-html[data-theme="dark"] #beranda .hero-marquee b{color:rgb(125,232,195)!important}
-
 /* nav-aktif-terang-2026-12-13: tanda section aktif jelas di tema terang seperti gelap */
 header .nav a.link{transition:background-color .25s ease,color .25s ease,box-shadow .25s ease}
 html[data-theme="light"] header .nav a.link.active{background:#0D2D50!important;color:#fff!important;font-weight:800;box-shadow:0 8px 20px rgba(4,17,32,.28),inset 0 0 0 1px rgba(200,169,97,.45)!important}
@@ -1595,12 +1567,9 @@ html[data-theme="light"] .hc-copy{color:rgb(35,43,38)}
 /* hero-orbit-fit-2026-12-14 */.hc-carousel{overflow:visible;margin:0 14px}.hc-card{width:min(270px,42%)}.hc-card[data-offset="0"]{transform:translate(-50%,-50%) scale(1)}.hc-card[data-offset="1"]{transform:translate(calc(-50% + 118px),-50%) scale(.84)}.hc-card[data-offset="-1"]{transform:translate(calc(-50% - 118px),-50%) scale(.84)}.hc-card[data-offset="2"]{transform:translate(calc(-50% + 205px),-50%) scale(.68)}.hc-card[data-offset="-2"]{transform:translate(calc(-50% - 205px),-50%) scale(.68)}.hc-scene{height:auto;aspect-ratio:16/10;background:#EAF0DF}.hc-scene img{object-fit:contain;background:#EAF0DF}.hc-real-preview{box-sizing:border-box}
 @media(max-width:900px){.hc-carousel{height:430px;margin:0 8px}.hc-card{width:min(210px,58%);padding:10px}.hc-card[data-offset="1"]{transform:translate(calc(-50% + 58px),-50%) scale(.82)}.hc-card[data-offset="-1"]{transform:translate(calc(-50% - 58px),-50%) scale(.82)}.hc-card[data-offset="2"]{transform:translate(calc(-50% + 102px),-50%) scale(.66)}.hc-card[data-offset="-2"]{transform:translate(calc(-50% - 102px),-50%) scale(.66)}.hc-real-preview{padding:14px}.hc-real-preview strong{font-size:1.1rem}}
 @media(max-width:380px){.hc-card{width:min(190px,56%)}.hc-card[data-offset="1"]{transform:translate(calc(-50% + 50px),-50%) scale(.82)}.hc-card[data-offset="-1"]{transform:translate(calc(-50% - 50px),-50%) scale(.82)}.hc-card[data-offset="2"]{transform:translate(calc(-50% + 88px),-50%) scale(.64)}.hc-card[data-offset="-2"]{transform:translate(calc(-50% - 88px),-50%) scale(.64)}}
-.hc-marquee{margin:26px auto 0;width:min(1200px,100%);border-radius:14px;overflow:hidden;transform:rotate(-.7deg);background:linear-gradient(90deg,#FFF3DF,#DFF0E7,#FBE3D3);color:rgb(35,43,38)}
-html[data-theme="dark"] .hc-marquee{background:linear-gradient(90deg,#0A1830,#123B4F,#241A4D);color:#F7F3E8}
-.hc-marquee-track{display:flex;width:max-content;animation:hcMarquee 24s linear infinite}.hc-marquee span{padding:13px 22px;white-space:nowrap;font:800 .82rem ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}.hc-marquee b{color:rgb(0,105,92)}html[data-theme="dark"] .hc-marquee b{color:#7DE8C3}
-@keyframes hcMarquee{to{transform:translateX(-50%)}}
+
 @media(max-width:900px){.hc-stage{display:flex;flex-direction:column;align-items:stretch;min-height:0}.hc-copy{padding:28px 24px 8px}.hc-carousel{height:430px;flex:none}.hc-card{width:min(300px,76%)}}
-@media(prefers-reduced-motion:reduce){.hc-marquee-track{animation:none}.hc-card{transition:none}}
+@media(prefers-reduced-motion:reduce){.hc-card{transition:none}}
 </style><style id="sudut-lancip-manusiawi-2026-12-14">
 /* sudut lebih lancip: kartu tidak terlalu bulat */
 .card,.demo-card,.price-card,.faq-item,.process-card,.service-card,.hc-card,.demo-slide-card,.lc-panel,.modal-card,.cert-card,.playground,.pg-panel{border-radius:10px!important}
@@ -1665,9 +1634,7 @@ html[data-theme="dark"] .hc-contact a{background:rgba(255,255,255,.08);color:#F7
 html[data-theme="dark"] .hc-contact svg{color:#7DE8C3}
 @media(max-width:640px){.hc-contact a{flex:1 1 100%;justify-content:center}}
 </style>
-<style>/* marquee-bawah-kontak-full-2026-12-14 */
-#beranda .hc-contact{margin-top:26px}
-#beranda .hc-marquee{width:100vw;max-width:100vw;margin:14px calc(50% - 50vw) 0;border-radius:0;transform:none}
+<style>
 </style><style>/* audit-uiux-2026-12-14 */
 footer a{display:inline-flex;align-items:center;min-height:36px;padding:4px 2px}
 .hc-open{min-height:40px;align-items:center}
@@ -1714,8 +1681,7 @@ html[data-theme="dark"] .top-theme-block{background:linear-gradient(180deg,#0711
 html[data-theme="dark"] .hc{background:linear-gradient(180deg,rgba(7,17,38,0) 0,#071126 110px,#071126 calc(100% - 130px),rgba(7,17,38,0) 100%)!important}
 #demo{background:linear-gradient(180deg,rgba(255,247,234,0) 0,#FFF7EA 130px,#FFF7EA calc(100% - 130px),rgba(255,247,234,0) 100%)!important}
 html[data-theme="dark"] #demo{background:linear-gradient(180deg,rgba(7,17,38,0) 0,#071126 130px,#071126 calc(100% - 130px),rgba(7,17,38,0) 100%)!important}
-</style><style>/* gap-marquee-fix-2026-12-14: Beranda tidak dipaksa setinggi layar, jarak marquee ke Layanan proporsional */
-#beranda{min-height:0!important;padding-bottom:30px}
+</style><style>
 #layanan{padding-top:46px}
 @media(max-width:820px){#beranda{padding-bottom:22px}#layanan{padding-top:34px}}
 </style><style>/* gradasi-semua-blok-2026-12-14: semua blok tema fade halus atas-bawah menyatu latar vibrant */
@@ -1841,12 +1807,7 @@ html{scroll-behavior:smooth}
 /* Card orbit hero: clean modern minimalis */
 .hc-orbit-ring,.hc-orbit-ring-2{opacity:.35!important;border-style:solid!important}
 .demo-slide-card{border-radius:16px!important;border:1px solid rgba(200,169,97,.28)!important;box-shadow:0 24px 56px rgba(2,8,20,.38)!important;overflow:hidden;transition:transform .8s cubic-bezier(.22,1,.36,1),opacity .8s ease,box-shadow .8s ease!important}
-.demo-slide-card.is-active{box-shadow:0 28px 64px rgba(2,8,20,.44),0 0 0 1px rgba(200,169,97,.55)!important}
-/* Animasi baru cocok tema: muncul pelan, marquee lambat, sisanya diam */
-
-@keyframes primoviaStrip{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-
-.hc-marquee-track{animation:primoviaStrip 64s linear infinite!important}
+.demo-slide-card.is-active{box-shadow:0 28px 64px rgba(2,8,20,.44),0 0 0 1px rgba(200,169,97,.55)!important}/* Animasi baru cocok tema: muncul pelan{animation:primoviaStrip 64s linear infinite!important}
 .btn,a,button{transition:transform .35s cubic-bezier(.22,1,.36,1),background-color .35s ease,color .35s ease,border-color .35s ease,box-shadow .35s ease!important}
 @media(hover:hover){.btn:hover{transform:translateY(-1px)}}
 .btn:active{transform:translateY(0) scale(.99)}
@@ -2345,10 +2306,6 @@ html[data-theme="dark"] .nav a.link.active{background:linear-gradient(120deg,#DC
 #beranda .hero-mini-status i{background:#C8A961!important;box-shadow:0 0 0 5px rgba(200,169,97,.16)!important}
 .hc-featured{outline:2px solid rgba(200,169,97,.75)!important;box-shadow:0 24px 60px rgba(4,17,32,.35)!important}
 .hc-featured .badge{background:#C8A961!important;color:#171106!important}
-.hc-marquee{background:linear-gradient(90deg,#E8EDF2,#F3F5F7 55%,#E3EAF1)!important;color:#081A2E!important;border-block:1px solid rgba(13,45,80,.16)}
-.hc-marquee b{color:#6B521E!important}
-html[data-theme="dark"] .hc-marquee{background:linear-gradient(90deg,#040913,#0A2340 55%,#0E1D33)!important;color:#F3EEDF!important;border-block:1px solid rgba(200,169,97,.24)}
-html[data-theme="dark"] .hc-marquee b{color:#DCC084!important}
 /* Orbit dan galeri: bingkai mengikuti palet, isi pratinjau web lain tetap identitasnya. */
 .hc-orbit-btn,.door-orbit-btn{background:var(--glass)!important;color:var(--pri)!important;border-color:var(--bor-strong)!important}
 html[data-theme="dark"] .hc-orbit-btn,html[data-theme="dark"] .door-orbit-btn{background:rgba(4,9,19,.92)!important;color:#DCC084!important;border-color:rgba(200,169,97,.38)!important}
@@ -2433,13 +2390,9 @@ main a:not(.btn):not(.hero-gallery-card):not(.door-single-link){color:var(--acc)
 :focus-visible{outline:3px solid var(--ux-gold)!important;outline-offset:3px}
 ::-webkit-scrollbar-thumb{background:var(--bor-strong)!important}
 ::-webkit-scrollbar-track{background:var(--bg)!important}
-/* Hero dan marquee */
-#beranda{background:transparent!important;background-image:none!important}
 #beranda .hc-copy h1,#beranda .hc-copy h1 span{color:#F3EEDF!important}
 #beranda .hc-copy h1 span{color:#DCC084!important}
 #beranda .hc-lead,#beranda .hc-problem{color:#C9C2B2!important}
-.hc-marquee{background:var(--surface-muted)!important;color:var(--ink)!important;border-block:1px solid var(--bor)!important}
-.hc-marquee b{color:var(--acc)!important}
 .hc-orbit-ring{border-color:rgba(200,169,97,.30)!important}
 .hc-orbit-ring-2{border-color:rgba(174,195,214,.20)!important}
 /* Kartu, pintu, galeri bingkai, proses, harga, FAQ */
@@ -2594,10 +2547,8 @@ html[data-theme="dark"] .real-photo-wide img,html[data-theme="dark"] .real-photo
 .hero-stage{min-height:560px!important;border-radius:24px!important;border:1px solid rgba(200,169,97,.35);background:linear-gradient(160deg,#0A2340,#040913 72%)!important;box-shadow:0 30px 70px rgba(4,17,32,.35)!important}
 
 .hero-carousel{inset:76px 12px 84px!important}
-.hero-marquee{margin-top:40px!important;transform:none!important;background:#040913!important;border-block:1px solid rgba(200,169,97,.35)!important}
-.hero-marquee b{color:#C8A961!important}
 @media(max-width:1024px){.hero-ad-grid{grid-template-columns:1fr 1fr!important;gap:28px!important}.hero-copy{padding:32px!important}}
-@media(max-width:820px){.hero-ad{padding-top:32px!important}.hero-ad-grid{grid-template-columns:1fr!important;gap:20px!important}.hero-copy{padding:26px!important}.hero-stage{min-height:500px!important}.hero-marquee{margin-top:28px!important}}
+@media(max-width:820px){.hero-ad{padding-top:32px!important}.hero-ad-grid{grid-template-columns:1fr!important;gap:20px!important}.hero-copy{padding:26px!important}.hero-stage{min-height:500px!important}}
 @media(max-width:480px){.hero-copy{padding:22px!important;border-radius:20px!important}.hero-ad h1{font-size:2.15rem!important}.hero-copy .cta .btn{flex:1 1 100%;justify-content:center}.hero-copy .proof{display:grid!important;gap:6px}.hero-stage{min-height:460px!important;border-radius:20px!important}}
 </style>
 <style id="primovia-hero-final-2026-12-15">
@@ -2645,7 +2596,6 @@ section{padding:var(--sp-6) 0}
 .hero-gallery-card,.door-single,.real-photo-wide{border-radius:var(--sp-3)}
 .hero-gallery-card img,.door-single img,.door-preview img,.real-photo-wide img,.real-photos img{aspect-ratio:1.618/1;object-fit:cover;width:100%}
 .door-scene,.hc-scene{aspect-ratio:1.618/1}
-.hero-marquee{margin-top:var(--sp-5)}
 .wrap{padding-inline:var(--sp-4)}
 @media(max-width:1024px){.hero-ad-grid{grid-template-columns:61.8fr 38.2fr!important;gap:var(--sp-3)!important}.hero-copy{padding:var(--sp-4)!important}}
 @media(max-width:820px){section{padding:var(--sp-5) 0}.hero-ad{padding-top:var(--sp-4)!important}.hero-ad-grid,.grid2{grid-template-columns:1fr!important;gap:var(--sp-3)!important}.hero-copy{padding:var(--sp-3)!important}.wrap{padding-inline:var(--sp-3)}.card,.panel,.price-card{padding:var(--sp-3)}}
@@ -2670,10 +2620,8 @@ footer.site-footer{margin-top:0!important;padding-top:55px!important;padding-bot
  footer.site-footer{padding-top:34px!important;padding-bottom:21px!important}
 }
 </style>
-<style id="primovia-marquee-hero-orbit-2026-12-15">
-/* Marquee + hero + kartu orbit selaras tema businessman luxurious misterius.
-   Panggung hero navy pekat di kedua tema: penolong owner yang mapan,
-   teks tulang terbaca, emas redup hanya menyentuh tepi. */
+<style id="primovia-hero-orbit-2026-12-15">
+
 #beranda .hc-stage{background:radial-gradient(620px 300px at 82% 4%,rgba(200,169,97,.18),transparent 60%),radial-gradient(520px 380px at 6% 98%,rgba(24,52,92,.55),transparent 64%),linear-gradient(155deg,#030B16 0%,#0A2340 54%,#101F33 84%,#241B0C 135%)!important;border:1px solid rgba(200,169,97,.32)!important;box-shadow:0 38px 96px rgba(4,17,32,.38),inset 0 1px 0 rgba(243,238,223,.09),inset 0 -70px 90px rgba(0,0,0,.42)!important}
 html[data-theme="dark"] #beranda .hc-stage{background:radial-gradient(620px 300px at 82% 4%,rgba(200,169,97,.15),transparent 60%),radial-gradient(520px 380px at 6% 98%,rgba(24,52,92,.48),transparent 64%),linear-gradient(155deg,#01040A 0%,#07172E 54%,#0B1A2E 84%,#1E160A 135%)!important}
 /* Teks hero: kontras AA di atas navy, kedua tema sama-sama terbaca. */
@@ -2707,19 +2655,6 @@ html[data-theme="dark"] #beranda .hc-open{background:linear-gradient(160deg,#DCC
 #beranda .hc-scene{border:1px solid rgba(200,169,97,.35);background:#07172E!important}
 #beranda .hc-orbit .hc-card.is-front{box-shadow:0 38px 88px rgba(0,0,0,.52),0 0 0 2px rgba(200,169,97,.65)!important}
 #beranda .hc-card:focus-visible{outline:3px solid #C8A961!important;outline-offset:4px}
-/* Marquee: strip jas navy tenang, bukan poster miring. Gerak lambat,
-   huruf tidak berteriak, pemisah emas redup, tepi memudar. */
-#beranda .hc-marquee{transform:none!important;border-radius:14px!important;background:linear-gradient(90deg,#030B16,#0A2340 52%,#030B16)!important;color:#F3EEDF!important;border:1px solid rgba(200,169,97,.34)!important;box-shadow:0 18px 44px rgba(4,17,32,.28),inset 0 1px 0 rgba(243,238,223,.07)!important;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-html[data-theme="dark"] #beranda .hc-marquee{background:linear-gradient(90deg,#01040A,#07172E 52%,#01040A)!important;border-color:rgba(200,169,97,.28)!important}
-#beranda .hc-marquee-track{animation-duration:52s!important}
-#beranda .hc-marquee span{padding:15px 26px!important;font:650 .86rem/1.4 inherit!important;letter-spacing:.06em!important;text-transform:none!important;color:#E4DECF!important}
-#beranda .hc-marquee b{color:#C8A961!important;font-weight:500}
-@media(prefers-reduced-motion:reduce){#beranda .hc-marquee-track{animation:none!important}}
-</style>
-<style id="primovia-strip-copy-2026-12-15">
-/* Gaya penulisan strip: kalimat elegan tenang, bukan teriak. */
-#beranda .hc-marquee span{font-weight:550!important;letter-spacing:.02em!important}
-#beranda .hc-marquee b{font-size:.62em;vertical-align:.18em;opacity:.85}
 </style>
 <style id="primovia-latar-statis-2026-12-15">/* Latar statis palet navy-emas. */
 body:before,body:after,.hc-stage:after{content:none!important;display:none!important;background:none!important;animation:none!important;transform:none!important;filter:none!important;will-change:auto!important}
@@ -2754,8 +2689,7 @@ h1{font-weight:750;letter-spacing:-.028em}
 h2{font-weight:720;letter-spacing:-.022em}
 h3{font-weight:680;letter-spacing:-.012em}
 p,li,.lead{letter-spacing:0}
-button,input,select,textarea,.btn,.nav a{font-family:var(--font-sans)}
-.mono,.hero-kicker,.section-label,.story-label,.process-index b,.process-num,.price-eyebrow,.cert-eyebrow,.closing-num,#beranda .hc-marquee span{font-family:var(--font-sans)!important;font-weight:650;letter-spacing:.07em}
+button,input,select,textarea,.btn,.nav a{font-family:var(--font-sans)}.mono,.hero-kicker,.section-label,.story-label,.process-index b,.process-num,.price-eyebrow,.cert-eyebrow,.closing-num{font-family:var(--font-sans)!important;font-weight:650;letter-spacing:.07em}
 .price,.price-amount,.price-card strong,.price-table td,.price-table th{font-variant-numeric:tabular-nums}
 </style>
 <style id="primovia-performa-awal-2026-12-15">/* Performa awal: kurangi blur dan bayangan berat. */
@@ -2799,7 +2733,6 @@ html[data-theme="dark"] header .nav a.link.active{background:linear-gradient(120
 #beranda{background:transparent!important;background-image:none!important}
 html[data-theme="light"] #beranda .hero-stage{background-image:linear-gradient(155deg,#EFE7F5 0%,#F6E8E4 45%,#E3EDF2 100%)!important}
 html[data-theme="dark"] #beranda .hero-stage{background-image:linear-gradient(155deg,#2E2A3D 0%,#38324C 50%,#2C3444 100%)!important}
-#beranda .hc-marquee{background:var(--soft)!important;color:var(--ink)!important;border-color:var(--bor)!important}
 #beranda .hc-contact{background:var(--surface)!important;border:1px solid var(--bor)!important;box-shadow:0 18px 44px var(--shadow)!important}
 #beranda .hc-contact a{background:var(--surface-muted)!important;color:var(--ink)!important;border:1px solid var(--bor)!important}
 #beranda .hc-contact small{color:var(--mut)!important}
@@ -2816,6 +2749,12 @@ input,select,textarea{background:var(--surface)!important;color:var(--ink)!impor
 #harga .price-amount{font-size:clamp(1.3rem,1.9vw,1.6rem)!important;line-height:1.15;white-space:nowrap}
 #harga .price-amount small{white-space:normal}
 @media(max-width:640px){#harga .price-amount{font-size:clamp(1.45rem,7vw,1.9rem)!important}}
+</style>
+<style id="primovia-tanpa-strip-2026-12-15">
+/* Strip tulisan jalan di bawah kontak dihapus; hero ditarik naik, jarak ke Layanan dirapatkan */
+main>section#beranda{padding-bottom:21px!important}
+main>section#layanan{padding-top:34px!important}
+@media(max-width:820px){main>section#beranda{padding-bottom:13px!important}main>section#layanan{padding-top:21px!important}}
 </style>
 </head><body><a class="skip-link" href="#atas">Lewati ke konten</a><div class="top-theme-block" aria-hidden="true"></div>
 <header><!-- header-expo-modern-2026-12-13 | beranda-hero-2026-12-13 | header-tanpa-konsultasi-2026-12-13 --><div class="wrap nav"><a class="brand" href="#beranda" aria-label="Primovia, founder Arief Rachman Fikri, kembali ke Beranda"><span class="brand-mark" aria-hidden="true"><svg class="primovia-mark" viewBox="0 0 512 512" aria-hidden="true"><defs><mask id="pm-cut-1"><rect width="512" height="512" fill="#fff"/><path d="M408 162 C340 158 282 188 248 238 C232 264 228 290 236 312" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/><path d="M332 194 C292 218 268 250 262 286" fill="none" stroke="#000" stroke-width="8" stroke-linecap="round"/><path d="M202 318 L202 392 L262 355 Z" fill="#000"/></mask></defs><path class="pm-ink" d="M478 138 C380 118 288 146 226 200 C182 242 164 300 180 352 C192 402 230 428 274 418 C310 410 326 384 320 350 C374 278 430 202 478 138 Z" mask="url(#pm-cut-1)"/><circle class="pm-acc" cx="296" cy="344" r="9"/><circle class="pm-acc" cx="322" cy="312" r="12"/><circle class="pm-acc" cx="346" cy="278" r="15"/><circle class="pm-acc" cx="366" cy="242" r="18"/><circle cx="398" cy="196" r="46" fill="none" stroke="#E8A87C" stroke-width="8"/><circle class="pm-acc-ring" cx="398" cy="196" r="32" fill="none" stroke-width="5"/><circle cx="398" cy="196" r="23" fill="#E8A87C"/><circle cx="391" cy="189" r="8" fill="#fff"/></svg></span><span class="brand-text"><span class="brand-name">Primovia</span><span class="brand-sub">by Arief Rachman Fikri</span></span></a>
@@ -2845,7 +2784,6 @@ input,select,textarea{background:var(--surface)!important;color:var(--ink)!impor
 <a href="mailto:ariefrachmanfikri@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span><small>Email</small>ariefrachmanfikri@gmail.com</span></a>
 <a href="https://wa.me/6281254581345?text=Halo%20Arief%2C%20saya%20ingin%20konsultasi%20website%20/%20otomatisasi%20usaha.%20Nama%20usaha%3A%20...%20Kota%3A%20...%20Kebutuhan%3A%20...%20Masalah%20utama%3A%20..." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.2 8L3 21l1.1-4.6A9 9 0 1 1 21 12Z"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1-1.5 2.5 1c-.3 1.5-1.5 2-3 1.8C10.5 15.6 8.4 13.5 7.7 9c-.2-1.5.3-2.7 1.8-3l1 2.5Z" fill="currentColor" stroke="none"/></svg><span><small>WhatsApp</small>Chat Arief</span></a>
 </nav>
-<div class="hc-marquee" aria-hidden="true"><div class="hc-marquee-track"><span>Untuk owner yang sedang kerepotan <b>◆</b></span><span>Chat dan reservasi kembali rapi <b>◆</b></span><span>Harga tertulis sejak awal <b>◆</b></span><span>Keputusan penting tetap di tangan Anda <b>◆</b></span><span>Mulai kecil, bertahap, tanpa paksaan <b>◆</b></span><span>Untuk owner yang sedang kerepotan <b>◆</b></span><span>Chat dan reservasi kembali rapi <b>◆</b></span><span>Harga tertulis sejak awal <b>◆</b></span><span>Keputusan penting tetap di tangan Anda <b>◆</b></span><span>Mulai kecil, bertahap, tanpa paksaan <b>◆</b></span></div></div>
 </section>
 
 <section id="layanan"><!-- layanan-tanpa-bab-jelas-2026-12-13 --><div class="wrap"><p class="mono story-label">Layanan</p><h2>Mau mulai dari mana? Pilih yang paling bikin capek dulu.</h2><p class="lead">Nggak usah semuanya sekaligus. Beresin dulu yang paling sering bikin pusing — harga tertulis, demo bisa dicoba, dan keputusan penting tetap Anda yang pegang.</p>
