@@ -2596,6 +2596,46 @@ footer h3,footer .brand-name{color:var(--onpri)!important}
 .footer-links a{color:var(--mut)!important}
 input,select,textarea{background:var(--surface)!important;color:var(--ink)!important;border-color:var(--bor)!important}
 :focus-visible{outline-color:var(--pri)!important}
+
+/* Bentuk bermakna: aman, mengalir, bara fajar, langkah bangkit. */
+:root{--phi:1.618;--radius-aman:21px;--radius-tegas:5px;--langkah:8px}
+body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1rem;line-height:1.618}
+h1{font-size:clamp(2.618rem,6vw,4.236rem);line-height:1.08;letter-spacing:-.02em;font-weight:800;text-transform:none}
+h2{font-size:clamp(1.9rem,3.82vw,2.618rem);line-height:1.14;letter-spacing:-.015em;font-weight:800}
+h3{font-size:1.272rem;line-height:1.3;font-weight:750}
+.lead,.hc-lead{font-size:1.125rem;line-height:1.618}
+header .brand{position:relative;padding-bottom:7px}
+header .brand:after{content:"";position:absolute;left:0;bottom:0;width:38.2%;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--terra),transparent)}
+header .brand-mark{border-radius:13px 13px 13px 4px!important}
+.story-label{display:inline-flex;align-items:center;gap:10px}
+.story-label:before{content:"";width:7px;height:7px;flex:0 0 auto;border-radius:50%;background:var(--terra);opacity:1}
+.story-label:after{content:"";width:34px;height:1px;background:linear-gradient(90deg,var(--terra),transparent);opacity:.7}
+.card,details,.price-card,.door-card,.gallery-card,.hero-gallery-card{position:relative;border-radius:var(--radius-aman) var(--radius-aman) var(--radius-aman) var(--radius-tegas)!important}
+.card:before,.price-card:before,.door-card:before{content:"";position:absolute;left:21px;right:21px;top:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--terra),transparent);opacity:.5;pointer-events:none}
+.badge,.chip{border-radius:999px 999px 999px 6px}
+.btn{border-radius:999px 999px 999px 10px}
+.btn.ux-primary:before{content:"";display:inline-block;width:7px;height:7px;margin-right:9px;border-radius:50%;background:var(--terra);vertical-align:2px}
+@media(min-width:901px){
+#layanan .doors{margin-top:50px}
+#layanan .doors>.card:nth-child(2){transform:translateY(calc(var(--langkah) * -1))}
+#layanan .doors>.card:nth-child(3){transform:translateY(calc(var(--langkah) * -2))}
+.cards3{margin-top:34px}
+.cards3>.card:nth-child(2){transform:translateY(calc(var(--langkah) * -1))}
+.cards3>.card:nth-child(3){transform:translateY(calc(var(--langkah) * -2))}
+#harga .pricing-grid{margin-top:42px}
+#harga .pricing-grid>.price-card:nth-child(2){transform:translateY(-6px)}
+#harga .pricing-grid>.price-card:nth-child(3){transform:translateY(-12px)}
+#harga .pricing-grid>.price-card:nth-child(4){transform:translateY(-18px)}
+.hero-gallery{margin-top:38px}
+.hero-gallery>.hero-gallery-card:nth-child(2){transform:translateY(-6px)}
+.hero-gallery>.hero-gallery-card:nth-child(3){transform:translateY(-12px)}
+.hero-gallery>.hero-gallery-card:nth-child(4){transform:translateY(-18px)}
+.hero-gallery>.hero-gallery-card:nth-child(5){transform:translateY(-24px)}
+#layanan .doors>.card:hover,.cards3>.card:hover,#harga .pricing-grid>.price-card:hover{transform:translateY(-3px)}
+}
+@media(max-width:900px){
+#layanan .doors>.card,.cards3>.card,#harga .pricing-grid>.price-card,.hero-gallery>.hero-gallery-card{transform:none}
+}
 </style>
 <style id="primovia-harga-satu-baris-2026-12-15">
 /* Harga satu baris: font dikecilkan agar nominal tidak turun/wrap */
