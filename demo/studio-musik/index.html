@@ -162,6 +162,14 @@ footer p{margin:4px 0;max-width:640px}
   .grid{grid-template-columns:1fr}
   .panel{padding:20px}
 }
+/* mode-siang-malam-semua-2026-12-14 */
+.theme-toggle{display:inline-flex;flex:0 0 auto;gap:2px;padding:3px;border:1px solid var(--line,var(--bor,#ccc));border-radius:999px;background:var(--panel,var(--surface,#fff));align-items:center}
+.theme-toggle button{min-width:38px;min-height:36px;border:0;border-radius:999px;padding:6px 9px;background:transparent;color:inherit;opacity:.65;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.theme-toggle button[aria-pressed="true"]{background:var(--teal);color:#fff8ec;opacity:1}
+html[data-theme="dark"] .theme-toggle button[aria-pressed="true"]{color:#241207}
+.theme-toggle button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){body,header,.card,details{transition:background-color .25s ease,color .25s ease,border-color .25s ease}}
+html[data-theme="dark"] img{filter:brightness(.94)}
 </style>
 </head>
 <body>
@@ -171,7 +179,7 @@ footer p{margin:4px 0;max-width:640px}
     <a class="brand" href="../../">Arief<span>.dev</span></a>
     <nav aria-label="Navigasi demo">
       <a class="back" href="../../">← Kembali ke portofolio</a>
-      <button class="theme-btn" id="themeBtn" type="button" aria-label="Ganti tema terang/gelap">Tema</button>
+      <!-- mode-siang-malam-semua-2026-12-14 --><div class="theme-toggle" role="group" aria-label="Pilih tema tampilan"><button type="button" data-theme-choice="light" aria-pressed="false" aria-label="Mode siang" title="Mode siang"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"/></svg></button><button type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Mode malam" title="Mode malam"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M20.6 14.8A8.8 8.8 0 1 1 9.2 3.4a7.2 7.2 0 0 0 11.4 11.4Z"/></svg></button></div>
     </nav>
   </div>
 </header>
@@ -366,13 +374,7 @@ var $=function(id){return document.getElementById(id)};
 var rp=function(n){return "Rp"+n.toLocaleString("id-ID")};
 var byId=function(id){for(var i=0;i<ITEMS.length;i++)if(ITEMS[i].id===id)return ITEMS[i];return ITEMS[0]};
 
-/* Tema mengikuti portofolio */
-$("themeBtn").addEventListener("click",function(){
-  var next=document.documentElement.dataset.theme==="dark"?"light":"dark";
-  document.documentElement.dataset.theme=next;
-  document.querySelector('meta[name="theme-color"]').content=next==="dark"?"#071126":"#FFF7EA";
-  try{localStorage.setItem("arief-theme",next)}catch(e){}
-});
+
 
 /* Katalog */
 function renderCatalog(filter){
@@ -515,5 +517,5 @@ $("trackBtn").addEventListener("click",track);
 $("kode").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();track()}});
 })();
 </script>
-</body>
+<script>/* mode-siang-malam-semua-2026-12-14 */(()=>{const b=[...document.querySelectorAll('[data-theme-choice]')],m=document.querySelector('meta[name="theme-color"]');const sync=()=>b.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.themeChoice===document.documentElement.dataset.theme)));b.forEach(x=>x.addEventListener('click',()=>{const t=x.dataset.themeChoice;document.documentElement.dataset.theme=t;if(m)m.content=t==='dark'?'#071126':'#FFF7EA';try{localStorage.setItem('arief-theme',t)}catch(e){}sync()}));sync()})();</script></body>
 </html>

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Demo Otomatisasi Kafe — Arief Rachman Fikri</title>
 <meta name="description" content="Demo simulasi interaktif otomatisasi kafe: chat pelanggan, reservasi, persetujuan manusia, dan maintenance Build Your Inbox Agent. Bukan koneksi live WhatsApp, Instagram, Gemini, atau n8n.">
+<meta name="theme-color" content="#faf3e6"><script>(()=>{try{const s=localStorage.getItem('arief-theme');const t=s==='dark'||s==='light'?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;document.querySelector('meta[name="theme-color"]').content=t==='dark'?'#1c120b':'#faf3e6'}catch(e){document.documentElement.dataset.theme='light'}})();</script>
 <style>
 :root{
   --bg:#071126; --bg2:#0a1730; --panel:#0e1b38; --panel2:#12244a;
@@ -267,6 +268,47 @@ summary::after{color:var(--karamel)}
 .metric{background:rgba(255,250,241,.8)}
 .metric b{color:var(--daun)}
 .photo-strip figcaption{background:linear-gradient(transparent,rgba(46,29,18,.9));color:#fff8ec}
+
+.theme-toggle{display:inline-flex;flex:0 0 auto;gap:2px;padding:3px;border:1px solid var(--line,var(--bor,#ccc));border-radius:999px;background:var(--panel,var(--surface,#fff));align-items:center}
+.theme-toggle button{min-width:38px;min-height:36px;border:0;border-radius:999px;padding:6px 9px;background:transparent;color:inherit;opacity:.65;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.theme-toggle button[aria-pressed="true"]{background:var(--clay,var(--karamel,var(--teal,#0b6b4f)));color:#fff8ec;opacity:1}
+html[data-theme="dark"] .theme-toggle button[aria-pressed="true"]{color:#241207}
+.theme-toggle button:focus-visible{outline:3px solid var(--clay,var(--karamel,var(--teal,#0b6b4f)));outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){body,header,.card,details{transition:background-color .25s ease,color .25s ease,border-color .25s ease}}
+
+html[data-theme="light"]{color-scheme:light}
+html[data-theme="dark"]{color-scheme:dark;--bg:#1c120b;--bg2:#241710;--panel:#2a1c11;--panel2:#332416;--ink:#f7ead6;--mut:#e2cfb4;--dim:#cdb08e;--teal:#e9b877;--teal-d:#2a1808;--amber:#f0c078;--rose:#f2a0a8;--line:rgba(233,200,143,.30);--line2:rgba(233,200,143,.17);--kopi:#120b06;--karamel:#e0a458;--daun:#9fd0ae}
+html[data-theme="dark"] body{background:linear-gradient(180deg,#1c120b,#241710 55%,#1c120b)}
+html[data-theme="dark"] a{color:var(--teal)}
+html[data-theme="dark"] .btn{background:linear-gradient(180deg,#9c6224,#7c4a16);color:#fff8ec}
+html[data-theme="dark"] .btn.ghost{background:rgba(42,28,17,.7);color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] header{background:rgba(28,18,11,.9)}
+html[data-theme="dark"] .badge{border-color:rgba(159,208,174,.5);background:rgba(159,208,174,.1)}
+html[data-theme="dark"] h1 em{background:linear-gradient(92deg,#e9b877,#e0a458 55%,#9fd0ae);-webkit-background-clip:text;background-clip:text}
+html[data-theme="dark"] .honest{background:rgba(224,164,88,.12)}
+html[data-theme="dark"] .honest strong{color:var(--amber)}
+html[data-theme="dark"] .window{background:linear-gradient(180deg,#2a1c11,#241710);box-shadow:0 40px 90px rgba(0,0,0,.5)}
+html[data-theme="dark"] .win-bar .url{background:rgba(233,200,143,.1)}
+html[data-theme="dark"] .win-bar .sim{color:var(--amber)}
+html[data-theme="dark"] .chan.on{background:rgba(159,208,174,.14)}
+html[data-theme="dark"] .bar{background:rgba(233,200,143,.18)}
+html[data-theme="dark"] .msg.bot{background:#3a2817;color:var(--ink)}
+html[data-theme="dark"] .msg.sys{color:var(--amber)}
+html[data-theme="dark"] .chip,html[data-theme="dark"] .tab,html[data-theme="dark"] details,html[data-theme="dark"] .metric,html[data-theme="dark"] .step{background:rgba(42,28,17,.85)}
+html[data-theme="dark"] .queue{background:rgba(233,200,143,.07)}
+html[data-theme="dark"] .qitem{background:rgba(51,36,22,.85)}
+html[data-theme="dark"] .count{background:#7c4a16;color:#fff8ec}
+html[data-theme="dark"] .step .num{background:rgba(233,200,143,.14)}
+html[data-theme="dark"] .step.live{background:rgba(159,208,174,.1)}
+html[data-theme="dark"] .step.live .num{background:#35604a;color:#f4fbf5}
+html[data-theme="dark"] .step.done .num{background:rgba(159,208,174,.18)}
+html[data-theme="dark"] input,html[data-theme="dark"] select{background:#1c120b;color:var(--ink)}
+html[data-theme="dark"] .tab[aria-selected="true"]{background:rgba(224,164,88,.16)}
+html[data-theme="dark"] .price-card.featured{background:linear-gradient(180deg,rgba(224,164,88,.16),var(--panel))}
+html[data-theme="dark"] .pill{background:#35604a;color:#f4fbf5}
+html[data-theme="dark"] .cta{background:radial-gradient(520px 240px at 50% 0%,rgba(224,164,88,.2),transparent 70%),var(--bg2)}
+html[data-theme="dark"] img{filter:brightness(.94)}
+@media(max-width:720px){.nav nav .theme-toggle{display:inline-flex}}
 </style>
 </head>
 <body>
@@ -280,7 +322,7 @@ summary::after{color:var(--karamel)}
       <a href="#maintenance">Maintenance</a>
       <a href="#harga">Harga pilot</a>
       <a href="#faq">FAQ</a>
-      <a class="back" href="../../">← Kembali ke portofolio</a>
+      <!-- mode-siang-malam-semua-2026-12-14 --><div class="theme-toggle" role="group" aria-label="Pilih tema tampilan"><button type="button" data-theme-choice="light" aria-pressed="false" aria-label="Mode siang" title="Mode siang"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"/></svg></button><button type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Mode malam" title="Mode malam"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M20.6 14.8A8.8 8.8 0 1 1 9.2 3.4a7.2 7.2 0 0 0 11.4 11.4Z"/></svg></button></div><a class="back" href="../../">← Kembali ke portofolio</a>
     </nav>
   </div>
 </header>
@@ -743,5 +785,5 @@ summary::after{color:var(--karamel)}
   refreshCount();
 })();
 </script>
-</body>
+<script>/* mode-siang-malam-semua-2026-12-14 */(()=>{const b=[...document.querySelectorAll('[data-theme-choice]')],m=document.querySelector('meta[name="theme-color"]');const sync=()=>b.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.themeChoice===document.documentElement.dataset.theme)));b.forEach(x=>x.addEventListener('click',()=>{const t=x.dataset.themeChoice;document.documentElement.dataset.theme=t;if(m)m.content=t==='dark'?'#1c120b':'#faf3e6';try{localStorage.setItem('arief-theme',t)}catch(e){}sync()}));sync()})();</script></body>
 </html>
