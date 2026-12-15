@@ -2761,6 +2761,14 @@ html[data-theme="light"] .hw-hide,html[data-theme="dark"] .hw-hide,html[data-the
 .hw-hide:hover,.hw-hide:focus-visible,.hw-hide.hw-near,.hw-restore:hover,.hw-restore:focus-visible{opacity:1!important;background:#14161A!important;color:#FFFFFF!important}
 body.hw-scrolling .hw-hide{opacity:.92!important}
 .lc-fab[hidden],.musik-primovia[hidden],.hw-hide[hidden],.hw-restore[hidden]{display:none!important}
+.lc-panel{z-index:90!important}
+.lc-panel.open{opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:none!important}
+.lc-ai{flex:0 0 auto;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--bor);background:var(--soft);color:var(--ink)}
+.lc-ai p{margin:0;font-size:.74rem;line-height:1.45;color:var(--mut)}
+.lc-ai p b{color:var(--ink)}
+.lc-ai button{flex:none;min-height:40px;border:2px solid #D29C7E;background:#22252B;color:#F2EEE6;border-radius:999px;padding:7px 12px;font:inherit;font-size:.8rem;font-weight:800;cursor:pointer}
+.lc-ai button[aria-pressed="true"]{background:#D29C7E;color:#1C0D06}
+.lc-ai button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 </style></head><body><a class="skip-link" href="#atas">Lewati ke konten</a><header><!-- header-expo-modern-2026-12-13 | beranda-hero-2026-12-13 | header-tanpa-konsultasi-2026-12-13 --><div class="wrap nav"><a class="brand" href="#beranda" aria-label="Primovia, founder Arief Rachman Fikri, kembali ke Beranda"><span class="brand-mark" aria-hidden="true"><svg class="primovia-mark" viewBox="0 0 512 512" aria-hidden="true"><defs><mask id="pm-cut-1"><rect width="512" height="512" fill="#fff"/><path d="M408 162 C340 158 282 188 248 238 C232 264 228 290 236 312" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/><path d="M332 194 C292 218 268 250 262 286" fill="none" stroke="#000" stroke-width="8" stroke-linecap="round"/><path d="M202 318 L202 392 L262 355 Z" fill="#000"/></mask></defs><path class="pm-ink" d="M478 138 C380 118 288 146 226 200 C182 242 164 300 180 352 C192 402 230 428 274 418 C310 410 326 384 320 350 C374 278 430 202 478 138 Z" mask="url(#pm-cut-1)"/><circle class="pm-acc" cx="296" cy="344" r="9"/><circle class="pm-acc" cx="322" cy="312" r="12"/><circle class="pm-acc" cx="346" cy="278" r="15"/><circle class="pm-acc" cx="366" cy="242" r="18"/><circle cx="398" cy="196" r="46" fill="none" stroke="#BC5527" stroke-width="8"/><circle class="pm-acc-ring" cx="398" cy="196" r="32" fill="none" stroke-width="5"/><circle cx="398" cy="196" r="23" fill="#BC5527"/><circle cx="391" cy="189" r="8" fill="#fff"/></svg></span><span class="brand-text"><span class="brand-name">Primovia</span><span class="brand-sub">by Arief Rachman Fikri</span></span></a>
 <nav class="nav-links" id="primary-nav" aria-label="Navigasi utama"><a class="link active" href="#beranda" aria-current="true">Beranda</a><a class="link" href="#layanan">Layanan</a><a class="link" href="#demo">Demo</a><a class="link" href="#proses">Proses</a><a class="link" href="#harga">Harga</a><a class="link" href="#faq">FAQ</a><a class="link" href="#kontak">Kontak</a></nav>
 <a class="header-cta" href="#kontak">Mulai proyek</a><!-- toggle-ikon-2026-12-13 --><div class="theme-toggle" role="group" aria-label="Pilih tema tampilan"><button type="button" data-theme-choice="light" aria-pressed="true" aria-label="Tema terang, rumah hangat" title="Tema terang — rumah hangat"><svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.6"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/><path d="M12 3.2v2.1M12 18.7v2.1M3.2 12h2.1M18.7 12h2.1M5.8 5.8l1.5 1.5M16.7 16.7l1.5 1.5M18.2 5.8l-1.5 1.5M7.3 16.7l-1.5 1.5"/></svg></button><button type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Tema gelap, langit malam" title="Tema gelap — langit malam"><svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.2 14.6A8.4 8.4 0 1 1 9.4 3.8a6.9 6.9 0 0 0 10.8 10.8Z"/><circle cx="17.6" cy="5.4" r="1.05" fill="currentColor" stroke="none"/></svg></button></div><button class="menu-toggle" id="menu-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="primary-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 9h16M4 15h16"/></svg><span>Menu</span></button></div></header>
@@ -2969,9 +2977,10 @@ body.hw-scrolling .hw-hide{opacity:.92!important}
 <button class="lc-fab" id="lc-fab" type="button" aria-label="Buka live chat" aria-expanded="false" aria-controls="lc-panel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.3 5.2C16 3.6 9.4 4.4 6.4 7.3 4.1 9.5 3.7 13 5.2 15.7l-.9 4.6 4.6-1.9c3.3 1.2 7.3.4 9.7-2.5 2.4-2.9 2.8-7.3 1.7-10.7Z"/><circle cx="8.8" cy="13.6" r=".95" fill="currentColor" stroke="none"/><circle cx="12.2" cy="12.2" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.6" cy="10.8" r="1.25" fill="currentColor" stroke="none"/></svg><span class="lc-dot" aria-hidden="true"></span><span class="lc-tip" aria-hidden="true">Live chat</span></button>
 <section class="lc-panel" id="lc-panel" role="dialog" aria-modal="false" aria-labelledby="lc-title" aria-hidden="true">
 <div class="lc-head"><div class="lc-avatar" aria-hidden="true"><svg class="primovia-mark" viewBox="0 0 512 512" aria-hidden="true"><defs><mask id="pm-cut-5"><rect width="512" height="512" fill="#fff"/><path d="M408 162 C340 158 282 188 248 238 C232 264 228 290 236 312" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/><path d="M332 194 C292 218 268 250 262 286" fill="none" stroke="#000" stroke-width="8" stroke-linecap="round"/><path d="M202 318 L202 392 L262 355 Z" fill="#000"/></mask></defs><path class="pm-ink" d="M478 138 C380 118 288 146 226 200 C182 242 164 300 180 352 C192 402 230 428 274 418 C310 410 326 384 320 350 C374 278 430 202 478 138 Z" mask="url(#pm-cut-5)"/><circle class="pm-acc" cx="296" cy="344" r="9"/><circle class="pm-acc" cx="322" cy="312" r="12"/><circle class="pm-acc" cx="346" cy="278" r="15"/><circle class="pm-acc" cx="366" cy="242" r="18"/><circle cx="398" cy="196" r="46" fill="none" stroke="#BC5527" stroke-width="8"/><circle class="pm-acc-ring" cx="398" cy="196" r="32" fill="none" stroke-width="5"/><circle cx="398" cy="196" r="23" fill="#BC5527"/><circle cx="391" cy="189" r="8" fill="#fff"/></svg></div><div><h3 id="lc-title">Primovia</h3><p>Asisten otomatis · info situs ini</p></div><button class="lc-close" id="lc-close" type="button" aria-label="Tutup live chat">×</button></div>
+<div class="lc-ai"><p><b>AI pintar (opsional).</b> Aktifkan untuk ngobrol bebas dengan model Qwen3.8-27B di OVHcloud Eropa. OVHcloud menyatakan data tidak disimpan/tidak dipakai melatih model. Jangan tulis data pribadi. Batas 2 pesan/menit; kalau penuh, mode lokal menjawab.</p><button id="lc-ai-toggle" type="button" aria-pressed="false">Aktifkan AI pintar</button></div>
 <div class="lc-messages" id="lc-messages" aria-live="polite" aria-label="Percakapan live chat">
 <div class="lc-msg bot">Halo, saya asisten otomatisnya Arief. Mau kenalan dulu, lihat demo, atau tanya harga? Santai aja.</div>
-<div class="lc-note">Chat ini berjalan di browser Anda. Pesan tidak disimpan dan tidak dikirim ke server.</div>
+<div class="lc-note" id="lc-privacy-note">Mode lokal: chat berjalan di browser Anda, pesan tidak dikirim ke server.</div>
 </div>
 <div class="lc-quick-wrap" id="lc-quick-wrap"><div class="lc-quick" id="lc-quick" aria-label="Pilihan cepat">
 <button type="button" data-lc-q="Siapa Arief?">Siapa Arief?</button>
@@ -3017,7 +3026,7 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let open=false,busy=false;
 const scrollChat=()=>{msgs.scrollTop=msgs.scrollHeight};
 const addMsg=(text,who)=>{const d=document.createElement('div');d.className='lc-msg '+who;d.textContent=text;msgs.appendChild(d);scrollChat();return d};
-const setOpen=v=>{open=v;panel.classList.toggle('open',v);panel.setAttribute('aria-hidden',String(!v));fab.setAttribute('aria-expanded',String(v));fab.setAttribute('aria-label',v?'Tutup live chat':'Buka live chat');if(v){scrollChat();setTimeout(()=>input.focus(),reduced?0:180)}else fab.focus()};
+const setOpen=v=>{open=v;if(v){panel.hidden=false;panel.classList.remove('hw-leaving')}panel.classList.toggle('open',v);panel.setAttribute('aria-hidden',String(!v));fab.setAttribute('aria-expanded',String(v));fab.setAttribute('aria-label',v?'Tutup live chat':'Buka live chat');if(v){scrollChat();setTimeout(()=>input.focus(),reduced?0:180)}else fab.focus()};
 fab.addEventListener('click',()=>setOpen(!open));
 closeBtn.addEventListener('click',()=>setOpen(false));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open)setOpen(false)});
@@ -3040,9 +3049,43 @@ const reply=q=>{
  if(has('terima kasih','makasih','thanks'))return 'Sama-sama. Kalau mau lanjut ke manusia, tekan tombol WhatsApp di panel ini ya.';
  return 'Saya belum punya jawaban pasti untuk itu dari info situs, jadi saya tidak mau asal jawab. Tekan “Lanjut ke WhatsApp Arief” di panel ini atau email ariefrachmanfikri@gmail.com, nanti Arief yang jawab langsung.';
 };
-const ask=q=>{const text=q.trim();if(!text||busy)return;busy=true;addMsg(text,'user');input.value='';
+let aiOn=false;const history=[];const remember=(r,t)=>{history.push({role:r,content:String(t).slice(0,900)});if(history.length>16)history.splice(0,history.length-16)};
+const aiToggle=document.getElementById('lc-ai-toggle'),privacyNote=document.getElementById('lc-privacy-note');
+if(aiToggle)aiToggle.addEventListener('click',()=>{aiOn=!aiOn;aiToggle.setAttribute('aria-pressed',String(aiOn));aiToggle.textContent=aiOn?'Matikan AI pintar':'Aktifkan AI pintar';
+ if(privacyNote)privacyNote.textContent=aiOn?'Mode AI pintar: pesan bebas dikirim ke OVHcloud Eropa. Jangan tulis data pribadi.':'Mode lokal: chat berjalan di browser Anda, pesan tidak dikirim ke server.';
+ addMsg(aiOn?'Mode AI pintar aktif. Ngobrol bebas saja, saya jawab pakai model AI sungguhan. Jangan tulis data pribadi ya.':'Mode AI pintar mati. Kita lanjut lokal di browser Anda saja.','bot')});
+const clearBtn=document.getElementById('lc-clear');if(clearBtn)clearBtn.addEventListener('click',()=>{history.length=0});
+const ADMIN_GUARD=/refund|komplain|keluhan|kecewa|bayar|dp\b|transfer|pembayaran|booking|reservasi.*(pasti|final|kunci)|promo|diskon/i;
+async function aiReply(){
+ const calls=window.__primoviaAiCalls||(window.__primoviaAiCalls=[]);const now=Date.now();
+ for(let i=calls.length-1;i>=0;i--)if(now-calls[i]>=60000)calls.splice(i,1);
+ const backend=(window.PRIMOVIA_AI_ENDPOINT||'').trim();
+ if(!backend&&calls.length>=2)throw new Error('rate');
+ const system='Kamu asisten live chat Primovia, usaha jasa website, otomatisasi AI, dan IoT untuk UMKM oleh Arief Rachman Fikri. Jawab Bahasa Indonesia natural, hangat, mengalir seperti ngobrol, ringkas 1-4 kalimat kecuali diminta detail. Ingat konteks sesi. Fakta resmi: Website Starter mulai Rp1.500.000 sekali bayar (1-5 halaman, profil, layanan, harga, lokasi, tombol WhatsApp); Pilot Otomatisasi Rp500.000/14 hari satu alur chat/reservasi; Website + Otomatisasi Rp5.900.000 + Rp750.000/bulan; IoT konsultasi dan pilot dulu, tanpa harga tetap. Harga belum termasuk biaya hosting/domain dan langganan AI pihak ketiga bila digunakan; biaya itu dibayar terpisah dan ditulis di penawaran sebelum mulai. Contoh di situs adalah demo buatan Arief, bukan klien/testimoni. Jangan mengarang harga, promo, jadwal, alamat, atau ketersediaan di luar fakta ini. Booking final, pembayaran/DP, refund, keluhan, dan promo di luar data resmi selalu menunggu persetujuan admin manusia (Arief) lewat WhatsApp. Jangan meminta data pribadi, kata sandi, atau data pembayaran. Jangan mengaku manusia. Jangan tampilkan proses berpikir.';
+ const messages=[{role:'system',content:system},...history.slice(-12)];
+ const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),30000);
+ try{
+  let res;
+  if(backend){res=await fetch(backend,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages,scenario:'livechat'}),signal:ctl.signal});}
+  else{calls.push(now);res=await fetch('https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'Qwen3.8-27B',messages,temperature:0.7,max_tokens:800}),signal:ctl.signal});}
+  if(!res.ok)throw new Error('http '+res.status);
+  const data=await res.json();
+  let text=(data&&data.reply)||(data&&data.choices&&data.choices[0]&&data.choices[0].message&&data.choices[0].message.content)||'';
+  text=String(text).replace(/<think>[\s\S]*?<\/think>/gi,'').trim().slice(0,1600);
+  if(!text)throw new Error('empty');
+  return text;
+ }finally{clearTimeout(timer)}
+}
+const ask=async q=>{const text=q.trim();if(!text||busy)return;busy=true;addMsg(text,'user');remember('user',text);input.value='';
  const typing=document.createElement('div');typing.className='lc-msg bot';typing.setAttribute('aria-label','Asisten sedang mengetik');typing.innerHTML='<span class="lc-typing"><i></i><i></i><i></i></span>';msgs.appendChild(typing);scrollChat();
- setTimeout(()=>{typing.remove();addMsg(reply(text),'bot');busy=false;input.focus()},reduced?80:620)};
+ let ans;
+ if(aiOn&&!ADMIN_GUARD.test(text)){
+  try{ans=await aiReply()}
+  catch(e){ans=reply(text)+'\n\n(AI pintar lagi penuh atau tidak terjangkau, jadi jawaban ini dari mode lokal.)'}
+ }else{
+  ans=reply(text);await new Promise(r=>setTimeout(r,reduced?80:620));
+ }
+ typing.remove();addMsg(ans,'bot');remember('assistant',ans);busy=false;input.focus()};
 form.addEventListener('submit',e=>{e.preventDefault();ask(input.value)});
 const quick=document.getElementById('lc-quick');
 if(quick)quick.addEventListener('click',e=>{const b=e.target.closest('[data-lc-q]');if(b)ask(b.dataset.lcQ)});
@@ -3239,7 +3282,7 @@ let cur=SC[0],step=0,approved=false,busy=false;
    Kosong = pakai jalur anonim OVHcloud saat mode AI pintar diaktifkan.
    API key tidak pernah ditaruh di kode publik ini. */
 const AI_BACKEND=(window.PRIMOVIA_AI_ENDPOINT||'').trim();
-let aiOn=false,history=[],ctx={},aiCalls=[],turn=0;
+let aiOn=false,history=[],ctx={},aiCalls=window.__primoviaAiCalls||(window.__primoviaAiCalls=[]),turn=0;
 const remember=(role,text)=>{history.push({role,content:String(text).slice(0,900)});if(history.length>16)history=history.slice(-16)};
 function extract(q){
  const name=q.match(/(?:atas nama|nama saya|namaku|saya)\s+([A-Za-zÀ-ÿ]{2,30})(?:\s|,|\.|$)/i);
@@ -3286,7 +3329,7 @@ function systemPrompt(){
  return 'Kamu asisten demo Primovia untuk usaha fiktif '+cur.biz+'. Jawab dalam Bahasa Indonesia yang natural, hangat, dan mengalir seperti ngobrol, bukan seperti formulir. Ingat konteks percakapan. Pegang data resmi demo berikut dan jangan mengarang harga, promo, jadwal, alamat, atau ketersediaan di luar data ini:\n'+facts+'\nFakta Primovia bila ditanya: website mulai Rp1.500.000 sekali bayar; pilot otomatisasi Rp500.000/14 hari satu alur; website+otomatisasi Rp5.900.000 + Rp750.000/bulan; IoT konsultasi/pilot dulu; harga belum termasuk hosting/domain dan langganan AI pihak ketiga. Booking, pembayaran, refund, keluhan, dan promo di luar data resmi selalu menunggu persetujuan admin manusia. Ini demo fiktif, bukan booking sungguhan. Jawab ringkas 1-4 kalimat kecuali diminta detail. Jangan mengaku manusia. Jangan tampilkan proses berpikir.';
 }
 async function aiReply(q){
- const now=Date.now();aiCalls=aiCalls.filter(t=>now-t<60000);
+ const now=Date.now();for(let i=aiCalls.length-1;i>=0;i--)if(now-aiCalls[i]>=60000)aiCalls.splice(i,1);
  if(!AI_BACKEND&&aiCalls.length>=2)throw new Error('rate');
  const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),30000);
  try{
@@ -3784,7 +3827,7 @@ function setup(name,label,btnSel,panelSel,side){
  function place(){var r=target.getBoundingClientRect();hide.style.left=(r.right-11)+"px";hide.style.top=(r.top-11)+"px";}
  function showAll(off){
    btn.hidden=off;if(wrap!==btn)wrap.hidden=off;
-   if(panel&&off)panel.hidden=true;
+   if(panel)panel.hidden=off;
    hide.hidden=off;restore.hidden=!off;
    if(!off)place();
  }
@@ -3806,7 +3849,7 @@ function setup(name,label,btnSel,panelSel,side){
    showAll(off);
    if(focus){(off?restore:hide).focus();}
  }
- hide.addEventListener("click",function(){saved[name]=true;save();apply(true,true);});
+ hide.addEventListener("click",function(){if(panel&&panel.classList.contains("open")){var c=panel.querySelector(".lc-close");if(c)c.click();}saved[name]=true;save();apply(true,true);});
  restore.addEventListener("click",function(){saved[name]=false;save();apply(true,true);});
  [btn,hide].forEach(function(el){
    el.addEventListener("pointerenter",function(){hide.classList.add("hw-near")});
