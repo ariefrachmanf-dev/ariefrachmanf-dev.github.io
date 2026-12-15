@@ -1500,6 +1500,100 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
 :root[data-theme="gelap"] .account.selected::after{background:#2a5a63;color:#e9f2ef}
 :root[data-theme="gelap"] .topbar{border-bottom-color:#3a6b72}
 :root[data-theme="gelap"] .topbar #theme-toggle{background:linear-gradient(120deg,#23444d,#24343d);color:#b7d6d1;border-color:#4a626a}
+
+/* ===== Palet gelap sendiri "Sage Malam" (klarifikasi Arief 2026-12-16) =====
+   Aturan 3 warna berlaku PER TEMA. Terang tetap Napas Tenang, tidak
+   diubah sama sekali. Gelap punya 3 warnanya sendiri:
+     aksen  sage malam      #4e8a7a  (hijau sembuh + biru teknologi,
+                                        saturasi rendah, tidak menyala)
+     netral arang kebiruan  #131b20  (latar gelap, bukan hitam murni)
+     netral kabut senja     #c7d2cb  (teks & permukaan terang lembut)
+   Semua warna di bawah adalah campuran/gradasi tiga warna itu saja.
+   Kontras teks utama 8,2:1 di kartu, teks kecil 4,7:1 (AA). */
+:root[data-theme="gelap"]{
+  --sage-malam:#4e8a7a;--arang-kebiruan:#131b20;--kabut-senja:#c7d2cb;
+  --accent:#4e8a7a;--accent-strong:#78a396;--accent-soft:#294542;--accent-ink:#91b2a7;
+  --ink:#c7d2cb;--ink-2:#acb7b1;--ink-3:#959f9b;
+  --paper:#182427;--card:#293436;--line:#646d6d;--line-2:#838c8a;
+  --ok-bg:#2f504b;--ok-ink:#c7d2cb;
+  --warn-bg:#3b4346;--warn-ink:#c7d2cb;
+  --stop-bg:#495253;--stop-ink:#c7d2cb;
+  --sidebar:#1a282b;--sidebar-ink:#c7d2cb;--sidebar-dim:#acb7b1;
+  --on-accent:#c7d2cb;--shadow:rgba(19,27,32,.5);--tint-shadow:rgba(19,27,32,.4);
+  --grad-side:linear-gradient(165deg,#131b20 0%,#1a282b 62%,#294542 130%);
+  --grad-accent:linear-gradient(120deg,#386058,#2f504b);
+  --grad-soft:linear-gradient(120deg,#294542,#293436);
+}
+/* Sapaan & kemajuan: sage malam dalam, teks kabut, bilah sage lembut */
+:root[data-theme="gelap"] .calm-strip{background:linear-gradient(120deg,#2e4d48,#253c3b);border-color:#386058;color:#c7d2cb;box-shadow:0 8px 21px rgba(19,27,32,.4)}
+:root[data-theme="gelap"] .calm-strip .greet small,
+:root[data-theme="gelap"] .calm-strip .calm-tip,
+:root[data-theme="gelap"] .calm-strip .prog-label,
+:root[data-theme="gelap"] .calm-strip .calm-tip strong{color:#c7d2cb}
+:root[data-theme="gelap"] .calm-strip .calm-tip{border-top-color:rgba(199,210,203,.22)}
+:root[data-theme="gelap"] .calm-strip .prog-track,
+:root[data-theme="gelap"] .calm-strip .bar{background:rgba(199,210,203,.18)}
+:root[data-theme="gelap"] .calm-strip .prog-fill,
+:root[data-theme="gelap"] .calm-strip .bar>i,
+:root[data-theme="gelap"] .calm-strip .fill{background:#84aa9e}
+/* Sidebar, menu aktif, hitungan, navigasi bawah */
+:root[data-theme="gelap"] .nav button:hover{background:rgba(199,210,203,.08)}
+:root[data-theme="gelap"] .nav button[aria-current="page"]{background:#294542;color:#c7d2cb;box-shadow:inset 5px 0 0 #78a396}
+:root[data-theme="gelap"] .nav button[aria-current="page"] svg{color:#91b2a7}
+:root[data-theme="gelap"] .nav button svg{color:#78a396}
+:root[data-theme="gelap"] .nav .count{background:#386058;color:#c7d2cb}
+:root[data-theme="gelap"] .sidebar .user-box{background:rgba(199,210,203,.06);border-color:rgba(199,210,203,.22)}
+:root[data-theme="gelap"] .sidebar .user-box .btn{border-color:rgba(199,210,203,.35)}
+:root[data-theme="gelap"] .sidebar .user-box .btn:hover{background:rgba(199,210,203,.10)}
+:root[data-theme="gelap"] .bottom-nav button[aria-current="page"]{background:rgba(78,138,122,.22);color:#c7d2cb}
+/* Tombol utama, segmented, stepper, tab dokumen, logo */
+:root[data-theme="gelap"] .btn:not(.secondary):not(.ghost):not(.danger),
+:root[data-theme="gelap"] .segmented button[aria-pressed="true"],
+:root[data-theme="gelap"] .segmented button.active,
+:root[data-theme="gelap"] .stepper span.now,
+:root[data-theme="gelap"] .scan-steps span.now,
+:root[data-theme="gelap"] .doc-tabs button[aria-pressed="true"],
+:root[data-theme="gelap"] .sidebar .mark,
+:root[data-theme="gelap"] .login-side .mark{background:linear-gradient(120deg,#386058,#2f504b);border-color:#4e8a7a;color:#c7d2cb;box-shadow:0 5px 13px rgba(19,27,32,.35)}
+/* Status & prioritas: kedalaman sage-abu + pola + kata, tanpa putih menyala */
+:root[data-theme="gelap"] .pill.green{background:#2f504b;color:#c7d2cb;border-color:#4e8a7a}
+:root[data-theme="gelap"] .pill.amber{background:#3b4346;color:#c7d2cb}
+:root[data-theme="gelap"] .pill.red,
+:root[data-theme="gelap"] .lvl.C,
+:root[data-theme="gelap"] .gatebox.red{background:#495253;color:#c7d2cb;border-color:#646d6d}
+:root[data-theme="gelap"] .qrow.prio-tinggi{background:linear-gradient(90deg,#203334 0,var(--card) 34%);box-shadow:inset 8px 0 0 #4e8a7a,0 5px 13px rgba(19,27,32,.3)}
+:root[data-theme="gelap"] .prio-dot{background:#84aa9e}
+/* Toast, dokumen, pratinjau, sakelar, fokus, pilihan akun, header */
+:root[data-theme="gelap"] .toast{background:#2d3a3c;color:#c7d2cb;border:1.5px solid #646d6d;box-shadow:0 8px 21px rgba(19,27,32,.45)}
+:root[data-theme="gelap"] .toast svg{color:#91b2a7}
+:root[data-theme="gelap"] .doc-page{background:#a7b1ac;color:#131b20}
+:root[data-theme="gelap"] .doc-page .rs,
+:root[data-theme="gelap"] .doc-page .dmeta{color:#3b4346}
+:root[data-theme="gelap"] .doc-line{background:#838c8a}
+:root[data-theme="gelap"] .doc-quote{background:#91b2a7;border-color:#386058;color:#131b20}
+:root[data-theme="gelap"] .doc-quote .qsrc{color:#253c3b}
+:root[data-theme="gelap"] .doc-missing{background:#2d3a3c;color:#c7d2cb;border-color:#838c8a}
+:root[data-theme="gelap"] .file-preview{background:#2d3a3c}
+:root[data-theme="gelap"] .switch[aria-checked="true"]::before{background:#386058;border-color:#4e8a7a}
+:root[data-theme="gelap"] .switch[aria-checked="true"]::after{background:#c7d2cb}
+:root[data-theme="gelap"] :focus-visible{outline-color:#84aa9e}
+:root[data-theme="gelap"] .account.selected{background:linear-gradient(120deg,#294542,#293436)}
+:root[data-theme="gelap"] .account.selected::after{background:#386058;color:#c7d2cb}
+:root[data-theme="gelap"] .topbar{border-bottom-color:#386058}
+:root[data-theme="gelap"] .topbar #theme-toggle{background:linear-gradient(120deg,#294542,#293436);color:#91b2a7;border-color:#646d6d}
+/* Login foto: lapisan arang kebiruan, teks kabut senja tetap terbaca */
+:root[data-theme="gelap"] .login-side{background-color:#131b20;color:#c7d2cb}
+:root[data-theme="gelap"] .login-side h1,
+:root[data-theme="gelap"] .login-side .bname,
+:root[data-theme="gelap"] .login-points strong{color:#c7d2cb}
+:root[data-theme="gelap"] .login-side .bsub,
+:root[data-theme="gelap"] .login-side .lede,
+:root[data-theme="gelap"] .login-points span,
+:root[data-theme="gelap"] .login-side .foot,
+:root[data-theme="gelap"] .login-side .login-kicker{color:rgba(199,210,203,.88)}
+:root[data-theme="gelap"] .login-points .pic{background:rgba(199,210,203,.12);border-color:rgba(199,210,203,.25);color:#91b2a7}
+:root[data-theme="gelap"] .login-side .brand{border-bottom-color:rgba(199,210,203,.25)}
+:root[data-theme="gelap"] .login-side .foot{border-top-color:rgba(199,210,203,.25)}
 </style>
 </head>
 <body>
