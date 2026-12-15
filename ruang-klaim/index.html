@@ -1316,6 +1316,30 @@ kbd{font:inherit;font-weight:800;border:1.5px solid var(--line);border-bottom-wi
 /* Toast tidak menimpa daftar akun contoh: ruang gulir bawah login */
 @media(min-width:960px){.login-main{padding-bottom:144px}}
 .fold summary{cursor:pointer;font-weight:800;font-size:1.272rem;min-height:55px;display:flex;align-items:center}.fold[open ] summary{margin-bottom:13px}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* ===== Hidup tapi tenang: ritme anti-ngantuk tanpa kedip ===== */
+.qrow.prio-tinggi{box-shadow:inset 5px 0 0 var(--accent),0 1px 2px var(--shadow)}
+.prio-dot{display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--accent);margin-right:8px;vertical-align:baseline}
+@media(prefers-reduced-motion:no-preference){
+  .prio-dot{animation:prioPulse 1.8s var(--ease-out) 1 both}
+  @keyframes prioPulse{0%{transform:scale(.6);opacity:.35}45%{transform:scale(1.25);opacity:1}100%{transform:scale(1);opacity:1}}
+  .queue .qrow{animation:viewIn .38s var(--ease-out) both}
+  .queue .qrow:nth-child(2){animation-delay:.05s}.queue .qrow:nth-child(3){animation-delay:.1s}
+  .queue .qrow:nth-child(4){animation-delay:.15s}.queue .qrow:nth-child(n+5){animation-delay:.2s}
+  .empty .eic{animation:emptyFloat .89s var(--ease-out) 1 both}
+  @keyframes emptyFloat{from{transform:translateY(8px) scale(.94);opacity:.4}to{transform:none;opacity:1}}
+  .toast.show svg{animation:checkPop .38s var(--ease-out) 1 both}
+  @keyframes checkPop{0%{transform:scale(.6)}55%{transform:scale(1.18)}100%{transform:scale(1)}}
+  .prog-fill{transition:width .89s var(--ease-out)}
+  .stepper span.now{animation:stepGlow 1.8s var(--ease-out) 1 both}
+  @keyframes stepGlow{0%{box-shadow:0 0 0 0 var(--accent-soft)}55%{box-shadow:0 0 0 8px var(--accent-soft)}100%{box-shadow:0 0 0 3px var(--accent-soft)}}
+}
+.calm-tip{flex:1 1 100%;display:flex;gap:13px;align-items:baseline;color:var(--ink-2);font-size:1rem;line-height:1.618;border-top:1px solid var(--line);padding-top:13px}
+.calm-tip strong{color:var(--accent-ink);white-space:nowrap}
+.eye-rest{flex:1 1 100%;display:flex;gap:13px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--accent-soft);border-radius:13px;padding:13px 21px;line-height:1.618}
+.eye-rest .btn{min-height:44px}
+.now-step{border-left:5px solid var(--accent)}
+@media(prefers-reduced-motion:reduce){.prio-dot,.queue .qrow,.empty .eic,.toast.show svg,.stepper span.now{animation:none}.prog-fill{transition:none}}
 </style>
 </head>
 <body>
@@ -1933,8 +1957,8 @@ function qrow(e){
   var nextLabel=isCase?(e.stage>=9?(e.flags.bpjsResult==="Layak"?"Selesai — klaim layak":"Tindak lanjuti hasil BPJS ("+(e.flags.bpjsResult||"—")+")"):t.label):t.label;
   var owner=isCase?"Casemix":(t.role?ROLE_LABEL[t.role]:"—");
   var tahap=isCase?casemixStageLabel(e):statusLabel(e);
-  return '<button class="qrow" data-action="open-episode" data-id="'+e.id+'" aria-label="Buka berkas pasien '+esc(e.patient)+'">'
-    +'<span><span class="pname">'+esc(e.patient)+' '+pillGate(e)+'</span>'
+  return '<button class="qrow'+(e.priority==="Tinggi"?' prio-tinggi':'')+'" data-action="open-episode" data-id="'+e.id+'" aria-label="Buka berkas pasien '+esc(e.patient)+'">'
+    +'<span><span class="pname">'+(e.priority==="Tinggi"?'<span class="prio-dot" aria-hidden="true"></span>':'')+esc(e.patient)+' '+pillGate(e)+'</span>'
     +'<span class="dx" style="display:block">'+esc(e.dx)+'</span>'
     +'<span class="meta" style="display:block">No. RM '+esc(maskId(e.rm))+' · SEP '+esc(maskId(e.sep))+' · '+esc(e.unit)+' · Dokter '+esc(e.dpjp)+' · Pulang '+esc(e.pulang)+' ('+esc(e.los)+')</span></span>'
     +'<span class="next"><span class="nlabel">'+(isCase?"Pekerjaan casemix":"Langkah berikutnya")+'</span><span class="nact" style="display:block">'+esc(nextLabel)+'</span><span class="nowner">Dikerjakan oleh: '+esc(owner)+' · Batas waktu '+esc(e.due)+'</span></span>'
@@ -2347,9 +2371,20 @@ function greetingHtml(mine){
   var pct=total?Math.round(done/total*100):100;
   var pesan=mine?mine+" berkas menunggu tindakan Anda. Kerjakan satu per satu, yang paling penting di paling atas."
     :"Antrean Anda bersih. Tidak ada yang menunggu — terima kasih, kerja yang rapi.";
+  var tips=["Tekan tombol / untuk langsung mencari pasien, tanpa meraih tetikus.",
+    "Bukti yang dipilih akan menyorot kalimat sumbernya. Periksa sorotannya sebelum memutuskan.",
+    "Satu berkas, satu keputusan. Selesaikan yang paling atas dulu, sisanya menyusul.",
+    "Istirahatkan mata 20 detik tiap beberapa berkas: lihat jauh, kedip pelan, lalu lanjut.",
+    "Gate HATI-HATI bukan larangan — itu ajakan memeriksa sekali lagi dengan tenang.",
+    "Ragu pada satu berkas? Buka detailnya, ringkasan keputusannya ada paling atas."];
+  var tip=tips[(new Date().getDate()+h+done)%tips.length];
+  var eyeKey="rk-eye-rest-"+new Date().toISOString().slice(0,10);
+  var showEye=done>=3&&!(window.localStorage&&localStorage.getItem(eyeKey));
   return '<div class="calm-strip"><div class="greet">'+salam+', '+esc(currentUser.name.split(',')[0])+' ('+esc(currentUser.roleLabel)+').<small>'+pesan+'</small></div>'
     +'<div class="prog" role="img" aria-label="'+done+' dari '+total+' tindakan saya tercatat, sisanya menunggu"><div class="prog-label"><span>Kemajuan antrean saya hari ini (tindakan tercatat + menunggu)</span><span>'+done+' dari '+total+' pekerjaan saya</span></div>'
-    +'<div class="prog-track"><div class="prog-fill" style="--w:'+pct+'%"></div></div></div></div>';
+    +'<div class="prog-track"><div class="prog-fill" style="--w:'+pct+'%"></div></div></div>'
+    +(showEye?'<div class="eye-rest"><span>Sudah '+done+' tindakan tercatat. Istirahatkan mata sebentar — lihat jauh 20 detik, minum seteguk, lalu lanjut dengan segar.</span><button class="btn secondary small" data-action="eye-rest-close">Sudah, terima kasih</button></div>':"")
+    +'<div class="calm-tip"><strong>Tips tenang</strong><span>'+tip+'</span></div></div>';
 }
 function viewAntrean(){
   if(filters.scope!=="semua")filters.scope="saya";
@@ -2370,7 +2405,7 @@ function viewAntrean(){
     +greetingHtml(mine)+toolbarHtml()+resultCount(list.length,total)
     +(list.length?'<div class="queue">'+list.map(qrow).join("")+'</div>'
       :(!filters.q&&filters.scope==="saya"&&mine===0
-        ?emptyState("check","Antrean Anda bersih","Semua berkas yang menjadi tugas Anda sudah beres untuk sekarang. Bila berkas baru masuk, ia akan muncul di sini.")
+        ?emptyState("check",["Antrean Anda bersih","Semua beres untuk sekarang","Tidak ada yang menunggu"][new Date().getDate()%3],["Semua berkas yang menjadi tugas Anda sudah beres untuk sekarang. Bila berkas baru masuk, ia akan muncul di sini.","Kerja yang rapi. Tarik napas, regangkan bahu sebentar — berkas berikutnya akan muncul di sini.","Antrean kosong itu kabar baik. Bila ada berkas baru, ia langsung tampil paling atas."][new Date().getDate()%3])
         :emptyState("inbox","Tidak ada berkas di sini","Tidak ada yang cocok dengan pencarian. Hapus kata pencarian atau tampilkan semua lagi.",'<button class="btn secondary" data-action="reset-filter">Tampilkan semua lagi</button>')));
 }
 function viewDetail(){
@@ -2971,6 +3006,7 @@ document.addEventListener("click",function(ev){
   var e=id?byId(id):null;
   switch(action){
     case "goto":goto(btn.getAttribute("data-view"));break;
+    case "eye-rest-close":{try{localStorage.setItem("rk-eye-rest-"+new Date().toISOString().slice(0,10),"1");}catch(err){}render(true);break;}
     case "reload-page":location.reload();break;
     case "fill-login":{
       document.getElementById("login-username").value=btn.getAttribute("data-username");
