@@ -1285,7 +1285,7 @@ details.filter-fold summary{transition:background-color .2s ease,border-color .2
   .qrow:hover .open-hint svg{transform:translateX(3px)}
   .evidence:hover{border-color:var(--accent)}
 }
-@keyframes viewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes viewIn{from{opacity:.35;transform:translateY(8px)}to{opacity:1;transform:none}}
 #view.view-enter>*{animation:viewIn .34s var(--ease-out) both}
 #view.view-enter>*:nth-child(2){animation-delay:.05s}
 #view.view-enter>*:nth-child(3){animation-delay:.1s}
@@ -1385,7 +1385,6 @@ kbd{font:inherit;font-weight:800;border:1.5px solid var(--line);border-bottom-wi
   <div class="main-col">
     <header class="topbar">
       <div class="top-context" id="top-context"></div><div class="m-brand"><div class="mark" aria-hidden="true">RK</div><span>Ruang Klaim</span></div>
-      </div>
       <button class="icon-btn" id="theme-toggle" data-action="theme-toggle" aria-label="Ganti tema tampilan"><span class="orb-icons" aria-hidden="true"><span class="orb-ic orb-sun"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="orb-ic orb-moon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span></span><span class="theme-tip" aria-hidden="true"></span></button>
       <button class="icon-btn" data-action="goto" data-view="bantuan" id="help-btn" aria-label="Bantuan" title="Bantuan"></button>
     </header>
@@ -1801,7 +1800,7 @@ function saveDemo(){
     EPISODES.forEach(function(e){eps[e.id]={stage:e.stage,flags:e.flags,ocr:e.ocr,waitHrs:e.waitHrs,due:e.due,priority:e.priority};});
     localStorage.setItem(DEMO_KEY,JSON.stringify({eps:eps,audit:auditLog.slice(0,80),
       integrations:integrations.map(function(i){return{id:i.id,endpoint:i.endpoint,status:i.status,lastSync:i.lastSync,error:i.error};}),
-      users:USERS.map(function(u){return{id:u.id,active:u.active};}),
+      users:USERS.map(function(u){return{id:u.id,active:u.active,role:u.role,roleLabel:u.roleLabel,username:u.username,name:u.name,unit:u.unit,initials:u.initials};}),
       maskIds:maskIds,manualMode:manualMode}));
   }catch(err){}
 }
@@ -1815,10 +1814,23 @@ function loadDemo(){
       if(typeof s.ocr==="number")e.ocr=s.ocr;
       if(typeof s.waitHrs==="number")e.waitHrs=s.waitHrs;
       if(s.due)e.due=s.due;if(s.priority)e.priority=s.priority;});
-    if(d.audit&&d.audit.length)auditLog=d.audit;
-    (d.integrations||[]).forEach(function(s){var i=integrations.find(function(x){return x.id===s.id;});
-      if(i){i.endpoint=s.endpoint||"";i.status=s.status||i.status;i.lastSync=s.lastSync||i.lastSync;i.error=s.error||"";}});
-    (d.users||[]).forEach(function(s){var u=USERS.find(function(x){return x.id===s.id;});if(u)u.active=!!s.active;});
+    if(Array.isArray(d.audit)&&d.audit.length){
+      var bersih=d.audit.filter(function(a){return a&&a.time&&a.what&&a.who&&a.hash&&a.prev;});
+      if(bersih.length&&bersih.length===d.audit.length)auditLog=bersih;
+    }
+    (Array.isArray(d.integrations)?d.integrations:[]).forEach(function(s){if(!s||!s.id)return;
+      var i=integrations.find(function(x){return x.id===s.id;});
+      if(i){i.endpoint=typeof s.endpoint==="string"?s.endpoint:"";
+        i.status=["belum","manual","tersimpan"].indexOf(s.status)>-1?s.status:i.status;
+        i.lastSync=typeof s.lastSync==="string"&&s.lastSync?s.lastSync:i.lastSync;
+        i.error=typeof s.error==="string"?s.error:"";}});
+    (Array.isArray(d.users)?d.users:[]).forEach(function(s){if(!s||!s.id)return;
+      var u=USERS.find(function(x){return x.id===s.id;});
+      if(!u&&s.username&&s.name&&ROLE_LABEL[s.role]){
+        u={id:s.id,username:s.username,name:s.name,role:s.role,roleLabel:ROLE_LABEL[s.role],
+           unit:s.unit||"—",initials:s.initials||"PT",active:true};USERS.push(u);}
+      if(u){u.active=s.active!==false;
+        if(ROLE_LABEL[s.role]&&u.id!=="u-admin"){u.role=s.role;u.roleLabel=ROLE_LABEL[s.role];}}});
     maskIds=!!d.maskIds;manualMode=!!d.manualMode;
   }catch(err){}
 }
@@ -2454,12 +2466,75 @@ function viewAudit(){
 }
 
 /* ================= Integrasi & pengaturan ================= */
+function itPetugasHtml(){
+  var perPeran={};USERS.forEach(function(u){perPeran[u.role]=(perPeran[u.role]||0)+1;});
+  var ringkas=Object.keys(ROLE_LABEL).map(function(r){return ROLE_LABEL[r]+" "+(perPeran[r]||0);}).join(" · ");
+  return '<section class="card"><h2>Petugas &amp; perannya</h2>'
+    +'<p class="hint">Satu akun langsung membuka dashboard sesuai perannya, jadi IT tidak membuat akun satu per satu di aplikasi ini: akun dan peran ditarik dari database rumah sakit lewat colokan <strong>Akun &amp; peran staf</strong>. Di sini Admin IT mengaktifkan/menonaktifkan dan membetulkan peran. '+esc(ringkas)+'.</p>'
+    +'<table class="data"><thead><tr><th>Nama</th><th>Peran</th><th>Unit</th><th>Keadaan</th></tr></thead><tbody>'
+    +USERS.map(function(u){return '<tr><td><strong>'+esc(u.name)+'</strong><br><span class="mono" style="color:var(--ink-3)">@'+esc(u.username)+'</span></td>'
+      +'<td>'+(u.id===currentUser.id?esc(u.roleLabel):'<select data-user-role="'+u.id+'" aria-label="Peran '+esc(u.name)+'">'
+        +Object.keys(ROLE_LABEL).map(function(r){return '<option value="'+r+'"'+(u.role===r?" selected":"")+'>'+ROLE_LABEL[r]+'</option>';}).join("")+'</select>')+'</td>'
+      +'<td>'+esc(u.unit)+'</td><td>'
+      +(u.id!==currentUser.id?'<button class="btn small '+(u.active?"danger":"secondary")+'" data-action="toggle-user" data-id="'+u.id+'">'+(u.active?"Nonaktifkan":"Aktifkan")+'</button>':'<span class="pill green">✓ Aktif (Anda)</span>')
+      +'</td></tr>';}).join("")
+    +'</tbody></table>'
+    +'<h3>Tambah petugas (contoh)</h3><p class="hint">Untuk mencoba alur saja. Pada pemakaian resmi petugas datang dari database rumah sakit, bukan diketik di sini.</p>'
+    +'<div class="form-grid"><div class="field"><label for="it-new-name">Nama petugas</label><input id="it-new-name" placeholder="Contoh: Ani Wijaya" /></div>'
+    +'<div class="field"><label for="it-new-username">Nama pengguna</label><input id="it-new-username" placeholder="Contoh: ani.wijaya" autocapitalize="none" spellcheck="false" /></div>'
+    +'<div class="field"><label for="it-new-role">Peran</label><select id="it-new-role">'
+    +Object.keys(ROLE_LABEL).map(function(r){return '<option value="'+r+'">'+ROLE_LABEL[r]+'</option>';}).join("")+'</select></div>'
+    +'<div class="field"><label for="it-new-unit">Unit</label><input id="it-new-unit" placeholder="Contoh: Rekam Medis &amp; Casemix" /></div></div>'
+    +'<div class="actions"><button class="btn secondary" data-action="it-add-user">'+ic("plus")+' Tambah petugas contoh</button></div></section>';
+}
+function itKesehatanHtml(){
+  var galat=integrations.filter(function(i){return i.error;});
+  var terakhir=auditLog.slice(0,3);
+  return '<section class="card"><h2>Kesehatan sistem</h2><p class="hint">Keadaan contoh untuk demo — angka sungguhan datang dari server rumah sakit setelah colokan tersambung.</p>'
+    +'<div class="items">'
+    +'<div class="item"><div class="top"><span class="t">Cadangan terakhir (contoh)</span><span class="pill amber">! Belum terjadwal</span></div><div class="d">Colokan cadangan belum tersambung, jadi belum ada cadangan otomatis. Jadwalkan cadangan harian dan uji pemulihannya berkala.</div></div>'
+    +'<div class="item"><div class="top"><span class="t">Ruang simpan dokumen (contoh)</span><span class="pill neutral">Belum terukur</span></div><div class="d">Dokumen pindai dan unggahan PDF akan memenuhi server bila tidak dipantau. Pantau ruang simpan dan arsipkan berkas lama sesuai retensi rekam medis.</div></div>'
+    +'<div class="item"><div class="top"><span class="t">Jaringan lokal</span>'+integrationPill(integrations.find(function(i){return i.id==="jaringan";})||{status:"belum"})+'</div><div class="d">Staf membuka Ruang Klaim dari LAN rumah sakit tanpa internet. Bila jaringan putus, nyalakan cara manual di atas supaya pekerjaan klaim tidak berhenti.</div></div>'
+    +'<div class="item"><div class="top"><span class="t">Galat colokan</span><span class="pill '+(galat.length?"amber":"green")+'">'+(galat.length?"! "+galat.length+" perlu perhatian":"✓ Tidak ada")+'</span></div><div class="d">'
+    +(galat.length?galat.map(function(i){return "<strong>"+esc(i.name)+":</strong> "+esc(i.error);}).join("<br>"):"Tidak ada galat tercatat saat ini.")+'</div></div>'
+    +'</div>'
+    +'<h3>Catatan terakhir</h3><div class="items">'
+    +terakhir.map(function(a){return '<div class="item"><div class="t">'+esc(a.what)+'</div><div class="d">'+esc(a.time)+' · '+esc(a.who)+'</div></div>';}).join("")
+    +'</div><div class="actions"><button class="btn secondary" data-action="goto" data-view="audit">Lihat semua catatan riwayat</button></div></section>';
+}
+function itKeamananHtml(){
+  return '<section class="card"><h2>Keamanan</h2>'
+    +'<div class="items">'
+    +'<div class="item"><div class="t">Sesi masuk</div><div class="d">Sesi contoh tersimpan di perangkat ini paling lama 12 jam supaya refresh tidak mengeluarkan petugas; kata sandi tidak disimpan. Pada pemakaian resmi sesi dibuat dan diperiksa server rumah sakit (SSO/cookie aman), dan komputer bersama wajib keluar setelah dipakai.</div></div>'
+    +'<div class="item"><div class="t">Hak akses per peran</div><div class="d">DPJP &amp; Apoteker: Tugas saya + Akun. Koder &amp; Verifikator: tugas dan berkas sesuai langkahnya. Casemix: tambah Laporan + Riwayat. Admin SIMRS/IT: Dashboard IT + Riwayat + Akun. Langkah hanya bisa dikerjakan peran yang berwenang dan tercatat atas namanya.</div></div>'
+    +'<div class="item"><div class="t">Kata sandi awal</div><div class="d">Kata sandi awal contoh tertulis di halaman masuk untuk demo. Pada pemakaian resmi, wajibkan ganti kata sandi saat pertama masuk dan jangan bagikan akun antarpetugas.</div>'
+    +'<div class="actions"><button class="btn secondary" data-action="change-password">Ganti kata sandi saya</button></div></div>'
+    +'<div class="item"><div class="t">Kunci rahasia colokan</div><div class="d">Kunci API BPJS/SIMRS disimpan IT di server rumah sakit, tidak pernah di halaman web, tidak dibagikan lewat pesan, dan diganti berkala atau saat petugas IT berganti.</div></div>'
+    +'</div></section>';
+}
+var IT_NEXT={
+  akun:"Minta alamat layanan identitas (SSO/LDAP) ke pengelola SIMRS, sepakati pemetaan jabatan/unit ke 6 peran, lalu uji dengan 1 akun tiap peran.",
+  simrs:"Minta izin baca episode rawat inap (FHIR/REST) dan alamat API di LAN/VPN, uji dengan data contoh dulu sebelum data pasien.",
+  icd:"Unduh berkas kamus resmi ICD-10 WHO 2010 & ICD-9-CM 2010, catat versinya, jadwalkan pembaruan bila aturan berubah.",
+  bpjs:"Minta versi aturan INA-CBG/iDRG yang berlaku beserta tanggal berlakunya; jangan campur dua versi dalam satu periode klaim.",
+  eklaim:"Pastikan petugas casemix punya akun e-Klaim resmi; Ruang Klaim hanya mencatat nomor referensinya.",
+  vclaim:"Ajukan ID & kunci bridging resmi BPJS; simpan di server rumah sakit, uji SEP contoh di lingkungan uji BPJS.",
+  scanner:"Periksa scanner di meja pendaftaran menyala dan terhubung LAN, lalu uji satu dokumen contoh lewat Unggah PDF/scanner.",
+  jaringan:"Siapkan server lokal dan alamat tetap di LAN, daftarkan unit yang boleh mengakses, uji dari komputer tiap unit.",
+  cadangan:"Tentukan tujuan cadangan dan jadwalnya, lalu uji pemulihan (restore) berkala — cadangan yang belum pernah diuji belum tentu bisa dipakai."
+};
 function viewIntegrasi(){
   var isAdmin=currentUser.role==="admin";
   var belum=integrations.filter(function(i){return i.status!=="manual";}).length;
-  var head='<div class="page-head"><div><h1>Dashboard IT — colokan integrasi</h1><p class="sub">Semua sambungan Ruang Klaim ke sistem rumah sakit dan BPJS dalam satu tempat. Selama colokan belum tersambung, pekerjaan tetap jalan dengan cara manual dan statusnya ditulis apa adanya.</p></div></div>'
-    +'<div class="items"><div class="item"><div class="top"><span class="t">Keadaan colokan</span><span class="pill neutral">'+belum+' belum tersambung</span><span class="pill accent">1 manual (e-Klaim)</span><span class="pill green">0 tersambung</span></div>'
-    +'<div class="d">Belum ada colokan yang tersambung sungguhan. Tombol uji di bawah akan menyatakan gagal dengan jujur sampai IT menyambungkannya di server rumah sakit.</div></div></div>';
+  var galat=integrations.filter(function(i){return i.error;});
+  var aktif=USERS.filter(function(u){return u.active;}).length;
+  var head='<div class="page-head"><div><h1>Dashboard IT</h1><p class="sub">Pusat kendali Admin SIMRS/IT: colokan ke sistem rumah sakit dan BPJS, petugas &amp; perannya, kesehatan sistem, dan keamanan. Selama colokan belum tersambung, pekerjaan tetap jalan dengan cara manual dan statusnya ditulis apa adanya. <strong>Data contoh fiktif.</strong></p></div></div>'
+    +'<div class="metrics">'
+    +'<div class="metric"><div class="num">0/'+integrations.length+'</div><div class="lbl">Colokan tersambung</div><div class="sub">1 manual (e-Klaim), '+belum+' belum tersambung</div></div>'
+    +'<div class="metric"><div class="num">'+galat.length+'</div><div class="lbl">Perlu perhatian</div><div class="sub">'+(galat.length?esc(galat.map(function(i){return i.name;}).join(", ")):"Tidak ada galat tercatat")+'</div></div>'
+    +'<div class="metric"><div class="num">'+aktif+'/'+USERS.length+'</div><div class="lbl">Petugas aktif</div><div class="sub">Satu akun langsung membuka dashboard perannya</div></div>'
+    +'<div class="metric"><div class="num">'+auditLog.length+'</div><div class="lbl">Catatan riwayat</div><div class="sub">Rantai catatan '+(verifyAuditChain()?"utuh":"PUTUS — periksa segera")+'</div></div>'
+    +'</div>';
   if(!isAdmin){
     return head+'<section class="card"><h2>Anda masuk sebagai '+esc(currentUser.roleLabel)+'</h2>'
       +'<p class="hint">Mengatur colokan adalah tugas Admin SIMRS / IT, jadi formulirnya tidak ditampilkan untuk Anda. Daftar statusnya tetap bisa Anda baca di bawah ini.</p>'
@@ -2477,6 +2552,7 @@ function viewIntegrasi(){
       return '<section class="card"><div class="sys-row" style="border:none"><div><h2>'+esc(i.name)+'</h2><div class="sdesc">'+esc(i.proto)+'</div></div>'+integrationPill(i)+'</div>'
         +'<p class="hint">'+esc(i.desc)+'</p>'
         +'<p class="hint"><strong>Yang IT siapkan:</strong> '+esc(i.prepare)+'</p>'
+        +'<p class="hint"><strong>Tindakan IT berikutnya:</strong> '+esc(IT_NEXT[i.id]||"Siapkan alamat layanan di jaringan rumah sakit, lalu uji sambungan.")+'</p>'
         +'<p class="hint">Terakhir tersambung: '+esc(i.lastSync)+'</p>'
         +(i.id!=="eklaim"
           ?'<div class="form-grid"><div class="field"><label for="int-endpoint-'+i.id+'">Alamat layanan di jaringan rumah sakit</label><input id="int-endpoint-'+i.id+'" placeholder="Contoh: https://simrs.rs-sejahtera.local/fhir" value="'+esc(i.endpoint)+'" /></div></div>'
@@ -2484,10 +2560,14 @@ function viewIntegrasi(){
             +'<div class="actions"><button class="btn secondary" data-action="save-integration" data-id="'+i.id+'">Simpan alamat ini</button>'
             +'<button class="btn" data-action="test-integration" data-id="'+i.id+'" '+(i.testing?"disabled":"")+'>'+(i.testing?'<span class="spinner" aria-hidden="true"></span> Sedang menguji…':"Uji sambungan sekarang")+'</button></div>'
             +'<p class="note">Tanpa kata sandi/kunci di halaman ini. Kunci disimpan IT di server rumah sakit.</p>'
+            +'<div class="actions"><button class="btn ghost" data-action="it-guide" data-id="'+i.id+'">'+ic("help")+' Panduan menyambungkan</button></div>'
           :'<div class="result"><div class="rt">✓ Pengiriman manual — memang begitu aturannya</div><p>Petugas casemix mengirim berkas lewat aplikasi e-Klaim, lalu mencatat nomor referensinya di berkas pasien. Ruang Klaim tidak pernah mengirim otomatis ke BPJS.</p></div>')
         +'</section>';
     }).join("")
     +'</div>'
+    +itPetugasHtml()
+    +itKesehatanHtml()
+    +itKeamananHtml()
     +'<section class="card"><h2>Syarat sebelum colokan diaktifkan</h2><p class="hint">Lengkapi dulu sebelum dipakai untuk data pasien sungguhan.</p>'
     +'<div class="items">'
     +'<div class="item"><div class="t">Akun resmi &amp; jaringan rumah sakit</div><div class="d">Alamat layanan berada di jaringan lokal/VPN rumah sakit. Kunci rahasia disimpan di server, tidak di browser dan tidak dibagikan lewat pesan.</div></div>'
@@ -2671,7 +2751,17 @@ function render(keepScroll){
   renderShell();
   var y=window.scrollY;
   var viewEl=document.getElementById("view");
-  viewEl.innerHTML=(VIEWS[view]||viewAntrean)();
+  try{
+    var html=(VIEWS[view]||viewAntrean)();
+    if(!html||!String(html).trim())throw new Error("halaman kosong");
+    viewEl.innerHTML=html;
+  }catch(err){
+    viewEl.innerHTML='<div class="page-head"><div><h1>Halaman ini belum bisa ditampilkan</h1>'
+      +'<p class="sub">Ada gangguan saat menyusun halaman. Data contoh dan sesi Anda tidak hilang. '
+      +'Coba muat ulang halaman; bila masih kosong, atur ulang data contoh di halaman Akun atau hubungi Admin SIMRS.</p></div></div>'
+      +'<div class="actions"><button class="btn" data-action="reload-page">Muat ulang halaman</button>'
+      +'<button class="btn secondary" data-action="goto" data-view="pengaturan">Buka halaman Akun</button></div>';
+  }
   if(view!==lastRenderedView){viewEl.classList.remove("view-enter");void viewEl.offsetWidth;viewEl.classList.add("view-enter");}
   lastRenderedView=view;
   bindDynamic();
@@ -2684,6 +2774,15 @@ function bindDynamic(){
   [["f-status","status"],["f-prio","prio"],["f-sort","sort"]].forEach(function(pair){
     var el=document.getElementById(pair[0]);
     if(el)el.addEventListener("change",function(){filters[pair[1]]=el.value;render(true);});
+  });
+  document.querySelectorAll("[data-user-role]").forEach(function(sel){
+    sel.addEventListener("change",function(){
+      var u=USERS.find(function(x){return x.id===sel.getAttribute("data-user-role");});
+      if(!u||!ROLE_LABEL[sel.value])return;
+      var lama=u.roleLabel;u.role=sel.value;u.roleLabel=ROLE_LABEL[sel.value];
+      logAudit("—","Peran "+u.name+" diubah dari "+lama+" menjadi "+u.roleLabel+" Admin IT");
+      render(true);toast("Peran "+u.name+" sekarang "+u.roleLabel+". Dashboardnya mengikuti peran baru saat ia masuk.");
+    });
   });
   var af=document.getElementById("audit-filter");
   if(af)af.addEventListener("change",function(){auditFilter=af.value;render(true);});
@@ -2823,6 +2922,7 @@ document.addEventListener("click",function(ev){
   var e=id?byId(id):null;
   switch(action){
     case "goto":goto(btn.getAttribute("data-view"));break;
+    case "reload-page":location.reload();break;
     case "fill-login":{
       document.getElementById("login-username").value=btn.getAttribute("data-username");
       document.getElementById("login-password").focus();
@@ -2931,6 +3031,30 @@ document.addEventListener("click",function(ev){
       maskIds=!maskIds;render(true);
       toast(maskIds?"No. RM dan nomor SEP sekarang disembunyikan sebagian.":"No. RM dan nomor SEP ditampilkan lengkap.");
       break;
+    case "toggle-user":{
+      var tu=USERS.find(function(x){return x.id===id;});
+      if(tu&&tu.id!==currentUser.id){tu.active=!tu.active;
+        logAudit("—","Petugas "+tu.name+" ("+tu.roleLabel+") "+(tu.active?"diaktifkan":"dinonaktifkan")+" Admin IT");
+        render(true);toast(tu.name+(tu.active?" sekarang aktif.":" sekarang nonaktif dan tidak bisa masuk."));}
+      break;}
+    case "it-guide":{
+      var gi=integrations.find(function(x){return x.id===id;});
+      if(gi)openModal("Panduan: "+gi.name,
+        '<p class="mdesc">'+esc(gi.desc)+'</p><div class="msummary"><strong>Cara menyambungkan:</strong><br>'
+        +'1. '+esc(gi.prepare)+'<br>2. '+esc(IT_NEXT[gi.id]||"Siapkan alamat layanan di jaringan rumah sakit.")+'<br>'
+        +'3. Isi alamat layanannya di kartu colokan ini, simpan, lalu ketuk “Uji sambungan sekarang”.<br>'
+        +'4. Kunci rahasia disimpan di server rumah sakit, tidak di halaman ini. Selama belum tersambung, statusnya tetap ditulis apa adanya dan pekerjaan jalan dengan cara manual.</div>',
+        '<button class="btn" data-action="modal-cancel">Mengerti</button>');
+      break;}
+    case "it-add-user":{
+      var nm=val("it-new-name"),un=val("it-new-username").toLowerCase(),rl=val("it-new-role"),ut=val("it-new-unit");
+      if(!nm||!un){showError("Nama dan nama pengguna masih kosong. Isi keduanya dulu, contoh Ani Wijaya dan ani.wijaya.","it-new-name");break;}
+      if(USERS.some(function(x){return x.username===un;})){showError("Nama pengguna "+un+" sudah dipakai. Pakai nama pengguna lain.","it-new-username");break;}
+      USERS.push({id:"u-"+un.replace(/[^a-z0-9]+/g,"-"),username:un,name:nm,role:rl,roleLabel:ROLE_LABEL[rl],
+        unit:ut||"—",initials:nm.split(" ").map(function(w){return w[0];}).join("").slice(0,2).toUpperCase(),active:true});
+      logAudit("—","Petugas contoh ditambahkan: "+nm+" ("+ROLE_LABEL[rl]+")");
+      render(true);toast(nm+" ditambahkan sebagai "+ROLE_LABEL[rl]+" (data contoh).");
+      break;}
     case "manual-mode":
       manualMode=btn.getAttribute("data-on")==="1";
       logAudit("—",manualMode?"Cara manual dinyalakan: dokumen lewat unggah/pindai, kirim manual lewat e-Klaim":"Cara manual dimatikan");
@@ -3140,7 +3264,10 @@ applyTheme(themeChoice);
   document.getElementById("login-wrap").style.display="none";
   document.getElementById("app").classList.add("open");
   render(false);
-  if(d.scrollY)window.scrollTo(0,d.scrollY);
+  if(d.scrollY){
+    var maks=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+    window.scrollTo(0,Math.min(d.scrollY,maks));
+  }
   toast("Selamat datang kembali, "+u.name.split(",")[0]+". Sesi Anda dipulihkan, tidak perlu masuk lagi.");
 })();
 </script>
