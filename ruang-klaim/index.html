@@ -1216,14 +1216,18 @@ svg.ic,svg.ic.sm,button svg.ic{width:21px;height:21px;flex:none}
 .help-fold summary{color:var(--ink-2)}
 .help-fold summary:hover,.filter-fold summary:hover,.footer-fold summary:hover{color:var(--ink)}
 .help-fold ol{margin:0;padding:13px 21px 21px 55px;display:grid;gap:8px;line-height:1.618}
-.toolbar{grid-template-columns:minmax(0,1.618fr) minmax(0,1fr);align-items:start}
-.filter-fold summary{border:1.5px solid var(--line);background:var(--card);justify-content:center}
+.toolbar{grid-template-columns:minmax(0,2.618fr) minmax(210px,1fr);align-items:start;gap:13px}
+.toolbar .filter-fold{margin-top:31px}
+.toolbar .filter-fold summary{height:58px;min-height:58px}
+.filter-fold summary{border:1.5px solid var(--line-2);background:var(--card);justify-content:space-between}
+.filter-fold summary::after{content:"▾";color:var(--ink-3);font-size:.786rem}
+.filter-fold[open] summary::after{content:"▴"}
 .filter-grid{display:grid;gap:13px;padding-top:13px}
 .filter-grid .btn{width:100%}
 .footer-fold summary{padding:0;color:var(--ink-2);height:auto;min-height:55px}
 .footer-fold p{margin:0;padding:0 0 13px;line-height:1.618;color:var(--ink-2)}
 #help-btn,#bell-btn{width:55px;height:55px;min-height:55px;padding:0;border-radius:50%;position:relative;flex:none}
-@media(max-width:640px){.toolbar{grid-template-columns:1fr}.page{gap:21px}}
+@media(max-width:640px){.toolbar{grid-template-columns:1fr}.toolbar .filter-fold{margin-top:0}.page{gap:21px}}
 
 /* ===== Perbaikan sesi, blok putih, header bersih, menu peran ===== */
 .form-error{display:none!important}
