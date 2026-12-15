@@ -1435,55 +1435,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
 .bottom-nav button{color:var(--sidebar-dim)}
 .bottom-nav button[aria-current="page"]{color:var(--sidebar-ink);background:rgba(241,244,241,.14)}
 .login-side h1,.login-side h2,.login-side .bname{color:var(--sidebar-ink)}
-
-/* ===== Rasa macOS (terinspirasi, bukan aset Apple) =====
-   Jendela aplikasi rapi: sidebar sumber, toolbar ramping berlapis,
-   material halus hanya di chrome, isi data tetap solid & jelas.
-   Palet Napas Tenang 60/30/10 dan golden ratio dipertahankan. */
-:root{--mac-spring:cubic-bezier(.34,1.25,.64,1);--mac-hairline:rgba(61,90,94,.28);--mac-chrome:rgba(247,246,239,.86);--mac-track:rgba(23,97,107,.12)}
-:root[data-theme="gelap"]{--mac-hairline:rgba(184,199,201,.26);--mac-chrome:rgba(36,52,61,.86);--mac-track:rgba(143,199,194,.16)}
-body{font-family:-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif}
-@media(min-width:1024px){
-  body{background:linear-gradient(160deg,var(--paper),var(--accent-soft) 150%)}
-  .app.open{margin:13px;border-radius:21px;overflow:hidden;box-shadow:0 21px 55px var(--tint-shadow),0 3px 13px rgba(30,42,49,.18);border:1px solid var(--mac-hairline);min-height:calc(100vh - 26px)}
-  .sidebar{height:calc(100vh - 26px);border-right:1px solid rgba(241,244,241,.16)}
-}
-/* Sidebar sumber: item pill lembut, ikon garis, akun di bawah */
-.nav button{border-radius:13px;transition:background .22s var(--mac-spring),color .22s ease,transform .22s var(--mac-spring)}
-.nav button:hover{transform:translateX(2px)}
-.nav button:active{transform:scale(.98)}
-.nav button[aria-current="page"]{box-shadow:inset 0 1px 0 rgba(241,244,241,.35),0 3px 8px var(--tint-shadow)}
-.sidebar .user-box{border-radius:21px;box-shadow:inset 0 1px 0 rgba(241,244,241,.18)}
-.sidebar .mark,.login-side .mark{border-radius:13px;box-shadow:inset 0 1px 0 rgba(241,244,241,.4),0 8px 21px var(--tint-shadow)}
-/* Toolbar ramping berlapis: translusensi halus, hairline, judul + aksi kanan */
-.topbar{background:var(--mac-chrome);backdrop-filter:blur(13px) saturate(1.4);-webkit-backdrop-filter:blur(13px) saturate(1.4);border-bottom:1px solid var(--mac-hairline);box-shadow:0 1px 0 rgba(241,244,241,.25)}
-.topbar .icon-btn,.topbar #help-btn{border-radius:50%;border:1px solid var(--mac-hairline);background:var(--card);box-shadow:0 1px 3px var(--tint-shadow),inset 0 1px 0 rgba(241,244,241,.5);transition:transform .22s var(--mac-spring),background .22s ease}
-.topbar .icon-btn:hover,.topbar #help-btn:hover{transform:translateY(-1px)}
-.topbar .icon-btn:active,.topbar #help-btn:active{transform:scale(.94)}
-/* Kartu membulat konsisten, bayangan berlapis lembut, isi solid */
-.card,.qrow,.metric,.login-card,.account{border-radius:21px;border-color:var(--mac-hairline);box-shadow:0 1px 2px rgba(30,42,49,.06),0 8px 21px var(--tint-shadow)}
-.qrow,.metric{transition:transform .28s var(--mac-spring),box-shadow .28s ease,border-color .22s ease}
-.qrow:hover,.metric:hover{transform:translateY(-2px);box-shadow:0 2px 5px rgba(30,42,49,.08),0 13px 34px var(--tint-shadow)}
-.qrow:active{transform:scale(.995)}
-/* Kontrol macOS: tombol pill, segmented track, kolom cari membulat */
-.btn{border-radius:999px;transition:transform .22s var(--mac-spring),box-shadow .22s ease,background .22s ease}
-.btn:hover{transform:translateY(-1px)}
-.btn:active{transform:scale(.97)}
-.segmented{background:var(--mac-track);border:1px solid var(--mac-hairline);border-radius:999px;padding:5px;box-shadow:inset 0 1px 3px rgba(30,42,49,.12)}
-.segmented button{border-radius:999px;transition:background .25s var(--mac-spring),color .2s ease,transform .22s var(--mac-spring)}
-.segmented button[aria-pressed="true"],.segmented button.active{box-shadow:0 3px 8px var(--tint-shadow),inset 0 1px 0 rgba(241,244,241,.4)}
-input,select,textarea{border-radius:13px}
-.search-global input,.toolbar input[type="search"],input[type="search"]{border-radius:999px;box-shadow:inset 0 1px 3px rgba(30,42,49,.10)}
-.search-results,.modal{border-radius:21px;border:1px solid var(--mac-hairline);box-shadow:0 21px 55px rgba(30,42,49,.28),0 3px 13px rgba(30,42,49,.14)}
-.search-results{background:var(--mac-chrome);backdrop-filter:blur(13px) saturate(1.4);-webkit-backdrop-filter:blur(13px) saturate(1.4)}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px;box-shadow:0 0 0 5px var(--accent-soft)}
-/* Navigasi bawah HP: melayang seperti dock, tetap menu jobdesk yang sama */
-@media(max-width:1023px){
-  .bottom-nav{left:13px;right:13px;bottom:max(13px,env(safe-area-inset-bottom,0px));border-radius:21px;border:1px solid rgba(241,244,241,.2);box-shadow:0 13px 34px rgba(30,42,49,.32);overflow:hidden}
-  .bottom-nav button{border-radius:13px;margin:5px 3px;transition:background .22s var(--mac-spring),transform .22s var(--mac-spring)}
-  .bottom-nav button:active{transform:scale(.94)}
-}
-@media(prefers-reduced-motion:reduce){.nav button,.qrow,.metric,.btn,.segmented button,.topbar .icon-btn{transition:none;transform:none}}
 </style>
 </head>
 <body>
