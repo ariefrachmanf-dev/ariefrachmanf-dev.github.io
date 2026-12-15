@@ -974,16 +974,12 @@ html,body{margin:0!important;padding-top:0!important}
 html[data-theme="dark"] #demo{color:var(--ink)!important}
 #demo .lead,#demo .small{color:var(--mut)!important}
 #demo h2{color:var(--ink)!important;}
-#demo .story-label{color:var(--pri)!important}
-html[data-theme="dark"] #demo .story-label{color:var(--acc)!important}
 #demo .pg{border-color:var(--bor);}
 #demo .pg-chat,#demo .pg-result{border-color:var(--bor)}
 /* proses-shopify-editions-2026-12-13 proses-indeks-tidak-ikut-scroll-2026-12-13: tahap jelas ala edisi,indeks statis tidak mengikuti scroll,blok tema polos */
 #proses{color:var(--ink)!important;padding:84px 0!important}
 #proses h2{color:var(--ink)!important;max-width:12ch}
 #proses .lead,#proses .small{color:var(--mut)!important}
-#proses .story-label{color:var(--pri)!important}
-html[data-theme="dark"] #proses .story-label{color:var(--acc)!important}
 #proses .process-layout{display:grid;grid-template-columns:38.2fr 61.8fr;gap:clamp(24px,4vw,56px);align-items:start;margin-top:34px}
 #proses .process-index{position:static;border-top:1px solid var(--bor)}
 #proses .process-index a{display:flex;align-items:center;gap:14px;min-height:52px;padding:10px 4px;border-bottom:1px solid var(--bor);text-decoration:none;color:var(--mut);font-weight:700}
@@ -1017,8 +1013,6 @@ html[data-theme="dark"] #proses .process-num{color:var(--acc)}
 #harga h2,#faq h2{color:var(--ink)!important;max-width:14ch}
 #faq h2{max-width:16ch}
 #harga .lead,#harga .small,#faq .lead,#faq .small{color:var(--mut)!important}
-#harga .story-label,#faq .story-label{color:var(--pri)!important}
-html[data-theme="dark"] #harga .story-label,html[data-theme="dark"] #faq .story-label{color:var(--acc)!important}
 #harga .price-proof{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 30px}
 #harga .price-proof span{display:inline-flex;align-items:center;min-height:38px;border:1px solid var(--bor);background:var(--surface);border-radius:999px;padding:7px 13px;font-size:.86rem;font-weight:750;color:var(--ink)}
 #harga .price-proof b{color:var(--pri);margin-right:6px}
@@ -2157,7 +2151,7 @@ footer a:hover{color:#DCB8A1!important}</style>
 main>section:not(.lc-panel){background:var(--bg)!important;background-image:none!important;color:var(--ink)!important}
 #demo h2,#demo .lead,#demo .small{color:var(--ink)!important}
 #demo .lead,#demo .small{color:var(--mut)!important}
-#demo .story-label{color:var(--acc)!important}</style>
+</style>
 <style id="primovia-foto-palet-2026-12-15">/* Foto selaras palet navy-emas: grade hangat,posisi nyaman,rata. */
 .real-photo-wide,.real-photos figure{border:1px solid rgba(210,156,126,.35)!important;background:#22252B!important}
 .real-photo-wide img,.real-photos img{filter:saturate(.72) contrast(1.04) brightness(.96) sepia(.16) hue-rotate(-8deg);object-position:center 38%}
@@ -2512,21 +2506,20 @@ header .brand-sub{font-size:.68rem;letter-spacing:.07em}
 @media(max-width:640px){
  header .brand{gap:10px}
  header .brand-sub{font-size:.66rem;letter-spacing:.05em}
- #beranda .hc-label-judul{padding-top:21px;font-size:.66rem}
+ #beranda .hc-label-judul{padding-top:21px}
  #beranda .hc-judul{padding-top:8px}
 }
 @media(max-width:520px){
  #beranda .hc-judul{white-space:normal;text-wrap:balance;
   font-size:clamp(1.5rem,7.2vw,1.9rem);line-height:1.14;
   padding-inline:clamp(13px,5vw,21px)}
- #beranda .hc-label-judul{padding-inline:13px;line-height:1.5}
 }
 </style>
 <style id="primovia-arus-tengah-2026-12-15">
 /* Hero lebih kecil dan naik, kartu karya kiri-kanan berurutan.
    Ritme golden ratio 8/13/21, palet Fajar dari Nol, latar solid, tanpa glass. */
 #beranda{padding-top:8px;min-height:0}
-#beranda .hc-label-judul{padding-top:13px;font-size:.68rem}
+#beranda .hc-label-judul{padding-top:13px}
 #beranda .hc-judul{padding-top:5px;font-size:clamp(1rem,3.4vw,2.15rem);line-height:1.1}
 #beranda .hc-stage{grid-template-columns:minmax(0,34%) minmax(0,66%);column-gap:21px}
 #beranda .hc-copy{gap:13px;padding:21px 0 21px clamp(10px,3vw,34px)}
@@ -2591,7 +2584,6 @@ header .brand-sub{font-size:.68rem;letter-spacing:.07em}
 #beranda .arus{max-width:880px;margin:13px auto 13px;padding-inline:13px}
 .arus::before{top:58px;bottom:13px}
 .arus-kepala{margin:0 auto 8px}
-.arus-kepala .story-label{font-size:.64rem}
 .arus-sub{font-size:.78rem;margin-top:3px;line-height:1.5}
 .arus-item{grid-template-columns:minmax(0,1fr) 52px minmax(0,1fr);margin:0 0 8px}
 .arus-item::after{top:16px;width:26px}
@@ -2656,7 +2648,7 @@ header .brand-sub{font-size:.68rem;letter-spacing:.07em}
 /* Hero pas: satu blok tengah, kontak tautan teks tanpa kartu/pill,
    tombol mengikuti teks, isi tidak yatim. Ritme 8/13/21.
    Palet Fajar dari Nol, latar solid, tanpa glass. */
-#beranda .hc-label-judul,#beranda .hc-judul{width:min(680px,calc(100% - 26px));margin-inline:auto}
+#beranda .hc-judul{width:min(680px,calc(100% - 26px));margin-inline:auto}
 #beranda .hc-label-judul{padding-top:21px}
 #beranda .hc-judul{padding:8px 0 0}
 #beranda .hc-stage{display:block;border:0!important;background:transparent!important;box-shadow:none!important;min-height:0}
@@ -2689,6 +2681,26 @@ header .brand-sub{font-size:.68rem;letter-spacing:.07em}
 @media(max-width:420px){
  #beranda .ux-hero-actions{flex-direction:column;align-items:center}
  #beranda .hc-contact{flex-direction:column;gap:3px}
+}
+</style>
+<style id="primovia-kicker-rapi-2026-12-15">
+/* Kicker satu bentuk di seluruh halaman (contoh LAYANAN): titik bara
+   fajar 7px + teks uppercase + garis gradasi 34px, gap 10px.
+   Hero dan Arus Naik di tengah mengikuti bloknya, bentuknya sama persis.
+   Jarak hero ke Arus Naik dilegakan: total 55px desktop, 34px mobile
+   (ritme golden ratio). Palet Fajar dari Nol, latar solid, tanpa glass. */
+main .story-label{display:inline-flex;align-items:center;gap:10px;
+ font-family:"Plus Jakarta Sans",sans-serif;font-size:.764rem;font-weight:650;
+ letter-spacing:.16em;line-height:1.618;text-transform:uppercase;color:var(--acc)!important}
+main .story-label:before{content:"";width:7px;height:7px;flex:0 0 auto;border-radius:50%;
+ background:var(--terra);opacity:1}
+main .story-label:after{content:"";width:34px;height:1px;flex:0 0 auto;
+ background:linear-gradient(90deg,var(--terra),transparent);opacity:.7}
+#beranda .hc-label-judul{display:flex;justify-content:center;width:fit-content;
+ max-width:calc(100% - 26px);margin-inline:auto;padding-inline:0;text-align:center}
+#beranda .arus{margin-top:34px}
+@media(max-width:640px){
+ #beranda .arus{margin-top:21px}
 }
 </style>
 </head><body><a class="skip-link" href="#atas">Lewati ke konten</a><header><!-- header-expo-modern-2026-12-13 | beranda-hero-2026-12-13 | header-tanpa-konsultasi-2026-12-13 --><div class="wrap nav"><a class="brand" href="#beranda" aria-label="Primovia, founder Arief Rachman Fikri, kembali ke Beranda"><span class="brand-mark" aria-hidden="true"><svg class="primovia-mark" viewBox="0 0 512 512" aria-hidden="true"><defs><mask id="pm-cut-1"><rect width="512" height="512" fill="#fff"/><path d="M408 162 C340 158 282 188 248 238 C232 264 228 290 236 312" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/><path d="M332 194 C292 218 268 250 262 286" fill="none" stroke="#000" stroke-width="8" stroke-linecap="round"/><path d="M202 318 L202 392 L262 355 Z" fill="#000"/></mask></defs><path class="pm-ink" d="M478 138 C380 118 288 146 226 200 C182 242 164 300 180 352 C192 402 230 428 274 418 C310 410 326 384 320 350 C374 278 430 202 478 138 Z" mask="url(#pm-cut-1)"/><circle class="pm-acc" cx="296" cy="344" r="9"/><circle class="pm-acc" cx="322" cy="312" r="12"/><circle class="pm-acc" cx="346" cy="278" r="15"/><circle class="pm-acc" cx="366" cy="242" r="18"/><circle cx="398" cy="196" r="46" fill="none" stroke="#BC5527" stroke-width="8"/><circle class="pm-acc-ring" cx="398" cy="196" r="32" fill="none" stroke-width="5"/><circle cx="398" cy="196" r="23" fill="#BC5527"/><circle cx="391" cy="189" r="8" fill="#fff"/></svg></span><span class="brand-text"><span class="brand-name">Primovia</span><span class="brand-sub">by Arief Rachman Fikri</span></span></a>
@@ -2746,7 +2758,7 @@ header .brand-sub{font-size:.68rem;letter-spacing:.07em}
 <div class="door-foot iot-foot"><a class="btn ghost" href="#paket-iot">Lihat cara mulai IoT</a></div></article>
 </div><p class="small doors-note">Galeri di bawah menampilkan hero website buatan saya, klik kartunya untuk membuka website yang ditampilkan. Demo ditandai demo, bukan klien nyata. Konten, editing, dan desain pendukung dibahas setelah layanan utama berjalan.</p><div class="hero-gallery" role="group" aria-label="Galeri hero website buatan Arief. Klik kartu untuk membuka website yang ditampilkan."><a class="hero-gallery-card" href="https://ariefrachmanf-dev.github.io/" aria-label="Buka website Primovia"><span class="hero-gallery-bar"><i></i><i></i><i></i><span>ariefrachmanf-dev.github.io</span></span><span class="door-scene door-scene-primovia"><small>Primovia · Website &amp; Otomatisasi AI UMKM Depok</small><b>Capek jawab hal yang sama? <em>Sistemkan.</em></b><span>Seperti masuk dunia baru yang nyaman dan aman.</span><span class="hc-hero-cta hc-cta-primovia">Lihat layanan</span><span class="door-scene-badge">Website nyata</span></span><span class="hero-gallery-foot"><b>Primovia</b><span>Buka website &nearr;</span></span></a><a class="hero-gallery-card" href="https://ariefrachmanf-dev.github.io/studio-musik/" target="_blank" rel="noopener" aria-label="Buka website DENTUM"><span class="hero-gallery-bar"><i></i><i></i><i></i><span>studio-musik · demo by Primovia</span></span><span class="door-scene door-scene-dentum"><small>DEN<em>TUM</em> · demo by Primovia</small><b>Ruang gelap. Bunyi keras. <em>Jadwal terkunci.</em></b><span>Sewa studio &amp; alat musik · DP 50%</span><span class="hc-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="door-scene-badge">Demo by Primovia</span></span><span class="hero-gallery-foot"><b>DENTUM</b><span>Buka website &nearr;</span></span></a><a class="hero-gallery-card" href="demo/company-profile/" aria-label="Buka website Arunika Karya"><span class="hero-gallery-bar"><i></i><i></i><i></i><span>demo/company-profile</span></span><span class="door-scene door-scene-arunika"><small>Arunika Karya · Interior &amp; Renovation</small><b>Rumah lama, <em>rasa baru.</em></b><span>Pulang ke ruang yang hangat buat istirahat.</span><span class="hc-hero-cta hc-cta-arunika">Cerita dulu, gratis</span><span class="door-scene-badge">Pintu cek contoh</span></span><span class="hero-gallery-foot"><b>Arunika Karya</b><span>Buka website &nearr;</span></span></a><a class="hero-gallery-card" href="demo/otomatisasi-kafe/" aria-label="Buka website Otomatisasi Kafe"><span class="hero-gallery-bar"><i></i><i></i><i></i><span>demo/otomatisasi-kafe</span></span><span class="door-scene door-scene-kafe"><small>Demo · Otomatisasi Kafe</small><b>Chat kafe dijawab rapi.</b><span class="hc-chat-bubble hc-chat-in">Kak, meja buat 4 orang jam 7 bisa?</span><span class="hc-chat-bubble hc-chat-out">Bisa, sudah kami catat ya ✓</span><span class="door-scene-badge">Produk demo</span></span><span class="hero-gallery-foot"><b>Otomatisasi Kafe</b><span>Buka website &nearr;</span></span></a><a class="hero-gallery-card" href="https://moka-bogor-preview-c2bzldcwt-portofolioku-dev.vercel.app/" target="_blank" rel="noopener" aria-label="Buka website Mojang Jajaka"><span class="hero-gallery-bar"><i></i><i></i><i></i><span>moka-bogor-preview.vercel.app</span></span><span class="door-scene door-scene-mojang"><img src="https://moka-bogor-preview-c2bzldcwt-portofolioku-dev.vercel.app/images/hero-afifah.webp" alt="Hero website Mojang Jajaka Kabupaten Bogor" loading="lazy" decoding="async" width="1200" height="675"><span class="hc-hero-tag">Mojang Jajaka · Kab. Bogor</span><span class="door-scene-badge">★ Proyek nyata utama</span></span><span class="hero-gallery-foot"><b>Mojang Jajaka</b><span>Buka website &nearr;</span></span></a></div></div></section>
 
-<section id="demo" class="dark"><!-- demo-playground-2026-12-13 --><div class="wrap"><p class="mono story-label" style="color:var(--acc)">Demo playground</p><h2>Coba klik sendiri, anggap lagi jadi pelanggan.</h2>
+<section id="demo" class="dark"><!-- demo-playground-2026-12-13 --><div class="wrap"><p class="mono story-label">Demo playground</p><h2>Coba klik sendiri, anggap lagi jadi pelanggan.</h2>
 <p class="lead pg-lead">Pilih jenis usaha. Ketuk pertanyaan pelanggan. Lihat jawabannya, dan catatannya muncul sendiri. Ini <b>simulasi</b> dengan data contoh, bukan klien nyata.</p>
 <div class="pg" id="pg">
 <div class="pg-top"><span class="pg-sim"><i></i>Simulasi demo · data contoh fiktif</span><button class="pg-reset" id="pg-reset" type="button">Ulangi skenario</button></div>
