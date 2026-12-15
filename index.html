@@ -2549,7 +2549,7 @@ header .brand-sub{font-size:.68rem;letter-spacing:.07em}
  #beranda .hc-label-judul{padding-inline:13px;line-height:1.5}
 }
 </style>
-<style id="primovia-hero-kecil-zigzag-2026-12-15">
+<style id="primovia-arus-tengah-2026-12-15">
 /* Hero lebih kecil dan naik, kartu karya kiri-kanan berurutan.
    Ritme golden ratio 8/13/21, palet Fajar dari Nol, latar solid, tanpa glass. */
 #beranda{padding-top:8px;min-height:0}
@@ -2563,11 +2563,23 @@ header .brand-sub{font-size:.68rem;letter-spacing:.07em}
 .arus-kepala{margin:0 0 13px}
 .arus-sub{font-size:.86rem;margin-top:5px}
 .arus-item{margin:0 0 13px}
-/* Zigzag berurutan: 01 kiri, 02 kanan, 03 kiri, 04 kanan, 05 kiri.
-   Lebar kartu sama (7 dari 12 kolom), tumpang tindih 1 kolom di tengah
-   seperti arus yang mengalir, bukan acak. */
-.arus-item:nth-child(even) .arus-card{grid-column:1/8}
-.arus-item:nth-child(odd) .arus-card{grid-column:6/13}
+/* Arus Naik timeline tengah: garis bara fajar vertikal tepat di tengah,
+   kartu bergantian di kiri dan kanan garis: 01 kiri, 02 kanan, 03 kiri,
+   04 kanan, 05 kiri. Nomor duduk di titik garis, penghubung kecil
+   menyambungkan tiap kartu ke garis. */
+#beranda .arus{padding-left:0}
+.arus::before{left:50%;transform:translateX(-50%);top:76px;bottom:21px}
+.arus-kepala{margin-inline:auto;text-align:center}
+.arus-sub{margin-inline:auto}
+.arus-item{grid-template-columns:minmax(0,1fr) 68px minmax(0,1fr);column-gap:0}
+.arus-item:nth-child(even) .arus-card{grid-column:1}
+.arus-item:nth-child(odd) .arus-card{grid-column:3}
+.arus-item::after{content:"";position:absolute;top:21px;width:34px;height:2px;
+ background:var(--acc,#BC5527);opacity:.55}
+.arus-item:nth-child(even)::after{left:calc(50% - 34px)}
+.arus-item:nth-child(odd)::after{left:50%}
+.arus-nomor{left:50%;transform:translateX(-50%);top:8px;width:40px;
+ padding:5px 0;background:var(--bg);z-index:2}
 .arus-card{padding:13px}
 .arus-card .hc-scene{aspect-ratio:16/9}
 .arus-card .hc-card-copy{gap:4px;padding:10px 2px 2px}
@@ -2581,7 +2593,13 @@ header .brand-sub{font-size:.68rem;letter-spacing:.07em}
  #beranda .arus{margin:13px clamp(10px,3vw,34px) 21px 0}
 }
 @media(max-width:760px){
+ #beranda .arus{padding-left:40px}
+ .arus::before{left:17px;transform:none;top:88px}
+ .arus-kepala{margin-inline:0;text-align:left}
+ .arus-sub{margin-inline:0}
  .arus-item{display:block;margin:0 0 13px}
+ .arus-item::after{display:none}
+ .arus-nomor{left:-40px;transform:none;width:28px;padding:0;background:transparent}
  .arus-card{padding:13px}
 }
 @media(max-width:640px){
