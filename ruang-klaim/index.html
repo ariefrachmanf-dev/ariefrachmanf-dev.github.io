@@ -1031,6 +1031,41 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
 .login-theme-toggle svg.ic{width:21px;height:21px;stroke-width:1.8;color:var(--accent);flex:none}
 @media(max-width:959px){.login-theme-toggle{top:13px;right:13px}.login-main{padding-top:89px}}
 @media(max-width:400px){.login-theme-toggle{padding:8px 13px;font-size:.9rem}}
+
+/* ===== Tipografi label farmasi premium: rapat, terstruktur =====
+   Susunan seperti kotak obat: label kecil kapital berjarak, judul
+   padat, keterangan rapat, garis pemisah tipis, blok info rapi.
+   Huruf isi tetap nyaman usia 40+; palet tidak diubah. */
+.login-side{gap:21px}
+.login-side .brand{padding-bottom:13px;border-bottom:1px solid rgba(246,244,238,.28)}
+.login-side .bname{line-height:1.08;letter-spacing:-.02em}
+.login-side .bsub{margin-top:3px;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;line-height:1.45}
+.login-intro{max-width:34rem}
+.login-kicker{margin:0 0 8px;font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;line-height:1.45}
+.login-side .login-kicker{color:rgba(246,244,238,.82)}
+.login-side h1{line-height:1.08;letter-spacing:-.03em;margin:0}
+.login-side .lede{margin-top:8px;line-height:1.45;max-width:42ch}
+.login-side .foot{padding-top:13px;border-top:1px solid rgba(246,244,238,.28);font-size:.92rem;line-height:1.45}
+.login-card{padding-top:21px;padding-bottom:21px}
+.login-kicker-form{color:var(--accent-ink)}
+.login-card h2{line-height:1.12;letter-spacing:-.025em;margin:0}
+.login-card .sub{margin:5px 0 21px;padding-bottom:13px;border-bottom:1px solid var(--line);line-height:1.45}
+.login-card .field{margin-bottom:13px}
+.login-card .field label{display:block;margin-bottom:5px;font-size:.8rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;line-height:1.4;color:var(--ink-2)}
+.login-card .field input{line-height:1.35}
+.login-card .help{margin-top:5px;line-height:1.45}
+.login-card .btn.block{margin-top:5px!important;letter-spacing:.01em}
+.login-card .link-btn{margin-top:8px!important;line-height:1.4}
+.login-hint{margin-top:13px;padding-top:13px;border-top:1px solid var(--line)}
+.login-hint summary{font-size:.8rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;line-height:1.4}
+.login-hint ul{margin-top:8px;gap:0;border-top:1px solid var(--line)}
+.login-hint li{border-bottom:1px solid var(--line)}
+.login-hint button{min-height:52px;border:0;border-radius:0;background:transparent;padding:8px 5px;line-height:1.35}
+.login-hint .role{font-size:.95rem;letter-spacing:.01em}
+.login-prefs{gap:13px;margin-top:21px;padding-top:13px}
+.login-prefs .ts-label,.login-prefs .theme-label{font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;line-height:1.4}
+.login-prefs .text-size-row,.login-prefs .theme-row{gap:5px}
+@media(max-width:959px){.login-side{gap:13px}.login-card{padding-top:13px}}
 </style>
 </head>
 <body>
@@ -1046,7 +1081,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
         <div class="bsub">RS Sejahtera Nusantara · Depok</div>
       </div>
     </div>
-    <div>
+    <div class="login-intro">
+      <p class="login-kicker">Sistem klaim BPJS · Akses staf</p>
       <h1>Berkas klaim lebih rapi. Keputusan tetap manusia.</h1>
       <p class="lede">AI menunjukkan bukti. Petugas memeriksa dan memutuskan.</p>
     </div>
@@ -1055,6 +1091,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
 
   <section class="login-main" aria-label="Masuk ke Ruang Klaim">
     <form class="login-card" id="login-form" novalidate>
+      <p class="login-kicker login-kicker-form">Akses petugas</p>
       <h2>Selamat datang kembali</h2>
       <p class="sub">Dashboard tugas Anda langsung terbuka.</p>
       <div class="form-error" id="login-error" role="alert"></div>
