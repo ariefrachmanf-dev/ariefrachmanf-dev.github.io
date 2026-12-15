@@ -1392,6 +1392,24 @@ ep({id:"EP-2026-1209",sep:"0301R0011226V000126",rm:"00-95-08-34",patient:"Hendra
 /* ================= State aplikasi ================= */
 var accessPassword="ruangklaim2026";
 var currentUser=null, view="beranda", selectedId=EPISODES[0].id;
+/* Sesi contoh di perangkat ini saja: hanya nama pengguna, peran, dan halaman
+   terakhir — kata sandi TIDAK pernah disimpan. Pada produksi, sesi wajib
+   dibuat dan diperiksa server rumah sakit (cookie sesi aman/SSO), bukan
+   dipercaya dari penyimpanan peramban seperti contoh ini. */
+var SESSION_KEY="ruang-klaim-sesi", SESSION_MAX_AGE=12*60*60*1000;
+function saveSession(){
+  if(!currentUser)return;
+  try{localStorage.setItem(SESSION_KEY,JSON.stringify({username:currentUser.username,role:currentUser.role,view:view,selectedId:selectedId,savedAt:Date.now()}));}catch(e){}
+}
+function clearSession(){try{localStorage.removeItem(SESSION_KEY);}catch(e){}}
+function readSession(){
+  try{
+    var raw=localStorage.getItem(SESSION_KEY);if(!raw)return null;
+    var d=JSON.parse(raw);
+    if(!d||!d.username||!d.savedAt||Date.now()-d.savedAt>SESSION_MAX_AGE){clearSession();return null;}
+    return d;
+  }catch(e){return null;}
+}
 var filters={q:"",status:"semua",prio:"semua",sort:"prioritas",scope:"saya"};
 var auditFilter="semua", notifScope="saya", readNotifs={}, selectedDoc=0, selectedEvidence=0;
 var clockMin=9*60+5, auditLog=[], pendingConfirm=null, ocrRunning=false;
@@ -2240,6 +2258,7 @@ function viewPengaturan(){
     +'<section class="card"><h2>Ukuran huruf</h2><p class="hint">Pilih yang paling nyaman dibaca. Berlaku selama halaman ini dibuka.</p>'
     +'<div class="text-size-row" style="margin-top:14px">'+textSizeHtml()+'</div></section>'
     +'<section class="card"><h2>Akun saya</h2><div class="persona" style="display:flex;gap:12px;align-items:center;margin-top:14px"><div class="avatar">'+esc(currentUser.initials)+'</div><div><strong>'+esc(currentUser.name)+'</strong><div class="hint">'+esc(currentUser.roleLabel)+' · '+esc(currentUser.unit)+' · @'+esc(currentUser.username)+'</div></div></div>'
+    +'<p class="hint" style="margin-top:12px">Sesi contoh tersimpan di perangkat ini supaya halaman tidak keluar sendiri saat dimuat ulang. Kata sandi tidak disimpan. Pada pemakaian resmi, sesi diatur server rumah sakit.</p>'
     +'<div class="actions"><button class="btn secondary" data-action="change-password">Ganti kata sandi</button><button class="btn ghost" data-action="logout">Keluar dari aplikasi</button></div></section>'
     +'<section class="card"><h2>Ganti pengguna</h2><p class="hint">Untuk komputer yang dipakai bergantian. Setiap tindakan tercatat atas nama akun yang sedang masuk — ganti pengguna dulu sebelum mengerjakan tugas peran lain.</p>'
     +'<div class="account-list" style="margin-top:14px">'
@@ -2447,6 +2466,7 @@ function startScanProcessing(e){
 /* ================= Render utama ================= */
 var VIEWS={beranda:viewBeranda,antrean:viewAntrean,episode:viewEpisode,query:viewQuery,detail:viewDetail,notifikasi:viewNotifikasi,laporan:viewLaporan,audit:viewAudit,integrasi:viewIntegrasi,pengaturan:viewPengaturan,menu:viewMenu,bantuan:viewBantuan,unggah:viewUnggah};
 function render(keepScroll){
+  saveSession();
   renderShell();
   var y=window.scrollY;
   document.getElementById("view").innerHTML=(VIEWS[view]||viewBeranda)();
@@ -2654,6 +2674,7 @@ document.addEventListener("click",function(ev){
       break;}
     case "logout":
       logAudit("—","Keluar dari sesi");
+      clearSession();
       currentUser=null;
       document.getElementById("app").classList.remove("open");
       document.getElementById("login-wrap").style.display="";
@@ -2709,8 +2730,8 @@ document.addEventListener("click",function(ev){
     case "switch-user":{
       var u=USERS.find(function(x){return x.id===id;});
       if(u&&u.active&&u.id!==currentUser.id){
-        currentUser=u;logAudit("—","Masuk sebagai "+u.name+" ("+u.roleLabel+")");
-        view="beranda";render(false);toast("Anda sekarang bertugas sebagai "+u.roleLabel+" ("+u.name+").");
+        currentUser=u;view="beranda";saveSession();logAudit("—","Masuk sebagai "+u.name+" ("+u.roleLabel+")");
+        render(false);toast("Anda sekarang bertugas sebagai "+u.roleLabel+" ("+u.name+").");
       }break;}
     case "toggle-user":{
       var tu=USERS.find(function(x){return x.id===id;});
@@ -2906,6 +2927,7 @@ document.getElementById("login-form").addEventListener("submit",function(ev){
   document.getElementById("app").classList.add("open");
   logAudit("—","Masuk sebagai "+u.name+" ("+u.roleLabel+")");
   view="antrean";filters.scope="saya";
+  saveSession();
   render(false);
   toast("Selamat datang, "+u.name.split(",")[0]+". Ini tugas Anda sebagai "+u.roleLabel+".");
 });
@@ -2918,6 +2940,18 @@ document.getElementById("search-icon").innerHTML=ic("search");
 renderTextSize();
 fillThemeSlots();
 applyTheme("perangkat");
+(function restoreSession(){
+  var d=readSession();if(!d)return;
+  var u=USERS.find(function(x){return x.username===d.username&&x.role===d.role&&x.active;});
+  if(!u){clearSession();return;}
+  currentUser=u;
+  if(d.view&&VIEWS[d.view])view=d.view;
+  if(d.selectedId&&EPISODES.some(function(e){return e.id===d.selectedId;}))selectedId=d.selectedId;
+  document.getElementById("login-wrap").style.display="none";
+  document.getElementById("app").classList.add("open");
+  render(false);
+  toast("Selamat datang kembali, "+u.name.split(",")[0]+". Sesi Anda dipulihkan, tidak perlu masuk lagi.");
+})();
 </script>
 </body>
 </html>
