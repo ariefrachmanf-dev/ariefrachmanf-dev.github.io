@@ -2685,6 +2685,13 @@ header .brand-sub{font-size:.68rem;letter-spacing:.07em}
  #beranda .hc-contact a{font-size:.72rem;padding:7px 9px}
 }
 </style>
+<style>/* mulai-kecil-kanan-bawah-penutup-2026-12-15 */
+#kontak .closing-grid{grid-template-columns:minmax(0,1.618fr) minmax(320px,1fr);grid-template-areas:"copy card" "form card";align-items:start}
+#kontak .closing-copy{grid-area:copy}
+#kontak .closing-form-wrap{grid-area:form;margin-top:0;border:1px solid var(--bor);border-radius:24px;padding:clamp(22px,3vw,32px);background:var(--surface);min-width:0}
+#kontak .closing-card{grid-area:card;align-self:end}
+@media(max-width:900px){#kontak .closing-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "form" "card"}#kontak .closing-card{align-self:start}}
+</style>
 </head><body><a class="skip-link" href="#atas">Lewati ke konten</a><header><!-- header-expo-modern-2026-12-13 | beranda-hero-2026-12-13 | header-tanpa-konsultasi-2026-12-13 --><div class="wrap nav"><a class="brand" href="#beranda" aria-label="Primovia, founder Arief Rachman Fikri, kembali ke Beranda"><span class="brand-mark" aria-hidden="true"><svg class="primovia-mark" viewBox="0 0 512 512" aria-hidden="true"><defs><mask id="pm-cut-1"><rect width="512" height="512" fill="#fff"/><path d="M408 162 C340 158 282 188 248 238 C232 264 228 290 236 312" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/><path d="M332 194 C292 218 268 250 262 286" fill="none" stroke="#000" stroke-width="8" stroke-linecap="round"/><path d="M202 318 L202 392 L262 355 Z" fill="#000"/></mask></defs><path class="pm-ink" d="M478 138 C380 118 288 146 226 200 C182 242 164 300 180 352 C192 402 230 428 274 418 C310 410 326 384 320 350 C374 278 430 202 478 138 Z" mask="url(#pm-cut-1)"/><circle class="pm-acc" cx="296" cy="344" r="9"/><circle class="pm-acc" cx="322" cy="312" r="12"/><circle class="pm-acc" cx="346" cy="278" r="15"/><circle class="pm-acc" cx="366" cy="242" r="18"/><circle cx="398" cy="196" r="46" fill="none" stroke="#BC5527" stroke-width="8"/><circle class="pm-acc-ring" cx="398" cy="196" r="32" fill="none" stroke-width="5"/><circle cx="398" cy="196" r="23" fill="#BC5527"/><circle cx="391" cy="189" r="8" fill="#fff"/></svg></span><span class="brand-text"><span class="brand-name">Primovia</span><span class="brand-sub">by Arief Rachman Fikri</span></span></a>
 <nav class="nav-links" id="primary-nav" aria-label="Navigasi utama"><a class="link active" href="#beranda" aria-current="true">Beranda</a><a class="link" href="#layanan">Layanan</a><a class="link" href="#demo">Demo</a><a class="link" href="#proses">Proses</a><a class="link" href="#harga">Harga</a><a class="link" href="#faq">FAQ</a><a class="link" href="#kontak">Kontak</a></nav>
 <a class="header-cta" href="#kontak">Mulai proyek</a><!-- toggle-ikon-2026-12-13 --><div class="theme-toggle" role="group" aria-label="Pilih tema tampilan"><button type="button" data-theme-choice="light" aria-pressed="true" aria-label="Tema terang, rumah hangat" title="Tema terang — rumah hangat"><svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.6"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/><path d="M12 3.2v2.1M12 18.7v2.1M3.2 12h2.1M18.7 12h2.1M5.8 5.8l1.5 1.5M16.7 16.7l1.5 1.5M18.2 5.8l-1.5 1.5M7.3 16.7l-1.5 1.5"/></svg></button><button type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Tema gelap, langit malam" title="Tema gelap — langit malam"><svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.2 14.6A8.4 8.4 0 1 1 9.4 3.8a6.9 6.9 0 0 0 10.8 10.8Z"/><circle cx="17.6" cy="5.4" r="1.05" fill="currentColor" stroke="none"/></svg></button></div><button class="menu-toggle" id="menu-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="primary-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 9h16M4 15h16"/></svg><span>Menu</span></button></div></header>
@@ -2694,7 +2701,7 @@ header .brand-sub{font-size:.68rem;letter-spacing:.07em}
 <h1 class="hc-judul">Chat usaha kerepotan? <span>Saya rapikan.</span></h1>
 <div class="hc-stage">
 <div class="hc-copy">
-<p class="hc-abstrak" lang="id">Chat masuk terus, reservasi tercecer, dan admin kewalahan membuat owner kehilangan kendali atas usahanya sendiri. Saya <b>Arief Rachman Fikri</b>, founder Primovia, merapikannya melalui website serta otomatisasi chat dan reservasi, dengan keputusan penting tetap di tangan Anda. Buktinya dapat Anda cek langsung pada karya di samping&mdash;yang demo ditandai demo&mdash;dan harganya tertulis sebelum mulai: pilot otomatisasi <b>Rp500.000/14 hari</b>, website mulai <b>Rp1.500.000</b>.</p>
+<p class="hc-abstrak" lang="id">Chat masuk terus, reservasi tercecer, dan admin kewalahan membuat owner kehilangan kendali atas usahanya sendiri. Saya <b>Arief Rachman Fikri</b>, founder Primovia, merapikannya melalui website serta otomatisasi chat dan reservasi, dengan keputusan penting tetap di tangan Anda. Buktinya dapat Anda cek langsung pada karya di bawah&mdash;yang demo ditandai demo&mdash;dan harganya tertulis sebelum mulai: pilot otomatisasi <b>Rp500.000/14 hari</b>, website mulai <b>Rp1.500.000</b>.</p>
 <div class="ux-hero-actions" aria-label="Mulai dari sini">
 <a class="btn ux-primary" href="#harga">Lihat pilihan mulai kecil</a>
 <a class="btn ghost ux-secondary" href="#layanan">Pilih masalah yang paling capek</a>
@@ -2843,13 +2850,6 @@ header .brand-sub{font-size:.68rem;letter-spacing:.07em}
 <li><span class="closing-num">02</span><div><h3>Yang rutin, biar sistem yang pegang</h3><p>Website menjawab yang umum. Asisten mencatat reservasi dan mengirim pengingat dari data resmi Anda.</p></div></li>
 <li><span class="closing-num">03</span><div><h3>Anda kembali fokus melayani</h3><p>Promo, pembayaran, refund, dan keputusan penting tetap Anda yang setujui.</p></div></li>
 </ol></div>
-<aside class="closing-card" aria-label="Mulai pilot atau konsultasi"><p class="mono story-label">Mulai kecil saja</p><h3>Coba satu dulu, lihat sendiri hasilnya.</h3><p>Nggak perlu ubah semuanya sekaligus. Pilih yang paling terasa, kita beresin itu dulu.</p>
-<div class="closing-options">
-<div class="closing-option"><b>Pilot Otomatisasi 14 hari — Rp500.000</b><span>Satu alur chat atau reservasi, diuji 14 hari dengan data usaha Anda.</span></div>
-<div class="closing-option"><b>Konsultasi Website Usaha</b><span>Untuk usaha yang ingin terlihat serius dan gampang dihubungi pelanggan. <a href="https://wa.me/6281254581345?text=Halo%20Arief%2C%20saya%20ingin%20konsultasi%20website%20usaha.%20Nama%20usaha%3A%20...%20Kota%3A%20...%20Kebutuhan%3A%20...%20Masalah%20utama%3A%20..." target="_blank" rel="noopener">Tanya konsultasi website ↗</a></span></div>
-</div>
-<div class="closing-cta"><a class="btn" href="https://wa.me/6281254581345?text=Halo%20Arief%2C%20saya%20ingin%20mulai%20Pilot%20Otomatisasi%2014%20hari%20Rp500.000.%20Nama%20usaha%3A%20...%20Kota%3A%20...%20Kebutuhan%3A%20...%20Masalah%20utama%3A%20..." target="_blank" rel="noopener">Mulai Pilot via WhatsApp</a><a class="btn ghost" href="#demo">Lihat Demo Playground</a></div>
-<p class="closing-honest"><b>Jujur dari awal:</b> contoh di situs ini demo buatan saya, bukan klien atau testimoni. Saya bekerja sendiri, proyek bisa antre, dan hasil penjualan tidak saya garansi.</p>
 <div class="closing-form-wrap"><h4>Ceritakan masalah Anda</h4><p>Isi singkat saja. Tombolnya membuka WhatsApp dengan pesan siap kirim.</p>
 <form id="form" aria-describedby="form-hint"><p class="ux-form-hint" id="form-hint">Semua kolom boleh singkat. Yang belum tahu, tulis saja belum tahu — nanti kita urai bareng.</p>
 <div class="field"><label for="nama">Nama Anda</label><input id="nama" name="nama" placeholder="Nama Anda" autocomplete="name"></div>
@@ -2859,6 +2859,13 @@ header .brand-sub{font-size:.68rem;letter-spacing:.07em}
 <div class="field"><label for="pesan">Masalah utama usaha</label><textarea id="pesan" name="pesan" rows="3" placeholder="Ceritakan singkat masalah utama usaha Anda saat ini"></textarea></div>
 <button class="btn" type="submit">Kirim via WhatsApp</button></form>
 <p class="small" style="margin-top:14px">Email: <a href="mailto:ariefrachmanfikri@gmail.com">ariefrachmanfikri@gmail.com</a></p></div>
+<aside class="closing-card" aria-label="Mulai pilot atau konsultasi"><p class="mono story-label">Mulai kecil saja</p><h3>Coba satu dulu, lihat sendiri hasilnya.</h3><p>Nggak perlu ubah semuanya sekaligus. Pilih yang paling terasa, kita beresin itu dulu.</p>
+<div class="closing-options">
+<div class="closing-option"><b>Pilot Otomatisasi 14 hari — Rp500.000</b><span>Satu alur chat atau reservasi, diuji 14 hari dengan data usaha Anda.</span></div>
+<div class="closing-option"><b>Konsultasi Website Usaha</b><span>Untuk usaha yang ingin terlihat serius dan gampang dihubungi pelanggan. <a href="https://wa.me/6281254581345?text=Halo%20Arief%2C%20saya%20ingin%20konsultasi%20website%20usaha.%20Nama%20usaha%3A%20...%20Kota%3A%20...%20Kebutuhan%3A%20...%20Masalah%20utama%3A%20..." target="_blank" rel="noopener">Tanya konsultasi website ↗</a></span></div>
+</div>
+<div class="closing-cta"><a class="btn" href="https://wa.me/6281254581345?text=Halo%20Arief%2C%20saya%20ingin%20mulai%20Pilot%20Otomatisasi%2014%20hari%20Rp500.000.%20Nama%20usaha%3A%20...%20Kota%3A%20...%20Kebutuhan%3A%20...%20Masalah%20utama%3A%20..." target="_blank" rel="noopener">Mulai Pilot via WhatsApp</a><a class="btn ghost" href="#demo">Lihat Demo Playground</a></div>
+<p class="closing-honest"><b>Jujur dari awal:</b> contoh di situs ini demo buatan saya, bukan klien atau testimoni. Saya bekerja sendiri, proyek bisa antre, dan hasil penjualan tidak saya garansi.</p>
 </aside></div></section>
 </main>
 <footer class="site-footer"><!-- footer-linear-stripe-2026-12-13 --><div class="wrap"><div class="footer-main">
