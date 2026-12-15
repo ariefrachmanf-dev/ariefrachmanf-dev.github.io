@@ -977,7 +977,7 @@ html[data-theme="dark"] #demo{color:var(--ink)!important}
 #demo .pg{border-color:var(--bor);}
 #demo .pg-chat,#demo .pg-result{border-color:var(--bor)}
 /* proses-shopify-editions-2026-12-13 proses-indeks-tidak-ikut-scroll-2026-12-13: tahap jelas ala edisi,indeks statis tidak mengikuti scroll,blok tema polos */
-#proses{color:var(--ink)!important;padding:84px 0!important}
+#proses{color:var(--ink)!important}
 #proses h2{color:var(--ink)!important;max-width:12ch}
 #proses .lead,#proses .small{color:var(--mut)!important}
 #proses .process-layout{display:grid;grid-template-columns:38.2fr 61.8fr;gap:clamp(24px,4vw,56px);align-items:start;margin-top:34px}
@@ -1001,7 +1001,7 @@ html[data-theme="dark"] #proses .process-num{color:var(--acc)}
 #proses .process-col p{margin:0;font-size:.92rem;line-height:1.55;color:var(--ink)}
 #proses .process-note{margin-top:20px;border:1px dashed var(--bor);border-radius:18px;padding:16px 18px;color:var(--mut);line-height:1.618;background:var(--surface)}
 #proses .process-note b{color:var(--ink)}
-@media(max-width:900px){#proses{padding:56px 0!important}
+@media(max-width:900px){
 #proses .process-layout{grid-template-columns:minmax(0,1fr);gap:20px}
 #proses .process-index{position:static;display:flex;overflow-x:auto;border-top:0;padding-bottom:8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
 #proses .process-index a{flex:0 0 auto;border:1px solid var(--bor);border-radius:999px;padding:9px 14px;background:var(--surface);min-height:44px}
@@ -1009,7 +1009,7 @@ html[data-theme="dark"] #proses .process-num{color:var(--acc)}
 #proses .process-cols{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){#proses *{transition:none!important;animation:none!important}}
 /* harga-faq-stripe-2026-12-13: harga jelas,perbandingan tenang,bukti jujur,blok tema polos */
-#harga,#faq{color:var(--ink)!important;padding:84px 0!important}
+#harga,#faq{color:var(--ink)!important}
 #harga h2,#faq h2{color:var(--ink)!important;max-width:14ch}
 #faq h2{max-width:16ch}
 #harga .lead,#harga .small,#faq .lead,#faq .small{color:var(--mut)!important}
@@ -1061,7 +1061,7 @@ html[data-theme="dark"] #faq summary:after{color:var(--acc)}
 #faq details p b{color:var(--ink)}
 @media(max-width:980px){#harga .pricing-grid{grid-template-columns:minmax(0,1fr)}
 #harga .price-card.featured{order:-1}}
-@media(max-width:900px){#harga,#faq{padding:56px 0!important}
+@media(max-width:900px){
 #faq .faq-layout{grid-template-columns:minmax(0,1fr);gap:22px}}
 @media(max-width:420px){#harga .price-proof span{width:100%}
 #harga .compare{padding:18px 14px}
@@ -1363,7 +1363,7 @@ header .nav{gap:8px;padding-inline:0}
 .lc-quick button{font-size:.8rem!important;padding-inline:10px!important}}
 /* penutup-mobile-rapi-2026-12-13: transisi FAQ -> Penutup mulus di HP; judul tidak hilang/terpotong oleh lift parsial */
 @media(max-width:820px){
- #faq{padding-bottom:44px!important}
+ 
  #kontak.closing-story{overflow-x:clip!important;overflow-y:visible!important;padding-top:44px!important}
  
  #kontak .closing-grid{grid-template-columns:minmax(0,1fr)!important;gap:30px!important;width:100%;max-width:100%;box-sizing:border-box}
@@ -1547,9 +1547,9 @@ html{overscroll-behavior-y:none}
 body{overscroll-behavior-y:none;margin-bottom:0!important;padding-bottom:0!important}
 footer.site-footer{margin-bottom:0!important;padding-bottom:28px!important;}
 footer.site-footer:after{content:none!important;display:none!important}
-@media(max-width:560px){footer.site-footer{padding-bottom:28px!important}}</style><style id="blok-tema-gradasi">/* blok-tema-gradasi-2026-12-14: tepi atas-bawah blok tema memudar halus ke background, tanpa garis blok warna */</style><style>#layanan{padding-top:46px}
+@media(max-width:560px){footer.site-footer{padding-bottom:28px!important}}</style><style id="blok-tema-gradasi">/* blok-tema-gradasi-2026-12-14: tepi atas-bawah blok tema memudar halus ke background, tanpa garis blok warna */</style><style>
 @media(max-width:820px){#beranda{padding-bottom:22px}
-#layanan{padding-top:34px}}</style><style>/* gradasi-semua-blok-2026-12-14: semua blok tema fade halus atas-bawah menyatu latar vibrant */
+}</style><style>/* gradasi-semua-blok-2026-12-14: semua blok tema fade halus atas-bawah menyatu latar vibrant */
 
 
 
@@ -1563,7 +1563,7 @@ html[data-theme="dark"] footer{border-top:0!important}</style><style>/* blur-kur
 
 html[data-theme="dark"] footer{border-top:0!important}</style><style>/* pemisah-penutup-mobile-2026-12-14: Sebelum Mulai -> Penutup satu permukaan menyatu di HP */
 @media(max-width:820px){
-#faq{padding-bottom:40px!important}
+
 #kontak.closing-story{padding-top:40px!important}
 
 
@@ -1897,7 +1897,6 @@ header .theme-toggle button{min-width:44px}
 .ux-hero-proof li{display:flex;align-items:center;gap:7px}
 .ux-hero-proof li:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ux-gold);}
 /* Ritme section dan hierarki */
-main section>.wrap{padding-block:clamp(56px,8vw,104px)}
 main .story-label{letter-spacing:.16em}
 main h2{line-height:1.08;letter-spacing:-.025em}
 main h3{line-height:1.2;letter-spacing:-.012em}
@@ -1934,7 +1933,6 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid var(--ux-gold)!important;outline-offset:3px!important}
 @media(max-width:820px){html{scroll-padding-top:88px}
 main section{scroll-margin-top:88px}
-main section>.wrap{padding-block:52px}
 .ux-hero-actions{display:grid;grid-template-columns:1fr}
 .ux-hero-actions .btn{width:100%}
 .ux-hero-proof{display:grid;gap:8px}
@@ -2203,7 +2201,7 @@ html[data-theme="dark"] .hero-copy .lead{color:#D5CFC4!important}
    Spacing Fibonacci ~phi: 8 / 13 / 21 / 34 / 55 / 89 px.
    Kolom hero & grid2: 61.8% / 38.2% (phi dan 1/phi). Media: aspect-ratio 1.618/1.
    Line-height teks: 1.618 (=phi). */
-:root{--phi:1.618;--phi-inv:.618;--sp-1:8px;--sp-2:13px;--sp-3:21px;--sp-4:34px;--sp-5:55px;--sp-6:89px}
+:root{--phi:1.618;--phi-inv:.618;--sp-1:8px;--sp-2:13px;--sp-3:21px;--sp-4:34px;--sp-5:55px;--sp-6:89px;--sp-7:144px}
 body{font-size:1rem;line-height:1.618}
 p,li,.small{line-height:1.618}
 .lead{font-size:1.272rem;line-height:1.618}
@@ -2238,10 +2236,14 @@ section{padding:var(--sp-6) 0}
 .lead{font-size:1.1rem}
 .hero-copy{padding:var(--sp-3)!important;border-radius:var(--sp-3)}
 .btn{min-height:55px}}</style>
-<style id="primovia-spacing-section-2026-12-15">/* Jarak antar bagian konsisten golden ratio (Fibonacci 34/55/89):
-   tiap section utama padding-block 55px,jadi jarak isi antar bagian 110px seragam
-   (Layanan,Demo,Lima demo proyek nyata,Proses kerja,Hasilnya,Harga,Pemandu Anda,Kenapa Arief,Sebelum mulai,Penutup).
-   Mobile padding-block 34px,jarak isi 68px. Footer 55/34. */
+<style id="primovia-spacing-section-2026-12-15">/* SATU sistem jarak antar bagian, golden ratio phi=1.618
+   (skala 8/13/21/34/55/89/144, token --sp-1..--sp-7):
+   tiap section utama padding-block 55px desktop,34px mobile (<=820px),
+   jadi jarak isi antar bagian seragam 110px desktop,68px mobile,
+   termasuk hero (Arus Naik) ke Layanan dan Penutup ke footer.
+   .wrap tidak punya padding vertikal; tidak ada override per-section.
+   Di dalam section: kicker ke judul 13,judul ke lead 21,lead ke isi 34
+   (mobile lead ke isi 21). Footer atas 55/34,bawah 34/21. */
 main>section:not(.lc-panel):not(#beranda){padding-top:55px!important;padding-bottom:55px!important}
 main>section#beranda{padding-bottom:55px!important}
 main>section .wrap>.mono{margin:0 0 13px!important}
@@ -2355,11 +2357,6 @@ header .brand-mark{border-radius:13px 13px 13px 4px!important}
 #harga .price-amount{font-size:clamp(1.3rem,1.9vw,1.6rem)!important;line-height:1.15;white-space:nowrap}
 #harga .price-amount small{white-space:normal}
 @media(max-width:640px){#harga .price-amount{font-size:clamp(1.45rem,7vw,1.9rem)!important}}</style>
-<style id="primovia-tanpa-strip-2026-12-15">/* Strip tulisan jalan di bawah kontak dihapus; hero ditarik naik,jarak ke Layanan dirapatkan */
-main>section#beranda{padding-bottom:21px!important}
-main>section#layanan{padding-top:34px!important}
-@media(max-width:820px){main>section#beranda{padding-bottom:13px!important}
-main>section#layanan{padding-top:21px!important}}</style>
 <style id="primovia-tanpa-pemisah-blok-2026-12-15">/* Satu latar mulus Fajar dari Nol: tidak ada pemisah blok warna antar-section.
    Latar hanya di body; semua section dan footer transparan di atasnya.
    Kartu tetap punya permukaan sendiri (var(--surface)). */
@@ -2581,7 +2578,7 @@ header .brand-sub{font-size:.68rem;letter-spacing:.07em}
    satu tangga ritme 5/8/13, garis bara fajar tetap tepat di tengah,
    kartu 01 kiri 02 kanan 03 kiri 04 kanan 05 kiri, nomor tetap
    terbaca di titik garis. Palet Fajar dari Nol, latar solid. */
-#beranda .arus{max-width:880px;margin:13px auto 13px;padding-inline:13px}
+#beranda .arus{max-width:880px;margin:13px auto 0;padding-inline:13px}
 .arus::before{top:58px;bottom:13px}
 .arus-kepala{margin:0 auto 8px}
 .arus-sub{font-size:.78rem;margin-top:3px;line-height:1.5}
@@ -2604,10 +2601,10 @@ header .brand-sub{font-size:.68rem;letter-spacing:.07em}
 .arus-card .hc-card-copy p{font-size:.78rem;line-height:1.5}
 .arus-card .hc-open{padding-top:7px;font-size:.8rem}
 @media(max-width:900px){
- #beranda .arus{margin:8px auto 13px}
+ #beranda .arus{margin:8px auto 0}
 }
 @media(max-width:760px){
- #beranda .arus{max-width:none;margin:8px clamp(10px,3vw,34px) 13px 0;padding-left:36px;padding-right:0}
+ #beranda .arus{max-width:none;margin:8px clamp(10px,3vw,34px) 0 0;padding-left:36px;padding-right:0}
  .arus::before{left:15px;top:66px}
  .arus-kepala{margin:0 0 8px}
  .arus-item{display:block;margin:0 0 8px}
@@ -2806,7 +2803,7 @@ main .story-label:after{content:"";width:34px;height:1px;flex:0 0 auto;
 
 <section id="proses"><!-- proses-shopify-editions-2026-12-13 --><div class="wrap"><p class="mono story-label">Proses kerja</p><h2>Mulai dari masalahnya dulu, bukan dari teknologinya.</h2><p class="lead">Enam langkah, pelan-pelan. Kamu selalu tahu lagi sampai mana.</p><p class="story-line">Yang rutin dibantu sistem. Keputusan penting tetap di tangan Anda.</p><div class="process-layout"><nav class="process-index" aria-label="Indeks tahap proses kerja"><a href="#proses-diagnose"><b>01</b>Dengarkan<span>Hari 1</span></a><a href="#proses-design"><b>02</b>Rancang<span>Hari 1–2</span></a><a href="#proses-build"><b>03</b>Buatkan<span>Hari 2–5</span></a><a href="#proses-approve"><b>04</b>Setujui<span>Sebelum live</span></a><a href="#proses-deliver"><b>05</b>Jalankan<span>14 hari</span></a><a href="#proses-improve"><b>06</b>Perbaiki<span>Setelah pilot</span></a></nav><div class="process-stages"><article class="process-stage" id="proses-diagnose"><div class="process-stage-top"><div><p class="process-num">01 · Dengarkan</p><h3>Temukan yang paling bikin capek</h3></div><span class="process-time">Hari 1</span></div><p class="process-desc">Kita lihat chat, jadwal, dan admin Anda. Masalah mana yang paling sering menguras waktu?</p><div class="process-cols"><div class="process-col"><span>Anda</span><p>Ceritakan yang paling melelahkan.</p></div><div class="process-col"><span>Arief</span><p>Memetakan masalahnya.</p></div><div class="process-col"><span>Hasil tahap ini</span><p>Satu masalah utama, jelas.</p></div></div></article><article class="process-stage" id="proses-design"><div class="process-stage-top"><div><p class="process-num">02 · Rancang</p><h3>Rancang langkah kecil</h3></div><span class="process-time">Hari 1–2</span></div><p class="process-desc">Satu perbaikan dulu, tertulis jelas. Kecil, tapi terasa.</p><div class="process-cols"><div class="process-col"><span>Anda</span><p>Setujui rencana dan targetnya.</p></div><div class="process-col"><span>Arief</span><p>Menulis alur dan harga pilot.</p></div><div class="process-col"><span>Hasil tahap ini</span><p>Rencana pilot yang jelas.</p></div></div></article><article class="process-stage" id="proses-build"><div class="process-stage-top"><div><p class="process-num">03 · Buatkan</p><h3>Saya buatkan</h3></div><span class="process-time">Hari 2–5</span></div><p class="process-desc">Data usaha Anda masuk ke template siap pakai. Jadi lebih cepat, tidak mulai dari nol.</p><div class="process-cols"><div class="process-col"><span>Anda</span><p>Kirim menu, harga, dan aturan resmi.</p></div><div class="process-col"><span>Arief</span><p>Menyiapkan dan menguji sistemnya.</p></div><div class="process-col"><span>Hasil tahap ini</span><p>Demo dengan data usaha Anda, siap dicoba.</p></div></div></article><article class="process-stage" id="proses-approve"><div class="process-stage-top"><div><p class="process-num">04 · Setujui</p><h3>Anda tetap pegang kendali</h3></div><span class="process-time">Sebelum live</span></div><p class="process-desc">Harga khusus, promo, refund, dan pembayaran tidak jalan sendiri. Semua menunggu persetujuan Anda.</p><div class="process-cols"><div class="process-col"><span>Anda</span><p>Cek dan setujui yang penting.</p></div><div class="process-col"><span>Arief</span><p>Menyiapkan antrean persetujuan.</p></div><div class="process-col"><span>Hasil tahap ini</span><p>Sistem aman dipakai pelanggan.</p></div></div></article><article class="process-stage" id="proses-deliver"><div class="process-stage-top"><div><p class="process-num">05 · Jalankan</p><h3>Coba 14 hari, lihat hasilnya</h3></div><span class="process-time">14 hari</span></div><p class="process-desc">Pilot berjalan sambil dicatat: kecepatan balas, booking yang masuk, dan pengingat yang terkirim.</p><div class="process-cols"><div class="process-col"><span>Anda</span><p>Pakai seperti biasa, beri masukan.</p></div><div class="process-col"><span>Arief</span><p>Memantau dan melaporkan hasilnya.</p></div><div class="process-col"><span>Hasil tahap ini</span><p>Laporan jujur, bukan janji manis.</p></div></div></article><article class="process-stage" id="proses-improve"><div class="process-stage-top"><div><p class="process-num">06 · Perbaiki</p><h3>Lanjut hanya kalau terbukti membantu</h3></div><span class="process-time">Setelah pilot</span></div><p class="process-desc">Yang kurang diperbaiki. Yang membantu diteruskan. Tidak ada paksaan lanjut.</p><div class="process-cols"><div class="process-col"><span>Anda</span><p>Putuskan: lanjut, ubah, atau berhenti.</p></div><div class="process-col"><span>Arief</span><p>Merawat dan mengembangkan bertahap.</p></div><div class="process-col"><span>Hasil tahap ini</span><p>Usaha makin rapi, tanpa kerja dua kali.</p></div></div></article><p class="process-note"><b>Timeline jujur:</b> tahap awal biasanya beberapa hari, pilot 14 hari. Website yang lebih besar mengikuti kesepakatan tertulis. Saya tidak janji asal cepat.</p></div></div></div></section>
 
-<section id="transformasi" style="padding-top:0"><div class="wrap"><p class="mono story-label">Hasilnya</p><h2>Usaha yang sama. Rasanya berbeda.</h2><p class="lead">Kenapa mulai di Primovia: satu orang yang mengurus tampilan sampai sistem, mulai dari pilot kecil, laporan jujur, dan contoh di situs ini ditandai demo — bukan testimoni palsu.</p><div class="story-transform"><div class="card"><h3>Pelanggan langsung percaya</h3><p class="small">Harga, layanan, dan lokasi jelas. Tidak perlu tanya dulu.</p></div><div class="card"><h3>Admin bisa bernapas</h3><p class="small">Pertanyaan rutin, reservasi, dan pengingat berjalan rapi.</p></div><div class="card"><h3>Pelanggan gampang mulai</h3><p class="small">Lihat, paham, lalu chat. Jalannya pendek.</p></div></div></div></section>
+<section id="transformasi"><div class="wrap"><p class="mono story-label">Hasilnya</p><h2>Usaha yang sama. Rasanya berbeda.</h2><p class="lead">Kenapa mulai di Primovia: satu orang yang mengurus tampilan sampai sistem, mulai dari pilot kecil, laporan jujur, dan contoh di situs ini ditandai demo — bukan testimoni palsu.</p><div class="story-transform"><div class="card"><h3>Pelanggan langsung percaya</h3><p class="small">Harga, layanan, dan lokasi jelas. Tidak perlu tanya dulu.</p></div><div class="card"><h3>Admin bisa bernapas</h3><p class="small">Pertanyaan rutin, reservasi, dan pengingat berjalan rapi.</p></div><div class="card"><h3>Pelanggan gampang mulai</h3><p class="small">Lihat, paham, lalu chat. Jalannya pendek.</p></div></div></div></section>
 
 <section id="harga"><!-- harga-faq-stripe-2026-12-13 --><div class="wrap"><p class="mono story-label">Harga</p><h2>Harga saya tulis di depan. Mulai dari yang kecil dulu aja.</h2><p class="lead">Pilih satu dulu. Isi dan batasnya saya tulis sebelum mulai, biar nggak ada yang ngambang.</p>
 <div class="price-proof" aria-label="Bukti cara kerja harga"><span><b>Demo</b> bisa dicoba dulu</span><span><b>Kesepakatan</b> tertulis sebelum mulai</span><span><b>Anda</b> menyetujui yang penting</span><span><b>Laporan</b> hasil pilot, bukan testimoni palsu</span></div>
@@ -2825,14 +2822,14 @@ main .story-label:after{content:"";width:34px;height:1px;flex:0 0 auto;
 <p class="price-note"><b>Harga final mengikuti kebutuhan Anda</b> dan ditulis sebelum mulai. Tidak ada biaya siluman. Diskon dan hasil penjualan tidak saya janjikan.</p>
 </div></section>
 
-<section style="padding-top:0"><div class="wrap grid2"><div><p class="mono story-label">Pemandu Anda</p><h2>Arief Rachman Fikri</h2>
+<section><div class="wrap grid2"><div><p class="mono story-label">Pemandu Anda</p><h2>Arief Rachman Fikri</h2>
 <p class="lead">Saya mahasiswa Informatika Universitas Gunadarma, semester 7. Sejak 2022 saya terbiasa di administrasi dan operasional — jadi saya paham capeknya kerja manual. Sekarang saya gabungkan dengan keahlian website dan otomatisasi.</p>
 <ul class="cert-list"><li><button type="button" class="cert-trigger" data-cert="js-dasar" aria-haspopup="dialog" aria-controls="cert-modal"><span>Pelatihan Dasar JavaScript — Universitas Gunadarma, 16 April 2026</span><span class="cert-trigger-cta">Lihat sertifikat ↗</span></button></li><li><button type="button" class="cert-trigger" data-cert="workshop-web" aria-haspopup="dialog" aria-controls="cert-modal"><span>Workshop Web Development — peserta</span><span class="cert-trigger-cta">Lihat sertifikat ↗</span></button></li><li>Bahasa: Indonesia, Inggris percakapan</li></ul></div>
 <div class="card"><p class="mono">Ikuti prosesnya</p><h3>Dikenal dari karya, bukan janji</h3><p class="small">Saya bagikan demo dan prosesnya di Instagram, LinkedIn, dan YouTube. Lihat dulu cara saya bekerja, baru putuskan.</p>
 <p class="small"><a href="https://www.instagram.com/ariefrachmanfikri.dev" target="_blank" rel="noopener">Instagram @ariefrachmanfikri.dev</a> · <a href="https://www.youtube.com/@ariefrachmanfikri" target="_blank" rel="noopener">YouTube</a> · <a href="https://github.com/ariefrachmanf-dev" target="_blank" rel="noopener">GitHub</a></p></div>
 </div></section>
 
-<section style="padding-top:0"><!-- kenapa-arief-bawah-pemandu-2026-12-13 --><div class="wrap"><p class="mono story-label">Kenapa Arief</p><h2>Satu orang, dari tampilan sampai sistem.</h2>
+<section><!-- kenapa-arief-bawah-pemandu-2026-12-13 --><div class="wrap"><p class="mono story-label">Kenapa Arief</p><h2>Satu orang, dari tampilan sampai sistem.</h2>
 <div class="cards3">
 <div class="card"><h3>Bisa membangun</h3><p class="small">Website, asisten chat otomatis, dan sistem reservasi. Anda tidak perlu paham istilahnya — saya yang urus.</p></div>
 <div class="card"><h3>Bisa bercerita</h3><p class="small">Tulisan, desain, video, dan audio yang membuat usaha Anda enak dilihat dan mudah diingat.</p></div>
