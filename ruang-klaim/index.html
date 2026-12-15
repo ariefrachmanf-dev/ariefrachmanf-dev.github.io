@@ -1347,6 +1347,94 @@ kbd{font:inherit;font-weight:800;border:1.5px solid var(--line);border-bottom-wi
 .topbar #theme-toggle{display:grid!important;flex:none!important;width:55px!important;height:55px!important;min-height:55px;padding:0!important;border-radius:50%;margin-left:0}
 .topbar #help-btn{flex:none}
 @media(max-width:1023px){.topbar #theme-toggle,.topbar #help-btn{flex:none!important;width:55px!important}}
+
+/* ===== Balance warna workspace: 60 kabut, 30 arang, 10 aksen teal =====
+   Tetap 3 warna Napas Tenang; yang dikreasikan distribusinya.
+   Sidebar jadi jangkar arang-teal pekat, isi kabut terang, aksen
+   muncul di titik keputusan saja agar hidup tapi tidak pusing. */
+:root{
+  --accent:#17616b;--accent-strong:#0f4a52;--accent-soft:#bcd9d2;--accent-ink:#0e454e;
+  --paper:#e2ebe6;--card:#f7f6ef;--line:#6f8f8a;--line-2:#3d5a5e;
+  --ok-bg:#bcd9d2;--ok-ink:#0e454e;--warn-bg:#d8dfd2;--warn-ink:#22333a;
+  --sidebar:#1e2a31;--sidebar-ink:#f1f4f1;--sidebar-dim:#c3d5d0;
+  --grad-side:linear-gradient(165deg,#1e2a31 0%,#173a42 62%,#17616b 130%);
+  --grad-accent:linear-gradient(120deg,#17616b,#0f4a52);
+  --grad-soft:linear-gradient(120deg,#cfe3dc,#e9efe6);
+  --tint-shadow:rgba(23,97,107,.20);
+}
+:root[data-theme="gelap"]{
+  --accent:#8fc7c2;--accent-strong:#a8d8d2;--accent-soft:#1d4048;--accent-ink:#cfe8e4;
+  --paper:#18242b;--card:#24343d;--line:#7d979e;--line-2:#b8c7c9;
+  --ok-bg:#1d4048;--ok-ink:#cfe8e4;--warn-bg:#37474d;--warn-ink:#f1f4f1;
+  --sidebar:#121e24;--sidebar-ink:#f1f4f1;--sidebar-dim:#c3d5d0;
+  --grad-side:linear-gradient(165deg,#121e24 0%,#173a42 70%,#1d4a52 130%);
+  --grad-accent:linear-gradient(120deg,#8fc7c2,#a8d8d2);
+  --grad-soft:linear-gradient(120deg,#1d4048,#24343d);
+  --tint-shadow:rgba(143,199,194,.18);
+}
+/* Jangkar kiri: arang-teal pekat, teks kabut */
+.sidebar{background:var(--grad-side);color:var(--sidebar-ink)}
+.sidebar .mark,.login-side .mark{background:var(--grad-accent);color:var(--on-accent);box-shadow:0 8px 21px var(--tint-shadow)}
+.nav button{color:var(--sidebar-dim)}
+.nav button:hover{color:var(--sidebar-ink);background:rgba(241,244,241,.10)}
+.nav button[aria-current="page"]{background:var(--accent-soft);color:var(--accent-ink);box-shadow:inset 5px 0 0 var(--accent)}
+:root[data-theme="gelap"] .nav button[aria-current="page"]{background:var(--accent);color:#1e2a31}
+.nav button svg{color:var(--accent)}
+:root:not([data-theme="gelap"]) .nav button svg{color:#8fc7c2}
+.nav button[aria-current="page"] svg{color:inherit}
+.sidebar .user-box{background:rgba(241,244,241,.08);border-color:rgba(241,244,241,.28);color:var(--sidebar-ink)}
+.sidebar .user-box .btn{background:transparent;color:var(--sidebar-ink);border-color:rgba(241,244,241,.45)}
+.sidebar .user-box .btn:hover{background:rgba(241,244,241,.14)}
+/* Header: kabut dengan garis aksen tipis */
+.topbar{border-bottom:3px solid var(--accent);box-shadow:0 8px 21px var(--tint-shadow)}
+.topbar #theme-toggle{background:var(--grad-soft);color:var(--accent-ink);border:1.5px solid var(--accent)}
+/* Sapaan & kemajuan: satu blok aksen hidup per layar */
+.calm-strip{background:var(--grad-accent);border-color:var(--accent-strong);color:var(--on-accent);box-shadow:0 13px 34px var(--tint-shadow)}
+.calm-strip .greet small,.calm-strip .calm-tip,.calm-strip .prog-label{color:var(--on-accent)}
+.calm-strip .calm-tip{border-top-color:rgba(241,244,241,.35)}
+.calm-strip .calm-tip strong{color:var(--on-accent);text-decoration:underline;text-underline-offset:3px}
+.calm-strip .prog-track,.calm-strip .bar{background:rgba(241,244,241,.32)}
+.calm-strip .prog-fill,.calm-strip .bar>i,.calm-strip .fill{background:var(--on-accent)}
+.eye-rest{background:var(--grad-soft);color:var(--ink)}
+/* Kartu: tulang hangat, tepi aksen saat disentuh */
+.qrow,.metric,.card.section{box-shadow:0 3px 13px var(--tint-shadow)}
+.qrow:hover,.metric:hover{border-color:var(--accent);box-shadow:0 13px 34px var(--tint-shadow)}
+.qrow.prio-tinggi{background:linear-gradient(90deg,var(--accent-soft) 0,var(--card) 34%);box-shadow:inset 8px 0 0 var(--accent),0 8px 21px var(--tint-shadow)}
+.metric{border-top:5px solid var(--accent-soft)}
+.metric:nth-child(2){border-top-color:var(--accent)}
+.metric:nth-child(3){border-top-color:var(--line-2)}
+.metric:nth-child(4){border-top-color:var(--ink)}
+.metric .num{color:var(--accent-ink)}
+.metric.alert{border-top-color:var(--ink)}
+.metric.alert .num{color:var(--ink)}
+/* Tombol utama gradasi aksen, sekunder tetap tenang */
+.btn:not(.secondary):not(.ghost):not(.danger){background:var(--grad-accent);border-color:var(--accent-strong);box-shadow:0 8px 21px var(--tint-shadow)}
+.btn:not(.secondary):not(.ghost):not(.danger):hover{box-shadow:0 13px 34px var(--tint-shadow)}
+.btn.secondary:hover,.btn.ghost:hover{border-color:var(--accent);color:var(--accent-ink);background:var(--accent-soft)}
+.segmented button[aria-pressed="true"],.segmented button.active{background:var(--grad-accent);color:var(--on-accent)}
+/* Status: beda lewat kedalaman + pola + kata, bukan warna liar */
+.pill.green{background:var(--accent);color:var(--on-accent);border-color:var(--accent-strong)}
+.pill.amber{background:var(--warn-bg);color:var(--warn-ink);border:2px dashed var(--line-2)}
+.pill.red{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.pill.accent{background:var(--accent-soft);color:var(--accent-ink);border:1px solid var(--accent)}
+/* Stepper & bukti: aksen di titik yang sedang diputuskan */
+.stepper span.done{background:var(--accent-soft);color:var(--accent-ink);border-color:var(--accent)}
+.stepper span.now{background:var(--grad-accent);color:var(--on-accent);border-color:var(--accent-strong)}
+.evidence.selected{background:var(--grad-soft);border-color:var(--accent)}
+.now-step{background:var(--grad-soft)}
+/* Login selaras: panel kiri ikut jangkar arang-teal */
+.login-side{background:var(--grad-side);color:var(--sidebar-ink)}
+.login-side .bsub,.login-side .lede,.login-side .foot,.login-side .login-points span{color:var(--sidebar-dim)}
+.login-points .pic{background:rgba(241,244,241,.14);color:#cfe8e4}
+.account.selected{background:var(--grad-soft);border-color:var(--accent)}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+
+.sidebar .user-box *{color:var(--sidebar-ink)}
+.sidebar .user-box .avatar{background:var(--accent-soft);color:var(--accent-ink)}
+.bottom-nav{background:var(--grad-side);color:var(--sidebar-dim)}
+.bottom-nav button{color:var(--sidebar-dim)}
+.bottom-nav button[aria-current="page"]{color:var(--sidebar-ink);background:rgba(241,244,241,.14)}
+.login-side h1,.login-side h2,.login-side .bname{color:var(--sidebar-ink)}
 </style>
 </head>
 <body>
