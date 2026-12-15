@@ -1262,6 +1262,54 @@ svg.ic,svg.ic.sm,button svg.ic{width:21px;height:21px;flex:none}
 .page-head h1{text-wrap:balance;letter-spacing:-.01em}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.qrow,.nav button,.segmented button{transition:none}.qrow:hover{transform:none}}
+
+/* ===== Interaktif tenang (2026-12-16): micro-interactions membantu kerja ===== */
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-io:cubic-bezier(.77,0,.175,1)}
+.btn{transition:transform .16s var(--ease-out),background-color .2s ease,border-color .2s ease,box-shadow .2s ease}
+.btn:active{transform:scale(.97)}
+.qrow{transition:transform .22s var(--ease-out),border-color .2s ease,box-shadow .22s ease}
+.qrow:active{transform:scale(.995)}
+.qrow .open-hint svg{transition:transform .22s var(--ease-out)}
+.segmented button{transition:background-color .2s ease,color .2s ease,transform .16s var(--ease-out)}
+.segmented button:active{transform:scale(.97)}
+.evidence{transition:border-color .2s ease,background-color .2s ease,transform .18s var(--ease-out),box-shadow .2s ease}
+.evidence:active{transform:scale(.995)}
+.evidence.selected{box-shadow:inset 5px 0 0 var(--accent)}
+.evidence.selected .q{background:var(--accent-soft);border-radius:8px;padding:2px 8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+details.filter-fold summary{transition:background-color .2s ease,border-color .2s ease}
+.nav-item,.side-link{transition:background-color .2s ease,color .2s ease,transform .16s var(--ease-out)}
+@media(hover:hover) and (pointer:fine){
+  .btn:hover{transform:translateY(-1px);box-shadow:0 5px 13px var(--shadow)}
+  .btn:active{transform:scale(.97);box-shadow:none}
+  .qrow:hover{transform:translateY(-2px);box-shadow:0 8px 21px var(--shadow)}
+  .qrow:hover .open-hint svg{transform:translateX(3px)}
+  .evidence:hover{border-color:var(--accent)}
+}
+@keyframes viewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#view.view-enter>*{animation:viewIn .34s var(--ease-out) both}
+#view.view-enter>*:nth-child(2){animation-delay:.05s}
+#view.view-enter>*:nth-child(3){animation-delay:.1s}
+#view.view-enter>*:nth-child(n+4){animation-delay:.13s}
+@keyframes toastIn{from{opacity:0;scale:.96}to{opacity:1;scale:1}}
+.toast.show{animation:toastIn .28s var(--ease-out)}
+.toast svg{flex:none}
+.calm-strip{display:flex;align-items:center;gap:21px;flex-wrap:wrap;background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:13px 21px;margin:0 0 21px}
+.calm-strip .greet{font-weight:800}
+.calm-strip .greet small{display:block;font-weight:600;color:var(--ink-2,var(--ink));opacity:.78}
+.calm-strip .prog{flex:1 1 233px;min-width:min(233px,100%)}
+.calm-strip .prog-label{display:flex;justify-content:space-between;gap:13px;font-size:.9rem;font-weight:700;margin-bottom:5px}
+.prog-track{height:8px;border-radius:999px;background:var(--accent-soft);overflow:hidden}
+.prog-fill{height:100%;border-radius:999px;background:var(--accent);width:var(--w,0%);animation:progGrow .89s var(--ease-out) both}
+@keyframes progGrow{from{width:0}to{width:var(--w,0%)}}
+.stepper span.now{box-shadow:0 0 0 3px var(--accent-soft)}
+.kbd-hint{font-size:.85rem;font-weight:600;opacity:.72;margin-top:5px}
+kbd{font:inherit;font-weight:800;border:1.5px solid var(--line);border-bottom-width:3px;border-radius:5px;padding:0 5px;background:var(--card)}
+.result-count[aria-live]{min-height:1.618em}
+@media(prefers-reduced-motion:reduce){
+  .btn,.qrow,.evidence,.segmented button,.nav-item,.side-link,.qrow .open-hint svg{transition:none}
+  .btn:hover,.qrow:hover,.btn:active,.qrow:active,.evidence:active{transform:none}
+  #view.view-enter>*,.toast.show,.prog-fill{animation:none}
+}
 </style>
 </head>
 <body>
@@ -1859,7 +1907,7 @@ function filteredEpisodes(scopeMine){
 function toolbarHtml(){
   var aktif=(filters.status!=="semua"?1:0)+(filters.prio!=="semua"?1:0)+(filters.sort!=="prioritas"?1:0);
   return '<div class="toolbar">'
-    +'<div class="field"><label for="f-q">Cari pasien</label><input id="f-q" type="search" placeholder="Tulis nama, No. RM, atau nomor SEP…" value="'+esc(filters.q)+'" /></div>'
+    +'<div class="field"><label for="f-q">Cari pasien</label><input id="f-q" type="search" placeholder="Tulis nama, No. RM, atau nomor SEP…" value="'+esc(filters.q)+'" /><p class="kbd-hint">Tekan <kbd>/</kbd> untuk langsung mencari</p></div>'
     +'<details class="filter-fold"'+(aktif?' open':'')+'><summary>Saring &amp; urutkan'+(aktif?' ('+aktif+' aktif)':'')+'</summary><div class="filter-grid">'
     +'<div class="field"><label for="f-status">Tampilkan berkas</label><select id="f-status">'
     +[["semua","Semua berkas"],["aktif","Yang sedang diproses"],["merah","✕ BERHENTI"],["kuning","! HATI-HATI"],["hijau","✓ AMAN"],["selesai","Yang sudah selesai"]].map(function(o){return '<option value="'+o[0]+'"'+(filters.status===o[0]?" selected":"")+'>'+o[1]+'</option>';}).join("")
@@ -1873,7 +1921,7 @@ function toolbarHtml(){
     +'<button class="btn ghost" data-action="reset-filter">Tampilkan semua lagi</button></div></details></div>';
 }
 function resultCount(n,total){
-  return '<p class="result-count">Menampilkan '+n+' dari '+total+' berkas.'+(n<total?' Bila pasien tidak ketemu, ketuk <strong>“Tampilkan semua lagi”</strong> di atas.':'')+'</p>';
+  return '<p class="result-count" aria-live="polite">Menampilkan '+n+' dari '+total+' berkas.'+(n<total?' Bila pasien tidak ketemu, ketuk <strong>“Tampilkan semua lagi”</strong> di atas.':'')+'</p>';
 }
 function integrationPill(i){
   if(i.status==="terhubung")return '<span class="pill green">✓ Tersambung</span>';
@@ -2073,6 +2121,18 @@ function reportTable(title,hint,rows){
     +rows.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td><strong>'+r[1]+'</strong></td><td>'+r[2]+'</td></tr>';}).join("")
     +'</tbody></table></section>';
 }
+function greetingHtml(mine){
+  var h=new Date().getHours();
+  var salam=h<11?"Selamat pagi":h<15?"Selamat siang":h<19?"Selamat sore":"Selamat malam";
+  var done=EPISODES.filter(function(e){return e.stage>=9;}).length;
+  var total=done+mine;
+  var pct=total?Math.round(done/total*100):100;
+  var pesan=mine?mine+" berkas menunggu tindakan Anda. Kerjakan satu per satu, yang paling penting di paling atas."
+    :"Antrean Anda bersih. Tidak ada yang menunggu — terima kasih, kerja yang rapi.";
+  return '<div class="calm-strip"><div class="greet">'+salam+', '+esc(currentUser.roleLabel)+'.<small>'+pesan+'</small></div>'
+    +'<div class="prog" role="img" aria-label="'+done+' dari '+total+' berkas sudah selesai dicatat"><div class="prog-label"><span>Kemajuan berkas</span><span>'+done+' dari '+total+' selesai</span></div>'
+    +'<div class="prog-track"><div class="prog-fill" style="--w:'+pct+'%"></div></div></div></div>';
+}
 function viewAntrean(){
   if(filters.scope!=="semua")filters.scope="saya";
   var canAll=(currentUser.role==="koder"||currentUser.role==="verifikator"||currentUser.role==="casemix");
@@ -2085,9 +2145,11 @@ function viewAntrean(){
     +(canAll?'<div class="segmented" role="group" aria-label="Pilih berkas yang ditampilkan">'
       +'<button data-action="scope" data-scope="saya" aria-pressed="'+(filters.scope==="saya")+'">Untuk saya ('+mine+')</button>'
       +'<button data-action="scope" data-scope="semua" aria-pressed="'+(filters.scope==="semua")+'">Semua berkas ('+EPISODES.length+')</button></div>':"")
-    +toolbarHtml()+resultCount(list.length,total)
+    +greetingHtml(mine)+toolbarHtml()+resultCount(list.length,total)
     +(list.length?'<div class="queue">'+list.map(qrow).join("")+'</div>'
-      :emptyState("inbox","Tidak ada berkas di sini","Tidak ada yang cocok dengan pencarian. Hapus kata pencarian atau tampilkan semua lagi.",'<button class="btn secondary" data-action="reset-filter">Tampilkan semua lagi</button>'));
+      :(!filters.q&&filters.scope==="saya"&&mine===0
+        ?emptyState("check","Antrean Anda bersih","Semua berkas yang menjadi tugas Anda sudah beres untuk sekarang. Bila berkas baru masuk, ia akan muncul di sini.")
+        :emptyState("inbox","Tidak ada berkas di sini","Tidak ada yang cocok dengan pencarian. Hapus kata pencarian atau tampilkan semua lagi.",'<button class="btn secondary" data-action="reset-filter">Tampilkan semua lagi</button>')));
 }
 function viewDetail(){
   var e=byId(selectedId)||EPISODES[0];
@@ -2435,13 +2497,17 @@ function startScanProcessing(e){
 /* ================= Render utama ================= */
 var VIEWS={antrean:viewAntrean,detail:viewDetail,laporan:viewLaporan,audit:viewAudit,integrasi:viewIntegrasi,pengaturan:viewPengaturan,bantuan:viewBantuan,unggah:viewUnggah};
 var LEGACY_VIEWS={beranda:"antrean",episode:"antrean",query:"antrean",notifikasi:"antrean",menu:"antrean"};
+var lastRenderedView=null;
 function render(keepScroll){
   if(LEGACY_VIEWS[view])view=LEGACY_VIEWS[view];
   if(currentUser&&!canView(view))view=homeView();
   saveSession();
   renderShell();
   var y=window.scrollY;
-  document.getElementById("view").innerHTML=(VIEWS[view]||viewAntrean)();
+  var viewEl=document.getElementById("view");
+  viewEl.innerHTML=(VIEWS[view]||viewAntrean)();
+  if(view!==lastRenderedView){viewEl.classList.remove("view-enter");void viewEl.offsetWidth;viewEl.classList.add("view-enter");}
+  lastRenderedView=view;
   bindDynamic();
   if(keepScroll)window.scrollTo(0,y);else window.scrollTo(0,0);
 }
@@ -2480,6 +2546,18 @@ function bindDynamic(){
     });
   });
 }
+document.addEventListener("keydown",function(ev){
+  var tag=(ev.target&&ev.target.tagName)||"";
+  var typing=tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT"||ev.target.isContentEditable;
+  if(ev.key==="/"&&!typing&&currentUser){
+    var q=document.getElementById("f-q");
+    if(q){ev.preventDefault();q.focus();q.select();}
+  }else if(ev.key==="Escape"){
+    var back=document.getElementById("modal-back");
+    if(back&&back.classList.contains("open"))closeModal();
+    else if(typing&&ev.target.blur)ev.target.blur();
+  }
+});
 var toastTimer=null;
 function toast(msg,isError){
   var t=document.getElementById("toast");
@@ -2563,7 +2641,9 @@ function createEpisode(){
 
 /* ================= Aksi ================= */
 function advance(e,toStage,what,msg){
-  e.stage=toStage;logAudit(e.id,what);render(true);toast(msg||what);
+  e.stage=toStage;logAudit(e.id,what);render(true);
+  var sisa=currentUser?myTasks().length:0;
+  toast((msg||what)+(sisa?" Sisa tugas Anda: "+sisa+" berkas.":" Antrean Anda sekarang bersih."));
 }
 document.addEventListener("click",function(ev){
   var btn=ev.target.closest("[data-action]");
