@@ -974,6 +974,50 @@ body{position:relative}
 .login-points .pic{background:rgba(246,244,238,.14);border:1px solid rgba(246,244,238,.28);color:#b3ecdf}
 .login-side .photo-credit{font-size:.78rem;line-height:1.5;color:rgba(246,244,238,.75)}
 .login-side .photo-credit a{color:rgba(246,244,238,.9);text-underline-offset:3px}
+
+/* ===== Login lebih bersih: sedikit kotak, ruang napas lega ===== */
+.login-side{justify-content:space-between;gap:34px}
+.login-side .lede{margin-top:13px;max-width:38ch}
+.login-side .foot{margin-top:auto}
+.login-side .photo-credit{opacity:.75}
+.login-main{background:var(--paper)}
+.login-card{background:transparent;border:0;box-shadow:none;border-radius:0;max-width:446px;padding:34px 13px}
+.login-card h2{letter-spacing:-.02em}
+.login-card .sub{color:var(--ink-2);margin:8px 0 34px}
+.login-card .field{margin-bottom:21px}
+.login-card .field label{font-size:.95rem;font-weight:750}
+.login-card .field input{border:1px solid var(--line);background:var(--card);box-shadow:none}
+.login-card .field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.login-card .help{font-size:.88rem;color:var(--ink-3)}
+.login-card .btn.block{box-shadow:none;margin-top:8px!important}
+.login-card .link-btn{margin-top:13px!important;font-size:.95rem}
+.login-hint{border-top:0;margin-top:21px;padding-top:0}
+.login-hint summary{font-size:.9rem;font-weight:650;color:var(--ink-2)}
+.login-prefs{gap:13px;margin-top:34px;padding-top:21px;border-top:1px solid var(--line)}
+.login-prefs .ts-label,.login-prefs .theme-label{font-size:.85rem;font-weight:650;color:var(--ink-3)}
+.login-prefs .pref-track{border:0;background:transparent;box-shadow:none;padding:0;gap:5px}
+.login-prefs .pref-track button{min-height:52px;background:var(--card);border:1px solid var(--line)}
+.login-prefs .pref-track button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.login-prefs .theme-current{display:none}
+@media(max-width:959px){.login-card{padding:21px 8px}.login-side{gap:13px}}
+
+/* ===== Rasa nyaman mengolah data: tenang, lega, terkendali ===== */
+html{scroll-behavior:smooth}
+body{font-variant-numeric:tabular-nums;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+.login-card .field input,.login-card .btn.block,.login-prefs .pref-track button{transition:border-color .18s ease,box-shadow .18s ease,background-color .18s ease,transform .12s ease}
+.login-card .btn.block:hover{transform:translateY(-1px)}
+.login-card .btn.block:active{transform:translateY(0) scale(.995)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+main{line-height:1.618}
+.card{border-color:var(--line);box-shadow:0 1px 2px var(--shadow)}
+.queue-item,.episode-row,.menu-list button,.choice-btn{transition:background-color .16s ease,border-color .16s ease,transform .12s ease}
+.queue-item:hover,.episode-row:hover,.menu-list button:hover,.choice-btn:hover{border-color:var(--accent)}
+table{font-variant-numeric:tabular-nums}
+tbody tr{transition:background-color .14s ease}
+tbody tr:hover{background:var(--accent-soft)}
+input,select,textarea{transition:border-color .16s ease,box-shadow .16s ease}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);outline:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -990,22 +1034,16 @@ body{position:relative}
     </div>
     <div>
       <h1>Berkas klaim lebih rapi. Keputusan tetap manusia.</h1>
-      <p class="lede" style="margin-top:14px">Dokter, koder, apoteker, dan casemix menyiapkan klaim BPJS di sini. AI menunjukkan bukti. Petugas memeriksa dan memutuskan.</p>
+      <p class="lede">AI menunjukkan bukti. Petugas memeriksa dan memutuskan.</p>
     </div>
-    <div class="login-points">
-      <div><div class="pic" id="lp-1"></div><div><strong>AI menyiapkan bukti, manusia memutuskan</strong><span>Setiap usulan kode menunjukkan kutipan asalnya. Bila bukti belum jelas, AI berhenti. Dokter diminta memberi penjelasan.</span></div></div>
-      <div><div class="pic" id="lp-2"></div><div><strong>Tidak ada kode tanpa bukti</strong><span>Berkas yang perlu hati-hati butuh persetujuan dua petugas. Alasannya wajib ditulis.</span></div></div>
-      <div><div class="pic" id="lp-3"></div><div><strong>Petugas yang mengirim, bukan sistem</strong><span>Casemix memeriksa berkas lebih dulu. Setelah itu, casemix mengirim lewat e-Klaim dan mencatat nomor referensinya.</span></div></div>
-    </div>
-    <div class="login-evidence" aria-hidden="true"><div class="ev-head"><span>Usulan kode E11.5</span><span class="ev-status">✓ Ada bukti</span></div><blockquote>“Luka kaki kanan tidak sembuh, gula darah tinggi…”</blockquote><div class="ev-flow"><span>Dokumen</span><span>Bukti</span><span>Keputusan manusia</span></div></div>
-    <p class="foot">Khusus staf berwenang. Setiap tindakan tercatat atas nama Anda. Akun belum terdaftar? Hubungi Admin SIMRS.</p>
+    <p class="foot">Khusus staf berwenang. Akun belum terdaftar? Hubungi Admin SIMRS.</p>
     <p class="photo-credit">Foto suasana: <a href="https://www.pexels.com/photo/back-view-of-a-doctor-walking-through-a-hallway-8442619/" target="_blank" rel="noopener">Pavel Danilyuk / Pexels</a></p>
   </section>
 
   <section class="login-main" aria-label="Masuk ke Ruang Klaim">
     <form class="login-card" id="login-form" novalidate>
       <h2>Selamat datang kembali</h2>
-      <p class="sub">Masuk dengan nama pengguna Anda. Dashboard tugas peran Anda langsung terbuka.</p>
+      <p class="sub">Dashboard tugas Anda langsung terbuka.</p>
       <div class="form-error" id="login-error" role="alert"></div>
       <div class="field">
         <label for="login-username">Nama pengguna</label>
@@ -1014,14 +1052,13 @@ body{position:relative}
       <div class="field">
         <label for="login-password">Kata sandi</label>
         <input id="login-password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi Anda" aria-describedby="login-pw-help" />
-        <div class="help" id="login-pw-help">Kata sandi awal staf: <strong class="mono">ruangklaim2026</strong>. Ganti kata sandi setelah masuk pertama. Buka menu Pengaturan.</div>
+        <div class="help" id="login-pw-help">Kata sandi awal: <strong class="mono">ruangklaim2026</strong></div>
       </div>
       <button class="btn block" type="submit" style="margin-top:20px">Masuk ke tugas saya</button>
       <button class="link-btn" type="button" data-action="forgot" style="margin-top:10px">Lupa kata sandi? Minta bantuan</button>
       <details class="login-hint"><summary>Akun contoh untuk mencoba</summary>
       <p>DPJP <span class="mono">laras.wulandari</span> · Koder <span class="mono">rizky.pratama</span> · Verifikator <span class="mono">sari.utami</span> · Apoteker <span class="mono">dewi.anggraini</span> · Casemix <span class="mono">bambang.setiawan</span> · Admin SIMRS/IT <span class="mono">maya.kusuma</span></p></details>
       <div class="login-prefs"><div class="text-size-row" id="login-text-size"></div><div class="theme-row" id="login-theme"></div></div>
-      <p class="note">Sesi berakhir otomatis setelah 30 menit tidak digunakan. Gunakan akun Anda sendiri. Keputusan Anda akan tercatat dengan benar.</p>
     </form>
   </section>
 </div>
