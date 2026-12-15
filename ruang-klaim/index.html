@@ -1330,7 +1330,7 @@ kbd{font:inherit;font-weight:800;border:1.5px solid var(--line);border-bottom-wi
       <h1>Berkas klaim lebih rapi. Keputusan tetap manusia.</h1>
       <p class="lede">AI menunjukkan bukti. Petugas memeriksa dan memutuskan.</p>
     </div>
-    <p class="foot">Khusus staf berwenang. Akun belum terdaftar? Hubungi Admin SIMRS.</p>
+    <p class="foot">Khusus staf berwenang. Akun belum terdaftar? Hubungi Admin SIMRS.<br>Data contoh fiktif untuk mencoba alur — bukan data pasien sungguhan.</p>
   </section>
 
   <section class="login-main" aria-label="Masuk ke Ruang Klaim">
@@ -1370,7 +1370,7 @@ kbd{font:inherit;font-weight:800;border:1.5px solid var(--line);border-bottom-wi
       <div class="mark" aria-hidden="true">RK</div>
       <div>
         <div class="bname">Ruang Klaim</div>
-        <div class="bsub">RS Sejahtera Nusantara</div>
+        <div class="bsub">RS Sejahtera Nusantara · Data contoh</div>
       </div>
     </div>
     <nav class="nav" id="main-nav" aria-label="Menu utama"></nav>
@@ -1586,7 +1586,115 @@ ep({id:"EP-2026-1209",sep:"0301R0011226V000126",rm:"00-95-08-34",patient:"Hendra
     {code:"E11.9",label:"Diabetes melitus tipe 2 tanpa komplikasi",kind:"Diagnosis sekunder",lvl:"A",conf:"Kamus & aturan sepakat"}],
   queryNeeded:false,queryText:"Bukti sudah jelas, jadi pertanyaan ke dokter tidak diperlukan.",
   drug:{title:"Seftriakson 1×2 g IV",detail:"Sesuai formularium, tidak ada alergi tercatat, fungsi ginjal normal.",verdict:"cocok"},
-  cbg:"Kelompok klaim (CBG): infeksi kulit & jaringan lunak",amberReasons:[]})
+  cbg:"Kelompok klaim (CBG): infeksi kulit & jaringan lunak",amberReasons:[]}),
+ep({id:"EP-2026-1210",sep:"0301R0011226V000135",rm:"00-88-14-52",patient:"Slamet Riyadi",profil:"59 tahun · Laki-laki",kelas:"Kelas 2",unit:"Rawat Inap Saraf",dpjp:"dr. Nadia Prameswari, Sp.N",los:"4 hari",masuk:"11 Des 2026",pulang:"15 Des 2026",dx:"Dugaan stroke iskemik + hipertensi",priority:"Sedang",due:"Hari ini 17.00",waitHrs:5,stage:4,flags:{querySent:true},
+  docs:[{name:"Resume medis",src:"SIMRS",ver:"v2"},{name:"CT scan kepala",src:"Unggah berkas",ver:"v1"},{name:"CPPT harian",src:"SIMRS",ver:"v4"}],
+  ocr:91,ocrNote:"Seluruh halaman terbaca. Yang belum jelas adalah apakah defisit saraf menetap lebih dari 24 jam.",
+  evidence:[
+    {lvl:"A",title:"Kelemahan anggota gerak kanan",quote:"Hemiparesis kanan, kekuatan otot 3/5, bicara pelo sejak pagi hari masuk.",src:"Resume medis, hal. 1",doc:0},
+    {lvl:"B",title:"Infark serebral — ragu",quote:"CT kepala: hipodensitas samar insula kiri, belum tampak infark tegas.",src:"CT scan kepala, hal. 2",doc:1},
+    {lvl:"C",title:"Durasi defisit >24 jam — tidak ditemukan",quote:"Pencarian sistem: menetap, 24 jam, perbaikan. Lama defisit belum ditulis eksplisit.",src:"Semua dokumen pasien",doc:2}],
+  codes:[
+    {code:"I63.9",label:"Infark serebral, tidak spesifik",kind:"Usulan — AI berhenti mengusulkan (abstain)",lvl:"B",conf:"Bukti pencitraan masih samar dan durasi defisit belum tertulis. Menunggu penjelasan dokter.",abstain:true},
+    {code:"I10",label:"Hipertensi esensial",kind:"Diagnosis sekunder",lvl:"A",conf:"Kamus & aturan sepakat"}],
+  queryNeeded:true,queryText:"Mohon penjelasan: apakah kelemahan anggota gerak menetap lebih dari 24 jam, dan apakah diagnosis akhirnya stroke iskemik atau serangan iskemik sesaat (TIA)? Mohon tuliskan dasar klinisnya pada catatan tambahan resmi (addendum).",
+  drug:{title:"Aspirin 1×80 mg + atorvastatin 1×40 mg",detail:"Sesuai terapi stroke iskemik, tidak ada perdarahan pada CT, trombosit normal.",verdict:"cocok"},
+  cbg:"Kelompok klaim (CBG): penyakit saraf (berubah bila diagnosis akhir TIA)",amberReasons:["Diagnosis stroke bergantung pada jawaban dokter"]}),
+ep({id:"EP-2026-1211",sep:"0301R0011226V000140",rm:"00-41-97-28",patient:"Nadia Putri Ramadhani",profil:"9 tahun · Perempuan",kelas:"Kelas 2",unit:"Rawat Inap Anak",dpjp:"dr. Bimo Aditama, Sp.A",los:"3 hari",masuk:"12 Des 2026",pulang:"15 Des 2026",dx:"Demam berdarah dengue (DBD)",priority:"Sedang",due:"Hari ini 15.30",waitHrs:3,stage:2,
+  docs:[{name:"Resume medis anak",src:"SIMRS",ver:"v1"},{name:"Hasil laboratorium serial",src:"SIMRS",ver:"v3"},{name:"Lembar observasi cairan",src:"Unggah berkas",ver:"v2"}],
+  ocr:93,ocrNote:"Seluruh halaman terbaca jelas, termasuk tabel trombosit serial.",
+  evidence:[
+    {lvl:"A",title:"DBD — trombosit menurun",quote:"Demam hari ke-4, trombosit turun 118.000 → 64.000, NS1 positif.",src:"Hasil laboratorium serial, hal. 2",doc:1},
+    {lvl:"B",title:"Hemokonsentrasi — ragu",quote:"Hematokrit 42% (awal 38%). Kenaikan belum mencapai 20% dari nilai awal.",src:"Hasil laboratorium serial, hal. 3",doc:1},
+    {lvl:"A",title:"Tidak ada perdarahan berat",quote:"Tidak ada muntah darah, melena, atau perdarahan gusi selama perawatan.",src:"Lembar observasi cairan, hal. 1",doc:2}],
+  codes:[
+    {code:"A91",label:"Demam berdarah dengue",kind:"Diagnosis utama",lvl:"A",conf:"Kamus & aturan sepakat"},
+    {code:"E86",label:"Dehidrasi",kind:"Usulan tambahan",lvl:"B",conf:"Bukti hemokonsentrasi masih ragu — koder memeriksa halaman asli sebelum mengusulkan final"}],
+  queryNeeded:false,queryText:"Bukti DBD jelas dari NS1 dan trombosit serial, jadi pertanyaan ke dokter tidak diperlukan.",
+  drug:{title:"Cairan kristaloid sesuai protokol DBD",detail:"Kecepatan cairan mengikuti fase kritis, tidak ada tanda kelebihan cairan.",verdict:"cocok"},
+  cbg:"Kelompok klaim (CBG): penyakit infeksi virus anak",amberReasons:[]}),
+ep({id:"EP-2026-1212",sep:"0301R0011226V000133",rm:"00-73-60-11",patient:"Yusuf Ramadhan",profil:"34 tahun · Laki-laki",kelas:"Kelas 3",unit:"Rawat Inap Paru",dpjp:"dr. Laras Wulandari, Sp.P",los:"3 hari",masuk:"12 Des 2026",pulang:"15 Des 2026",dx:"Asma eksaserbasi akut",priority:"Tinggi",due:"Hari ini 12.30",waitHrs:6,stage:6,flags:{coderLocked:true,verifierDone:true},
+  docs:[{name:"Resume medis",src:"SIMRS",ver:"v2 · terkunci DPJP"},{name:"Lembar pemberian obat",src:"SIMRS",ver:"v4"},{name:"Hasil spirometri",src:"Unggah berkas",ver:"v1"}],
+  ocr:94,ocrNote:"Seluruh halaman terbaca jelas.",
+  evidence:[
+    {lvl:"A",title:"Asma eksaserbasi akut",quote:"Sesak dan mengi, SpO2 91% udara ruangan, membaik setelah nebulisasi.",src:"Resume medis, hal. 1",doc:0},
+    {lvl:"A",title:"Obat pelega ganda tercatat",quote:"Salbutamol nebulisasi 3×/hari DAN salbutamol tablet 3×2 mg pada hari yang sama.",src:"Lembar pemberian obat, hal. 2",doc:1}],
+  codes:[
+    {code:"J45.9",label:"Asma, tidak spesifik",kind:"Diagnosis utama",lvl:"A",conf:"Kamus & aturan sepakat"}],
+  queryNeeded:false,queryText:"Bukti diagnosis jelas, jadi pertanyaan ke dokter tidak diperlukan. Yang perlu ditelaah adalah obatnya.",
+  drug:{title:"Salbutamol nebulisasi + tablet (duplikasi)",detail:"Dua sediaan salbutamol bersamaan berisiko tremor dan takikardia; tablet juga di luar formularium rawat inap. Apoteker perlu menyarankan penghentian salah satu ke DPJP.",verdict:"perhatian"},
+  cbg:"Kelompok klaim (CBG): asma, tingkat berat ringan",amberReasons:["Duplikasi salbutamol perlu tindak lanjut apoteker–DPJP"]}),
+ep({id:"EP-2026-1213",sep:"0301R0011226V000129",rm:"00-69-22-86",patient:"Maria Magdalena Sitorus",profil:"66 tahun · Perempuan",kelas:"Kelas 1",unit:"Unit Hemodialisis",dpjp:"dr. Kevin Hartono, Sp.PD-KGH",los:"2 hari",masuk:"13 Des 2026",pulang:"15 Des 2026",dx:"Gagal ginjal kronik stadium 5 + hemodialisis",priority:"Tinggi",due:"Hari ini 11.00",waitHrs:10,stage:5,flags:{coderLocked:true},
+  docs:[{name:"Resume medis",src:"SIMRS",ver:"v2"},{name:"Laporan hemodialisis",src:"Unggah berkas",ver:"v1"},{name:"SEP (scan)",src:"Unggah berkas",ver:"v1 · tanggal berbeda"}],
+  ocr:90,ocrNote:"Terbaca jelas. Masalah berkas ini administratif: tanggal SEP tidak sama dengan tanggal masuk.",
+  evidence:[
+    {lvl:"A",title:"Gagal ginjal kronik stadium 5",quote:"eGFR 8 mL/mnt, hemodialisis rutin 2× seminggu sejak 2024.",src:"Resume medis, hal. 1",doc:0},
+    {lvl:"A",title:"Hemodialisis dilakukan",quote:"HD 4 jam, ultrafiltrasi 2,1 L, tanpa komplikasi.",src:"Laporan hemodialisis, hal. 1",doc:1},
+    {lvl:"B",title:"Tanggal SEP berbeda — ragu",quote:"SEP tertulis 12 Des 2026, sedangkan pasien masuk rawat 13 Des 2026.",src:"SEP (scan), hal. 1",doc:2}],
+  codes:[
+    {code:"N18.5",label:"Gagal ginjal kronik stadium 5",kind:"Diagnosis utama",lvl:"A",conf:"Kamus & aturan sepakat"},
+    {code:"39.95",label:"Hemodialisis (ICD-9-CM)",kind:"Tindakan",lvl:"A",conf:"Cocok dengan laporan hemodialisis"}],
+  queryNeeded:false,queryText:"Bukti klinis jelas. Yang perlu diputuskan verifikator adalah ketidaksesuaian tanggal SEP, bukan diagnosisnya.",
+  drug:{title:"Epoetin alfa 2×2000 IU SC",detail:"Sesuai protokol anemia pada gagal ginjal, Hb terpantau.",verdict:"cocok"},
+  cbg:"Kelompok klaim (CBG): gagal ginjal dengan hemodialisis",amberReasons:["Tanggal SEP berbeda satu hari dari tanggal masuk — verifikator memeriksa kamus/aturan BPJS sebelum meloloskan"]}),
+ep({id:"EP-2026-1214",sep:"0301R0011226V000137",rm:"00-57-35-64",patient:"Fitri Handayani",profil:"47 tahun · Perempuan",kelas:"Kelas 2",unit:"Bedah",dpjp:"dr. Hendra Wijaya, Sp.B",los:"4 hari",masuk:"11 Des 2026",pulang:"15 Des 2026",dx:"Batu empedu + kolesistektomi laparoskopik",priority:"Sedang",due:"Hari ini 16.30",waitHrs:4,stage:7,flags:{coderLocked:true,verifierDone:true,drugDone:true,querySent:true,queryAnswer:"Dikonfirmasi dokter",queryNote:"Addendum DPJP: peradangan kandung empedu akut ditemukan saat operasi, sesuai temuan laparoskopi."},
+  docs:[{name:"Resume medis",src:"SIMRS",ver:"v3 · terkunci DPJP"},{name:"Laporan operasi",src:"Unggah berkas",ver:"v1 · belum terkunci DPJP"},{name:"USG abdomen",src:"Unggah berkas",ver:"v1"}],
+  ocr:92,ocrNote:"Seluruh halaman terbaca jelas. Laporan operasi versi terakhir belum dikunci DPJP.",
+  evidence:[
+    {lvl:"A",title:"Batu empedu dengan peradangan akut",quote:"USG: batu kandung empedu 1,8 cm, dinding menebal, nyeri perut kanan atas, leukosit 12.600.",src:"USG abdomen, hal. 1",doc:2},
+    {lvl:"A",title:"Kolesistektomi laparoskopik",quote:"Kolesistektomi laparoskopik, kandung empedu meradang, tanpa tumpahan batu.",src:"Laporan operasi, hal. 2",doc:1}],
+  codes:[
+    {code:"K80.0",label:"Batu kandung empedu dengan kolesistitis akut",kind:"Diagnosis utama",lvl:"A",conf:"Kamus & aturan sepakat, dikuatkan addendum dokter"},
+    {code:"51.23",label:"Kolesistektomi laparoskopik (ICD-9-CM)",kind:"Tindakan",lvl:"A",conf:"Cocok dengan laporan operasi"}],
+  queryNeeded:true,queryText:"Mohon penjelasan apakah ada peradangan akut kandung empedu. Sudah dijawab dokter lewat addendum.",
+  drug:{title:"Seftriakson + metronidazol",detail:"Antibiotik perioperatif sesuai protokol, tidak ada alergi tercatat.",verdict:"cocok"},
+  cbg:"Kelompok klaim (CBG): tindakan bedah kandung empedu",amberReasons:["Laporan operasi v1 belum terkunci DPJP — persetujuan hati-hati wajib dua petugas + alasan tertulis"]}),
+ep({id:"EP-2026-1215",sep:"0301R0011226V000112",rm:"00-64-48-93",patient:"Painem Wulandari",profil:"78 tahun · Perempuan",kelas:"Kelas 3",unit:"Ortopedi",dpjp:"dr. Yusuf Hamdani, Sp.OT",los:"6 hari",masuk:"5 Des 2026",pulang:"11 Des 2026",dx:"Fraktur collum femur + hemiartroplasti",priority:"Sedang",due:"Hari ini 14.30",waitHrs:8,stage:8,flags:{coderLocked:true,verifierDone:true,drugDone:true,casemixApproved:true,sent:true,eklaimRef:"EKL-2026-12-1204"},
+  docs:[{name:"Resume medis",src:"SIMRS",ver:"v2"},{name:"Laporan operasi",src:"Unggah berkas",ver:"v1"},{name:"Foto rontgen panggul (scan)",src:"Unggah berkas",ver:"v1"}],
+  ocr:93,ocrNote:"Seluruh halaman terbaca jelas.",
+  evidence:[
+    {lvl:"A",title:"Fraktur collum femur",quote:"Fraktur collum femur kiri pasca jatuh di rumah, pemendekan tungkai 2 cm.",src:"Resume medis, hal. 1",doc:0},
+    {lvl:"A",title:"Hemiartroplasti panggul",quote:"Hemiartroplasti bipolar, prostesis stabil, perdarahan 300 mL.",src:"Laporan operasi, hal. 2",doc:1}],
+  codes:[
+    {code:"S72.0",label:"Fraktur collum femur",kind:"Diagnosis utama",lvl:"A",conf:"Kamus & aturan sepakat"},
+    {code:"81.52",label:"Penggantian sendi panggul parsial (ICD-9-CM)",kind:"Tindakan",lvl:"A",conf:"Cocok dengan laporan operasi"}],
+  queryNeeded:false,queryText:"Bukti sudah jelas, jadi pertanyaan ke dokter tidak diperlukan.",
+  drug:{title:"Enoksaparin profilaksis + parasetamol",detail:"Profilaksis trombosis sesuai protokol lansia pascaoperasi panggul, fungsi ginjal terpantau.",verdict:"cocok"},
+  cbg:"Kelompok klaim (CBG): tindakan ortopedi panggul",amberReasons:[]}),
+ep({id:"EP-2026-1216",sep:"0301R0011226V000116",rm:"00-79-51-37",patient:"Rudi Hartono",profil:"52 tahun · Laki-laki",kelas:"Kelas 2",unit:"ICU",dpjp:"dr. Andi Saputra, Sp.PD",los:"5 hari",masuk:"8 Des 2026",pulang:"13 Des 2026",dx:"Ketoasidosis diabetik (KAD)",priority:"Tinggi",due:"Hari ini 13.00",waitHrs:7,stage:8,flags:{coderLocked:true,verifierDone:true,drugDone:true,keyCasemix:true,keyVerifier:true,overrideReason:"Bukti KAD lengkap (gas darah + keton). Berkas hati-hati disetujui casemix dan verifikator karena perawatan ICU 2 hari perlu penegasan di riwayat.",casemixApproved:true},
+  docs:[{name:"Resume medis ICU",src:"SIMRS",ver:"v3"},{name:"Analisis gas darah serial",src:"SIMRS",ver:"v4"},{name:"Lembar infus insulin",src:"Unggah berkas",ver:"v2"}],
+  ocr:91,ocrNote:"Seluruh halaman terbaca jelas.",
+  evidence:[
+    {lvl:"A",title:"Ketoasidosis diabetik",quote:"Gula darah 486 mg/dL, pH 7,18, keton darah positif kuat, napas Kussmaul.",src:"Analisis gas darah serial, hal. 1",doc:1},
+    {lvl:"A",title:"Infus insulin kontinu",quote:"Insulin drip 0,1 unit/kgBB/jam, gula darah turun bertahap, kalium terpantau.",src:"Lembar infus insulin, hal. 2",doc:2}],
+  codes:[
+    {code:"E11.1",label:"Diabetes tipe 2 dengan ketoasidosis",kind:"Diagnosis utama",lvl:"A",conf:"Kamus & aturan sepakat"}],
+  queryNeeded:false,queryText:"Bukti KAD lengkap, jadi pertanyaan ke dokter tidak diperlukan.",
+  drug:{title:"Insulin drip + cairan + kalium",detail:"Sesuai protokol KAD, kalium dan gas darah serial terpantau.",verdict:"cocok"},
+  cbg:"Kelompok klaim (CBG): diabetes dengan komplikasi akut, perawatan intensif",amberReasons:["Perawatan ICU ditegaskan lewat persetujuan hati-hati dua petugas (sudah tercatat)"]}),
+ep({id:"EP-2026-1217",sep:"0301R0011226V000142",rm:"00-36-84-20",patient:"Alya Nurhaliza",profil:"6 tahun · Perempuan",kelas:"Kelas 3",unit:"Rawat Inap Anak",dpjp:"dr. Bimo Aditama, Sp.A",los:"2 hari",masuk:"13 Des 2026",pulang:"15 Des 2026",dx:"Bronkopneumonia anak",priority:"Rendah",due:"Besok 09.00",waitHrs:2,stage:0,
+  docs:[{name:"Resume medis anak",src:"Unggah berkas",ver:"v1 · baru masuk"}],
+  ocr:0,ocrNote:"Dokumen baru masuk, belum diperiksa keterbacaannya. CPPT dan hasil laboratorium belum dilampirkan.",
+  evidence:[
+    {lvl:"B",title:"Bronkopneumonia — ragu",quote:"Batuk, demam 38,9°C, napas cepat 44×/mnt. Foto toraks belum dilampirkan.",src:"Resume medis anak, hal. 1",doc:0}],
+  codes:[
+    {code:"J18.0",label:"Bronkopneumonia",kind:"Usulan awal — menunggu dokumen lengkap",lvl:"B",conf:"Usulan sementara; kode akhir menunggu CPPT, laboratorium, dan foto toraks"}],
+  queryNeeded:false,queryText:"Belum perlu pertanyaan ke dokter; lengkapi dokumennya lebih dulu.",
+  drug:{title:"Ampisilin + gentamisin",detail:"Antibiotik pneumonia anak sesuai berat badan, fungsi ginjal normal.",verdict:"cocok"},
+  cbg:"Kelompok klaim (CBG): penyakit infeksi saluran napas anak",amberReasons:["Dokumen belum lengkap: CPPT dan hasil laboratorium belum masuk"]}),
+ep({id:"EP-2026-1218",sep:"0301R0011226V000101",rm:"00-61-27-58",patient:"Tuti Alawiyah",profil:"64 tahun · Perempuan",kelas:"Kelas 2",unit:"Rawat Inap Penyakit Dalam",dpjp:"dr. Andi Saputra, Sp.PD",los:"5 hari",masuk:"4 Des 2026",pulang:"9 Des 2026",dx:"Infeksi saluran kemih + diabetes tipe 2",priority:"Rendah",due:"Selesai — pending BPJS",waitHrs:0,stage:9,flags:{coderLocked:true,verifierDone:true,drugDone:true,casemixApproved:true,sent:true,eklaimRef:"EKL-2026-12-1098",bpjsResult:"Pending",bpjsNote:"Verifikator BPJS meminta penegasan bukti diabetes sebagai diagnosis sekunder (hasil HbA1c belum terlampir)."},
+  docs:[{name:"Resume medis",src:"SIMRS",ver:"v2"},{name:"Kultur urin",src:"Unggah berkas",ver:"v1"},{name:"Hasil laboratorium",src:"SIMRS",ver:"v1 · HbA1c belum ada"}],
+  ocr:92,ocrNote:"Seluruh halaman terbaca jelas.",
+  evidence:[
+    {lvl:"A",title:"Infeksi saluran kemih",quote:"Kultur urin Klebsiella pneumoniae, leukosituria, demam 38,6°C.",src:"Kultur urin, hal. 1",doc:1},
+    {lvl:"B",title:"Diabetes tipe 2 — ragu",quote:"Gula darah sewaktu 224 mg/dL. Riwayat DM dan HbA1c belum terlampir.",src:"Hasil laboratorium, hal. 2",doc:2}],
+  codes:[
+    {code:"N39.0",label:"Infeksi saluran kemih",kind:"Diagnosis utama",lvl:"A",conf:"Kamus & aturan sepakat"},
+    {code:"E11.9",label:"Diabetes melitus tipe 2 tanpa komplikasi",kind:"Diagnosis sekunder",lvl:"B",conf:"Bukti pendukung belum lengkap — inilah alasan pending BPJS"}],
+  queryNeeded:false,queryText:"Bila berkas dibuka kembali, pertanyaan ke dokter dapat dikirim untuk menegakkan riwayat diabetes.",
+  drug:{title:"Seftriakson 1×2 g IV",detail:"Sesuai hasil kultur dan formularium, fungsi ginjal normal.",verdict:"cocok"},
+  cbg:"Kelompok klaim (CBG): infeksi ginjal & saluran kemih",amberReasons:[]})
+
 ];
 
 /* ================= State aplikasi ================= */
@@ -1619,11 +1727,11 @@ var maskIds=false, manualMode=false;
 var integrations=[
   {id:"akun",name:"Akun & peran staf",desc:"Staf masuk dengan akun rumah sakit yang sudah ada. Peran (DPJP, koder, verifikator, apoteker, casemix, Admin SIMRS/IT) terbaca otomatis, jadi IT tidak membuat akun satu per satu di aplikasi ini.",proto:"SSO / LDAP / API database rumah sakit",prepare:"Alamat layanan identitas, pemetaan jabatan/unit ke peran Ruang Klaim, aturan akun nonaktif bila staf keluar.",status:"belum",endpoint:"",lastSync:"—",error:""},
   {id:"simrs",name:"SIMRS — Rekam Medis Elektronik",desc:"Resume medis, catatan harian (CPPT), hasil laboratorium, dan data pasien rawat inap.",proto:"FHIR R4 / REST",prepare:"Alamat API SIMRS di jaringan rumah sakit dan izin baca data episode rawat inap.",status:"belum",endpoint:"",lastSync:"—",error:""},
-  {id:"icd",name:"Kamus ICD-10 & ICD-9-CM",desc:"Kamus kode penyakit dan tindakan resmi untuk memeriksa usulan kode. Versi klaim saat ini: ICD-10 WHO 2010 dan ICD-9-CM 2010.",proto:"Berkas kamus resmi / API kamus",prepare:"Berkas kamus resmi beserta versinya, dan jadwal pembaruan bila aturan berubah.",status:"belum",endpoint:"",lastSync:"—",error:""},
+  {id:"icd",name:"Kamus ICD-10 & ICD-9-CM",desc:"Kamus kode penyakit dan tindakan resmi untuk memeriksa usulan kode. Versi klaim saat ini: ICD-10 WHO 2010 dan ICD-9-CM 2010.",proto:"Berkas kamus resmi / API kamus",prepare:"Berkas kamus resmi beserta versinya, dan jadwal pembaruan bila aturan berubah.",status:"belum",endpoint:"",lastSync:"Belum pernah — berkas kamus contoh dipakai untuk demo",error:""},
   {id:"bpjs",name:"Kamus & aturan BPJS (INA-CBG)",desc:"Aturan pengelompokan klaim INA-CBG/iDRG dan ketentuan BPJS untuk verifikator dan casemix. Aturan ini tidak pernah ditunjukkan ke AI saat bertanya ke dokter.",proto:"Berkas aturan resmi / grouper INA-CBG",prepare:"Versi aturan dan grouper yang berlaku, serta tanggal mulai berlakunya.",status:"belum",endpoint:"",lastSync:"—",error:""},
   {id:"eklaim",name:"e-Klaim INA-CBG (Kemenkes)",desc:"Pengiriman berkas klaim dilakukan manual oleh petugas casemix; aplikasi hanya mencatat nomor referensinya.",proto:"Aplikasi e-Klaim terpisah, dipakai manual",prepare:"Akun e-Klaim resmi rumah sakit untuk petugas casemix.",status:"manual",endpoint:"",lastSync:"—",error:""},
   {id:"vclaim",name:"VClaim BPJS Kesehatan",desc:"Penerbitan SEP dan pengecekan kepesertaan peserta JKN.",proto:"REST (bridging BPJS)",prepare:"ID dan kunci resmi bridging BPJS, disimpan di server rumah sakit — bukan di halaman ini.",status:"belum",endpoint:"",lastSync:"—",error:""},
-  {id:"scanner",name:"Scanner & antrean berkas (OCR)",desc:"Hasil pindai dokumen masuk antrean dan tulisannya dideteksi, lalu petugas memeriksa dan mengoreksi kolom yang kurang yakin.",proto:"Scanner jaringan / folder antrean / API OCR lokal",prepare:"Scanner di meja pendaftaran atau folder antrean di jaringan lokal, dan mesin OCR di server rumah sakit.",status:"belum",endpoint:"",lastSync:"—",error:""},
+  {id:"scanner",name:"Scanner & antrean berkas (OCR)",desc:"Hasil pindai dokumen masuk antrean dan tulisannya dideteksi, lalu petugas memeriksa dan mengoreksi kolom yang kurang yakin.",proto:"Scanner jaringan / folder antrean / API OCR lokal",prepare:"Scanner di meja pendaftaran atau folder antrean di jaringan lokal, dan mesin OCR di server rumah sakit.",status:"belum",endpoint:"",lastSync:"Belum pernah",error:"Uji terakhir (contoh): scanner belum menjawab di jaringan lokal. Pekerjaan tetap jalan lewat Unggah PDF."},
   {id:"jaringan",name:"Jaringan lokal rumah sakit",desc:"Staf membuka Ruang Klaim dari komputer di jaringan rumah sakit (LAN), tanpa perlu internet. Data pasien tetap di dalam rumah sakit.",proto:"Server lokal / alamat LAN rumah sakit",prepare:"Server lokal, alamat tetap di LAN, dan daftar komputer/unit yang boleh mengakses.",status:"belum",endpoint:"",lastSync:"—",error:""},
   {id:"cadangan",name:"Cadangan & catatan riwayat",desc:"Cadangan berkala data klaim dan catatan riwayat (audit) yang tidak bisa diubah, untuk pemulihan bila server bermasalah.",proto:"Penyimpanan cadangan lokal / object lock",prepare:"Tujuan cadangan, jadwal, dan uji pemulihan berkala.",status:"belum",endpoint:"",lastSync:"—",error:""}
 ];
@@ -1650,6 +1758,16 @@ function verifyAuditChain(){
 function seedAudit(){
   auditLog=[];
   var seed=[
+    ["EP-2026-1218","Hasil verifikasi BPJS dicatat: Pending — penegasan bukti diabetes (ref. e-Klaim EKL-2026-12-1098)","Bambang Setiawan (Casemix)"],
+    ["EP-2026-1216","Persetujuan hati-hati dua petugas tercatat (casemix + verifikator) beserta alasannya","Bambang Setiawan (Casemix)"],
+    ["EP-2026-1215","Klaim dikirim manual lewat e-Klaim, nomor referensi EKL-2026-12-1204 dicatat","Bambang Setiawan (Casemix)"],
+    ["EP-2026-1214","Dokter menjawab pertanyaan: peradangan akut kandung empedu dikonfirmasi lewat addendum","dr. Hendra Wijaya, Sp.B (DPJP)"],
+    ["EP-2026-1213","Tanggal SEP berbeda satu hari dari tanggal masuk: ditandai untuk verifikator","Sistem (aturan gate)"],
+    ["EP-2026-1212","Duplikasi salbutamol terdeteksi pada lembar pemberian obat","Sistem (pemeriksaan obat)"],
+    ["EP-2026-1211","Kumpulan bukti selesai: DBD bukti A, hemokonsentrasi bukti B","Sistem (map bukti)"],
+    ["EP-2026-1210","Pertanyaan ke dokter terkirim: meminta penegasan stroke iskemik vs TIA","Rizky Pratama (Koder)"],
+    ["EP-2026-1217","Dokumen baru masuk, belum lengkap: CPPT dan laboratorium belum dilampirkan","Maya Kusuma (Admin SIMRS)"],
+    ["—","Uji colokan scanner (contoh): alat belum menjawab, status tetap belum tersambung","Maya Kusuma (Admin SIMRS)"],
     ["EP-2026-1208","Hasil verifikasi BPJS dicatat: Layak (ref. e-Klaim EKL-2026-12-1187)","Bambang Setiawan (Casemix)"],
     ["EP-2026-1205","Pertanyaan ke dokter terkirim: meminta penjelasan gagal napas","Rizky Pratama (Koder)"],
     ["EP-2026-1209","Kode akhir dikunci koder, menunggu pemeriksaan verifikator","Rizky Pratama (Koder)"],
@@ -1660,13 +1778,54 @@ function seedAudit(){
   ];
   var prev="awal-rantai";
   seed.slice().reverse().forEach(function(s,i){
-    var entry={time:"15 Des 2026 · 0"+(8-Math.floor((seed.length-1-i)/3))+"."+(52-(seed.length-1-i)*6),ep:s[0],what:s[1],who:s[2],prev:prev};
+    var mins=9*60+4-(seed.length-1-i)*17;var hh=Math.floor(mins/60),mm=mins%60;
+    var entry={time:"15 Des 2026 · "+(hh<10?"0":"")+hh+"."+(mm<10?"0":"")+mm,ep:s[0],what:s[1],who:s[2],prev:prev};
     entry.hash=hashOf(prev+"|"+entry.time+"|"+entry.ep+"|"+entry.what+"|"+entry.who);
     prev=entry.hash;
     auditLog.unshift(entry);
   });
 }
 seedAudit();
+
+/* ===== Data contoh: perubahan demo tersimpan di perangkat ini =====
+   Hanya keadaan berkas contoh (tahap, tanda langkah, riwayat, alamat colokan,
+   petugas aktif) yang disimpan supaya refresh tidak mengulang demo dari nol.
+   Kata sandi tidak disimpan. Pada pemakaian resmi, keadaan disimpan server
+   rumah sakit, bukan peramban. */
+var DEMO_KEY="ruang-klaim-demo-v2";
+function saveDemo(){
+  try{
+    var eps={};
+    EPISODES.forEach(function(e){eps[e.id]={stage:e.stage,flags:e.flags,ocr:e.ocr,waitHrs:e.waitHrs,due:e.due,priority:e.priority};});
+    localStorage.setItem(DEMO_KEY,JSON.stringify({eps:eps,audit:auditLog.slice(0,80),
+      integrations:integrations.map(function(i){return{id:i.id,endpoint:i.endpoint,status:i.status,lastSync:i.lastSync,error:i.error};}),
+      users:USERS.map(function(u){return{id:u.id,active:u.active};}),
+      maskIds:maskIds,manualMode:manualMode}));
+  }catch(err){}
+}
+function loadDemo(){
+  try{
+    var raw=localStorage.getItem(DEMO_KEY);if(!raw)return;
+    var d=JSON.parse(raw);if(!d)return;
+    EPISODES.forEach(function(e){var s=d.eps&&d.eps[e.id];if(!s)return;
+      if(typeof s.stage==="number")e.stage=s.stage;
+      if(s.flags)e.flags=Object.assign(e.flags,s.flags);
+      if(typeof s.ocr==="number")e.ocr=s.ocr;
+      if(typeof s.waitHrs==="number")e.waitHrs=s.waitHrs;
+      if(s.due)e.due=s.due;if(s.priority)e.priority=s.priority;});
+    if(d.audit&&d.audit.length)auditLog=d.audit;
+    (d.integrations||[]).forEach(function(s){var i=integrations.find(function(x){return x.id===s.id;});
+      if(i){i.endpoint=s.endpoint||"";i.status=s.status||i.status;i.lastSync=s.lastSync||i.lastSync;i.error=s.error||"";}});
+    (d.users||[]).forEach(function(s){var u=USERS.find(function(x){return x.id===s.id;});if(u)u.active=!!s.active;});
+    maskIds=!!d.maskIds;manualMode=!!d.manualMode;
+  }catch(err){}
+}
+function resetDemo(){
+  try{localStorage.removeItem(DEMO_KEY);}catch(err){}
+  clearSession();
+  location.reload();
+}
+loadDemo();
 
 /* ================= Logika episode ================= */
 function byId(id){return EPISODES.find(function(e){return e.id===id;});}
@@ -2344,6 +2503,8 @@ function viewPengaturan(){
     +'<div class="actions"><button class="btn secondary" data-action="change-password">Ganti kata sandi</button><button class="btn ghost" data-action="logout">Keluar</button></div></section>'
     +'<section class="card"><h2>Privasi layar</h2><div class="switch-row"><div><strong>Sembunyikan No. RM dan nomor SEP</strong><div class="hint">Nomor tampil sebagian, contoh 00•••07.</div></div>'
     +'<button class="switch" role="switch" aria-checked="'+maskIds+'" aria-label="Sembunyikan No. RM dan nomor SEP" data-action="privacy-toggle"></button></div></section>'
+    +'<section class="card"><h2>Data contoh</h2><p class="hint">Semua pasien, berkas, dan petugas di sini adalah <strong>data contoh fiktif</strong> untuk mencoba alur semua jenis pekerjaan. Perubahan demo tersimpan di perangkat ini, jadi refresh tidak mengulang dari nol. Integrasi SIMRS/BPJS belum tersambung sungguhan.</p>'
+    +'<div class="actions"><button class="btn secondary" data-action="reset-demo">'+ic("refresh")+' Atur ulang data contoh</button></div></section>'
     +(currentUser.role==="admin"?'<section class="card"><h2>Petugas &amp; perannya</h2><p class="hint">Satu akun langsung membuka dashboard sesuai perannya. Akun dan peran ditarik dari database rumah sakit lewat colokan di Dashboard IT; di sini Admin IT hanya mengaktifkan/menonaktifkan.</p>'
     +'<table class="data"><thead><tr><th>Nama</th><th>Peran</th><th>Unit</th><th>Keadaan</th></tr></thead><tbody>'
     +USERS.map(function(u){return '<tr><td><strong>'+esc(u.name)+'</strong><br><span class="mono" style="color:var(--ink-3)">@'+esc(u.username)+'</span></td><td>'+esc(u.roleLabel)+'</td><td>'+esc(u.unit)+'</td><td>'
@@ -2502,6 +2663,7 @@ function render(keepScroll){
   if(LEGACY_VIEWS[view])view=LEGACY_VIEWS[view];
   if(currentUser&&!canView(view))view=homeView();
   saveSession();
+  saveDemo();
   renderShell();
   var y=window.scrollY;
   var viewEl=document.getElementById("view");
@@ -2730,6 +2892,12 @@ document.addEventListener("click",function(ev){
         +'<ol><li>Hubungi <strong>Admin SIMRS</strong> (bagian IT rumah sakit).</li><li>Sebutkan nama dan unit Anda.</li><li>Admin akan mengatur ulang kata sandi Anda.</li></ol>'
         +'<p class="note">Jangan memakai akun staf lain, karena setiap keputusan tercatat atas nama akun yang masuk.</p>',
         '<button class="btn" data-action="modal-cancel">Mengerti, kembali</button>');
+      break;
+    case "reset-demo":
+      pendingConfirm=function(){resetDemo();};
+      openModal("Atur ulang data contoh?",
+        '<p class="mdesc">Semua perubahan demo di perangkat ini dihapus dan berkas contoh kembali seperti awal. Anda akan keluar dan masuk lagi dengan akun contoh.</p>',
+        '<button class="btn secondary" data-action="modal-cancel">Batal</button><button class="btn" data-action="modal-confirm">Ya, atur ulang</button>');
       break;
     case "scope":filters.scope=btn.getAttribute("data-scope");render(true);break;
     case "reset-filter":filters={q:"",status:"semua",prio:"semua",sort:"prioritas",scope:filters.scope};render(true);break;
