@@ -1029,12 +1029,29 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
 
 /* ===== Tombol tema pojok kanan atas login ===== */
 .login-wrap{position:relative}
-.login-theme-toggle{position:absolute;top:21px;right:21px;z-index:6;display:inline-flex;align-items:center;gap:8px;min-height:55px;padding:8px 13px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);font-size:.95rem;font-weight:750;line-height:1.2;box-shadow:0 1px 3px var(--shadow);transition:border-color .18s ease,background-color .18s ease,color .18s ease,transform .12s ease}
-.login-theme-toggle:hover{border-color:var(--accent);color:var(--accent-ink)}
-.login-theme-toggle:active{transform:scale(.98)}
-.login-theme-toggle svg.ic{width:21px;height:21px;stroke-width:1.8;color:var(--accent);flex:none}
-@media(max-width:959px){.login-theme-toggle{top:13px;right:13px}.login-main{padding-top:89px}}
-@media(max-width:400px){.login-theme-toggle{padding:8px 13px;font-size:.9rem}}
+/* Tombol tema bundar: matahari saat terang, bulan saat gelap.
+   Morph rotasi+skala+opacity 380ms; warna halaman menyusul halus
+   350ms lewat kelas .theme-anim sesaat, jadi tidak kaget. */
+.login-theme-toggle{position:absolute;top:21px;right:21px;z-index:6}
+[data-action="theme-toggle"]{position:relative;width:55px;height:55px;min-height:55px;padding:0;border:1.5px solid var(--line);border-radius:50%;background:var(--card);color:var(--accent-ink);display:grid;place-items:center;flex:none;box-shadow:0 2px 8px var(--shadow);transition:border-color .25s ease,background-color .35s ease,color .35s ease,transform .18s ease,box-shadow .25s ease}
+[data-action="theme-toggle"]:hover{border-color:var(--accent);transform:scale(1.05);box-shadow:0 4px 14px var(--shadow)}
+[data-action="theme-toggle"]:active{transform:scale(.95)}
+.orb-icons{position:relative;width:24px;height:24px;display:block}
+.orb-ic{position:absolute;inset:0;display:grid;place-items:center;transition:transform .38s cubic-bezier(.34,1.3,.5,1),opacity .3s ease}
+.orb-ic svg.ic{width:24px;height:24px;stroke-width:1.9}
+.orb-sun{opacity:1;transform:rotate(0deg) scale(1)}
+.orb-moon{opacity:0;transform:rotate(-100deg) scale(.45)}
+[data-action="theme-toggle"].is-gelap .orb-sun{opacity:0;transform:rotate(100deg) scale(.45)}
+[data-action="theme-toggle"].is-gelap .orb-moon{opacity:1;transform:rotate(0deg) scale(1)}
+.theme-tip{position:absolute;top:calc(100% + 8px);right:0;padding:5px 10px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:.8rem;font-weight:750;line-height:1.3;white-space:nowrap;opacity:0;transform:translateY(-3px);pointer-events:none;transition:opacity .18s ease,transform .18s ease;z-index:7}
+[data-action="theme-toggle"]:hover .theme-tip,[data-action="theme-toggle"]:focus-visible .theme-tip{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:no-preference){
+  html.theme-anim,html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:background-color .35s ease,border-color .35s ease,color .35s ease,fill .35s ease,stroke .35s ease,box-shadow .35s ease!important}
+  html.theme-anim .orb-ic{transition:transform .38s cubic-bezier(.34,1.3,.5,1),opacity .3s ease!important}
+}
+.login-wrap .login-theme-toggle{position:absolute;top:21px;right:21px}
+#theme-toggle{flex:none;width:55px;height:55px}
+@media(max-width:959px){.login-wrap .login-theme-toggle{top:13px;right:13px}.login-main{padding-top:89px}}
 
 /* ===== Tipografi label farmasi premium: rapat, terstruktur =====
    Susunan seperti kotak obat: label kecil kapital berjarak, judul
@@ -1637,13 +1654,24 @@ function updateThemeControls(){
   document.querySelectorAll(".theme-current").forEach(function(el){el.textContent=themeCurrentText();});
   var gelap=effectiveTheme()==="gelap";
   document.querySelectorAll('[data-action="theme-toggle"]').forEach(function(t){
-    t.innerHTML=ic(gelap?"sun":"moon")+'<span>'+(gelap?"Tema terang":"Tema gelap")+'</span>';
+    if(!t.dataset.built){
+      t.innerHTML='<span class="orb-icons" aria-hidden="true"><span class="orb-ic orb-sun">'+ic("sun")+'</span><span class="orb-ic orb-moon">'+ic("moon")+'</span></span><span class="theme-tip" aria-hidden="true"></span>';
+      t.dataset.built="1";
+    }
+    t.classList.toggle("is-gelap",gelap);
+    t.querySelector(".theme-tip").textContent=gelap?"Tema terang":"Tema gelap";
     t.setAttribute("aria-label",gelap?"Ganti ke tema terang":"Ganti ke tema gelap");
     t.setAttribute("aria-pressed",String(gelap));
   });
 }
-function applyTheme(choice){
+var themeAnimTimer=null;
+function applyTheme(choice,animate){
   themeChoice=choice;
+  if(animate&&!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)){
+    document.documentElement.classList.add("theme-anim");
+    clearTimeout(themeAnimTimer);
+    themeAnimTimer=setTimeout(function(){document.documentElement.classList.remove("theme-anim");},430);
+  }
   try{localStorage.setItem("ruang-klaim-tema",choice);}catch(e){}
   document.documentElement.setAttribute("data-theme",effectiveTheme());
   document.documentElement.setAttribute("data-theme-choice",choice);
@@ -2610,14 +2638,14 @@ document.addEventListener("click",function(ev){
       break;}
     case "theme":{
       var tc=btn.getAttribute("data-theme-choice");
-      applyTheme(tc);
+      applyTheme(tc,true);
       toast(tc==="perangkat"
         ?"Tema mengikuti perangkat. Sekarang tampil tema "+effectiveTheme()+"."
         :"Tema "+tc+" dipakai di semua halaman.");
       break;}
     case "theme-toggle":{
       var next=effectiveTheme()==="gelap"?"terang":"gelap";
-      applyTheme(next);
+      applyTheme(next,true);
       toast("Tema "+next+" dipakai di semua halaman.");
       break;}
     case "text-size":{
@@ -2939,7 +2967,7 @@ document.getElementById("lp-3").innerHTML=ic("send");
 document.getElementById("search-icon").innerHTML=ic("search");
 renderTextSize();
 fillThemeSlots();
-applyTheme("perangkat");
+applyTheme(themeChoice);
 (function restoreSession(){
   var d=readSession();if(!d)return;
   var u=USERS.find(function(x){return x.username===d.username&&x.role===d.role&&x.active;});
