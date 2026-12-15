@@ -2574,11 +2574,11 @@ header .brand-sub{font-size:.68rem;letter-spacing:.07em}
 </style>
 <style id="primovia-arus-kecil-2026-12-15">
 /* Skala Arus Naik diperkecil lagi atas permintaan Arief: area karya
-   lebih sempit dan terpusat, kartu/scene/padding/teks/jarak turun
+   skala kecil di kolom kanan, kartu/scene/padding/teks/jarak turun
    satu tangga ritme 5/8/13, garis bara fajar tetap tepat di tengah,
    kartu 01 kiri 02 kanan 03 kiri 04 kanan 05 kiri, nomor tetap
    terbaca di titik garis. Palet Fajar dari Nol, latar solid. */
-#beranda .arus{max-width:880px;margin:13px auto 0;padding-inline:13px}
+#beranda .arus{width:100%;max-width:none;margin:0;padding-inline:13px}
 .arus::before{top:58px;bottom:13px}
 .arus-kepala{margin:0 auto 8px}
 .arus-sub{font-size:.78rem;margin-top:3px;line-height:1.5}
@@ -2601,10 +2601,10 @@ header .brand-sub{font-size:.68rem;letter-spacing:.07em}
 .arus-card .hc-card-copy p{font-size:.78rem;line-height:1.5}
 .arus-card .hc-open{padding-top:7px;font-size:.8rem}
 @media(max-width:900px){
- #beranda .arus{margin:8px auto 0}
+ #beranda .arus{margin:0}
 }
 @media(max-width:760px){
- #beranda .arus{max-width:none;margin:8px clamp(10px,3vw,34px) 0 0;padding-left:36px;padding-right:0}
+ #beranda .arus{max-width:none;margin:34px 0 0;padding-left:36px;padding-right:0}
  .arus::before{left:15px;top:66px}
  .arus-kepala{margin:0 0 8px}
  .arus-item{display:block;margin:0 0 8px}
@@ -2613,25 +2613,26 @@ header .brand-sub{font-size:.68rem;letter-spacing:.07em}
 }
 </style>
 <style id="primovia-hero-satu-blok-2026-12-15">
-/* Tiga elemen hero disatukan Arief: label-judul-isi-tombol-kontak
-   satu blok terpusat, urutan baca natural, hero tetap kecil dan naik.
-   Arus Naik timeline tengah skala kecil tetap di bawahnya.
-   Palet Fajar dari Nol, latar solid, tanpa glass. */
-#beranda .hc-label-judul{padding-top:13px}
-#beranda .hc-judul{text-align:center;margin-inline:auto;padding-top:5px}
-#beranda .hc-stage{display:block}
-#beranda .hc-copy{max-width:760px;margin:0 auto;padding:13px clamp(13px,3vw,34px) 5px;
- display:grid;justify-items:center;gap:13px;text-align:center}
-#beranda .hc-abstrak{max-width:62ch;text-align:center;font-size:.86rem;line-height:1.618}
-#beranda .ux-hero-actions{width:min(560px,100%);max-width:none;margin:0 auto}
-#beranda .arus{margin-top:13px}
-@media(max-width:640px){
- #beranda .hc-copy{padding:10px 13px 3px;gap:10px}
- #beranda .hc-abstrak{font-size:.84rem}
- #beranda .ux-hero-actions{grid-template-columns:1fr 1fr;gap:8px}
+/* Dua bagian satu baris (permintaan Arief): blok hero di kiri,
+   keseluruhan Arus Naik di kanan, atas sejajar. Lebar golden ratio
+   38,2% hero : 61,8% Arus Naik, gap 34px. Kartu Arus tetap
+   kiri-kanan garis tengah di dalam kolomnya. Mobile menumpuk:
+   hero dulu, baru Arus Naik. Palet Fajar dari Nol, latar solid. */
+#beranda .hc-stage{display:grid;grid-template-columns:minmax(0,38.2fr) minmax(0,61.8fr);
+ column-gap:34px;align-items:start;max-width:1200px;margin-inline:auto}
+#beranda .hc-copy{display:grid;justify-items:start;align-content:start;gap:13px;
+ text-align:left;min-width:0}
+#beranda .hc-label-judul{padding-top:0}
+#beranda .hc-judul{text-align:left;margin:0;padding:0;white-space:normal;text-wrap:balance}
+#beranda .hc-abstrak{max-width:52ch;text-align:left;font-size:.86rem;line-height:1.618}
+#beranda .ux-hero-actions{max-width:100%;margin:0}
+@media(max-width:980px){
+ #beranda .hc-stage{grid-template-columns:minmax(0,1fr);row-gap:34px}
+ #beranda .hc-abstrak{max-width:62ch}
 }
-@media(max-width:420px){
- #beranda .ux-hero-actions{grid-template-columns:1fr}
+@media(max-width:640px){
+ #beranda .hc-copy{gap:13px}
+ #beranda .hc-abstrak{font-size:.84rem;max-width:52ch}
 }
 </style>
 <style>/* mulai-kecil-kanan-bawah-penutup-2026-12-15 */
@@ -2642,23 +2643,19 @@ header .brand-sub{font-size:.68rem;letter-spacing:.07em}
 @media(max-width:900px){#kontak .closing-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "form" "card"}#kontak .closing-card{align-self:start}}
 </style>
 <style id="primovia-hero-pas-2026-12-15">
-/* Hero pas: satu blok tengah, kontak tautan teks tanpa kartu/pill,
-   tombol mengikuti teks, isi tidak yatim. Ritme 8/13/21.
-   Palet Fajar dari Nol, latar solid, tanpa glass. */
-#beranda .hc-judul{width:min(680px,calc(100% - 26px));margin-inline:auto}
-#beranda .hc-label-judul{padding-top:21px}
-#beranda .hc-judul{padding:8px 0 0}
-#beranda .hc-stage{display:block;border:0!important;background:transparent!important;box-shadow:none!important;min-height:0}
-#beranda .hc-copy{width:min(680px,calc(100% - 26px));max-width:680px;margin:0 auto;
- padding:13px 0 21px;display:grid;justify-items:center;gap:13px;text-align:center;
+/* Hero pas di kolom kiri: kontak tautan teks tanpa kartu/pill,
+   tombol mengikuti teks dan rata kiri, isi tidak yatim.
+   Ritme 8/13/21. Palet Fajar dari Nol, latar solid, tanpa glass. */
+#beranda .hc-stage{border:0!important;background:transparent!important;box-shadow:none!important;min-height:0}
+#beranda .hc-copy{width:100%;max-width:none;margin:0;padding:0;
  background:transparent!important;border:0!important;box-shadow:none!important}
-#beranda .hc-abstrak{width:100%;max-width:57ch;margin:0;text-align:center;text-wrap:pretty}
+#beranda .hc-abstrak{width:100%;margin:0;text-wrap:pretty}
 #beranda .ux-hero-actions{width:auto;max-width:100%;margin:0;display:flex;flex-wrap:wrap;
- justify-content:center;gap:13px}
+ justify-content:flex-start;gap:13px}
 #beranda .ux-hero-actions .btn{width:auto;flex:none;min-height:44px;padding:11px 21px;
  font-size:.86rem;line-height:1.25;border-radius:13px 13px 4px 13px;white-space:nowrap}
 #beranda .hc-contact{width:auto;max-width:100%;margin:0;padding:5px 0 0;
- display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 21px}
+ display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:8px 21px}
 #beranda .hc-contact a{display:inline-flex;align-items:center;gap:7px;padding:5px 2px;
  color:var(--ink);font-size:.8rem;font-weight:700;line-height:1.3;text-decoration:none;white-space:nowrap}
 #beranda .hc-contact a:hover{color:var(--acc,#BC5527);text-decoration:underline;text-underline-offset:3px}
@@ -2666,9 +2663,6 @@ header .brand-sub{font-size:.68rem;letter-spacing:.07em}
 #beranda .hc-contact span{display:inline-flex;gap:6px;align-items:baseline;white-space:nowrap}
 #beranda .hc-contact small{font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
 @media(max-width:640px){
- #beranda .hc-label-judul{padding-top:13px}
- #beranda .hc-copy{gap:13px;padding-bottom:13px}
- #beranda .hc-abstrak{max-width:52ch}
  #beranda .ux-hero-actions{gap:8px}
  #beranda .ux-hero-actions .btn{min-height:44px;padding:10px 16px;font-size:.82rem}
  #beranda .hc-contact{gap:5px 16px}
@@ -2676,16 +2670,15 @@ header .brand-sub{font-size:.68rem;letter-spacing:.07em}
  #beranda .hc-contact small{display:none}
 }
 @media(max-width:420px){
- #beranda .ux-hero-actions{flex-direction:column;align-items:center}
- #beranda .hc-contact{flex-direction:column;gap:3px}
+ #beranda .ux-hero-actions{flex-direction:column;align-items:flex-start}
+ #beranda .hc-contact{flex-direction:column;align-items:flex-start;gap:3px}
 }
 </style>
 <style id="primovia-kicker-rapi-2026-12-15">
 /* Kicker satu bentuk di seluruh halaman (contoh LAYANAN): titik bara
    fajar 7px + teks uppercase + garis gradasi 34px, gap 10px.
-   Hero dan Arus Naik di tengah mengikuti bloknya, bentuknya sama persis.
-   Jarak hero ke Arus Naik dilegakan: total 55px desktop, 34px mobile
-   (ritme golden ratio). Palet Fajar dari Nol, latar solid, tanpa glass. */
+   Kicker hero rata kiri mengikuti kolomnya, bentuknya sama persis.
+   Palet Fajar dari Nol, latar solid, tanpa glass. */
 main .story-label{display:inline-flex;align-items:center;gap:10px;
  font-family:"Plus Jakarta Sans",sans-serif;font-size:.764rem;font-weight:650;
  letter-spacing:.16em;line-height:1.618;text-transform:uppercase;color:var(--acc)!important}
@@ -2693,23 +2686,19 @@ main .story-label:before{content:"";width:7px;height:7px;flex:0 0 auto;border-ra
  background:var(--terra);opacity:1}
 main .story-label:after{content:"";width:34px;height:1px;flex:0 0 auto;
  background:linear-gradient(90deg,var(--terra),transparent);opacity:.7}
-#beranda .hc-label-judul{display:flex;justify-content:center;width:fit-content;
- max-width:calc(100% - 26px);margin-inline:auto;padding-inline:0;text-align:center}
-#beranda .arus{margin-top:34px}
-@media(max-width:640px){
- #beranda .arus{margin-top:21px}
-}
+#beranda .hc-label-judul{display:flex;justify-content:flex-start;width:fit-content;
+ max-width:100%;margin:0;padding-inline:0;text-align:left;flex-wrap:wrap}
 </style>
 </head><body><a class="skip-link" href="#atas">Lewati ke konten</a><header><!-- header-expo-modern-2026-12-13 | beranda-hero-2026-12-13 | header-tanpa-konsultasi-2026-12-13 --><div class="wrap nav"><a class="brand" href="#beranda" aria-label="Primovia, founder Arief Rachman Fikri, kembali ke Beranda"><span class="brand-mark" aria-hidden="true"><svg class="primovia-mark" viewBox="0 0 512 512" aria-hidden="true"><defs><mask id="pm-cut-1"><rect width="512" height="512" fill="#fff"/><path d="M408 162 C340 158 282 188 248 238 C232 264 228 290 236 312" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/><path d="M332 194 C292 218 268 250 262 286" fill="none" stroke="#000" stroke-width="8" stroke-linecap="round"/><path d="M202 318 L202 392 L262 355 Z" fill="#000"/></mask></defs><path class="pm-ink" d="M478 138 C380 118 288 146 226 200 C182 242 164 300 180 352 C192 402 230 428 274 418 C310 410 326 384 320 350 C374 278 430 202 478 138 Z" mask="url(#pm-cut-1)"/><circle class="pm-acc" cx="296" cy="344" r="9"/><circle class="pm-acc" cx="322" cy="312" r="12"/><circle class="pm-acc" cx="346" cy="278" r="15"/><circle class="pm-acc" cx="366" cy="242" r="18"/><circle cx="398" cy="196" r="46" fill="none" stroke="#BC5527" stroke-width="8"/><circle class="pm-acc-ring" cx="398" cy="196" r="32" fill="none" stroke-width="5"/><circle cx="398" cy="196" r="23" fill="#BC5527"/><circle cx="391" cy="189" r="8" fill="#fff"/></svg></span><span class="brand-text"><span class="brand-name">Primovia</span><span class="brand-sub">by Arief Rachman Fikri</span></span></a>
 <nav class="nav-links" id="primary-nav" aria-label="Navigasi utama"><a class="link active" href="#beranda" aria-current="true">Beranda</a><a class="link" href="#layanan">Layanan</a><a class="link" href="#demo">Demo</a><a class="link" href="#proses">Proses</a><a class="link" href="#harga">Harga</a><a class="link" href="#faq">FAQ</a><a class="link" href="#kontak">Kontak</a></nav>
 <a class="header-cta" href="#kontak">Mulai proyek</a><!-- toggle-ikon-2026-12-13 --><div class="theme-toggle" role="group" aria-label="Pilih tema tampilan"><button type="button" data-theme-choice="light" aria-pressed="true" aria-label="Tema terang, rumah hangat" title="Tema terang — rumah hangat"><svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.6"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/><path d="M12 3.2v2.1M12 18.7v2.1M3.2 12h2.1M18.7 12h2.1M5.8 5.8l1.5 1.5M16.7 16.7l1.5 1.5M18.2 5.8l-1.5 1.5M7.3 16.7l-1.5 1.5"/></svg></button><button type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Tema gelap, langit malam" title="Tema gelap — langit malam"><svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.2 14.6A8.4 8.4 0 1 1 9.4 3.8a6.9 6.9 0 0 0 10.8 10.8Z"/><circle cx="17.6" cy="5.4" r="1.05" fill="currentColor" stroke="none"/></svg></button></div><button class="menu-toggle" id="menu-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="primary-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 9h16M4 15h16"/></svg><span>Menu</span></button></div></header>
 <main id="atas" tabindex="-1">
 <section class="hc" id="beranda" aria-label="Beranda, perkenalan Arief dan demo website">
-<p class="mono story-label hc-label-judul">Primovia · Website &amp; Otomatisasi AI UMKM Depok</p>
-<h1 class="hc-judul">Chat usaha kerepotan? <span>Saya rapikan.</span></h1>
 <div class="hc-stage">
 <div class="hc-copy">
-<p class="hc-abstrak" lang="id">Chat masuk terus, reservasi tercecer, dan admin kewalahan membuat owner kehilangan kendali atas usahanya sendiri. Saya <b>Arief Rachman Fikri</b>, founder Primovia, merapikannya melalui website serta otomatisasi chat dan reservasi, dengan keputusan penting tetap di tangan Anda. Buktinya dapat Anda cek langsung pada karya di bawah&mdash;yang demo ditandai demo&mdash;dan harganya tertulis sebelum mulai: pilot otomatisasi <b>Rp500.000/14 hari</b>, website mulai <b>Rp1.500.000</b>.</p>
+<p class="mono story-label hc-label-judul">Primovia · Website &amp; Otomatisasi AI UMKM Depok</p>
+<h1 class="hc-judul">Chat usaha kerepotan? <span>Saya rapikan.</span></h1>
+<p class="hc-abstrak" lang="id">Chat masuk terus, reservasi tercecer, dan admin kewalahan membuat owner kehilangan kendali atas usahanya sendiri. Saya <b>Arief Rachman Fikri</b>, founder Primovia, merapikannya melalui website serta otomatisasi chat dan reservasi, dengan keputusan penting tetap di tangan Anda. Buktinya dapat Anda cek langsung pada karya berikut ini&mdash;yang demo ditandai demo&mdash;dan harganya tertulis sebelum mulai: pilot otomatisasi <b>Rp500.000/14 hari</b>, website mulai <b>Rp1.500.000</b>.</p>
 <div class="ux-hero-actions" aria-label="Mulai dari sini">
 <a class="btn ux-primary" href="#harga">Lihat pilihan mulai kecil</a>
 <a class="btn ghost ux-secondary" href="#layanan">Pilih masalah yang paling capek</a>
