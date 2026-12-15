@@ -1213,6 +1213,26 @@ svg.ic,svg.ic.sm,button svg.ic{width:21px;height:21px;flex:none}
   .segmented{display:flex;width:100%}
   .segmented button{flex:1 1 0;padding:0 13px}
 }
+
+/* ===== Layar pertama lega (riset: padat di dalam blok, lega antar blok;
+   bantuan/filter dilipat, satu fokus utama) ===== */
+.page{gap:34px}
+.help-fold,.filter-fold,.footer-fold{margin:0}
+.help-fold summary,.filter-fold summary,.footer-fold summary{
+  min-height:55px;height:55px;padding:0 21px;border-radius:13px;cursor:pointer;
+  display:flex;align-items:center;gap:13px;font-weight:700;list-style:none}
+.help-fold summary::-webkit-details-marker,.filter-fold summary::-webkit-details-marker,.footer-fold summary::-webkit-details-marker{display:none}
+.help-fold summary{color:var(--ink-2)}
+.help-fold summary:hover,.filter-fold summary:hover,.footer-fold summary:hover{color:var(--ink)}
+.help-fold ol{margin:0;padding:13px 21px 21px 55px;display:grid;gap:8px;line-height:1.618}
+.toolbar{grid-template-columns:minmax(0,1.618fr) minmax(0,1fr);align-items:start}
+.filter-fold summary{border:1.5px solid var(--line);background:var(--card);justify-content:center}
+.filter-grid{display:grid;gap:13px;padding-top:13px}
+.filter-grid .btn{width:100%}
+.footer-fold summary{padding:0;color:var(--ink-2);height:auto;min-height:55px}
+.footer-fold p{margin:0;padding:0 0 13px;line-height:1.618;color:var(--ink-2)}
+#help-btn,#bell-btn{width:55px;height:55px;min-height:55px;padding:0;border-radius:50%;position:relative;flex:none}
+@media(max-width:640px){.toolbar{grid-template-columns:1fr}.page{gap:21px}}
 </style>
 </head>
 <body>
@@ -1301,7 +1321,7 @@ svg.ic,svg.ic.sm,button svg.ic{width:21px;height:21px;flex:none}
     </header>
     <main id="main" tabindex="-1">
       <div class="page" id="view" aria-live="polite"></div>
-      <p class="footer-note page"><strong>Ingat:</strong> AI hanya menyiapkan bukti dan usulan kode. Keputusan akhir tetap tanggung jawab dokter penanggung jawab (DPJP), koder, verifikator, apoteker, dan petugas pengurus klaim (casemix). Kode penyakit wajib dicek ke kamus resmi ICD-10 WHO 2010 / ICD-9-CM 2010 dan aturan pengelompokan klaim INA-CBG/iDRG yang berlaku. AI dan pertanyaan ke dokter tidak pernah melihat tarif, dan meloloskan paksa tidak pernah boleh menciptakan diagnosis baru.</p>
+      <details class="footer-note page footer-fold"><summary>Ingat: AI menyiapkan bukti, manusia memutuskan.</summary><p>AI hanya menyiapkan bukti dan usulan kode. Keputusan akhir tetap tanggung jawab dokter penanggung jawab (DPJP), koder, verifikator, apoteker, dan petugas pengurus klaim (casemix). Kode penyakit wajib dicek ke kamus resmi ICD-10 WHO 2010 / ICD-9-CM 2010 dan aturan pengelompokan klaim INA-CBG/iDRG yang berlaku. AI dan pertanyaan ke dokter tidak pernah melihat tarif, dan meloloskan paksa tidak pernah boleh menciptakan diagnosis baru.</p></details>
     </main>
   </div>
 
@@ -1682,8 +1702,8 @@ function renderShell(){
   document.getElementById("sidebar-persona").innerHTML='<div class="avatar">'+esc(currentUser.initials)+'</div><div><div class="pname">'+esc(currentUser.name)+'</div><div class="prole">'+esc(currentUser.roleLabel)+' · '+esc(currentUser.unit)+'</div></div>';
   document.getElementById("top-user").innerHTML='<div class="avatar">'+esc(currentUser.initials)+'</div><div><div class="tn">'+esc(currentUser.name)+'</div><div class="tr">'+esc(currentUser.roleLabel)+'</div></div>';
   var un=unreadCount();
-  document.getElementById("bell-btn").innerHTML=ic("bell")+'<span>Pemberitahuan</span>'+(un?'<span class="badge">'+un+'</span>':"");
-  document.getElementById("help-btn").innerHTML=ic("help")+'<span>Bantuan</span>';
+  var bb=document.getElementById("bell-btn");bb.innerHTML=ic("bell")+(un?'<span class="badge">'+un+'</span>':"");bb.setAttribute("aria-label","Pemberitahuan"+(un?" ("+un+" belum dibaca)":""));bb.title="Pemberitahuan";
+  var hb=document.getElementById("help-btn");hb.innerHTML=ic("help");hb.setAttribute("aria-label","Bantuan");hb.title="Bantuan";
   var bn=[["beranda","Beranda","home"],["antrean","Tugas saya","queue"],["query","Tanya dokter","msg"],["bantuan","Bantuan","help"],["menu","Menu lain","list"]];
   document.getElementById("bottom-nav").innerHTML=bn.map(function(b){
     var badge=(b[0]==="query")?EPISODES.filter(function(e){return e.stage===4&&e.flags.querySent&&!e.flags.queryAnswer;}).length:0;
@@ -1752,8 +1772,8 @@ if(themeMedia&&themeMedia.addEventListener){
   });
 }
 function helpBox(title,steps){
-  return '<div class="help-strip"><div class="hic" aria-hidden="true">?</div><div><div class="ht">'+esc(title)+'</div>'
-    +'<ol>'+steps.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ol></div></div>';
+  return '<details class="help-fold"><summary><span class="hic" aria-hidden="true">?</span>'+esc(title)+'</summary>'
+    +'<ol>'+steps.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ol></details>';
 }
 function showError(msg,fieldId){
   toast(msg,true);
@@ -1864,8 +1884,10 @@ function filteredEpisodes(scopeMine){
   return list;
 }
 function toolbarHtml(){
+  var aktif=(filters.status!=="semua"?1:0)+(filters.prio!=="semua"?1:0)+(filters.sort!=="prioritas"?1:0);
   return '<div class="toolbar">'
-    +'<div class="field"><label for="f-q">Cari pasien</label><input id="f-q" type="search" placeholder="Tulis nama, No. RM, atau nomor SEP…" value="'+esc(filters.q)+'" /><div class="help">Hasil langsung berubah saat Anda mengetik.</div></div>'
+    +'<div class="field"><label for="f-q">Cari pasien</label><input id="f-q" type="search" placeholder="Tulis nama, No. RM, atau nomor SEP…" value="'+esc(filters.q)+'" /></div>'
+    +'<details class="filter-fold"'+(aktif?' open':'')+'><summary>Saring &amp; urutkan'+(aktif?' ('+aktif+' aktif)':'')+'</summary><div class="filter-grid">'
     +'<div class="field"><label for="f-status">Tampilkan berkas</label><select id="f-status">'
     +[["semua","Semua berkas"],["aktif","Yang sedang diproses"],["merah","✕ BERHENTI"],["kuning","! HATI-HATI"],["hijau","✓ AMAN"],["selesai","Yang sudah selesai"]].map(function(o){return '<option value="'+o[0]+'"'+(filters.status===o[0]?" selected":"")+'>'+o[1]+'</option>';}).join("")
     +'</select></div>'
@@ -1875,7 +1897,7 @@ function toolbarHtml(){
     +'<div class="field"><label for="f-sort">Urutkan dari</label><select id="f-sort">'
     +[["prioritas","Paling penting dulu"],["menunggu","Paling lama menunggu"],["tahap","Tahap paling akhir"],["nama","Nama pasien A–Z"]].map(function(o){return '<option value="'+o[0]+'"'+(filters.sort===o[0]?" selected":"")+'>'+o[1]+'</option>';}).join("")
     +'</select></div>'
-    +'<button class="btn ghost" data-action="reset-filter">Tampilkan semua lagi</button></div>';
+    +'<button class="btn ghost" data-action="reset-filter">Tampilkan semua lagi</button></div></details></div>';
 }
 function resultCount(n,total){
   return '<p class="result-count">Menampilkan '+n+' dari '+total+' berkas.'+(n<total?' Bila pasien tidak ketemu, ketuk <strong>“Tampilkan semua lagi”</strong> di atas.':'')+'</p>';
