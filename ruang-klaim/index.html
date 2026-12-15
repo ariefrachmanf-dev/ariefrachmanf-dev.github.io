@@ -6,9 +6,7 @@
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
 <title>Ruang Klaim — RS Sejahtera Nusantara</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Font sistem lokal: tanpa internet, gaya label kotak obat, angka tabular -->
 <script>(function(){var c="perangkat";try{c=localStorage.getItem("ruang-klaim-tema")||"perangkat";}catch(e){}if(["terang","gelap","perangkat"].indexOf(c)<0)c="perangkat";var t=c==="perangkat"?(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"gelap":"terang"):c;document.documentElement.setAttribute("data-theme",t);document.documentElement.setAttribute("data-theme-choice",c);})();</script>
 <style>
 :root{
@@ -27,7 +25,7 @@
   --on-accent:#f1f4f1;--shadow:rgba(30,42,49,.10);
   --accent:#2c5f6b;--accent-strong:#224c56;--accent-soft:#c7dad7;--accent-ink:#1f4852;
   --ink:#1e2a31;--ink-2:#3d4c53;--ink-3:#46565e;
-  --paper:#dde7e3;--card:#f4f7f4;--line:#9fb3ae;--line-2:#5c7076;
+  --paper:#dde7e3;--card:#f4f7f4;--line:#7d948e;--line-2:#46565e;
   /* Status tanpa pelangi warna: aman = teal muda, hati-hati = tulang
      bergaris putus-putus, berhenti = arang pekat. Kata + tanda selalu ada. */
   --ok-bg:#c7dad7;--ok-ink:#1f4852;
@@ -43,7 +41,7 @@
 :root[data-theme="gelap"]{
   --accent:#a9c6c9;--accent-strong:#bcd3d5;--accent-soft:#2a454e;--accent-ink:#cfe2e3;
   --ink:#f1f4f1;--ink-2:#d6dedb;--ink-3:#c0cbc7;
-  --paper:#1f2d35;--card:#2c3c44;--line:#64767d;--line-2:#9aabad;
+  --paper:#1f2d35;--card:#2c3c44;--line:#82949b;--line-2:#b8c7c9;
   --ok-bg:#2a454e;--ok-ink:#cfe2e3;
   --warn-bg:#3a4a51;--warn-ink:#f1f4f1;
   --stop-bg:#f1f4f1;--stop-ink:#1e2a31;
@@ -55,7 +53,7 @@
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 html{font-size:18px}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.011em;font-feature-settings:"tnum" 1,"zero" 1;font-size:1rem;line-height:1.618;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.011em;font-feature-settings:"tnum" 1,"zero" 1;font-size:1rem;line-height:1.618;-webkit-font-smoothing:antialiased}
 .mono{font-family:inherit;font-feature-settings:"tnum" 1,"zero" 1;letter-spacing:.01em}
 h1,h2,h3{line-height:1.272;margin:0}
 p{margin:0}
@@ -82,7 +80,7 @@ svg.ic.sm{width:21px;height:21px}
 .login-points .pic{width:34px;height:34px;border-radius:13px;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;flex:none}
 .login-points strong{display:block}
 .login-points span{color:var(--sidebar-dim);font-size:1rem}
-.login-side .foot{margin-top:auto;font-size:.786rem;color:var(--sidebar-dim)}
+.login-side .foot{margin-top:auto;font-size:.889rem;color:var(--sidebar-dim)}
 .login-main{padding:34px 21px 55px;display:flex;align-items:flex-start;justify-content:center}
 @media(min-width:960px){.login-main{align-items:center;padding:55px}}
 .login-card{width:100%;max-width:460px;background:var(--card);border:1px solid var(--line);border-radius:21px;padding:34px 21px}
@@ -94,7 +92,7 @@ svg.ic.sm{width:21px;height:21px}
 .account.selected{border-color:var(--accent);background:var(--accent-soft)}
 .avatar{width:34px;height:34px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;font-weight:800;flex:none}
 .account .an{font-weight:800;font-size:1rem;line-height:1.272}
-.account .ar{font-size:.786rem;color:var(--ink-2)}
+.account .ar{font-size:.889rem;color:var(--ink-2)}
 .account .pill{margin-left:auto}
 .form-error{border:1.5px solid var(--stop-bg);background:var(--stop-bg);color:var(--stop-ink);border-radius:13px;padding:13px 13px;font-weight:700;font-size:1rem;margin-bottom:13px;display:none}
 .form-error.show{display:block}
@@ -107,18 +105,18 @@ svg.ic.sm{width:21px;height:21px}
 @media(min-width:1024px){.sidebar{display:flex;position:sticky;top:0;height:100vh;overflow-y:auto}}
 .sidebar .brand{display:flex;gap:13px;align-items:center}
 .sidebar .bname{font-weight:800;font-size:1.272rem;line-height:1.272}
-.sidebar .bsub{font-size:.786rem;color:var(--sidebar-dim)}
+.sidebar .bsub{font-size:.889rem;color:var(--sidebar-dim)}
 .nav{display:flex;flex-direction:column;gap:5px}
-.nav .nav-label{font-size:.786rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--sidebar-dim);margin:13px 8px 5px}
+.nav .nav-label{font-size:.889rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--sidebar-dim);margin:13px 8px 5px}
 .nav button{display:flex;align-items:center;gap:13px;border:1px solid transparent;background:transparent;color:var(--sidebar-dim);border-radius:13px;padding:8px 13px;font-weight:700;font-size:1rem;text-align:left;width:100%}
 .nav button:hover{color:var(--sidebar-ink)}
 .nav button[aria-current="page"]{background:var(--accent-soft);color:var(--accent-ink);border-color:transparent}
-.nav .count{margin-left:auto;background:var(--accent);color:var(--on-accent);font-size:.786rem;font-weight:800;min-width:21px;height:21px;border-radius:999px;display:grid;place-items:center;padding:0 8px}
+.nav .count{margin-left:auto;background:var(--accent);color:var(--on-accent);font-size:.889rem;font-weight:800;min-width:21px;height:21px;border-radius:999px;display:grid;place-items:center;padding:0 8px}
 .nav .count.alert{background:var(--ink);color:var(--paper)}
 .sidebar .user-box{margin-top:auto;border:1px solid var(--line);border-radius:var(--radius);padding:13px}
 .sidebar .persona{display:flex;gap:13px;align-items:center}
 .sidebar .pname{font-weight:800;font-size:1rem;line-height:1.272}
-.sidebar .prole{font-size:.786rem;color:var(--sidebar-dim)}
+.sidebar .prole{font-size:.889rem;color:var(--sidebar-dim)}
 .sidebar .user-box button{width:100%;margin-top:13px;background:transparent;border:1px solid var(--line-2);color:var(--sidebar-ink);border-radius:8px;padding:8px 13px;font-weight:700;font-size:1rem}
 
 .main-col{min-width:0;display:flex;flex-direction:column}
@@ -138,15 +136,15 @@ svg.ic.sm{width:21px;height:21px}
 .search-results button:last-child{border-bottom:none}
 .search-results button:hover{background:var(--accent-soft)}
 .search-results .sr-name{font-weight:800}
-.search-results .sr-meta{font-size:.786rem;color:var(--ink-2)}
+.search-results .sr-meta{font-size:.889rem;color:var(--ink-2)}
 .search-results .sr-empty{padding:13px;color:var(--ink-2);font-size:1rem}
 .icon-btn{position:relative;width:55px;height:55px;border-radius:13px;border:1.5px solid var(--line-2);background:var(--card);color:var(--ink-2);display:grid;place-items:center;flex:none}
-.icon-btn .badge{position:absolute;top:-5px;right:-5px;background:var(--ink);color:var(--paper);font-size:.786rem;font-weight:800;min-width:21px;height:21px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
+.icon-btn .badge{position:absolute;top:-5px;right:-5px;background:var(--ink);color:var(--paper);font-size:.889rem;font-weight:800;min-width:21px;height:21px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
 .top-user{display:none;align-items:center;gap:8px}
 @media(min-width:720px){.top-user{display:flex}}
 .top-user .avatar{width:34px;height:34px}
 .top-user .tn{font-weight:800;font-size:1rem;line-height:1.272}
-.top-user .tr{font-size:.786rem;color:var(--ink-2)}
+.top-user .tr{font-size:.889rem;color:var(--ink-2)}
 main{padding:21px 13px 89px;flex:1}
 @media(min-width:1024px){main{padding:34px 34px 55px}}
 .page{max-width:1260px;margin:0 auto}
@@ -157,9 +155,9 @@ main{padding:21px 13px 89px;flex:1}
 
 .bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 @media(min-width:1024px){.bottom-nav{display:none}}
-.bottom-nav button{background:none;border:none;color:var(--ink-3);font-size:.786rem;font-weight:800;padding:8px 2px 8px;display:grid;justify-items:center;gap:3px;position:relative;min-height:3.6rem}
+.bottom-nav button{background:none;border:none;color:var(--ink-3);font-size:.889rem;font-weight:800;padding:8px 2px 8px;display:grid;justify-items:center;gap:3px;position:relative;min-height:3.6rem}
 .bottom-nav button[aria-current="page"]{color:var(--accent-ink)}
-.bottom-nav .badge{position:absolute;top:5px;right:calc(50% - 21px);background:var(--ink);color:var(--paper);font-size:.786rem;min-width:21px;height:21px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
+.bottom-nav .badge{position:absolute;top:5px;right:calc(50% - 21px);background:var(--ink);color:var(--paper);font-size:.889rem;min-width:21px;height:21px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
 
 /* ===== Komponen ===== */
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:21px}
@@ -177,19 +175,19 @@ main{padding:21px 13px 89px;flex:1}
 .btn.small{padding:8px 13px;font-size:1rem}
 .btn.block{width:100%}
 .link-btn{background:none;border:none;color:var(--accent-ink);font-weight:800;padding:5px 5px}
-.pill{display:inline-flex;align-items:center;gap:5px;font-size:.786rem;font-weight:800;padding:5px 13px;border-radius:999px;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:.889rem;font-weight:800;padding:5px 13px;border-radius:999px;white-space:nowrap}
 .pill .dot{width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
 .pill.green{background:var(--ok-bg);color:var(--ok-ink);border:1px solid var(--accent)}
 .pill.amber{background:var(--warn-bg);color:var(--warn-ink);border:1.5px dashed var(--ink-2)}
 .pill.red{background:var(--stop-bg);color:var(--stop-ink);border:1px solid var(--stop-bg)}
 .pill.neutral{background:var(--paper);color:var(--ink-2);border:1px solid var(--line-2)}
 .pill.accent{background:var(--accent-soft);color:var(--accent-ink)}
-.lvl{font-weight:800;font-size:.786rem;letter-spacing:.04em;padding:5px 8px;border-radius:999px;white-space:nowrap}
+.lvl{font-weight:800;font-size:.889rem;letter-spacing:.04em;padding:5px 8px;border-radius:999px;white-space:nowrap}
 .lvl.A{background:var(--ok-bg);color:var(--ok-ink);border:1px solid var(--accent)}.lvl.B{background:var(--warn-bg);color:var(--warn-ink);border:1.5px dashed var(--ink-2)}.lvl.C{background:var(--stop-bg);color:var(--stop-ink);border:1px solid var(--stop-bg)}
-.field label{display:block;font-size:.786rem;font-weight:800;color:var(--ink-2);margin-bottom:5px}
+.field label{display:block;font-size:.889rem;font-weight:800;color:var(--ink-2);margin-bottom:5px}
 .field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line-2);border-radius:13px;background:var(--card);color:var(--ink);padding:8px 13px}
 .field textarea{min-height:89px;resize:vertical}
-.field .help{font-size:.786rem;color:var(--ink-3);margin-top:5px}
+.field .help{font-size:.889rem;color:var(--ink-3);margin-top:5px}
 .form-grid{display:grid;gap:13px}
 @media(min-width:720px){.form-grid.two{grid-template-columns:1fr 1fr}}
 .toolbar{display:grid;gap:8px;margin-bottom:13px}
@@ -227,7 +225,7 @@ main{padding:21px 13px 89px;flex:1}
 .metric{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:13px;text-align:left;color:var(--ink);width:100%}
 .metric .num{font-size:2.058rem;font-weight:800;line-height:1.272}
 .metric .lbl{font-size:1rem;color:var(--ink-2);font-weight:700;margin-top:2px}
-.metric .sub{font-size:.786rem;color:var(--ink-3)}
+.metric .sub{font-size:.889rem;color:var(--ink-3)}
 .metric.alert .num{color:var(--ink)}
 .gatebar{display:flex;height:13px;border-radius:999px;overflow:hidden;background:var(--line);margin:13px 0 8px}
 .gatebar i{display:block;height:100%}
@@ -237,7 +235,7 @@ main{padding:21px 13px 89px;flex:1}
 .sys-row{display:flex;justify-content:space-between;gap:13px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .sys-row:last-of-type{border-bottom:none}
 .sys-row .sname{font-weight:700}
-.sys-row .sdesc{font-size:.786rem;color:var(--ink-2)}
+.sys-row .sdesc{font-size:.889rem;color:var(--ink-2)}
 .workload{display:grid;gap:13px;margin-top:13px}
 .workload .wrow{display:grid;grid-template-columns:118px 1fr 34px;gap:13px;align-items:center;font-size:1rem}
 .workload .wname{font-weight:700}
@@ -252,8 +250,8 @@ main{padding:21px 13px 89px;flex:1}
 @media(min-width:900px){.qrow{grid-template-columns:1.618fr 1fr auto;align-items:center}}
 .qrow .pname{font-weight:800;font-size:1rem;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .qrow .dx{color:var(--ink-2);font-size:1rem;margin-top:2px}
-.qrow .meta{color:var(--ink-3);font-size:.786rem;margin-top:5px}
-.qrow .next .nlabel{font-size:.786rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3)}
+.qrow .meta{color:var(--ink-3);font-size:.889rem;margin-top:5px}
+.qrow .next .nlabel{font-size:.889rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3)}
 .qrow .next .nact{font-weight:800;margin-top:2px}
 .qrow .next .nowner{color:var(--ink-2);font-size:1rem}
 .qrow .side{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
@@ -266,7 +264,7 @@ main{padding:21px 13px 89px;flex:1}
 .patient-banner .dx{font-weight:700;margin-top:5px}
 .pb-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px 21px;margin-top:13px}
 @media(min-width:900px){.pb-grid{grid-template-columns:repeat(4,1fr)}}
-.pb-grid .k{font-size:.786rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--sidebar-dim)}
+.pb-grid .k{font-size:.889rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--sidebar-dim)}
 .pb-grid .v{font-weight:700;font-size:1rem;margin-top:2px;overflow-wrap:anywhere}
 .gatebox{border-radius:13px;padding:13px 13px;border:1.5px solid var(--line);margin-bottom:13px}
 .gatebox.green{background:var(--ok-bg);border-color:var(--accent);color:var(--ok-ink)}
@@ -275,7 +273,7 @@ main{padding:21px 13px 89px;flex:1}
 .gatebox .g-title{font-weight:800}
 .gatebox ul{margin:5px 0 0;padding-left:21px;font-size:1rem}
 .stepper{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 13px}
-.stepper span{border:1.5px solid var(--line);background:var(--card);color:var(--ink-3);border-radius:999px;padding:8px 13px;font-size:.786rem;font-weight:700;display:inline-flex;gap:8px;align-items:center}
+.stepper span{border:1.5px solid var(--line);background:var(--card);color:var(--ink-3);border-radius:999px;padding:8px 13px;font-size:.889rem;font-weight:700;display:inline-flex;gap:8px;align-items:center}
 .stepper span.done{color:var(--accent-ink);border-color:var(--accent);background:var(--accent-soft)}
 .stepper span.now{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .section{margin-bottom:13px}
@@ -289,24 +287,24 @@ main{padding:21px 13px 89px;flex:1}
 .item .t{font-weight:800}
 .item .d{font-size:1rem;color:var(--ink-2);margin-top:3px}
 .quote{border-left:3px solid var(--accent);padding:5px 0 5px 13px;margin-top:8px;font-size:1rem;font-style:italic}
-.quote .src{display:block;font-style:normal;font-size:.786rem;color:var(--ink-3);margin-top:3px}
+.quote .src{display:block;font-style:normal;font-size:.889rem;color:var(--ink-3);margin-top:3px}
 .role-notice{border:1.5px dashed var(--line-2);border-radius:13px;padding:13px 13px;margin-top:13px;background:var(--paper)}
 .role-notice .rt{font-weight:800;display:flex;gap:8px;align-items:center}
 .role-notice p{font-size:1rem;color:var(--ink-2);margin-top:5px}
 .doc-evidence{display:grid;gap:13px}
 @media(min-width:1024px){.doc-evidence{grid-template-columns:1fr 1fr;align-items:start}}
 .doc-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0}
-.doc-tabs button{border:1.5px solid var(--line-2);background:var(--paper);color:var(--ink-2);border-radius:999px;padding:8px 13px;font-size:.786rem;font-weight:700;min-height:55px}
+.doc-tabs button{border:1.5px solid var(--line-2);background:var(--paper);color:var(--ink-2);border-radius:999px;padding:8px 13px;font-size:.889rem;font-weight:700;min-height:55px}
 .doc-tabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .doc-page{background:#f1f4f1;color:#1e2a31;border:1px solid var(--line-2);border-radius:8px;padding:21px 21px;box-shadow:0 1px 2px rgba(30,42,49,.06)}
 :root[data-theme="gelap"] .doc-page{background:#d2dedb}
-.doc-page .rs{font-size:.786rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#5e696e;border-bottom:2px solid #cfd4d3;padding-bottom:8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.doc-page .rs{font-size:.889rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#5e696e;border-bottom:2px solid #cfd4d3;padding-bottom:8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .doc-page .dtitle{font-weight:800;font-size:1.272rem;margin:13px 0 2px}
-.doc-page .dmeta{font-size:.786rem;color:#5e696e}
+.doc-page .dmeta{font-size:.889rem;color:#5e696e}
 .doc-line{height:13px;border-radius:5px;background:#cfd4d3;margin:13px 0}
 .doc-line.short{width:58%}.doc-line.mid{width:82%}
 .doc-quote{background:#d5e1df;border:1.5px solid #2c5f6b;border-radius:8px;padding:13px 13px;margin:13px 0;font-size:1rem}
-.doc-quote .qsrc{display:block;font-size:.786rem;color:#305660;font-weight:700;margin-top:5px}
+.doc-quote .qsrc{display:block;font-size:.889rem;color:#305660;font-weight:700;margin-top:5px}
 .doc-missing{background:#f1f4f1;border:1.5px dashed #1e2a31;border-radius:8px;padding:13px 13px;margin:13px 0;font-size:1rem;color:#1e2a31}
 .evidence-list{display:grid;gap:8px;margin-top:13px}
 .evidence{width:100%;text-align:left;border:1.5px solid var(--line);background:var(--paper);border-radius:13px;padding:13px 13px;color:var(--ink)}
@@ -314,10 +312,10 @@ main{padding:21px 13px 89px;flex:1}
 .evidence .top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
 .evidence .t{font-weight:800}
 .evidence .q{font-size:1rem;color:var(--ink-2);margin-top:5px;font-style:italic}
-.evidence .src{font-size:.786rem;color:var(--ink-3);margin-top:5px}
+.evidence .src{font-size:.889rem;color:var(--ink-3);margin-top:5px}
 table.data{width:100%;border-collapse:collapse;margin-top:13px;font-size:1rem}
 table.data th,table.data td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
-table.data th{color:var(--ink-3);font-size:.786rem;letter-spacing:.06em;text-transform:uppercase}
+table.data th{color:var(--ink-3);font-size:.889rem;letter-spacing:.06em;text-transform:uppercase}
 @media(max-width:640px){table.data thead{display:none}table.data tr{display:block;padding:8px 0;border-bottom:1px solid var(--line)}table.data td{display:block;border:none;padding:3px 8px}}
 .history{display:grid;margin-top:8px}
 .history .hrow{display:grid;grid-template-columns:13px 1fr;gap:13px;position:relative;padding-bottom:13px}
@@ -325,7 +323,7 @@ table.data th{color:var(--ink-3);font-size:.786rem;letter-spacing:.06em;text-tra
 .history .hrow:last-child::before{display:none}
 .history .hdot{width:13px;height:13px;border-radius:50%;background:var(--accent);margin-top:5px;position:relative;z-index:1}
 .history .hwhat{font-size:1rem}
-.history .hmeta{font-size:.786rem;color:var(--ink-3)}
+.history .hmeta{font-size:.889rem;color:var(--ink-3)}
 .toggle-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
 .toggle{border:1.5px solid var(--line-2);background:var(--card);color:var(--ink-2);border-radius:13px;padding:8px 13px;font-weight:800}
 .toggle[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
@@ -353,14 +351,14 @@ table.data th{color:var(--ink-3);font-size:.786rem;letter-spacing:.06em;text-tra
 .notif .nic.red{background:var(--stop-bg);color:var(--stop-ink)}.notif .nic.amber{background:var(--warn-bg);color:var(--warn-ink);border:1.5px dashed var(--ink-2)}.notif .nic.green{background:var(--ok-bg);color:var(--ok-ink)}
 .notif .nt{font-weight:800}
 .notif .nd{font-size:1rem;color:var(--ink-2);margin-top:2px}
-.notif .nmeta{font-size:.786rem;color:var(--ink-3);margin-top:5px}
+.notif .nmeta{font-size:.889rem;color:var(--ink-3);margin-top:5px}
 .unread-dot{width:13px;height:13px;border-radius:50%;background:var(--accent);margin-top:8px}
 .audit-list{display:grid;margin-top:8px}
 .audit{display:grid;grid-template-columns:110px 1fr;gap:13px;padding:13px 0;border-bottom:1px solid var(--line)}
 .audit:last-child{border-bottom:none}
-.audit .time{font-family:inherit;font-feature-settings:"tnum" 1,"zero" 1;font-size:.786rem;color:var(--ink-3);padding-top:2px}
-.audit .what{font-size:1rem}.audit .who{font-size:.786rem;color:var(--ink-2)}
-.audit .hash{font-family:inherit;font-feature-settings:"tnum" 1,"zero" 1;font-size:.786rem;color:var(--ink-3)}
+.audit .time{font-family:inherit;font-feature-settings:"tnum" 1,"zero" 1;font-size:.889rem;color:var(--ink-3);padding-top:2px}
+.audit .what{font-size:1rem}.audit .who{font-size:.889rem;color:var(--ink-2)}
+.audit .hash{font-family:inherit;font-feature-settings:"tnum" 1,"zero" 1;font-size:.889rem;color:var(--ink-3)}
 @media(max-width:540px){.audit{grid-template-columns:1fr;gap:2px}}
 .menu-list{display:grid;gap:13px}
 .menu-list button{display:flex;gap:13px;align-items:center;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:13px;color:var(--ink);width:100%}
@@ -482,7 +480,7 @@ table.data th{color:var(--ink-2);font-size:1rem}
 .audit .time{font-size:1rem;color:var(--ink-2)}
 .audit .what{font-size:1rem}
 .audit .who{font-size:1rem;color:var(--ink-2)}
-.audit .hash{font-size:.786rem;color:var(--ink-3)}
+.audit .hash{font-size:.889rem;color:var(--ink-3)}
 .menu-list{gap:13px}
 .menu-list button{padding:21px;border-width:2px}
 .menu-list .mt{font-size:1.272rem}
@@ -519,13 +517,13 @@ table.data th{color:var(--ink-2);font-size:1rem}
 .search-results .sr-meta{font-size:1rem;color:var(--ink-2)}
 .search-results .sr-empty{padding:21px;font-size:1rem;color:var(--ink-2)}
 .icon-btn{width:auto;height:auto;min-height:3.5rem;padding:8px 13px;border-radius:13px;border-width:2px;color:var(--ink);display:inline-flex;gap:8px;align-items:center;font-weight:800;font-size:1rem}
-.icon-btn .badge{top:-8px;right:-8px;font-size:.786rem;min-width:21px;height:21px}
+.icon-btn .badge{top:-8px;right:-8px;font-size:.889rem;min-width:21px;height:21px}
 .top-user .tn{font-size:1rem}
 .top-user .tr{font-size:1rem;color:var(--ink-2)}
 .avatar{width:55px;height:55px}
 .bottom-nav button{font-size:1rem;padding:8px 2px 8px;gap:5px;min-height:4.4rem;color:var(--ink-2)}
 .bottom-nav button[aria-current="page"]{color:var(--accent-ink);background:var(--accent-soft)}
-.bottom-nav .badge{font-size:.786rem;min-width:21px;height:21px;top:5px}
+.bottom-nav .badge{font-size:.889rem;min-width:21px;height:21px;top:5px}
 /* Layar masuk */
 .login-side{padding:34px 34px;gap:21px}
 .login-side .bname{font-size:1.272rem}
@@ -877,7 +875,7 @@ body{position:relative}
   .login-main{padding:13px 8px 8px}
   .login-card{padding:21px 13px;border-radius:13px}
   .login-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
-  .login-steps li{flex-direction:column;align-items:flex-start;font-size:.786rem}
+  .login-steps li{flex-direction:column;align-items:flex-start;font-size:.889rem}
   .login-steps b{width:34px;height:34px}
   .account-list{grid-template-columns:minmax(0,1fr)}
   .account{min-height:55px}
@@ -1014,7 +1012,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
 .orb-moon{opacity:0;transform:rotate(-100deg) scale(.45)}
 html[data-theme="gelap"] [data-action="theme-toggle"] .orb-sun{opacity:0;transform:rotate(100deg) scale(.45)}
 html[data-theme="gelap"] [data-action="theme-toggle"] .orb-moon{opacity:1;transform:rotate(0deg) scale(1)}
-.theme-tip{position:absolute;top:calc(100% + 8px);right:0;padding:5px 8px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:.786rem;font-weight:750;line-height:1.272;white-space:nowrap;opacity:0;transform:translateY(-3px);pointer-events:none;transition:opacity .18s ease,transform .18s ease;z-index:7}
+.theme-tip{position:absolute;top:calc(100% + 8px);right:0;padding:5px 8px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:.889rem;font-weight:750;line-height:1.272;white-space:nowrap;opacity:0;transform:translateY(-3px);pointer-events:none;transition:opacity .18s ease,transform .18s ease;z-index:7}
 [data-action="theme-toggle"]:hover .theme-tip,[data-action="theme-toggle"]:focus-visible .theme-tip{opacity:1;transform:translateY(0)}
 @media(prefers-reduced-motion:no-preference){
   html.theme-anim,html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:background-color .35s ease,border-color .35s ease,color .35s ease,fill .35s ease,stroke .35s ease,box-shadow .35s ease!important}
@@ -1031,9 +1029,9 @@ html[data-theme="gelap"] [data-action="theme-toggle"] .orb-moon{opacity:1;transf
 .login-side{gap:21px}
 .login-side .brand{padding-bottom:13px;border-bottom:1px solid rgba(239,243,240,.28)}
 .login-side .bname{line-height:1.272;letter-spacing:-.02em}
-.login-side .bsub{margin-top:3px;font-size:.786rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;line-height:1.618}
+.login-side .bsub{margin-top:3px;font-size:.889rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;line-height:1.618}
 .login-intro{max-width:34rem}
-.login-kicker{margin:0 0 8px;font-size:.786rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;line-height:1.618}
+.login-kicker{margin:0 0 8px;font-size:.889rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;line-height:1.618}
 .login-side .login-kicker{color:rgba(239,243,240,.82)}
 .login-side h1{line-height:1.272;letter-spacing:-.03em;margin:0}
 .login-side .lede{margin-top:8px;line-height:1.618;max-width:42ch}
@@ -1043,13 +1041,13 @@ html[data-theme="gelap"] [data-action="theme-toggle"] .orb-moon{opacity:1;transf
 .login-card h2{line-height:1.272;letter-spacing:-.025em;margin:0}
 .login-card .sub{margin:5px 0 21px;padding-bottom:13px;border-bottom:1px solid var(--line);line-height:1.618}
 .login-card .field{margin-bottom:13px}
-.login-card .field label{display:block;margin-bottom:5px;font-size:.786rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;line-height:1.272;color:var(--ink-2)}
+.login-card .field label{display:block;margin-bottom:5px;font-size:.889rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;line-height:1.272;color:var(--ink-2)}
 .login-card .field input{line-height:1.272}
 .login-card .help{margin-top:5px;line-height:1.618}
 .login-card .btn.block{margin-top:5px!important;letter-spacing:.01em}
 .login-card .link-btn{margin-top:8px!important;line-height:1.272}
 .login-hint{margin-top:13px;padding-top:13px;border-top:1px solid var(--line)}
-.login-hint summary{font-size:.786rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;line-height:1.272}
+.login-hint summary{font-size:.889rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;line-height:1.272}
 .login-hint ul{margin-top:8px;gap:0;border-top:1px solid var(--line)}
 .login-hint li{border-bottom:1px solid var(--line)}
 .login-hint button{min-height:55px;border:0;border-radius:0;background:transparent;padding:8px 5px;line-height:1.272}
@@ -1069,19 +1067,19 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 .sidebar .brand{gap:13px;min-width:0}
 .sidebar .mark{width:34px;height:34px;border-radius:8px;font-size:1rem}
 .sidebar .bname{font-size:1.272rem;line-height:1.272;letter-spacing:-.01em}
-.sidebar .bsub{font-size:.786rem;line-height:1.618}
+.sidebar .bsub{font-size:.889rem;line-height:1.618}
 .nav{gap:8px;min-width:0}
-.nav .nav-label{font-size:.786rem;line-height:1.618;letter-spacing:.08em;text-transform:uppercase;margin:21px 13px 0}
+.nav .nav-label{font-size:.889rem;line-height:1.618;letter-spacing:.08em;text-transform:uppercase;margin:21px 13px 0}
 .nav .nav-label:first-child{margin-top:0}
 .nav button{min-height:55px;padding:13px;gap:13px;border-radius:13px;font-size:1rem;line-height:1.272;min-width:0}
 .nav button svg.ic{width:21px;height:21px;flex:none}
 .nav button span{min-width:0;overflow-wrap:anywhere}
-.nav .count{margin-left:auto;min-width:34px;height:21px;padding:0 8px;font-size:.786rem;line-height:1.272;flex:none}
+.nav .count{margin-left:auto;min-width:34px;height:21px;padding:0 8px;font-size:.889rem;line-height:1.272;flex:none}
 .sidebar .user-box{padding:21px;border-radius:21px;min-width:0}
 .sidebar .persona{gap:13px;min-width:0}
-.sidebar .avatar{width:34px;height:34px;font-size:.786rem;flex:none}
+.sidebar .avatar{width:34px;height:34px;font-size:.889rem;flex:none}
 .sidebar .pname{font-size:1rem;line-height:1.272;overflow-wrap:anywhere}
-.sidebar .prole{font-size:.786rem;line-height:1.618;overflow-wrap:anywhere}
+.sidebar .prole{font-size:.889rem;line-height:1.618;overflow-wrap:anywhere}
 .sidebar .theme-row{margin-top:13px}
 .sidebar .user-box>button{min-height:55px;margin-top:13px;padding:13px;border-radius:13px;font-size:1rem}
 /* Toast tidak lagi menimpa catatan kaki: di desktop pindah ke kanan
@@ -1225,7 +1223,7 @@ svg.ic,svg.ic.sm,button svg.ic{width:21px;height:21px;flex:none}
 .toolbar .filter-fold{margin-top:31px}
 .toolbar .filter-fold summary{height:58px;min-height:58px}
 .filter-fold summary{border:1.5px solid var(--line-2);background:var(--card);justify-content:space-between}
-.filter-fold summary::after{content:"▾";color:var(--ink-3);font-size:.786rem}
+.filter-fold summary::after{content:"▾";color:var(--ink-3);font-size:.889rem}
 .filter-fold[open] summary::after{content:"▴"}
 .filter-grid{display:grid;gap:13px;padding-top:13px}
 .filter-grid .btn{width:100%}
@@ -1242,7 +1240,7 @@ svg.ic,svg.ic.sm,button svg.ic{width:21px;height:21px;flex:none}
 .search-global input{border-radius:999px;padding-left:55px}
 .top-user{display:flex;align-items:center;gap:13px;margin-left:auto;min-width:0}
 .top-user .tn{font-weight:800;line-height:1.272;white-space:nowrap}
-.top-user .tr{color:var(--ink-3);font-size:.786rem;letter-spacing:.08em;text-transform:uppercase}
+.top-user .tr{color:var(--ink-3);font-size:.889rem;letter-spacing:.08em;text-transform:uppercase}
 #help-btn,#bell-btn,#theme-toggle{width:55px;height:55px;min-height:55px;border-radius:50%;flex:none}
 @media(max-width:1023px){.topbar{padding:13px 21px}.top-user .tn,.top-user .tr{display:none}}
 
@@ -1317,6 +1315,7 @@ kbd{font:inherit;font-weight:800;border:1.5px solid var(--line);border-bottom-wi
 }
 /* Toast tidak menimpa daftar akun contoh: ruang gulir bawah login */
 @media(min-width:960px){.login-main{padding-bottom:144px}}
+.fold summary{cursor:pointer;font-weight:800;font-size:1.272rem;min-height:55px;display:flex;align-items:center}.fold[open ] summary{margin-bottom:13px}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -1335,7 +1334,7 @@ kbd{font:inherit;font-weight:800;border:1.5px solid var(--line);border-bottom-wi
     <div class="login-intro">
       <p class="login-kicker">Sistem klaim BPJS · Akses staf</p>
       <h1>Berkas klaim lebih rapi. Keputusan tetap manusia.</h1>
-      <p class="lede">AI menunjukkan bukti. Petugas memeriksa dan memutuskan.</p>
+      <p class="lede">Contoh usulan menunjukkan bukti. Petugas memeriksa dan memutuskan.</p>
     </div>
     <p class="foot">Khusus staf berwenang. Akun belum terdaftar? Hubungi Admin SIMRS.<br>Data contoh fiktif untuk mencoba alur — bukan data pasien sungguhan.</p>
   </section>
@@ -1361,7 +1360,7 @@ kbd{font:inherit;font-weight:800;border:1.5px solid var(--line);border-bottom-wi
       <ul>
         <li><button type="button" data-action="fill-login" data-username="laras.wulandari" aria-label="Isi nama pengguna DPJP: laras.wulandari"><span class="role">DPJP</span><span class="uname">laras.wulandari</span></button></li>
         <li><button type="button" data-action="fill-login" data-username="rizky.pratama" aria-label="Isi nama pengguna Koder: rizky.pratama"><span class="role">Koder</span><span class="uname">rizky.pratama</span></button></li>
-        <li><button type="button" data-action="fill-login" data-username="sari.utami" aria-label="Isi nama pengguna Verifikator: sari.utami"><span class="role">Verifikator</span><span class="uname">sari.utami</span></button></li>
+        <li><button type="button" data-action="fill-login" data-username="sari.utami" aria-label="Isi nama pengguna Verifikator internal: sari.utami"><span class="role">Verifikator internal</span><span class="uname">sari.utami</span></button></li>
         <li><button type="button" data-action="fill-login" data-username="dewi.anggraini" aria-label="Isi nama pengguna Apoteker: dewi.anggraini"><span class="role">Apoteker</span><span class="uname">dewi.anggraini</span></button></li>
         <li><button type="button" data-action="fill-login" data-username="bambang.setiawan" aria-label="Isi nama pengguna Casemix: bambang.setiawan"><span class="role">Casemix</span><span class="uname">bambang.setiawan</span></button></li>
         <li><button type="button" data-action="fill-login" data-username="maya.kusuma" aria-label="Isi nama pengguna Admin SIMRS/IT: maya.kusuma"><span class="role">Admin SIMRS/IT</span><span class="uname">maya.kusuma</span></button></li>
@@ -1394,7 +1393,7 @@ kbd{font:inherit;font-weight:800;border:1.5px solid var(--line);border-bottom-wi
       <button class="icon-btn" data-action="goto" data-view="bantuan" id="help-btn" aria-label="Bantuan" title="Bantuan"></button>
     </header>
     <main id="main" tabindex="-1">
-      <div class="page" id="view" aria-live="polite"></div>
+      <div class="page" id="view"></div>
     </main>
   </div>
 
@@ -1456,22 +1455,23 @@ function esc(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"
 var USERS=[
   {id:"u-dpjp",username:"laras.wulandari",name:"dr. Laras Wulandari, Sp.P",role:"dpjp",roleLabel:"DPJP",unit:"Rawat Inap Paru",initials:"LW",active:true},
   {id:"u-koder",username:"rizky.pratama",name:"Rizky Pratama, A.Md.RMIK",role:"koder",roleLabel:"Koder",unit:"Rekam Medis & Casemix",initials:"RP",active:true},
-  {id:"u-verif",username:"sari.utami",name:"Sari Utami, S.KM",role:"verifikator",roleLabel:"Verifikator",unit:"Rekam Medis & Casemix",initials:"SU",active:true},
+  {id:"u-verif",username:"sari.utami",name:"Sari Utami, S.KM",role:"verifikator",roleLabel:"Verifikator internal",unit:"Rekam Medis & Casemix",initials:"SU",active:true},
   {id:"u-apo",username:"dewi.anggraini",name:"Dewi Anggraini, S.Farm., Apt.",role:"apoteker",roleLabel:"Apoteker",unit:"Instalasi Farmasi",initials:"DA",active:true},
   {id:"u-case",username:"bambang.setiawan",name:"Bambang Setiawan, S.KM",role:"casemix",roleLabel:"Casemix",unit:"Rekam Medis & Casemix",initials:"BS",active:true},
   {id:"u-admin",username:"maya.kusuma",name:"Maya Kusuma",role:"admin",roleLabel:"Admin SIMRS",unit:"Teknologi Informasi",initials:"MK",active:true}
 ];
-var ROLE_LABEL={dpjp:"DPJP",koder:"Koder",verifikator:"Verifikator",apoteker:"Apoteker",casemix:"Casemix",admin:"Admin SIMRS"};
+var ROLE_LABEL={dpjp:"DPJP",koder:"Koder",verifikator:"Verifikator internal",apoteker:"Apoteker",casemix:"Casemix",admin:"Admin SIMRS"};
 var ROLE_VIEWS={
   dpjp:["antrean","detail","bantuan","pengaturan"],
   koder:["antrean","detail","unggah","bantuan","pengaturan"],
   verifikator:["antrean","detail","bantuan","pengaturan"],
   apoteker:["antrean","detail","bantuan","pengaturan"],
   casemix:["antrean","detail","laporan","audit","bantuan","pengaturan"],
-  admin:["integrasi","audit","bantuan","pengaturan"]
+  admin:["antrean","detail","integrasi","audit","bantuan","pengaturan"]
 };
 function canView(v){return !currentUser||(ROLE_VIEWS[currentUser.role]||[]).indexOf(v)>-1;}
 function homeView(){return currentUser&&currentUser.role==="admin"?"integrasi":"antrean";}
+function isMine(e){var t=nextTask(e);if(!currentUser||t.role!==currentUser.role)return false;if(currentUser.role==="dpjp")return e.dpjp===currentUser.name;return true;}
 var STAGES=["Dokumen masuk","Periksa keterbacaan dokumen","Kumpulkan bukti","Usulan kode penyakit","Pertanyaan ke dokter","Periksa kode (2 petugas)","Periksa obat","Persetujuan pengurus klaim","Kirim & hasil BPJS"];
 
 /* ================= Data episode ================= */
@@ -1500,7 +1500,7 @@ ep({id:"EP-2026-1202",sep:"0301R0011226V000118",rm:"00-77-40-19",patient:"Siti R
     {lvl:"C",title:"Disfungsi organ — tidak ditemukan",quote:"Pencarian sistem: SOFA, kreatinin serial, bilirubin, trombosit. Tidak ada pernyataan disfungsi organ.",src:"Semua dokumen pasien",doc:0}],
   codes:[
     {code:"N39.0",label:"Infeksi saluran kemih",kind:"Diagnosis utama (sementara)",lvl:"A",conf:"Kamus & aturan sepakat"},
-    {code:"A41.9",label:"Sepsis, organisme tidak spesifik",kind:"Usulan — AI berhenti mengusulkan (abstain)",lvl:"C",conf:"Bukti gangguan organ tidak ditemukan. AI berhenti mengusulkan kode akhir dan meminta penjelasan dokter.",abstain:true}],
+    {code:"A41.9",label:"Sepsis, organisme tidak spesifik",kind:"Usulan — Sistem contoh berhenti mengusulkan (abstain)",lvl:"C",conf:"Bukti gangguan organ tidak ditemukan. Sistem contoh berhenti mengusulkan kode akhir dan meminta penjelasan dokter.",abstain:true}],
   queryNeeded:true,queryText:"Mohon penjelasan: apakah pada masa rawat ini ada organ yang terganggu akibat infeksi? Bila ya, mohon tuliskan organ dan hasil pemeriksaannya pada catatan tambahan resmi (addendum) resume medis.",
   drug:{title:"Meropenem 3×1 g IV",detail:"eGFR 38 mL/mnt — dosis perlu penyesuaian ginjal. Perlu perhatian apoteker.",verdict:"perhatian"},
   cbg:"Kelompok klaim (CBG): infeksi ginjal & saluran kemih (berubah bila sepsis dikonfirmasi dokter)",amberReasons:["Diagnosis sepsis bergantung pada jawaban dokter","Dosis meropenem perlu penyesuaian fungsi ginjal"]}),
@@ -1514,7 +1514,7 @@ ep({id:"EP-2026-1203",sep:"0301R0011226V000124",rm:"00-91-05-63",patient:"Agus W
   codes:[
     {code:"E11.9",label:"Diabetes melitus tipe 2 tanpa komplikasi",kind:"Diagnosis utama",lvl:"A",conf:"Kamus & aturan sepakat"},
     {code:"L97",label:"Ulkus tungkai bawah",kind:"Diagnosis sekunder",lvl:"A",conf:"Kamus & aturan sepakat"},
-    {code:"E11.5",label:"DM tipe 2 dengan komplikasi sirkulasi perifer (gangren)",kind:"Usulan lama — tanpa bukti",lvl:"C",conf:"Kode tanpa bukti yang jelas. AI berhenti mengusulkan; kode ini wajib ditolak koder.",abstain:true,unsupported:true}],
+    {code:"E11.5",label:"DM tipe 2 dengan komplikasi sirkulasi perifer (gangren)",kind:"Usulan lama — tanpa bukti",lvl:"C",conf:"Kode tanpa bukti yang jelas. Sistem contoh berhenti mengusulkan; kode ini wajib ditolak koder.",abstain:true,unsupported:true}],
   queryNeeded:false,queryText:"Pertanyaan ke dokter tidak perlu: dokumen jelas menulis “tanpa nekrosis”. Yang dibutuhkan adalah koder menolak usulan kode tanpa bukti.",
   drug:{title:"Metformin dilanjutkan",detail:"eGFR 29 mL/mnt — metformin berisiko. Apoteker perlu menahan dan merekomendasikan review DPJP.",verdict:"perhatian"},
   cbg:"Kelompok klaim (CBG): diabetes, tingkat berat ringan (tanpa kode gangren)",amberReasons:["Metformin pada eGFR 29 perlu review DPJP"]}),
@@ -1540,7 +1540,7 @@ ep({id:"EP-2026-1205",sep:"0301R0011226V000109",rm:"00-58-73-21",patient:"Sri Wa
     {lvl:"C",title:"Gagal napas — tidak ditemukan",quote:"Pencarian sistem: gagal napas, respiratory failure, ventilator. Tidak ada pernyataan eksplisit.",src:"Semua dokumen pasien",doc:1}],
   codes:[
     {code:"J18.9",label:"Pneumonia, organisme tidak spesifik",kind:"Diagnosis utama (sementara)",lvl:"A",conf:"Kamus & aturan sepakat"},
-    {code:"J96.0",label:"Gagal napas akut",kind:"Usulan — AI berhenti mengusulkan (abstain)",lvl:"C",conf:"Bukti yang jelas tidak ditemukan. Menunggu penjelasan dokter.",abstain:true}],
+    {code:"J96.0",label:"Gagal napas akut",kind:"Usulan — Sistem contoh berhenti mengusulkan (abstain)",lvl:"C",conf:"Bukti yang jelas tidak ditemukan. Menunggu penjelasan dokter.",abstain:true}],
   queryNeeded:true,queryText:"Mohon penjelasan: apakah pada masa rawat ini ada gagal napas? Bila ya, mohon tuliskan dasar klinisnya (misalnya hasil gas darah dan terapi oksigen) pada catatan tambahan resmi (addendum) resume medis.",
   drug:{title:"Levofloxacin 1×750 mg IV",detail:"eGFR 44 mL/mnt — interval dosis perlu penyesuaian.",verdict:"perhatian"},
   cbg:"Kelompok klaim (CBG): penyakit infeksi saluran napas (tingkat beratnya berubah bila gagal napas dikonfirmasi dokter)",amberReasons:["Diagnosis gagal napas bergantung pada jawaban dokter","Interval levofloxacin perlu penyesuaian fungsi ginjal"]}),
@@ -1601,7 +1601,7 @@ ep({id:"EP-2026-1210",sep:"0301R0011226V000135",rm:"00-88-14-52",patient:"Slamet
     {lvl:"B",title:"Infark serebral — ragu",quote:"CT kepala: hipodensitas samar insula kiri, belum tampak infark tegas.",src:"CT scan kepala, hal. 2",doc:1},
     {lvl:"C",title:"Durasi defisit >24 jam — tidak ditemukan",quote:"Pencarian sistem: menetap, 24 jam, perbaikan. Lama defisit belum ditulis eksplisit.",src:"Semua dokumen pasien",doc:2}],
   codes:[
-    {code:"I63.9",label:"Infark serebral, tidak spesifik",kind:"Usulan — AI berhenti mengusulkan (abstain)",lvl:"B",conf:"Bukti pencitraan masih samar dan durasi defisit belum tertulis. Menunggu penjelasan dokter.",abstain:true},
+    {code:"I63.9",label:"Infark serebral, tidak spesifik",kind:"Usulan — Sistem contoh berhenti mengusulkan (abstain)",lvl:"B",conf:"Bukti pencitraan masih samar dan durasi defisit belum tertulis. Menunggu penjelasan dokter.",abstain:true},
     {code:"I10",label:"Hipertensi esensial",kind:"Diagnosis sekunder",lvl:"A",conf:"Kamus & aturan sepakat"}],
   queryNeeded:true,queryText:"Mohon penjelasan: apakah kelemahan anggota gerak menetap lebih dari 24 jam, dan apakah diagnosis akhirnya stroke iskemik atau serangan iskemik sesaat (TIA)? Mohon tuliskan dasar klinisnya pada catatan tambahan resmi (addendum).",
   drug:{title:"Aspirin 1×80 mg + atorvastatin 1×40 mg",detail:"Sesuai terapi stroke iskemik, tidak ada perdarahan pada CT, trombosit normal.",verdict:"cocok"},
@@ -1688,7 +1688,7 @@ ep({id:"EP-2026-1217",sep:"0301R0011226V000142",rm:"00-36-84-20",patient:"Alya N
   queryNeeded:false,queryText:"Belum perlu pertanyaan ke dokter; lengkapi dokumennya lebih dulu.",
   drug:{title:"Ampisilin + gentamisin",detail:"Antibiotik pneumonia anak sesuai berat badan, fungsi ginjal normal.",verdict:"cocok"},
   cbg:"Kelompok klaim (CBG): penyakit infeksi saluran napas anak",amberReasons:["Dokumen belum lengkap: CPPT dan hasil laboratorium belum masuk"]}),
-ep({id:"EP-2026-1218",sep:"0301R0011226V000101",rm:"00-61-27-58",patient:"Tuti Alawiyah",profil:"64 tahun · Perempuan",kelas:"Kelas 2",unit:"Rawat Inap Penyakit Dalam",dpjp:"dr. Andi Saputra, Sp.PD",los:"5 hari",masuk:"4 Des 2026",pulang:"9 Des 2026",dx:"Infeksi saluran kemih + diabetes tipe 2",priority:"Rendah",due:"Selesai — pending BPJS",waitHrs:0,stage:9,flags:{coderLocked:true,verifierDone:true,drugDone:true,casemixApproved:true,sent:true,eklaimRef:"EKL-2026-12-1098",bpjsResult:"Pending",bpjsNote:"Verifikator BPJS meminta penegasan bukti diabetes sebagai diagnosis sekunder (hasil HbA1c belum terlampir)."},
+ep({id:"EP-2026-1218",sep:"0301R0011226V000101",rm:"00-61-27-58",patient:"Tuti Alawiyah",profil:"64 tahun · Perempuan",kelas:"Kelas 2",unit:"Rawat Inap Penyakit Dalam",dpjp:"dr. Andi Saputra, Sp.PD",los:"5 hari",masuk:"4 Des 2026",pulang:"9 Des 2026",dx:"Infeksi saluran kemih + diabetes tipe 2",priority:"Rendah",due:"Selesai — pending BPJS",waitHrs:0,stage:9,flags:{coderLocked:true,verifierDone:true,drugDone:true,casemixApproved:true,sent:true,eklaimRef:"EKL-2026-12-1098",bpjsResult:"Pending",bpjsNote:"verifikator BPJS meminta penegasan bukti diabetes sebagai diagnosis sekunder (hasil HbA1c belum terlampir)."},
   docs:[{name:"Resume medis",src:"SIMRS",ver:"v2"},{name:"Kultur urin",src:"Unggah berkas",ver:"v1"},{name:"Hasil laboratorium",src:"SIMRS",ver:"v1 · HbA1c belum ada"}],
   ocr:92,ocrNote:"Seluruh halaman terbaca jelas.",
   evidence:[
@@ -1710,17 +1710,17 @@ var currentUser=null, view="beranda", selectedId=EPISODES[0].id;
    terakhir — kata sandi TIDAK pernah disimpan. Pada produksi, sesi wajib
    dibuat dan diperiksa server rumah sakit (cookie sesi aman/SSO), bukan
    dipercaya dari penyimpanan peramban seperti contoh ini. */
-var SESSION_KEY="ruang-klaim-sesi", SESSION_MAX_AGE=12*60*60*1000;
+var SESSION_KEY="ruang-klaim-sesi", SESSION_MAX_AGE=12*60*60*1000, SESSION_IDLE=10*60*1000, lastActivity=Date.now();
 function saveSession(){
   if(!currentUser)return;
-  try{localStorage.setItem(SESSION_KEY,JSON.stringify({username:currentUser.username,role:currentUser.role,view:view,selectedId:selectedId,scrollY:window.scrollY||0,savedAt:Date.now()}));}catch(e){}
+  try{localStorage.setItem(SESSION_KEY,JSON.stringify({username:currentUser.username,role:currentUser.role,view:view,selectedId:selectedId,scrollY:window.scrollY||0,savedAt:Date.now(),lastActivity:lastActivity}));}catch(e){}
 }
 function clearSession(){try{localStorage.removeItem(SESSION_KEY);}catch(e){}}
 function readSession(){
   try{
     var raw=localStorage.getItem(SESSION_KEY);if(!raw)return null;
     var d=JSON.parse(raw);
-    if(!d||!d.username||!d.savedAt||Date.now()-d.savedAt>SESSION_MAX_AGE){clearSession();return null;}
+    if(!d||!d.username||!d.savedAt||Date.now()-d.savedAt>SESSION_MAX_AGE||Date.now()-(d.lastActivity||d.savedAt)>SESSION_IDLE){clearSession();return null;}
     return d;
   }catch(e){return null;}
 }
@@ -1729,25 +1729,28 @@ var auditFilter="semua", notifScope="saya", readNotifs={}, selectedDoc=0, select
 var clockMin=9*60+5, auditLog=[], pendingConfirm=null, ocrRunning=false;
 var prefs={notifTugas:true,notifGate:true,notifHasil:true,ringkasanHarian:false};
 var scan=null;
-var maskIds=false, manualMode=false;
+var maskIds=true, manualMode=false;
 var integrations=[
   {id:"akun",name:"Akun & peran staf",desc:"Staf masuk dengan akun rumah sakit yang sudah ada. Peran (DPJP, koder, verifikator, apoteker, casemix, Admin SIMRS/IT) terbaca otomatis, jadi IT tidak membuat akun satu per satu di aplikasi ini.",proto:"SSO / LDAP / API database rumah sakit",prepare:"Alamat layanan identitas, pemetaan jabatan/unit ke peran Ruang Klaim, aturan akun nonaktif bila staf keluar.",status:"belum",endpoint:"",lastSync:"—",error:""},
   {id:"simrs",name:"SIMRS — Rekam Medis Elektronik",desc:"Resume medis, catatan harian (CPPT), hasil laboratorium, dan data pasien rawat inap.",proto:"FHIR R4 / REST",prepare:"Alamat API SIMRS di jaringan rumah sakit dan izin baca data episode rawat inap.",status:"belum",endpoint:"",lastSync:"—",error:""},
   {id:"icd",name:"Kamus ICD-10 & ICD-9-CM",desc:"Kamus kode penyakit dan tindakan resmi untuk memeriksa usulan kode. Versi klaim saat ini: ICD-10 WHO 2010 dan ICD-9-CM 2010.",proto:"Berkas kamus resmi / API kamus",prepare:"Berkas kamus resmi beserta versinya, dan jadwal pembaruan bila aturan berubah.",status:"belum",endpoint:"",lastSync:"Belum pernah — berkas kamus contoh dipakai untuk demo",error:""},
-  {id:"bpjs",name:"Kamus & aturan BPJS (INA-CBG)",desc:"Aturan pengelompokan klaim INA-CBG/iDRG dan ketentuan BPJS untuk verifikator dan casemix. Aturan ini tidak pernah ditunjukkan ke AI saat bertanya ke dokter.",proto:"Berkas aturan resmi / grouper INA-CBG",prepare:"Versi aturan dan grouper yang berlaku, serta tanggal mulai berlakunya.",status:"belum",endpoint:"",lastSync:"—",error:""},
+  {id:"bpjs",name:"Kamus & aturan BPJS (INA-CBG)",desc:"Aturan pengelompokan klaim INA-CBG/iDRG dan ketentuan BPJS untuk verifikator dan casemix. Aturan ini tidak pernah ditunjukkan saat bertanya ke dokter.",proto:"Berkas aturan resmi / grouper INA-CBG",prepare:"Versi aturan dan grouper yang berlaku, serta tanggal mulai berlakunya.",status:"belum",endpoint:"",lastSync:"—",error:""},
   {id:"eklaim",name:"e-Klaim INA-CBG (Kemenkes)",desc:"Pengiriman berkas klaim dilakukan manual oleh petugas casemix; aplikasi hanya mencatat nomor referensinya.",proto:"Aplikasi e-Klaim terpisah, dipakai manual",prepare:"Akun e-Klaim resmi rumah sakit untuk petugas casemix.",status:"manual",endpoint:"",lastSync:"—",error:""},
   {id:"vclaim",name:"VClaim BPJS Kesehatan",desc:"Penerbitan SEP dan pengecekan kepesertaan peserta JKN.",proto:"REST (bridging BPJS)",prepare:"ID dan kunci resmi bridging BPJS, disimpan di server rumah sakit — bukan di halaman ini.",status:"belum",endpoint:"",lastSync:"—",error:""},
   {id:"scanner",name:"Scanner & antrean berkas (OCR)",desc:"Hasil pindai dokumen masuk antrean dan tulisannya dideteksi, lalu petugas memeriksa dan mengoreksi kolom yang kurang yakin.",proto:"Scanner jaringan / folder antrean / API OCR lokal",prepare:"Scanner di meja pendaftaran atau folder antrean di jaringan lokal, dan mesin OCR di server rumah sakit.",status:"belum",endpoint:"",lastSync:"Belum pernah",error:"Uji terakhir (contoh): scanner belum menjawab di jaringan lokal. Pekerjaan tetap jalan lewat Unggah PDF."},
   {id:"jaringan",name:"Jaringan lokal rumah sakit",desc:"Staf membuka Ruang Klaim dari komputer di jaringan rumah sakit (LAN), tanpa perlu internet. Data pasien tetap di dalam rumah sakit.",proto:"Server lokal / alamat LAN rumah sakit",prepare:"Server lokal, alamat tetap di LAN, dan daftar komputer/unit yang boleh mengakses.",status:"belum",endpoint:"",lastSync:"—",error:""},
-  {id:"cadangan",name:"Cadangan & catatan riwayat",desc:"Cadangan berkala data klaim dan catatan riwayat (audit) yang tidak bisa diubah, untuk pemulihan bila server bermasalah.",proto:"Penyimpanan cadangan lokal / object lock",prepare:"Tujuan cadangan, jadwal, dan uji pemulihan berkala.",status:"belum",endpoint:"",lastSync:"—",error:""}
+  {id:"cadangan",name:"Cadangan & catatan riwayat",desc:"Cadangan berkala data klaim dan catatan riwayat (audit) append-only di server, untuk pemulihan bila server bermasalah.",proto:"Penyimpanan cadangan lokal / object lock",prepare:"Tujuan cadangan, jadwal, dan uji pemulihan berkala.",status:"belum",endpoint:"",lastSync:"—",error:""}
 ];
-function nowTime(){var h=Math.floor(clockMin/60)%24,m=clockMin%60;return (h<10?"0":"")+h+"."+(m<10?"0":"")+m;}
+var BULAN=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+function fmtTgl(d){return d.getDate()+" "+BULAN[d.getMonth()]+" "+d.getFullYear();}
+function fmtJam(d){return (d.getHours()<10?"0":"")+d.getHours()+"."+(d.getMinutes()<10?"0":"")+d.getMinutes();}
+function nowTime(){return fmtJam(new Date());}
 function tick(min){clockMin+=(min||7);}
-function hashOf(s){var h=0;for(var i=0;i<s.length;i++){h=((h<<5)-h+s.charCodeAt(i))|0;}return "sha256:"+Math.abs(h).toString(16).padStart(8,"0")+"…";}
+function hashOf(s){var h=0;for(var i=0;i<s.length;i++){h=((h<<5)-h+s.charCodeAt(i))|0;}return "demo:"+Math.abs(h).toString(16).padStart(8,"0")+"…";}
 function logAudit(epId,what,who){
   tick(3);
   var prev=auditLog.length?auditLog[0].hash:"awal-rantai";
-  var entry={time:"15 Des 2026 · "+nowTime(),ep:epId||"—",what:what,
+  var entry={time:fmtTgl(new Date())+" · "+nowTime(),ep:epId||"—",what:what,
     who:who||(currentUser?currentUser.name+" ("+currentUser.roleLabel+")":"Sistem"),prev:prev};
   entry.hash=hashOf(prev+"|"+entry.time+"|"+entry.ep+"|"+what+"|"+entry.who);
   auditLog.unshift(entry);
@@ -1780,12 +1783,12 @@ function seedAudit(){
     ["EP-2026-1207","Pemeriksaan obat selesai: furosemid sesuai","Dewi Anggraini (Apoteker)"],
     ["EP-2026-1203","BERHENTI: usulan E11.5 tanpa bukti yang jelas","Sistem (aturan gate)"],
     ["EP-2026-1204","Dokumen buram (keterbacaan 68 dari 100): diminta pindai ulang","Sistem (pemeriksaan kualitas)"],
-    ["EP-2026-1202","AI berhenti mengusulkan sepsis (A41.9): bukti gangguan organ tidak ditemukan","Sistem (map bukti)"]
+    ["EP-2026-1202","Sistem contoh berhenti mengusulkan sepsis (A41.9): bukti gangguan organ tidak ditemukan","Sistem (map bukti)"]
   ];
   var prev="awal-rantai";
   seed.slice().reverse().forEach(function(s,i){
     var mins=9*60+4-(seed.length-1-i)*17;var hh=Math.floor(mins/60),mm=mins%60;
-    var entry={time:"15 Des 2026 · "+(hh<10?"0":"")+hh+"."+(mm<10?"0":"")+mm,ep:s[0],what:s[1],who:s[2],prev:prev};
+    var entry={time:fmtTgl(new Date())+" · "+(hh<10?"0":"")+hh+"."+(mm<10?"0":"")+mm,ep:s[0],what:s[1],who:s[2],prev:prev};
     entry.hash=hashOf(prev+"|"+entry.time+"|"+entry.ep+"|"+entry.what+"|"+entry.who);
     prev=entry.hash;
     auditLog.unshift(entry);
@@ -1793,6 +1796,8 @@ function seedAudit(){
 }
 seedAudit();
 
+/* Lapisan data (adapter): seluruh baca/tulis demo lewat saveDemo/loadDemo/logAudit.
+   Backend nanti mengganti adapter ini (API lokal RS) tanpa mengubah tampilan. */
 /* ===== Data contoh: perubahan demo tersimpan di perangkat ini =====
    Hanya keadaan berkas contoh (tahap, tanda langkah, riwayat, alamat colokan,
    petugas aktif) yang disimpan supaya refresh tidak mengulang demo dari nol.
@@ -1844,19 +1849,35 @@ function resetDemo(){
   clearSession();
   location.reload();
 }
-loadDemo();
+
+/* Tanggal demo digeser relatif ke hari ini agar tidak beku. */
+function hariIniLabel(){return fmtTgl(new Date());}
+function shiftDemoDates(){
+  var now=new Date(); var base=new Date(2026,11,15);
+  var delta=Math.round((new Date(now.getFullYear(),now.getMonth(),now.getDate())-base)/86400000);
+  if(!delta)return;
+  function shiftStr(str){
+    return String(str).replace(/(\d{1,2}) (Jan|Feb|Mar|Apr|Mei|Jun|Jul|Agu|Sep|Okt|Nov|Des) (\d{4})/g,function(m,d,mon,y){
+      var dt=new Date(+y,BULAN.indexOf(mon),+d); dt.setDate(dt.getDate()+delta); return fmtTgl(dt);});
+  }
+  EPISODES.forEach(function(e){e.masuk=shiftStr(e.masuk);e.pulang=shiftStr(e.pulang);
+    e.evidence.forEach(function(x){x.quote=shiftStr(x.quote);});
+    if(e.flags.eklaimRef)e.flags.eklaimRef=e.flags.eklaimRef.replace("2026-12",now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0"));});
+  auditLog.forEach(function(a){a.time=shiftStr(a.time);});
+}
+loadDemo();shiftDemoDates();
 
 /* ================= Logika episode ================= */
 function byId(id){return EPISODES.find(function(e){return e.id===id;});}
 function hasUnsupported(e){return e.codes.some(function(c){return c.unsupported;})&&!e.flags.unsupportedRemoved;}
 function gate(e){
   if(e.stage>=9)return{level:"green",label:"Selesai — hasil BPJS sudah dicatat",reasons:["Hasil pemeriksaan BPJS sudah dicatat. Berkas ini tidak perlu dikerjakan lagi."]};
-  if(hasUnsupported(e))return{level:"red",label:"BERHENTI — tidak boleh diloloskan",reasons:["Ada usulan kode penyakit tanpa bukti yang jelas di dokumen. Koder wajib menolak usulan itu. Keadaan ini tidak bisa diloloskan paksa (tidak ada override)."]};
-  if(e.ocr<80&&!e.flags.rescanned&&e.stage>=1)return{level:"red",label:"BERHENTI — dokumen belum terbaca",reasons:["Nilai keterbacaan dokumen (OCR) "+e.ocr+" dari 100, di bawah batas aman 80. Pindai ulang atau unggah ulang dokumen yang lebih jelas sebelum melanjutkan."]};
+  if(hasUnsupported(e))return{level:"red",label:"BERHENTI — belum boleh lanjut, tidak boleh diloloskan",reasons:["Ada usulan kode penyakit tanpa bukti yang jelas di dokumen. Koder wajib menolak usulan itu. Keadaan ini tidak bisa diloloskan paksa (tidak ada override)."]};
+  if(e.ocr<80&&!e.flags.rescanned&&e.stage>=1)return{level:"red",label:"BERHENTI — dokumen belum terbaca",reasons:["Nilai keterbacaan dokumen (OCR) "+e.ocr+" dari 100, di bawah ambang contoh 80 (wajib divalidasi per jenis dokumen pada sistem nyata). Pindai ulang atau unggah ulang dokumen yang lebih jelas sebelum melanjutkan."]};
   var reasons=(e.amberReasons||[]).slice();
   if(e.flags.drugFlagged&&!e.flags.drugDone)reasons.push("Apoteker menandai masalah obat yang belum selesai ditindaklanjuti.");
   if(reasons.length)return{level:"amber",label:"HATI-HATI — perlu persetujuan 2 petugas + alasan tertulis",reasons:reasons};
-  return{level:"green",label:"AMAN — bukti lengkap",reasons:["Semua kode akhir punya bukti yang jelas dan tidak ada masalah yang masih terbuka."]};
+  return{level:"green",label:"AMAN — bukti lengkap, siap lanjut (bukan jaminan klaim dibayar)",reasons:["Semua kode akhir punya bukti yang jelas dan tidak ada masalah yang masih terbuka. Gate ini hanya memeriksa kelengkapan bukti internal, bukan kelayakan tarif/INA-CBG."]};
 }
 function nextTask(e){
   var f=e.flags;
@@ -1880,7 +1901,8 @@ function nextTask(e){
   return{label:"—",role:null};
 }
 function statusLabel(e){return e.stage>=9?"Selesai":STAGES[e.stage];}
-function myTasks(){return EPISODES.filter(function(e){var t=nextTask(e);return t.role&&currentUser&&t.role===currentUser.role;});}
+function needsVerifierKey(e){return e.stage===7&&gate(e).level==="amber"&&!e.flags.keyVerifier;}
+function myTasks(){return EPISODES.filter(function(e){return isMine(e)||(currentUser&&currentUser.role==="verifikator"&&needsVerifierKey(e));});}
 /* Casemix hanya berkas yang sudah sampai tahap casemix: persetujuan akhir,
    kirim manual e-Klaim, catat/pantau hasil & pending BPJS. */
 function casemixEpisodes(){return EPISODES.filter(function(e){return e.stage>=7;});}
@@ -1916,7 +1938,7 @@ function qrow(e){
     +'<span class="dx" style="display:block">'+esc(e.dx)+'</span>'
     +'<span class="meta" style="display:block">No. RM '+esc(maskId(e.rm))+' · SEP '+esc(maskId(e.sep))+' · '+esc(e.unit)+' · Dokter '+esc(e.dpjp)+' · Pulang '+esc(e.pulang)+' ('+esc(e.los)+')</span></span>'
     +'<span class="next"><span class="nlabel">'+(isCase?"Pekerjaan casemix":"Langkah berikutnya")+'</span><span class="nact" style="display:block">'+esc(nextLabel)+'</span><span class="nowner">Dikerjakan oleh: '+esc(owner)+' · Batas waktu '+esc(e.due)+'</span></span>'
-    +'<span class="side"><span class="pill accent">Tahap: '+esc(tahap)+'</span>'+pillPrio(e)+'<span class="pill neutral">'+ic("clock","sm")+' Sudah menunggu '+e.waitHrs+' jam</span><span class="open-hint">Ketuk untuk membuka '+ic("chev","sm")+'</span></span>'
+    +'<span class="side"><span class="pill accent">Tahap: '+esc(tahap)+'</span>'+pillPrio(e)+'<span class="pill neutral">'+ic("clock","sm")+' Sudah menunggu '+e.waitHrs+' jam</span><span class="open-hint">Buka berkas '+ic("chev","sm")+'</span></span>'
     +'</button>';
 }
 function roleNotice(neededRole,what){
@@ -2051,18 +2073,18 @@ function viewBantuan(){
     ["Episode (berkas pasien)","Satu masa rawat seorang pasien, dari masuk sampai pulang. Satu berkas = satu klaim yang disiapkan."],
     ["DPJP","Dokter Penanggung Jawab Pelayanan — dokter yang merawat pasien dan menulis resume medis."],
     ["Koder","Petugas yang menentukan kode penyakit dan tindakan dari dokumen rekam medis."],
-    ["Verifikator","Petugas kedua yang memeriksa ulang kode koder, supaya tidak ada yang memeriksa pekerjaannya sendiri."],
+    ["Verifikator internal","Petugas kedua yang memeriksa ulang kode koder, supaya tidak ada yang memeriksa pekerjaannya sendiri."],
     ["Casemix (pengurus klaim)","Petugas yang memeriksa kelengkapan akhir klaim, menyetujui, lalu mengirim manual lewat e-Klaim."],
     ["Gate (pemeriksaan keamanan)","Tanda keadaan berkas, dibedakan dari kata, tanda, dan terang-gelapnya — bukan dari warna saja. <strong>✓ AMAN</strong> (teal muda): bukti lengkap. <strong>! HATI-HATI</strong> (garis putus-putus): boleh lanjut hanya dengan persetujuan 2 petugas berbeda + alasan tertulis. <strong>✕ BERHENTI</strong> (arang pekat): tidak boleh diloloskan sama sekali; masalahnya harus diperbaiki dulu."],
-    ["OCR (deteksi tulisan)","Cara komputer membaca tulisan dari hasil pindai/scan dokumen. Nilai 80–100 berarti terbaca jelas. Di bawah 80 dokumen dianggap buram dan harus dipindai ulang."],
+    ["OCR (deteksi tulisan)","Cara komputer membaca tulisan dari hasil pindai/scan dokumen. Nilai contoh 80–100 berarti terbaca jelas. Ambang ini contoh demo dan wajib divalidasi per jenis dokumen; di bawah 80 dokumen dianggap buram dan harus dipindai ulang."],
     ["Query (pertanyaan ke dokter)","Pertanyaan tertulis koder kepada dokter bila bukti di dokumen belum jelas. Maksimal 2 pertanyaan per berkas, dan tidak pernah menyebut tarif."],
-    ["Abstain (AI berhenti mengusulkan)","Bila bukti ragu, AI tidak berani mengusulkan kode akhir. AI meminta penjelasan dokter dulu, bukan menebak."],
+    ["Abstain (Sistem contoh berhenti mengusulkan)","Bila bukti ragu, AI tidak berani mengusulkan kode akhir. sistem meminta penjelasan dokter dulu, bukan menebak."],
     ["Override (meloloskan paksa)","Meloloskan berkas yang bermasalah. Untuk berkas BERHENTI ini dilarang. Untuk berkas HATI-HATI hanya boleh dengan 2 persetujuan + alasan tertulis."],
     ["Map bukti A / B / C","Kumpulan kutipan dari dokumen. <strong>A</strong> = bukti jelas. <strong>B</strong> = ragu, perlu diperiksa manusia. <strong>C</strong> = tidak ditemukan di dokumen."],
     ["Addendum","Catatan tambahan resmi dari dokter untuk melengkapi resume medis."],
     ["e-Klaim","Aplikasi resmi Kemenkes untuk mengirim berkas klaim ke BPJS. Pengiriman selalu manual oleh petugas casemix."],
     ["INA-CBG / iDRG","Aturan pengelompokan klaim BPJS. Dipakai untuk memeriksa kewajaran kode, bukan untuk mengubah diagnosis."],
-    ["Audit trail (catatan riwayat)","Catatan semua tindakan: siapa melakukan apa dan kapan. Catatan ini tidak bisa diubah atau dihapus."],
+    ["Audit trail (catatan riwayat)","Catatan semua tindakan: siapa melakukan apa dan kapan. Catatan contoh di perangkat ini; pada sistem nyata catatan wajib append-only di server rumah sakit."],
     ["Integrasi (sambungan sistem)","Sambungan Ruang Klaim ke sistem lain, misalnya SIMRS rumah sakit dan VClaim BPJS."]
   ];
   return '<div class="page-head"><div><h1>Bantuan</h1><p class="sub">Panduan singkat dan arti istilah. Halaman ini selalu bisa dibuka dari tombol <strong>Bantuan</strong> di bagian atas.</p></div>'
@@ -2085,7 +2107,7 @@ function viewBantuan(){
 function filteredEpisodes(scopeMine){
   var list=EPISODES.slice();
   if(currentUser&&currentUser.role==="casemix")list=scopeMine?myTasks():casemixDone();
-  else if(scopeMine)list=list.filter(function(e){return nextTask(e).role===currentUser.role;});
+  else if(scopeMine)list=list.filter(isMine);
   if(filters.q){var q=filters.q.toLowerCase();list=list.filter(function(e){
     return (e.patient+" "+e.rm+" "+e.sep+" "+e.dx+" "+e.unit+" "+e.dpjp+" "+e.codes.map(function(c){return c.code;}).join(" ")).toLowerCase().indexOf(q)>-1;});}
   if(filters.status==="aktif")list=list.filter(function(e){return e.stage<9;});
@@ -2192,7 +2214,7 @@ function actionPanel(e){
         :roleNotice("koder","Memeriksa kumpulan bukti adalah tugas koder."));
   }
   if(e.stage===3){
-    body='<p class="explain">AI mengusulkan kode penyakit dari bukti, lalu memeriksanya ke kamus kode resmi (ICD) dan aturan pengelompokan klaim (INA-CBG/iDRG). <strong>Anda yang memutuskan.</strong> Usulan bertanda <strong>“AI berhenti mengusulkan”</strong> tidak boleh dijadikan kode akhir tanpa bukti baru dari dokter.</p>'
+    body='<p class="explain">AI mengusulkan kode penyakit dari bukti, lalu memeriksanya ke kamus kode resmi (ICD) dan aturan pengelompokan klaim (INA-CBG/iDRG). <strong>Anda yang memutuskan.</strong> Usulan bertanda <strong>“Sistem contoh berhenti mengusulkan”</strong> tidak boleh dijadikan kode akhir tanpa bukti baru dari dokter.</p>'
       +codesTable(e)
       +(hasUnsupported(e)?'<div class="error-box"><div class="et">✕ BERHENTI</div><p><strong>Masalahnya:</strong> ada usulan kode tanpa bukti yang jelas.</p><p><strong>Cara memperbaikinya:</strong> ketuk tombol <strong>“Tolak usulan kode yang tanpa bukti”</strong> di bawah. Berkas ini tidak bisa diloloskan paksa.</p></div>':"")
       +(canAct("koder")
@@ -2203,7 +2225,7 @@ function actionPanel(e){
   }
   if(e.stage===4){
     if(!f.querySent){
-      body='<p class="explain">Bukti di dokumen belum cukup, jadi <strong>AI berhenti mengusulkan kode</strong> (abstain) dan tidak menebak. Kirim pertanyaan tertulis berikut ke dokter. Pertanyaan hanya soal bukti klinis — tidak menyebut tarif.</p>'
+      body='<p class="explain">Bukti di dokumen belum cukup, jadi <strong>Sistem contoh berhenti mengusulkan kode</strong> (abstain) dan tidak menebak. Kirim pertanyaan tertulis berikut ke dokter. Pertanyaan hanya soal bukti klinis — tidak menyebut tarif.</p>'
         +'<div class="item"><div class="t">Pertanyaan untuk '+esc(e.dpjp)+'</div><div class="d">'+esc(e.queryText)+'</div></div>'
         +(canAct("koder")?'<div class="actions"><button class="btn" data-action="send-query" data-id="'+e.id+'">'+ic("send")+' Kirim pertanyaan ke dokter</button></div>'
           :roleNotice("koder","Mengirim pertanyaan ke dokter dilakukan koder."));
@@ -2226,7 +2248,7 @@ function actionPanel(e){
     body='<p class="explain">Kode diperiksa <strong>dua petugas berbeda</strong>: koder mengunci kode akhir, lalu verifikator memeriksa ulang secara mandiri. Seseorang tidak boleh memeriksa kunciannya sendiri.</p>'
       +codesTable(e)
       +'<div class="items"><div class="item"><div class="top"><span class="t">Petugas 1 — Koder mengunci kode akhir</span>'+(f.coderLocked?'<span class="pill green">✓ Sudah dikunci koder</span>':'<span class="pill neutral">Belum dikunci</span>')+'</div></div>'
-      +'<div class="item"><div class="top"><span class="t">Petugas 2 — Verifikator memeriksa ulang</span>'+(f.verifierDone?'<span class="pill green">✓ Sudah disetujui verifikator</span>':'<span class="pill neutral">Menunggu verifikator</span>')+'</div></div></div>';
+      +'<div class="item"><div class="top"><span class="t">Petugas 2 — Verifikator internal memeriksa ulang</span>'+(f.verifierDone?'<span class="pill green">✓ Sudah disetujui verifikator</span>':'<span class="pill neutral">Menunggu verifikator</span>')+'</div></div></div>';
     if(!f.coderLocked){
       body+=canAct("koder")?'<div class="actions"><button class="btn" data-action="lock-codes" data-id="'+e.id+'">'+ic("lock")+' Kunci kode akhir</button></div>'
         :roleNotice("koder","Mengunci kode akhir dilakukan koder.");
@@ -2261,10 +2283,10 @@ function actionPanel(e){
       body+='<div class="error-box"><div class="et">✕ BERHENTI — belum boleh disetujui</div><p>Berkas ini tidak bisa disetujui selama masalahnya belum diperbaiki. Keadaan ini tidak bisa diloloskan paksa oleh siapa pun.</p></div>';
     }else if(g.level==="amber"){
       body+='<p class="explain"><strong>! HATI-HATI.</strong> Berkas ini hanya boleh disetujui bila <strong>dua petugas berbeda</strong> memberi persetujuan (petugas casemix dan verifikator) <strong>dan alasannya ditulis</strong>. Ikuti 3 langkah ini berurutan:</p>'
-        +'<ol><li>Petugas casemix mengetuk tombol persetujuan pertama.</li><li>Verifikator mengetuk tombol persetujuan kedua.</li><li>Alasan ditulis, lalu tombol <strong>Setujui klaim</strong> diketuk.</li></ol>'
+        +'<ol><li>Petugas casemix mengetuk tombol persetujuan pertama.</li><li>Verifikator internal mengetuk tombol persetujuan kedua.</li><li>Alasan ditulis, lalu tombol <strong>Setujui klaim</strong> diketuk.</li></ol>'
         +'<div class="toggle-row">'
         +'<button class="toggle" data-action="key-casemix" data-id="'+e.id+'" aria-pressed="'+f.keyCasemix+'" '+(canAct("casemix")?"":"disabled")+'>'+ic("lock","sm")+' Persetujuan 1 — Casemix'+(f.keyCasemix?" ✓ sudah diberikan":"")+'</button>'
-        +'<button class="toggle" data-action="key-verifier" data-id="'+e.id+'" aria-pressed="'+f.keyVerifier+'" '+(canAct("verifikator")?"":"disabled")+'>'+ic("lock","sm")+' Persetujuan 2 — Verifikator'+(f.keyVerifier?" ✓ sudah diberikan":"")+'</button></div>'
+        +'<button class="toggle" data-action="key-verifier" data-id="'+e.id+'" aria-pressed="'+f.keyVerifier+'" '+(canAct("verifikator")?"":"disabled")+'>'+ic("lock","sm")+' Persetujuan 2 — Verifikator internal'+(f.keyVerifier?" ✓ sudah diberikan":"")+'</button></div>'
         +'<div class="field"><label for="override-reason">Alasan menyetujui berkas hati-hati ini (wajib ditulis)</label><textarea id="override-reason" placeholder="Jelaskan dasar klinis dan dokumen yang mendukung persetujuan…">'+esc(f.overrideReason)+'</textarea><div class="help">Alasan ini tercatat permanen di catatan riwayat.</div></div>';
       if(!canAct("casemix")&&!canAct("verifikator"))body+=roleNotice("casemix","Persetujuan berkas hati-hati diberikan petugas casemix dan verifikator.");
       else if(canAct("verifikator")&&!f.keyVerifier)body+='<p class="note">Anda masuk sebagai verifikator: ketuk tombol <strong>Persetujuan 2</strong> di atas. Setelah itu petugas casemix menulis alasan dan menyetujui klaim.</p>';
@@ -2280,7 +2302,7 @@ function actionPanel(e){
         +'<ol><li>Buka aplikasi <strong>e-Klaim</strong> dan kirim berkas pasien ini.</li><li>Salin <strong>nomor referensi</strong> yang muncul.</li><li>Tempel nomor itu di kotak bawah, lalu ketuk tombol simpan.</li></ol>'
         +(canAct("casemix")
           ?'<div class="form-grid two"><div class="field"><label for="eklaim-ref">Nomor referensi e-Klaim (wajib diisi)</label><input id="eklaim-ref" placeholder="Contoh: EKL-2026-12-1201" /></div>'
-            +'<div class="field"><label for="send-date">Tanggal pengiriman</label><input id="send-date" type="date" value="2026-12-15" /></div></div>'
+            +'<div class="field"><label for="send-date">Tanggal pengiriman</label><input id="send-date" type="date" value="'+new Date().toISOString().slice(0,10)+'" /></div></div>'
             +'<div class="actions"><button class="btn" data-action="mark-sent" data-id="'+e.id+'">'+ic("send")+' Simpan: sudah dikirim manual</button></div>'
           :roleNotice("casemix","Mengirim manual dan mencatat nomor referensi dilakukan petugas casemix."));
     }else{
@@ -2304,7 +2326,7 @@ function codesTable(e){
         +'<div class="cc-label">'+esc(c.label)+'</div>'
         +'<div class="cc-kind">'+esc(c.kind)+'</div>'
         +(removed?'<p><span class="pill red">✕ Sudah ditolak koder</span></p>':"")
-        +(c.abstain&&!removed?'<p><span class="pill amber">! AI berhenti mengusulkan — bukti belum cukup</span></p>':"")
+        +(c.abstain&&!removed?'<p><span class="pill amber">! Sistem contoh berhenti mengusulkan — bukti belum cukup</span></p>':"")
         +'<div class="cc-conf"><strong>Hasil pemeriksaan AI:</strong> '+esc(c.conf)+'</div>'
         +'<div class="cc-conf"><strong>Peninjau manusia:</strong> '+esc(reviewer)+'.</div>'
         +'</div>';
@@ -2320,13 +2342,13 @@ function reportTable(title,hint,rows){
 function greetingHtml(mine){
   var h=new Date().getHours();
   var salam=h<11?"Selamat pagi":h<15?"Selamat siang":h<19?"Selamat sore":"Selamat malam";
-  var done=EPISODES.filter(function(e){return e.stage>=9;}).length;
+  var done=auditLog.filter(function(a){return currentUser&&a.who.indexOf(currentUser.name)>-1;}).length;
   var total=done+mine;
   var pct=total?Math.round(done/total*100):100;
   var pesan=mine?mine+" berkas menunggu tindakan Anda. Kerjakan satu per satu, yang paling penting di paling atas."
     :"Antrean Anda bersih. Tidak ada yang menunggu — terima kasih, kerja yang rapi.";
-  return '<div class="calm-strip"><div class="greet">'+salam+', '+esc(currentUser.roleLabel)+'.<small>'+pesan+'</small></div>'
-    +'<div class="prog" role="img" aria-label="'+done+' dari '+total+' berkas sudah selesai dicatat"><div class="prog-label"><span>Kemajuan berkas</span><span>'+done+' dari '+total+' selesai</span></div>'
+  return '<div class="calm-strip"><div class="greet">'+salam+', '+esc(currentUser.name.split(',')[0])+' ('+esc(currentUser.roleLabel)+').<small>'+pesan+'</small></div>'
+    +'<div class="prog" role="img" aria-label="'+done+' dari '+total+' tindakan saya tercatat, sisanya menunggu"><div class="prog-label"><span>Kemajuan antrean saya hari ini (tindakan tercatat + menunggu)</span><span>'+done+' dari '+total+' pekerjaan saya</span></div>'
     +'<div class="prog-track"><div class="prog-fill" style="--w:'+pct+'%"></div></div></div></div>';
 }
 function viewAntrean(){
@@ -2356,6 +2378,10 @@ function viewDetail(){
   if(currentUser&&currentUser.role==="casemix"&&e.stage<7){
     return '<div class="actions"><button class="btn secondary" data-action="goto" data-view="antrean">'+ic("back")+' Kembali ke Tugas saya</button></div>'
       +emptyState("lock","Berkas ini belum sampai casemix","Berkas "+esc(e.patient)+" masih dikerjakan peran lain. Casemix hanya membuka berkas yang menunggu persetujuan akhir, pengiriman e-Klaim, atau hasil BPJS.");
+  }
+  if(currentUser&&currentUser.role==="dpjp"&&e.dpjp!==currentUser.name){
+    return '<div class="actions"><button class="btn secondary" data-action="goto" data-view="antrean">'+ic("back")+' Kembali ke Tugas saya</button></div>'
+      +emptyState("lock","Berkas pasien dokter lain","Berkas ini penanggung jawabnya "+esc(e.dpjp)+". DPJP hanya membuka dan menjawab berkas pasiennya sendiri.");
   }
   var g=gate(e);
   if(selectedDoc>=e.docs.length)selectedDoc=0;
@@ -2388,13 +2414,14 @@ function viewDetail(){
     +'</div></section>'
     +'<div class="gatebox '+g.level+'"><div class="g-title">'+esc(g.label)+'</div><ul>'+g.reasons.map(function(r){return '<li>'+esc(r)+'</li>';}).join("")+'</ul></div>'
     +actionPanel(e)
+    +'<details class="card section fold"><summary>Detail lengkap berkas (dokumen, bukti, kode, obat, riwayat) — buka bila perlu</summary>'
     +'<nav class="jump-row" aria-label="Lompat ke bagian berkas">'
     +'<a href="#bagian-dokumen">'+ic("doc","sm")+' Dokumen &amp; bukti</a>'
     +'<a href="#bagian-kode">'+ic("list","sm")+' Usulan kode</a>'
     +'<a href="#bagian-obat">'+ic("pill","sm")+' Obat &amp; pertanyaan dokter</a>'
     +'<a href="#bagian-riwayat">'+ic("clock","sm")+' Riwayat</a></nav>'
     +'<section class="card section"><h2>Semua langkah berkas ini</h2><p class="hint">Anda sekarang di langkah '+(Math.min(e.stage+1,9))+' dari 9. Tanda centang berarti langkah sudah selesai.</p><div>'+stepperHtml(e)+'</div></section>'
-    +'<section class="card section" id="bagian-dokumen"><h2>'+ic("doc")+' Dokumen &amp; kumpulan bukti</h2><p class="hint">Ketuk satu bukti untuk melihat dokumen asalnya. Kutipan yang ditandai teal adalah dasar usulan kode.</p>'
+    +'<section class="card section" id="bagian-dokumen"><h2>'+ic("doc")+' Dokumen &amp; kumpulan bukti</h2><p class="hint">Pilih satu bukti untuk melihat dokumen asalnya. Kutipan yang ditandai teal adalah dasar usulan kode.</p>'
     +(currentUser&&currentUser.role==="casemix"
       ?'<p class="note">Dokumen dan bukti di bawah ini konteks baca-saja untuk persetujuan casemix. Mengunggah dan memindai dokumen bukan pekerjaan casemix.</p>'
       :'<div class="big-actions"><button class="btn" data-action="open-scan" data-mode="pdf" data-id="'+e.id+'">'+ic("upload")+' Unggah PDF</button>'
@@ -2403,19 +2430,19 @@ function viewDetail(){
     +'<div class="doc-evidence"><div>'
     +'<div class="doc-tabs" role="group" aria-label="Pilih dokumen yang ditampilkan">'+e.docs.map(function(d,i){return '<button data-action="select-doc" data-idx="'+i+'" aria-pressed="'+(i===selectedDoc)+'">'+esc(d.name)+'</button>';}).join("")+'</div>'
     +'<div class="doc-page"><div class="rs"><span>RS Sejahtera Nusantara</span><span>'+esc(doc.src)+' · '+esc(doc.ver)+'</span></div>'
-    +'<div class="dtitle">'+esc(doc.name)+'</div><div class="dmeta">'+esc(e.patient)+' · No. RM '+esc(e.rm)+' · '+esc(e.unit)+'</div>'
+    +'<div class="dtitle">'+esc(doc.name)+'</div><div class="dmeta">'+esc(e.patient)+' · No. RM '+esc(maskId(e.rm))+' · '+esc(e.unit)+'</div>'
     +'<div class="doc-line mid"></div><div class="doc-line"></div>'
     +(ev&&ev.doc===selectedDoc
       ?(ev.lvl==="C"
         ?'<div class="doc-missing"><strong>Tidak ditemukan di dokumen ini.</strong><br>'+esc(ev.quote)+'</div>'
         :'<div class="doc-quote">“'+esc(ev.quote)+'”<span class="qsrc">'+lvlLabel(ev.lvl)+' — dari '+esc(ev.src)+'</span></div>')
-      :'<div class="doc-line short"></div><p class="dmeta">Ketuk satu bukti untuk menyorot kutipannya di dokumen asal.</p>')
+      :'<div class="doc-line short"></div><p class="dmeta">Pilih satu bukti untuk menyorot kutipannya di dokumen asal.</p>')
     +'<div class="doc-line"></div><div class="doc-line mid"></div><div class="doc-line short"></div></div>'
     +'</div><div><h3>Kumpulan bukti dari dokumen</h3><div class="evidence-list">'
     +e.evidence.map(function(x,i){return '<button class="evidence'+(i===selectedEvidence?" selected":"")+'" data-action="select-evidence" data-idx="'+i+'" aria-pressed="'+(i===selectedEvidence)+'"><span class="top"><span class="t">'+esc(x.title)+'</span><span class="lvl '+x.lvl+'">'+lvlLabel(x.lvl)+'</span></span><span class="q" style="display:block">“'+esc(x.quote)+'”</span><span class="src" style="display:block">Dari: '+esc(x.src)+'</span></button>';}).join("")
     +'</div><p class="note"><strong>A</strong> = bukti jelas. <strong>B</strong> = ragu, perlu diperiksa manusia. <strong>C</strong> = tidak ditemukan. Kode akhir hanya boleh berdasarkan bukti yang jelas.</p></div></div></section>'
     +'<div class="grid cols-2">'
-    +'<section class="card section" id="bagian-kode"><h2>'+ic("list")+' Usulan kode penyakit (ICD)</h2><p class="hint">Usulan AI selalu berdampingan dengan peninjau manusia. Diperiksa ke kamus resmi ICD-10 WHO 2010 / ICD-9-CM 2010 dan aturan pengelompokan klaim INA-CBG/iDRG.</p>'+codesTable(e)+'<p class="note">'+esc(e.cbg)+'.</p></section>'
+    +'<section class="card section" id="bagian-kode"><h2>'+ic("list")+' Usulan kode penyakit (ICD)</h2><p class="hint">Contoh usulan (aturan demo, belum AI/kamus tersambung) selalu berdampingan dengan peninjau manusia. Pada sistem nyata usulan wajib diperiksa ke kamus resmi ICD-10 WHO 2010 / ICD-9-CM 2010 dan aturan INA-CBG/iDRG yang berlaku.</p>'+codesTable(e)+'<p class="note">'+esc(e.cbg)+'.</p></section>'
     +'<section class="card section" id="bagian-obat"><h2>'+ic("pill")+' Pemeriksaan obat</h2><p class="hint">Apakah obat cocok dengan penyakit pasien, alergi, dan fungsi ginjal.</p>'
     +'<div class="item"><div class="top"><span class="t">'+esc(e.drug.title)+'</span><span class="pill '+(e.flags.drugDone?"green":e.drug.verdict==="cocok"?"green":"amber")+'">'+(e.flags.drugDone?"✓ Selesai diperiksa apoteker":e.drug.verdict==="cocok"?"✓ Tampak sesuai":"! Perlu perhatian apoteker")+'</span></div><div class="d">'+esc(e.drug.detail)+'</div>'
     +(e.flags.drugNote?'<div class="quote">'+esc(e.flags.drugNote)+'<span class="src">Catatan apoteker</span></div>':"")+'</div>'
@@ -2425,10 +2452,10 @@ function viewDetail(){
         +(e.flags.queryNote?'<div class="quote">'+esc(e.flags.queryNote)+'<span class="src">Catatan tambahan dokter (addendum)</span></div>':"")
       :'<p class="hint">Tidak diperlukan. '+esc(e.queryText)+'</p>')
     +'</section></div>'
-    +'<section class="card section" id="bagian-riwayat"><h2>'+ic("clock")+' '+(currentUser&&currentUser.role==="casemix"?"Riwayat keputusan casemix":"Riwayat berkas ini")+'</h2><p class="hint">'+(currentUser&&currentUser.role==="casemix"?"Persetujuan, pengiriman e-Klaim, dan hasil BPJS pada berkas ini.":"Semua keputusan pada berkas ini, yang terbaru di paling atas.")+' Riwayat tidak bisa diubah.</p>'
+    +'<section class="card section" id="bagian-riwayat"><h2>'+ic("clock")+' '+(currentUser&&currentUser.role==="casemix"?"Riwayat keputusan casemix":"Riwayat berkas ini")+'</h2><p class="hint">'+(currentUser&&currentUser.role==="casemix"?"Persetujuan, pengiriman e-Klaim, dan hasil BPJS pada berkas ini.":"Semua keputusan pada berkas ini, yang terbaru di paling atas.")+' Catatan contoh di perangkat ini; versi nyata wajib append-only di server.</p>'
     +(history.length?'<div class="history">'+history.map(function(a){return '<div class="hrow"><div class="hdot"></div><div><div class="hwhat">'+esc(a.what)+'</div><div class="hmeta">'+esc(a.time)+' · '+esc(a.who)+' · <span class="mono">'+esc(a.hash)+'</span></div></div></div>';}).join("")+'</div>'
       :'<p class="hint">Belum ada tindakan yang tercatat pada berkas ini.</p>')
-    +'</section>';
+    +'</section></details>';
 }
 
 /* ================= Notifikasi, laporan, audit ================= */
@@ -2444,7 +2471,7 @@ function viewLaporan(){
   var byGate=countBy(eps.filter(function(e){return e.stage<9;}),function(e){var g=gate(e).level;return g==="red"?"\u2715 BERHENTI":g==="amber"?"! HATI-HATI":"\u2713 AMAN";});
   var byResult=countBy(eps,function(e){return e.flags.bpjsResult||"Belum ada hasil BPJS";});
   var byTahap=countBy(eps,casemixStageLabel);
-  return '<div class="page-head"><div><h1>Laporan casemix</h1><p class="sub">Persetujuan akhir, pengiriman manual e-Klaim, dan hasil BPJS per 15 Desember 2026. Hanya berkas yang sudah sampai casemix.</p></div>'
+  return '<div class="page-head"><div><h1>Laporan casemix</h1><p class="sub">Persetujuan akhir, pengiriman manual e-Klaim, dan hasil BPJS per "+hariIniLabel()+". Hanya berkas yang sudah sampai casemix.</p></div>'
     +'<div class="head-actions"><button class="btn secondary" data-action="export-episodes">'+ic("download")+' Unduh daftar klaim casemix (CSV/Excel)</button>'
     +'<button class="btn secondary" data-action="export-audit">'+ic("download")+' Unduh riwayat casemix (CSV/Excel)</button></div></div>'
     +'<div class="metrics">'
@@ -2468,7 +2495,7 @@ function viewAudit(){
   var sumber=isCase?auditLog.filter(isCasemixAudit):auditLog;
   var list=sumber.filter(function(a){return auditFilter==="semua"||a.ep===auditFilter;});
   var eps=["semua"].concat((isCase?casemixEpisodes():EPISODES).map(function(e){return e.id;}));
-  return '<div class="page-head"><div><h1>'+(isCase?"Riwayat keputusan casemix":"Catatan riwayat")+'</h1><p class="sub">'+(isCase?"Persetujuan akhir, override tercatat, pengiriman e-Klaim, dan hasil BPJS.":"Semua keputusan tercatat atas nama petugas yang melakukannya (audit trail).")+' Catatan ini tidak bisa diubah atau dihapus.</p></div>'
+  return '<div class="page-head"><div><h1>'+(isCase?"Riwayat keputusan casemix":"Catatan riwayat")+'</h1><p class="sub">'+(isCase?"Persetujuan akhir, override tercatat, pengiriman e-Klaim, dan hasil BPJS.":"Semua keputusan tercatat atas nama petugas yang melakukannya (audit trail).")+' Catatan contoh di perangkat ini; pada sistem nyata catatan wajib append-only di server rumah sakit.</p></div>'
     +'<div class="head-actions"><button class="btn secondary" data-action="export-audit">'+ic("download")+' Unduh catatan (CSV/Excel)</button></div></div>'
     +'<div class="field" style="max-width:420px"><label for="audit-filter">Tampilkan riwayat berkas</label><select id="audit-filter">'
     +eps.map(function(id){return '<option value="'+id+'"'+(auditFilter===id?" selected":"")+'>'+(id==="semua"?(isCase?"Semua berkas casemix":"Semua berkas"):id)+'</option>';}).join("")
@@ -2523,7 +2550,7 @@ function itKeamananHtml(){
   return '<section class="card"><h2>Keamanan</h2>'
     +'<div class="items">'
     +'<div class="item"><div class="t">Sesi masuk</div><div class="d">Sesi contoh tersimpan di perangkat ini paling lama 12 jam supaya refresh tidak mengeluarkan petugas; kata sandi tidak disimpan. Pada pemakaian resmi sesi dibuat dan diperiksa server rumah sakit (SSO/cookie aman), dan komputer bersama wajib keluar setelah dipakai.</div></div>'
-    +'<div class="item"><div class="t">Hak akses per peran</div><div class="d">DPJP &amp; Apoteker: Tugas saya + Akun. Koder &amp; Verifikator: tugas dan berkas sesuai langkahnya. Casemix: tambah Laporan + Riwayat. Admin SIMRS/IT: Dashboard IT + Riwayat + Akun. Langkah hanya bisa dikerjakan peran yang berwenang dan tercatat atas namanya.</div></div>'
+    +'<div class="item"><div class="t">Hak akses per peran</div><div class="d">DPJP &amp; Apoteker: Tugas saya + Akun. Koder &amp; Verifikator internal: tugas dan berkas sesuai langkahnya. Casemix: tambah Laporan + Riwayat. Admin SIMRS/IT: Dashboard IT + Riwayat + Akun. Langkah hanya bisa dikerjakan peran yang berwenang dan tercatat atas namanya.</div></div>'
     +'<div class="item"><div class="t">Kata sandi awal</div><div class="d">Kata sandi awal contoh tertulis di halaman masuk untuk demo. Pada pemakaian resmi, wajibkan ganti kata sandi saat pertama masuk dan jangan bagikan akun antarpetugas.</div>'
     +'<div class="actions"><button class="btn secondary" data-action="change-password">Ganti kata sandi saya</button></div></div>'
     +'<div class="item"><div class="t">Kunci rahasia colokan</div><div class="d">Kunci API BPJS/SIMRS disimpan IT di server rumah sakit, tidak pernah di halaman web, tidak dibagikan lewat pesan, dan diganti berkala atau saat petugas IT berganti.</div></div>'
@@ -2604,6 +2631,7 @@ function viewPengaturan(){
     +'<div class="actions"><button class="btn secondary" data-action="change-password">Ganti kata sandi</button><button class="btn ghost" data-action="logout">Keluar</button></div></section>'
     +'<section class="card"><h2>Privasi layar</h2><div class="switch-row"><div><strong>Sembunyikan No. RM dan nomor SEP</strong><div class="hint">Nomor tampil sebagian, contoh 00•••07.</div></div>'
     +'<button class="switch" role="switch" aria-checked="'+maskIds+'" aria-label="Sembunyikan No. RM dan nomor SEP" data-action="privacy-toggle"></button></div></section>'
+    +'<section class="card"><h2>Syarat sebelum go-live nyata</h2><p class="hint">Demo ini siap alur, belum siap data nyata. Wajib sebelum go-live: backend lokal RS, login/otorisasi sungguhan per orang &amp; per berkas, sinkron antarperangkat, integrasi SIMRS/BPJS resmi, audit append-only di server, cadangan teruji. Akun &amp; kata sandi contoh di login sengaja tetap tampil hanya untuk demo.</p></section>'
     +'<section class="card"><h2>Data contoh</h2><p class="hint">Semua pasien, berkas, dan petugas di sini adalah <strong>data contoh fiktif</strong> untuk mencoba alur semua jenis pekerjaan. Perubahan demo tersimpan di perangkat ini, jadi refresh tidak mengulang dari nol. Integrasi SIMRS/BPJS belum tersambung sungguhan.</p>'
     +'<div class="actions"><button class="btn secondary" data-action="reset-demo">'+ic("refresh")+' Atur ulang data contoh</button></div></section>'
     +(currentUser.role==="admin"?'<section class="card"><h2>Petugas &amp; perannya</h2><p class="hint">Satu akun langsung membuka dashboard sesuai perannya. Akun dan peran ditarik dari database rumah sakit lewat colokan di Dashboard IT; di sini Admin IT hanya mengaktifkan/menonaktifkan.</p>'
@@ -2644,7 +2672,7 @@ function scanPreviewHtml(e){
   var lines=scan.fields.length?scan.fields:scanFieldsFor(e);
   return '<div class="doc-page scan-preview">'+(scan.status&&scan.step===1?'<div class="scan-line" aria-hidden="true"></div>':"")
     +'<div class="rs"><span>RS Sejahtera Nusantara</span><span>'+esc(scan.docType)+'</span></div>'
-    +'<div class="dtitle">'+esc(scan.docType)+'</div><div class="dmeta">'+esc(e.patient)+' · No. RM '+esc(e.rm)+' · '+esc(e.unit)+'</div>'
+    +'<div class="dtitle">'+esc(scan.docType)+'</div><div class="dmeta">'+esc(e.patient)+' · No. RM '+esc(maskId(e.rm))+' · '+esc(e.unit)+'</div>'
     +lines.map(function(f){return '<p><strong>'+esc(f.label)+':</strong> '+esc(f.detected)+'</p>';}).join("")
     +'<div class="doc-line mid"></div><div class="doc-line"></div><div class="doc-line short"></div></div>';
 }
@@ -2784,7 +2812,9 @@ function render(keepScroll){
   bindDynamic();
   if(keepScroll)window.scrollTo(0,y);else window.scrollTo(0,0);
 }
-function goto(v){if(LEGACY_VIEWS[v])v=LEGACY_VIEWS[v];if(!canView(v))v=homeView();view=v;render(false);document.getElementById("main").focus({preventScroll:true});}
+function syncHash(push){if(!currentUser)return;var h="#/"+view+(view==="detail"?"/"+selectedId:"");if(location.hash!==h){if(push)history.pushState(null,"",h);else history.replaceState(null,"",h);}}
+function goto(v){if(LEGACY_VIEWS[v])v=LEGACY_VIEWS[v];if(!canView(v))v=homeView();view=v;syncHash(true);render(false);document.getElementById("main").focus({preventScroll:true});}
+window.addEventListener("hashchange",function(){if(!currentUser)return;var parts=location.hash.replace(/^#\//,"").split("/");var v=LEGACY_VIEWS[parts[0]]||parts[0];if(!VIEWS[v]||!canView(v))return;if(v==="detail"&&parts[1]&&byId(parts[1]))selectedId=parts[1];if(v!==view||v==="detail"){view=v;render(false);}});
 function bindDynamic(){
   var q=document.getElementById("f-q");
   if(q){q.addEventListener("input",function(){filters.q=q.value;var pos=q.selectionStart;render(true);var nq=document.getElementById("f-q");if(nq){nq.focus();nq.setSelectionRange(pos,pos);}});}
@@ -2878,15 +2908,15 @@ function downloadCsv(filename,rows){
 function exportEpisodes(){
   var isCase=currentUser&&currentUser.role==="casemix";
   var rows=[["Episode","Pasien","No. RM","SEP","Unit","DPJP","Diagnosis","Tahap","Gate","Prioritas","Tenggat","Ref. e-Klaim","Hasil BPJS"]];
-  (isCase?casemixEpisodes():EPISODES).forEach(function(e){rows.push([e.id,e.patient,e.rm,e.sep,e.unit,e.dpjp,e.dx,isCase?casemixStageLabel(e):statusLabel(e),gate(e).label,e.priority,e.due,e.flags.eklaimRef||"",e.flags.bpjsResult||""]);});
-  downloadCsv(isCase?"klaim-casemix-2026-12-15.csv":"episode-klaim-2026-12-15.csv",rows);
+  (isCase?casemixEpisodes():EPISODES).forEach(function(e){rows.push([e.id,e.patient,maskId(e.rm),maskId(e.sep),e.unit,e.dpjp,e.dx,isCase?casemixStageLabel(e):statusLabel(e),gate(e).label,e.priority,e.due,e.flags.eklaimRef||"",e.flags.bpjsResult||""]);});
+  downloadCsv((isCase?"klaim-casemix-":"episode-klaim-")+new Date().toISOString().slice(0,10)+".csv",rows);
   logAudit("—",isCase?"Daftar klaim casemix diunduh (CSV/Excel)":"Daftar berkas pasien diunduh (CSV/Excel)");
 }
 function exportAudit(){
-  var rows=[["Waktu","Episode","Aktivitas","Dilakukan oleh","Sidik hash"]];
+  var rows=[["Waktu","Episode","Aktivitas","Dilakukan oleh","Sidik contoh"]];
   var isCase=currentUser&&currentUser.role==="casemix";
   (isCase?auditLog.filter(isCasemixAudit):auditLog).forEach(function(a){rows.push([a.time,a.ep,a.what,a.who,a.hash]);});
-  downloadCsv(isCase?"riwayat-casemix-2026-12-15.csv":"audit-trail-2026-12-15.csv",rows);
+  downloadCsv((isCase?"riwayat-casemix-":"catatan-riwayat-")+new Date().toISOString().slice(0,10)+".csv",rows);logAudit("—","Catatan riwayat diunduh (CSV/Excel)");
 }
 function val(id){var el=document.getElementById(id);return el?el.value.trim():"";}
 
@@ -2914,7 +2944,7 @@ function createEpisode(){
   if(!patient||!rm||!sep||!dpjp||!dx){err.textContent="Ada kolom wajib yang masih kosong. Lengkapi nama pasien, No. RM, nomor SEP, dokter penanggung jawab, dan diagnosis kerja, lalu coba lagi.";err.classList.add("show");return;}
   if(EPISODES.some(function(e){return e.sep===sep;})){err.textContent="Nomor SEP itu sudah dipakai berkas pasien lain. Periksa lagi nomor SEP-nya — mungkin ada angka yang salah ketik.";err.classList.add("show");return;}
   var n=EPISODES.length+1;
-  var e=ep({id:"EP-2026-"+(1200+n),sep:sep,rm:rm,patient:patient,profil:val("ne-profil")||"—",kelas:val("ne-kelas"),unit:val("ne-unit"),dpjp:dpjp,los:"—",masuk:"15 Des 2026",pulang:"—",dx:dx,priority:val("ne-prio"),due:"Hari ini 16.00",waitHrs:0,stage:0,
+  var e=ep({id:"EP-2026-"+(1200+n),sep:sep,rm:rm,patient:patient,profil:val("ne-profil")||"—",kelas:val("ne-kelas"),unit:val("ne-unit"),dpjp:dpjp,los:"—",masuk:fmtTgl(new Date()),pulang:"—",dx:dx,priority:val("ne-prio"),due:"Hari ini 16.00",waitHrs:0,stage:0,
     docs:[],ocr:0,ocrNote:"Dokumen belum diperiksa keterbacaannya.",
     evidence:[{lvl:"C",title:"Bukti klinis — belum dikumpulkan",quote:"Bukti dikumpulkan setelah dokumen diterima dan terbaca jelas.",src:"Menunggu dokumen pasien",doc:0}],
     codes:[],queryNeeded:false,queryText:"Ditentukan setelah bukti terkumpul.",
@@ -2990,7 +3020,7 @@ document.addEventListener("click",function(ev){
         if(f.value.trim()!==f.detected.trim()){
           var what="Perbaikan hasil deteksi tulisan ("+scan.docType+"): "+f.label+" diubah dari “"+f.detected+"” menjadi “"+f.value.trim()+"”";
           logAudit(ep2.id,what);
-          ep2.scanHistory.unshift({what:what,time:"15 Des 2026 · "+nowTime(),who:currentUser.name+" ("+currentUser.roleLabel+")"});
+          ep2.scanHistory.unshift({what:what,time:fmtTgl(new Date())+" · "+nowTime(),who:currentUser.name+" ("+currentUser.roleLabel+")"});
         }
         if(f.key==="patient")ep2.patient=f.value.trim();
         if(f.key==="rm")ep2.rm=f.value.trim();
@@ -3031,8 +3061,8 @@ document.addEventListener("click",function(ev){
     case "scope":filters.scope=btn.getAttribute("data-scope");render(true);break;
     case "reset-filter":filters={q:"",status:"semua",prio:"semua",sort:"prioritas",scope:filters.scope};render(true);break;
     case "filter-red":filters.status="merah";filters.scope="semua";goto("antrean");break;
-    case "open-episode":selectedId=id;selectedDoc=0;selectedEvidence=0;view="detail";render(false);break;
-    case "open-notif":readNotifs[btn.getAttribute("data-nid")]=true;selectedId=id;selectedDoc=0;selectedEvidence=0;view="detail";render(false);break;
+    case "open-episode":selectedId=id;selectedDoc=0;selectedEvidence=0;view="detail";syncHash(true);render(false);break;
+    case "open-notif":readNotifs[btn.getAttribute("data-nid")]=true;selectedId=id;selectedDoc=0;selectedEvidence=0;view="detail";syncHash(true);render(false);break;
     case "notif-scope":notifScope=btn.getAttribute("data-scope");render(true);break;
     case "notif-read-all":notifications().forEach(function(n){readNotifs[n.id]=true;});render(true);toast("Semua pemberitahuan ditandai sudah dibaca.");break;
     case "select-doc":selectedDoc=parseInt(btn.getAttribute("data-idx"),10);render(true);break;
@@ -3094,7 +3124,7 @@ document.addEventListener("click",function(ev){
       break;}
     case "change-password":
       openModal("Ganti kata sandi",
-        '<p class="mdesc">Kata sandi baru paling sedikit 10 karakter dan mengandung huruf serta angka. Contoh pola yang baik: gabungan kata yang mudah Anda ingat ditambah angka.</p>'
+        '<p class="mdesc">Contoh demo: kata sandi baru paling sedikit 10 karakter dan mengandung huruf serta angka. Contoh pola yang baik: gabungan kata yang mudah Anda ingat ditambah angka.</p>'
         +'<div class="form-grid"><div class="field"><label for="pw-old">Kata sandi saat ini</label><input id="pw-old" type="password" autocomplete="current-password" /></div>'
         +'<div class="field"><label for="pw-new">Kata sandi baru</label><input id="pw-new" type="password" autocomplete="new-password" /></div>'
         +'<div class="field"><label for="pw-new2">Ulangi kata sandi baru</label><input id="pw-new2" type="password" autocomplete="new-password" /></div></div>'
@@ -3103,10 +3133,10 @@ document.addEventListener("click",function(ev){
       break;
     case "save-password":{
       var err2=document.getElementById("pw-error");
-      if(!val("pw-old")){err2.textContent="Kata sandi saat ini masih kosong. Isi dulu kata sandi yang sekarang Anda pakai.";err2.classList.add("show");break;}
-      if(val("pw-new").length<10){err2.textContent="Kata sandi baru terlalu pendek. Buat paling sedikit 10 karakter, ada huruf dan angkanya.";err2.classList.add("show");break;}
+      if(val("pw-old")!==accessPassword){err2.textContent="Kata sandi saat ini tidak cocok.  Periksa kata sandi yang sekarang Anda pakai.";err2.classList.add("show");break;}
+      if(val("pw-new").length<10||!/[A-Za-z]/.test(val("pw-new"))||!/[0-9]/.test(val("pw-new"))){err2.textContent="Kata sandi baru terlalu pendek. Buat paling sedikit 10 karakter, ada huruf dan angkanya.";err2.classList.add("show");break;}
       if(val("pw-new")!==val("pw-new2")){err2.textContent="Kata sandi baru dan ulangannya tidak sama. Ketik ulang keduanya dengan hati-hati.";err2.classList.add("show");break;}
-      accessPassword=val("pw-new");logAudit("—","Kata sandi akun diganti");closeModal();toast("Kata sandi berhasil diganti.");break;}
+      accessPassword=val("pw-new");logAudit("—","Kata sandi akun diganti");closeModal();toast("Kata sandi contoh diganti untuk sesi demo ini saja; tidak tersimpan dan berlaku semua akun contoh. Sistem nyata wajib per akun di server.");break;}
     case "save-integration":{
       var it=integrations.find(function(x){return x.id===id;});
       it.endpoint=val("int-endpoint-"+id);
@@ -3157,7 +3187,7 @@ document.addEventListener("click",function(ev){
       break;
     case "complete-codes":
       e.flags.codeReviewed=true;
-      if(e.queryNeeded)advance(e,4,"Usulan kode diperiksa; AI berhenti mengusulkan dan menyiapkan pertanyaan ke dokter","Bukti belum cukup. Kirim pertanyaan ke dokter.");
+      if(e.queryNeeded)advance(e,4,"Usulan kode diperiksa; Sistem contoh berhenti mengusulkan dan menyiapkan pertanyaan ke dokter","Bukti belum cukup. Kirim pertanyaan ke dokter.");
       else advance(e,5,"Usulan kode diperiksa; pertanyaan ke dokter tidak diperlukan","Lanjut periksa kode oleh dua petugas.");
       break;
     case "send-query":
@@ -3264,11 +3294,13 @@ document.getElementById("login-form").addEventListener("submit",function(ev){
   document.getElementById("app").classList.add("open");
   logAudit("—","Masuk sebagai "+u.name+" ("+u.roleLabel+")");
   view=homeView();filters.scope="saya";
-  saveSession();
+  syncHash(false);saveSession();
   render(false);
   toast("Selamat datang, "+u.name.split(",")[0]+". Ini tugas Anda sebagai "+u.roleLabel+".");
 });
 
+["pointerdown","keydown","touchstart"].forEach(function(ev){document.addEventListener(ev,function(){lastActivity=Date.now();},{passive:true});});
+setInterval(function(){if(currentUser&&Date.now()-lastActivity>SESSION_IDLE){logAudit("—","Sesi dikunci otomatis karena tidak aktif 10 menit");clearSession();currentUser=null;document.getElementById("app").classList.remove("open");document.getElementById("login-wrap").style.display="";var le=document.getElementById("login-error");le.textContent="Sesi dikunci karena tidak aktif 10 menit (komputer bersama). Masuk lagi untuk melanjutkan.";le.classList.add("show");}},30000);
 window.addEventListener("beforeunload",function(){saveSession();});
 /* ================= Inisialisasi ================= */
 [["lp-1","eye"],["lp-2","shield"],["lp-3","send"],["search-icon","search"]].forEach(function(pair){var el=document.getElementById(pair[0]);if(el)el.innerHTML=ic(pair[1]);});
@@ -3283,7 +3315,7 @@ applyTheme(themeChoice);
   if(d.selectedId&&EPISODES.some(function(e){return e.id===d.selectedId;}))selectedId=d.selectedId;
   document.getElementById("login-wrap").style.display="none";
   document.getElementById("app").classList.add("open");
-  render(false);
+  syncHash(false);render(false);
   if(d.scrollY){
     var maks=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
     window.scrollTo(0,Math.min(d.scrollY,maks));
