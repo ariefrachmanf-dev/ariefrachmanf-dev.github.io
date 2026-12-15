@@ -1839,6 +1839,240 @@ function viewBantuan(){
 }
 
 /* ================= Beranda ================= */
+function filteredEpisodes(scopeMine){
+  var list=EPISODES.slice();
+  if(scopeMine)list=list.filter(function(e){return nextTask(e).role===currentUser.role;});
+  if(filters.q){var q=filters.q.toLowerCase();list=list.filter(function(e){
+    return (e.patient+" "+e.rm+" "+e.sep+" "+e.dx+" "+e.unit+" "+e.dpjp+" "+e.codes.map(function(c){return c.code;}).join(" ")).toLowerCase().indexOf(q)>-1;});}
+  if(filters.status==="aktif")list=list.filter(function(e){return e.stage<9;});
+  if(filters.status==="selesai")list=list.filter(function(e){return e.stage>=9;});
+  if(filters.status==="merah")list=list.filter(function(e){return gate(e).level==="red"&&e.stage<9;});
+  if(filters.status==="kuning")list=list.filter(function(e){return gate(e).level==="amber"&&e.stage<9;});
+  if(filters.status==="hijau")list=list.filter(function(e){return gate(e).level==="green"&&e.stage<9;});
+  if(filters.prio!=="semua")list=list.filter(function(e){return e.priority===filters.prio;});
+  if(filters.sort==="prioritas")list.sort(function(a,b){return prioRank(a.priority)-prioRank(b.priority)||b.waitHrs-a.waitHrs;});
+  if(filters.sort==="menunggu")list.sort(function(a,b){return b.waitHrs-a.waitHrs;});
+  if(filters.sort==="nama")list.sort(function(a,b){return a.patient.localeCompare(b.patient);});
+  if(filters.sort==="tahap")list.sort(function(a,b){return b.stage-a.stage;});
+  return list;
+}
+function toolbarHtml(){
+  var aktif=(filters.status!=="semua"?1:0)+(filters.prio!=="semua"?1:0)+(filters.sort!=="prioritas"?1:0);
+  return '<div class="toolbar">'
+    +'<div class="field"><label for="f-q">Cari pasien</label><input id="f-q" type="search" placeholder="Tulis nama, No. RM, atau nomor SEP…" value="'+esc(filters.q)+'" /></div>'
+    +'<details class="filter-fold"'+(aktif?' open':'')+'><summary>Saring &amp; urutkan'+(aktif?' ('+aktif+' aktif)':'')+'</summary><div class="filter-grid">'
+    +'<div class="field"><label for="f-status">Tampilkan berkas</label><select id="f-status">'
+    +[["semua","Semua berkas"],["aktif","Yang sedang diproses"],["merah","✕ BERHENTI"],["kuning","! HATI-HATI"],["hijau","✓ AMAN"],["selesai","Yang sudah selesai"]].map(function(o){return '<option value="'+o[0]+'"'+(filters.status===o[0]?" selected":"")+'>'+o[1]+'</option>';}).join("")
+    +'</select></div>'
+    +'<div class="field"><label for="f-prio">Pentingnya</label><select id="f-prio">'
+    +[["semua","Semua"],["Tinggi","Kerjakan dulu"],["Sedang","Sedang"],["Rendah","Rendah"]].map(function(o){return '<option value="'+o[0]+'"'+(filters.prio===o[0]?" selected":"")+'>'+o[1]+'</option>';}).join("")
+    +'</select></div>'
+    +'<div class="field"><label for="f-sort">Urutkan dari</label><select id="f-sort">'
+    +[["prioritas","Paling penting dulu"],["menunggu","Paling lama menunggu"],["tahap","Tahap paling akhir"],["nama","Nama pasien A–Z"]].map(function(o){return '<option value="'+o[0]+'"'+(filters.sort===o[0]?" selected":"")+'>'+o[1]+'</option>';}).join("")
+    +'</select></div>'
+    +'<button class="btn ghost" data-action="reset-filter">Tampilkan semua lagi</button></div></details></div>';
+}
+function resultCount(n,total){
+  return '<p class="result-count">Menampilkan '+n+' dari '+total+' berkas.'+(n<total?' Bila pasien tidak ketemu, ketuk <strong>“Tampilkan semua lagi”</strong> di atas.':'')+'</p>';
+}
+function integrationPill(i){
+  if(i.status==="terhubung")return '<span class="pill green">✓ Tersambung</span>';
+  if(i.status==="manual")return '<span class="pill accent">Manual oleh petugas casemix</span>';
+  if(i.status==="tersimpan")return '<span class="pill amber">! Pengaturan tersimpan, belum tersambung</span>';
+  return '<span class="pill neutral">Belum tersambung</span>';
+}
+function stepperHtml(e){
+  return '<div class="stepper" aria-label="Tahap pemrosesan">'+STAGES.map(function(s,i){
+    var cls=e.stage>=9||i<e.stage?"done":(i===e.stage?"now":"");
+    var mark=(e.stage>=9||i<e.stage)?ic("check","sm"):"";
+    return '<span class="'+cls+'">'+mark+esc(s)+'</span>';
+  }).join("")+'</div>';
+}
+function actionPanel(e){
+  var f=e.flags,t=nextTask(e);
+  if(e.stage>=9){
+    var appeal=(f.bpjsResult==="Pending"||f.bpjsResult==="Tidak layak")
+      ?'<h3>Tindak lanjut '+(f.bpjsResult==="Pending"?"klaim pending":"penolakan BPJS")+', langkah demi langkah</h3>'
+        +'<ol>'
+        +'<li><strong>Baca alasan BPJS</strong> di kotak hasil di atas. Alasan harus jelas; bila belum jelas, minta keterangan tertulis ke verifikator BPJS.</li>'
+        +'<li><strong>Lengkapi bukti yang kurang</strong> dari rekam medis. Bila perlu penjelasan dokter, kirim pertanyaan ke dokter (query) — jangan mengubah diagnosis tanpa dasar klinis.</li>'
+        +'<li><strong>Periksa ulang kode</strong> oleh koder dan verifikator kedua.</li>'
+        +'<li><strong>Ajukan ulang / banding</strong> lewat e-Klaim oleh petugas casemix, lalu catat nomor referensi barunya.</li></ol>'
+        +(canAct("casemix")?'<div class="actions"><button class="btn" data-action="reopen" data-id="'+e.id+'">Buka kembali berkas untuk perbaikan</button></div><p class="note">Berkas dibuka kembali ke langkah pemeriksaan kode. Semua riwayat sebelumnya tetap tercatat.</p>'
+          :roleNotice("casemix","Membuka kembali berkas dilakukan petugas pengurus klaim (casemix)."))
+      :"";
+    return '<section class="card section"><h2>'+ic("check")+' Berkas selesai</h2>'
+      +'<div class="result'+(f.bpjsResult==="Layak"?"":f.bpjsResult==="Pending"?" warn":" bad")+'"><div class="rt">Hasil pemeriksaan BPJS: '+esc(f.bpjsResult||"—")+'</div><p>Alasan / keterangan: '+esc(f.bpjsNote||"—")+'</p><p>Nomor referensi e-Klaim: <span class="mono">'+esc(f.eklaimRef||"—")+'</span></p></div>'
+      +appeal+'</section>';
+  }
+  var head='<section class="card section" style="border:1.5px solid var(--accent)"><div class="now-step">Langkah '+(e.stage+1)+' dari 9 — '+esc(STAGES[e.stage])+'</div>'
+    +'<h2>'+ic("queue")+' Langkah berikutnya: '+esc(t.label)+'</h2>'
+    +'<div class="role-line"><span class="pill accent">Dikerjakan oleh: '+esc(ROLE_LABEL[t.role]||"—")+'</span><span class="pill neutral">Batas waktu '+esc(e.due)+'</span>'+pillPrio(e)+'</div>';
+  var body="";
+  if(e.stage===0){
+    body='<p class="explain">Pastikan dokumen pasien lengkap: resume medis, catatan harian dokter/perawat (CPPT), laporan tindakan (bila ada), dan hasil pemeriksaan penunjang. Dokumen bisa berasal dari SIMRS, <strong>unggahan PDF</strong>, atau <strong>hasil pindai scanner</strong>.</p>'
+      +'<div class="big-actions"><button class="btn" data-action="open-scan" data-mode="pdf" data-id="'+e.id+'">'+ic("upload")+' Unggah PDF</button>'
+      +'<button class="btn secondary" data-action="open-scan" data-mode="scanner" data-id="'+e.id+'">'+ic("scan")+' Pindai dengan Scanner</button></div>'
+      +'<p class="note">Tulisan pada dokumen akan dideteksi otomatis (OCR). Hasilnya bisa Anda periksa dan perbaiki sebelum disimpan.</p>'
+      +'<div class="items">'+e.docs.map(function(d){return '<div class="item"><div class="top"><span class="t">'+esc(d.name)+'</span><span class="pill neutral">'+esc(d.src)+'</span></div><div class="d">'+esc(d.ver)+'</div></div>';}).join("")+'</div>'
+      +(canAct("admin")||canAct("koder")
+        ?'<div class="form-grid two"><div class="field"><label for="doc-name">Tambah dokumen dari SIMRS (tulis namanya)</label><input id="doc-name" placeholder="Contoh: Hasil kultur darah" /></div>'
+          +'<div class="field"><label for="doc-src">Dokumen berasal dari</label><select id="doc-src"><option>SIMRS</option><option>Unggah berkas</option></select></div></div>'
+          +'<div class="actions"><button class="btn secondary" data-action="add-doc" data-id="'+e.id+'">'+ic("plus")+' Tambahkan dokumen ini</button>'
+          +'<button class="btn" data-action="complete-docs" data-id="'+e.id+'">Dokumen sudah lengkap — lanjut</button></div>'
+        :roleNotice("admin","Penerimaan dokumen dilakukan Admin SIMRS atau koder."));
+  }
+  if(e.stage===1){
+    var low=e.ocr<80&&!f.rescanned;
+    body='<p class="explain">Komputer memeriksa apakah tulisan di setiap halaman bisa dibaca (deteksi tulisan / OCR). Nilai di bawah <strong>80 dari 100</strong> berarti dokumen buram dan wajib dipindai ulang. Tulisan yang tidak terbaca <strong>tidak akan ditebak</strong>.</p>'
+      +'<div class="item"><div class="top"><span class="t">Nilai keterbacaan dokumen (OCR)</span><span class="pill '+(low?"red":"green")+'">'+(low?"✕ Buram — ":"✓ Jelas — ")+e.ocr+' dari 100</span></div>'
+      +'<div class="bar"><i class="'+(low?"low":"")+'" style="width:'+e.ocr+'%"></i></div><div class="d">'+esc(f.rescanned?"Dokumen hasil unggah ulang terbaca jelas.":e.ocrNote)+'</div></div>'
+      +(ocrRunning?'<p class="progress-note"><span class="spinner" aria-hidden="true"></span> Sedang memeriksa keterbacaan halaman, mohon tunggu…</p>':"")
+      +(low
+        ?(canAct("admin")||canAct("koder")
+          ?'<div class="error-box"><div class="et">Dokumen buram, belum bisa diproses</div><p><strong>Masalahnya:</strong> halaman miring dan tulisan tipis, jadi komputer tidak bisa membacanya dengan yakin.</p><p><strong>Cara memperbaikinya:</strong> pindai ulang dengan kertas lurus, cahaya cukup, dan tulisan tidak terpotong. Lalu pilih salah satu tombol besar di bawah ini.</p></div>'
+            +'<div class="big-actions"><button class="btn" data-action="open-scan" data-mode="scanner" data-id="'+e.id+'">'+ic("scan")+' Pindai ulang dengan Scanner</button>'
+            +'<button class="btn secondary" data-action="open-scan" data-mode="pdf" data-id="'+e.id+'">'+ic("upload")+' Unggah PDF yang lebih jelas</button></div>'
+          :roleNotice("admin","Memindai ulang dokumen dilakukan Admin SIMRS atau koder."))
+        :(canAct("koder")||canAct("admin")
+          ?'<div class="big-actions"><button class="btn secondary" data-action="open-scan" data-mode="pdf" data-id="'+e.id+'">'+ic("upload")+' Unggah PDF lain</button>'
+            +'<button class="btn secondary" data-action="open-scan" data-mode="scanner" data-id="'+e.id+'">'+ic("scan")+' Pindai dokumen lain</button></div>'
+            +'<div class="actions"><button class="btn ghost" data-action="run-ocr" data-id="'+e.id+'" '+(ocrRunning?"disabled":"")+'>'+ic("refresh")+' Periksa keterbacaan lagi</button>'
+            +'<button class="btn" data-action="complete-ocr" data-id="'+e.id+'">Dokumen jelas — lanjut kumpulkan bukti</button></div>'
+          :roleNotice("koder","Menerima hasil pemeriksaan keterbacaan dilakukan koder.")));
+  }
+  if(e.stage===2){
+    body='<p class="explain">AI mengumpulkan kutipan dari dokumen dan mengelompokkannya: <strong>A = bukti jelas</strong>, <strong>B = ragu, periksa lagi</strong>, <strong>C = tidak ditemukan</strong>. Tugas Anda sebagai koder: periksa kutipannya, AI tidak memutuskan sendiri.</p>'
+      +'<div class="items">'+e.evidence.map(function(ev){return '<div class="item"><div class="top"><span class="t">'+esc(ev.title)+'</span><span class="lvl '+ev.lvl+'">'+lvlLabel(ev.lvl)+'</span></div><div class="quote">“'+esc(ev.quote)+'”<span class="src">Dari: '+esc(ev.src)+'</span></div></div>';}).join("")+'</div>'
+      +(canAct("koder")?'<div class="actions"><button class="btn" data-action="complete-evidence" data-id="'+e.id+'">Sudah saya periksa — lanjut usulan kode</button></div>'
+        :roleNotice("koder","Memeriksa kumpulan bukti adalah tugas koder."));
+  }
+  if(e.stage===3){
+    body='<p class="explain">AI mengusulkan kode penyakit dari bukti, lalu memeriksanya ke kamus kode resmi (ICD) dan aturan pengelompokan klaim (INA-CBG/iDRG). <strong>Anda yang memutuskan.</strong> Usulan bertanda <strong>“AI berhenti mengusulkan”</strong> tidak boleh dijadikan kode akhir tanpa bukti baru dari dokter.</p>'
+      +codesTable(e)
+      +(hasUnsupported(e)?'<div class="error-box"><div class="et">✕ BERHENTI</div><p><strong>Masalahnya:</strong> ada usulan kode tanpa bukti yang jelas.</p><p><strong>Cara memperbaikinya:</strong> ketuk tombol <strong>“Tolak usulan kode yang tanpa bukti”</strong> di bawah. Berkas ini tidak bisa diloloskan paksa.</p></div>':"")
+      +(canAct("koder")
+        ?'<div class="actions">'+(hasUnsupported(e)?'<button class="btn danger" data-action="remove-unsupported" data-id="'+e.id+'">'+ic("x")+' Tolak usulan kode yang tanpa bukti</button>':"")
+          +'<button class="btn" data-action="complete-codes" data-id="'+e.id+'" '+(hasUnsupported(e)?"disabled":"")+'>Selesai memeriksa kode — lanjut</button></div>'
+          +(hasUnsupported(e)?'<p class="note">Tombol lanjut belum bisa diketuk sampai usulan tanpa bukti ditolak.</p>':"")
+        :roleNotice("koder","Memeriksa dan menolak usulan kode adalah wewenang koder."));
+  }
+  if(e.stage===4){
+    if(!f.querySent){
+      body='<p class="explain">Bukti di dokumen belum cukup, jadi <strong>AI berhenti mengusulkan kode</strong> (abstain) dan tidak menebak. Kirim pertanyaan tertulis berikut ke dokter. Pertanyaan hanya soal bukti klinis — tidak menyebut tarif.</p>'
+        +'<div class="item"><div class="t">Pertanyaan untuk '+esc(e.dpjp)+'</div><div class="d">'+esc(e.queryText)+'</div></div>'
+        +(canAct("koder")?'<div class="actions"><button class="btn" data-action="send-query" data-id="'+e.id+'">'+ic("send")+' Kirim pertanyaan ke dokter</button></div>'
+          :roleNotice("koder","Mengirim pertanyaan ke dokter dilakukan koder."));
+    }else if(!f.queryAnswer){
+      body='<p class="explain">Pertanyaan sudah terkirim ke <strong>'+esc(e.dpjp)+'</strong> dan menunggu jawaban. Dokter menjawab dengan mengonfirmasi beserta catatan tambahan resmi (addendum), atau menyatakan kondisi itu tidak ada.</p>'
+        +'<div class="item"><div class="t">Pertanyaan untuk dokter</div><div class="d">'+esc(e.queryText)+'</div></div>'
+        +(canAct("dpjp")
+          ?'<div class="field"><label for="query-note">Catatan tambahan dokter / addendum (wajib diisi)</label><textarea id="query-note" placeholder="Tulis dasar klinisnya. Contoh: organ yang terganggu beserta hasil pemeriksaannya…"></textarea><div class="help">Catatan ini menjadi bagian rekam medis dan dasar keputusan koder.</div></div>'
+            +'<div class="actions"><button class="btn" data-action="answer-query" data-answer="Dikonfirmasi dokter" data-id="'+e.id+'">Ya, kondisi itu ada — simpan catatan</button>'
+            +'<button class="btn secondary" data-action="answer-query" data-answer="Tidak terdapat kondisi tersebut" data-id="'+e.id+'">Tidak, kondisi itu tidak ada</button></div>'
+          :roleNotice("dpjp","Menjawab pertanyaan ini hanya boleh dilakukan dokter penanggung jawab pasien."));
+    }else{
+      body='<div class="result"><div class="rt">✓ Jawaban dokter: '+esc(f.queryAnswer)+'</div><p>'+esc(f.queryNote||"")+'</p></div>'
+        +'<p class="explain">Keputusan kode akhir tetap di tangan koder, berdasarkan catatan dokter tersebut.</p>'
+        +(canAct("koder")?'<div class="actions"><button class="btn" data-action="complete-query" data-id="'+e.id+'">Lanjut periksa kode</button></div>'
+          :roleNotice("koder","Melanjutkan proses setelah dokter menjawab dilakukan koder."));
+    }
+  }
+  if(e.stage===5){
+    body='<p class="explain">Kode diperiksa <strong>dua petugas berbeda</strong>: koder mengunci kode akhir, lalu verifikator memeriksa ulang secara mandiri. Seseorang tidak boleh memeriksa kunciannya sendiri.</p>'
+      +codesTable(e)
+      +'<div class="items"><div class="item"><div class="top"><span class="t">Petugas 1 — Koder mengunci kode akhir</span>'+(f.coderLocked?'<span class="pill green">✓ Sudah dikunci koder</span>':'<span class="pill neutral">Belum dikunci</span>')+'</div></div>'
+      +'<div class="item"><div class="top"><span class="t">Petugas 2 — Verifikator memeriksa ulang</span>'+(f.verifierDone?'<span class="pill green">✓ Sudah disetujui verifikator</span>':'<span class="pill neutral">Menunggu verifikator</span>')+'</div></div></div>';
+    if(!f.coderLocked){
+      body+=canAct("koder")?'<div class="actions"><button class="btn" data-action="lock-codes" data-id="'+e.id+'">'+ic("lock")+' Kunci kode akhir</button></div>'
+        :roleNotice("koder","Mengunci kode akhir dilakukan koder.");
+    }else if(!f.verifierDone){
+      body+=canAct("verifikator")
+        ?'<div class="field"><label for="verif-note">Catatan verifikator (wajib diisi bila berkas dikembalikan)</label><textarea id="verif-note" placeholder="Tulis hasil pemeriksaan Anda. Contoh: kode sudah sesuai bukti di resume medis…"></textarea></div>'
+          +'<div class="actions"><button class="btn" data-action="verify-approve" data-id="'+e.id+'">'+ic("check")+' Kode sudah benar — setujui</button>'
+          +'<button class="btn danger" data-action="verify-return" data-id="'+e.id+'">Kembalikan ke koder untuk diperbaiki</button></div>'
+        :roleNotice("verifikator","Pemeriksaan kedua dilakukan verifikator, bukan koder yang mengunci kode.");
+    }
+  }
+  if(e.stage===6){
+    body='<p class="explain">Apoteker memeriksa apakah obat cocok dengan penyakit pasien, alergi, dan fungsi ginjal, sebelum klaim diteruskan ke pengurus klaim (casemix).</p>'
+      +'<div class="item"><div class="top"><span class="t">'+esc(e.drug.title)+'</span><span class="pill '+(e.drug.verdict==="cocok"?"green":"amber")+'">'+(e.drug.verdict==="cocok"?"✓ Tampak sesuai":"! Perlu perhatian apoteker")+'</span></div><div class="d">'+esc(e.drug.detail)+'</div></div>'
+      +(f.drugFlagged?'<div class="result warn"><div class="rt">! Masalah obat sudah dicatat apoteker</div><p>'+esc(f.drugNote||"")+'</p></div>':"");
+    if(canAct("apoteker")){
+      if(!f.drugFlagged){
+        body+='<div class="field"><label for="drug-note">Catatan apoteker</label><textarea id="drug-note" placeholder="Tulis hasil pemeriksaan, saran dosis, atau tindak lanjut ke dokter…"></textarea></div>'
+          +'<div class="actions"><button class="btn" data-action="drug-approve" data-id="'+e.id+'">'+ic("check")+' Obat sudah sesuai — lanjut</button>'
+          +'<button class="btn secondary" data-action="drug-flag" data-id="'+e.id+'">'+ic("alert")+' Ada masalah obat, perlu tindak lanjut</button></div>';
+      }else{
+        body+='<div class="actions"><button class="btn" data-action="drug-resolve" data-id="'+e.id+'">'+ic("check")+' Masalah obat selesai — lanjut</button></div>'
+          +'<p class="note">Pastikan saran apoteker sudah disampaikan ke dokter dan tercatat, sebelum menyelesaikan langkah ini.</p>';
+      }
+    }else body+=roleNotice("apoteker","Memeriksa obat adalah wewenang apoteker.");
+  }
+  if(e.stage===7){
+    var g=gate(e);
+    body='<p class="explain">Petugas pengurus klaim (casemix) memeriksa kelengkapan akhir: kode sudah dikunci dan diperiksa dua petugas, obat sudah diperiksa apoteker, dan keadaan pemeriksaan keamanan (gate). Kelompok klaim (CBG) hanya untuk memeriksa kewajaran, bukan mengubah diagnosis.</p>'
+      +'<div class="item"><div class="top"><span class="t">'+esc(e.cbg)+'</span>'+pillGate(e)+'</div><div class="d">'+esc(g.reasons.join(" "))+'</div></div>';
+    if(g.level==="red"){
+      body+='<div class="error-box"><div class="et">✕ BERHENTI — belum boleh disetujui</div><p>Berkas ini tidak bisa disetujui selama masalahnya belum diperbaiki. Keadaan ini tidak bisa diloloskan paksa oleh siapa pun.</p></div>';
+    }else if(g.level==="amber"){
+      body+='<p class="explain"><strong>! HATI-HATI.</strong> Berkas ini hanya boleh disetujui bila <strong>dua petugas berbeda</strong> memberi persetujuan (petugas casemix dan verifikator) <strong>dan alasannya ditulis</strong>. Ikuti 3 langkah ini berurutan:</p>'
+        +'<ol><li>Petugas casemix mengetuk tombol persetujuan pertama.</li><li>Verifikator mengetuk tombol persetujuan kedua.</li><li>Alasan ditulis, lalu tombol <strong>Setujui klaim</strong> diketuk.</li></ol>'
+        +'<div class="toggle-row">'
+        +'<button class="toggle" data-action="key-casemix" data-id="'+e.id+'" aria-pressed="'+f.keyCasemix+'" '+(canAct("casemix")?"":"disabled")+'>'+ic("lock","sm")+' Persetujuan 1 — Casemix'+(f.keyCasemix?" ✓ sudah diberikan":"")+'</button>'
+        +'<button class="toggle" data-action="key-verifier" data-id="'+e.id+'" aria-pressed="'+f.keyVerifier+'" '+(canAct("verifikator")?"":"disabled")+'>'+ic("lock","sm")+' Persetujuan 2 — Verifikator'+(f.keyVerifier?" ✓ sudah diberikan":"")+'</button></div>'
+        +'<div class="field"><label for="override-reason">Alasan menyetujui berkas hati-hati ini (wajib ditulis)</label><textarea id="override-reason" placeholder="Jelaskan dasar klinis dan dokumen yang mendukung persetujuan…">'+esc(f.overrideReason)+'</textarea><div class="help">Alasan ini tercatat permanen di catatan riwayat.</div></div>';
+      if(!canAct("casemix")&&!canAct("verifikator"))body+=roleNotice("casemix","Persetujuan berkas hati-hati diberikan petugas casemix dan verifikator.");
+      else if(canAct("verifikator")&&!f.keyVerifier)body+='<p class="note">Anda masuk sebagai verifikator: ketuk tombol <strong>Persetujuan 2</strong> di atas. Setelah itu petugas casemix menulis alasan dan menyetujui klaim.</p>';
+      if(canAct("casemix"))body+='<div class="actions"><button class="btn" data-action="casemix-approve" data-id="'+e.id+'">'+ic("shield")+' Setujui klaim ini</button></div>';
+    }else{
+      body+=canAct("casemix")?'<div class="actions"><button class="btn" data-action="casemix-approve" data-id="'+e.id+'">'+ic("shield")+' Setujui klaim — siap dikirim manual</button></div>'
+        :roleNotice("casemix","Persetujuan akhir klaim dilakukan petugas pengurus klaim (casemix).");
+    }
+  }
+  if(e.stage===8){
+    if(!f.sent){
+      body='<p class="explain">Klaim sudah disetujui. Sekarang kirim berkasnya <strong>manual</strong> lewat aplikasi e-Klaim — Ruang Klaim <strong>tidak mengirim otomatis</strong> ke BPJS. Setelah terkirim, catat nomor referensinya di sini.</p>'
+        +'<ol><li>Buka aplikasi <strong>e-Klaim</strong> dan kirim berkas pasien ini.</li><li>Salin <strong>nomor referensi</strong> yang muncul.</li><li>Tempel nomor itu di kotak bawah, lalu ketuk tombol simpan.</li></ol>'
+        +(canAct("casemix")
+          ?'<div class="form-grid two"><div class="field"><label for="eklaim-ref">Nomor referensi e-Klaim (wajib diisi)</label><input id="eklaim-ref" placeholder="Contoh: EKL-2026-12-1201" /></div>'
+            +'<div class="field"><label for="send-date">Tanggal pengiriman</label><input id="send-date" type="date" value="2026-12-15" /></div></div>'
+            +'<div class="actions"><button class="btn" data-action="mark-sent" data-id="'+e.id+'">'+ic("send")+' Simpan: sudah dikirim manual</button></div>'
+          :roleNotice("casemix","Mengirim manual dan mencatat nomor referensi dilakukan petugas casemix."));
+    }else{
+      body='<div class="result"><div class="rt">✓ Sudah terkirim manual lewat e-Klaim</div><p>Nomor referensi: <span class="mono">'+esc(f.eklaimRef)+'</span>. Sekarang menunggu hasil pemeriksaan BPJS Kesehatan.</p></div>'
+        +(canAct("casemix")
+          ?'<div class="form-grid two"><div class="field"><label for="bpjs-result">Hasil pemeriksaan BPJS</label><select id="bpjs-result"><option>Layak</option><option>Pending</option><option>Tidak layak</option></select><div class="help">Pilih persis seperti hasil dari BPJS.</div></div>'
+            +'<div class="field"><label for="bpjs-note">Alasan / keterangan dari BPJS</label><input id="bpjs-note" placeholder="Contoh: diterima penuh, atau alasan pending…" /><div class="help">Tulis alasannya dengan jelas, supaya tindak lanjutnya mudah.</div></div></div>'
+            +'<div class="actions"><button class="btn" data-action="record-bpjs" data-id="'+e.id+'">'+ic("check")+' Simpan hasil BPJS</button></div>'
+          :roleNotice("casemix","Mencatat hasil pemeriksaan BPJS dilakukan petugas casemix."));
+    }
+  }
+  return head+body+'</section>';
+}
+function codesTable(e){
+  if(!e.codes.length)return '<p class="hint">Belum ada usulan kode. Usulan dibuat setelah dokumen lengkap dan bukti terkumpul.</p>';
+  return '<div class="code-list">'+e.codes.map(function(c){
+      var removed=c.unsupported&&e.flags.unsupportedRemoved;
+      var reviewer=removed?"Sudah ditolak koder":e.flags.verifierDone?"Sudah diperiksa koder dan verifikator":e.flags.coderLocked?"Sudah dikunci koder, menunggu verifikator":"Menunggu pemeriksaan koder";
+      return '<div class="code-card'+(removed?" removed":"")+'">'
+        +'<div class="cc-top"><span class="cc-code">'+esc(c.code)+'</span><span class="lvl '+c.lvl+'">'+lvlLabel(c.lvl)+'</span></div>'
+        +'<div class="cc-label">'+esc(c.label)+'</div>'
+        +'<div class="cc-kind">'+esc(c.kind)+'</div>'
+        +(removed?'<p><span class="pill red">✕ Sudah ditolak koder</span></p>':"")
+        +(c.abstain&&!removed?'<p><span class="pill amber">! AI berhenti mengusulkan — bukti belum cukup</span></p>':"")
+        +'<div class="cc-conf"><strong>Hasil pemeriksaan AI:</strong> '+esc(c.conf)+'</div>'
+        +'<div class="cc-conf"><strong>Peninjau manusia:</strong> '+esc(reviewer)+'.</div>'
+        +'</div>';
+    }).join("")+'</div>';
+}
+function countBy(list,fn){var m={};list.forEach(function(x){var k=fn(x);m[k]=(m[k]||0)+1;});return m;}
+function reportTable(title,hint,rows){
+  return '<section class="card"><h2>'+esc(title)+'</h2><p class="hint">'+esc(hint)+'</p>'
+    +'<table class="data"><thead><tr><th>Kategori</th><th>Jumlah berkas</th><th>Bagian dari semua</th></tr></thead><tbody>'
+    +rows.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td><strong>'+r[1]+'</strong></td><td>'+r[2]+'</td></tr>';}).join("")
+    +'</tbody></table></section>';
+}
 function viewAntrean(){
   if(filters.scope!=="semua")filters.scope="saya";
   var canAll=(currentUser.role==="koder"||currentUser.role==="verifikator"||currentUser.role==="casemix");
