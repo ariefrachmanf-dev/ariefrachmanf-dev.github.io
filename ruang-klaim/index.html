@@ -893,6 +893,19 @@ body{position:relative}
   .account{min-height:62px}
   .login-side{padding:18px 16px 28px}
 }
+
+/* Skala phi konsisten: kolom 1,618:1, huruf fs, jarak Fibonacci */
+@media(min-width:960px){
+ .login-side{padding:var(--s5) clamp(var(--s5),4.5vw,72px);gap:var(--s4)}
+ .login-side h1{font-size:var(--fs-3)}
+ .login-card{max-width:486px;padding:var(--s5)}
+ .login-card .field input{min-height:55px;padding:var(--s3)}
+ .login-card .btn.block{min-height:55px}
+ .account{min-height:68px;padding:var(--s3)}
+ .login-steps{gap:var(--s2);margin-bottom:var(--s4)}
+ .account-list{gap:var(--s2);margin-bottom:var(--s4)}
+}
+@media(max-width:959px){.login-card{padding:var(--s4)}.login-side h1{font-size:var(--fs-2)}}
 </style>
 </head>
 <body>
@@ -909,32 +922,32 @@ body{position:relative}
     </div>
     <div>
       <h1>Berkas klaim lebih rapi. Keputusan tetap manusia.</h1>
-      <p class="lede" style="margin-top:14px">Ruang kerja bersama dokter, koder, apoteker, dan casemix untuk menyiapkan klaim BPJS. Setiap usulan disertai bukti, lalu diperiksa dan diputuskan petugas.</p>
+      <p class="lede" style="margin-top:14px">Dokter, koder, apoteker, dan casemix menyiapkan klaim BPJS di sini. AI menunjukkan bukti. Petugas memeriksa dan memutuskan.</p>
     </div>
     <div class="login-points">
-      <div><div class="pic" id="lp-1"></div><div><strong>AI menyiapkan bukti, manusia memutuskan</strong><span>Usulan kode selalu menunjukkan kutipan asalnya. Bila bukti belum jelas, AI berhenti dan meminta penjelasan dokter.</span></div></div>
-      <div><div class="pic" id="lp-2"></div><div><strong>Tidak ada kode tanpa bukti</strong><span>Berkas yang perlu hati-hati harus disetujui dua petugas berbeda, lengkap dengan alasan tertulis.</span></div></div>
-      <div><div class="pic" id="lp-3"></div><div><strong>Petugas yang mengirim, bukan sistem</strong><span>Casemix memeriksa berkas, mengirimnya lewat e-Klaim, lalu mencatat nomor referensinya.</span></div></div>
+      <div><div class="pic" id="lp-1"></div><div><strong>AI menyiapkan bukti, manusia memutuskan</strong><span>Setiap usulan kode menunjukkan kutipan asalnya. Bila bukti belum jelas, AI berhenti. Dokter diminta memberi penjelasan.</span></div></div>
+      <div><div class="pic" id="lp-2"></div><div><strong>Tidak ada kode tanpa bukti</strong><span>Berkas yang perlu hati-hati butuh persetujuan dua petugas. Alasannya wajib ditulis.</span></div></div>
+      <div><div class="pic" id="lp-3"></div><div><strong>Petugas yang mengirim, bukan sistem</strong><span>Casemix memeriksa berkas lebih dulu. Setelah itu, casemix mengirim lewat e-Klaim dan mencatat nomor referensinya.</span></div></div>
     </div>
     <div class="login-evidence" aria-hidden="true"><div class="ev-head"><span>Usulan kode E11.5</span><span class="ev-status">✓ Ada bukti</span></div><blockquote>“Luka kaki kanan tidak sembuh, gula darah tinggi…”</blockquote><div class="ev-flow"><span>Dokumen</span><span>Bukti</span><span>Keputusan manusia</span></div></div>
-    <p class="foot">Khusus staf berwenang. Setiap tindakan tercatat atas nama akun yang masuk. Akun belum terdaftar? Hubungi Admin SIMRS.</p>
+    <p class="foot">Khusus staf berwenang. Setiap tindakan tercatat atas nama Anda. Akun belum terdaftar? Hubungi Admin SIMRS.</p>
   </section>
 
   <section class="login-main" aria-label="Masuk ke Ruang Klaim">
     <form class="login-card" id="login-form" novalidate>
       <h2>Selamat datang kembali</h2>
-      <p class="sub">Pilih nama Anda untuk mulai bekerja. Caranya mudah:</p><ol class="login-steps"><li><b>1</b> Pilih nama</li><li><b>2</b> Isi kata sandi</li><li><b>3</b> Tekan Masuk</li></ol>
+      <p class="sub">Pilih nama Anda. Lalu isi kata sandi.</p><ol class="login-steps"><li><b>1</b> Pilih nama</li><li><b>2</b> Isi kata sandi</li><li><b>3</b> Tekan Masuk</li></ol>
       <div class="form-error" id="login-error" role="alert"></div>
       <div class="account-list" id="account-list" role="listbox" aria-label="Pilih akun staf"></div>
       <div class="field">
         <label for="login-password">Kata sandi</label>
         <input id="login-password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi Anda" aria-describedby="login-pw-help" />
-        <div class="help" id="login-pw-help">Kata sandi awal staf: <strong class="mono">ruangklaim2026</strong>. Segera ganti setelah masuk pertama, melalui menu Pengaturan.</div>
+        <div class="help" id="login-pw-help">Kata sandi awal staf: <strong class="mono">ruangklaim2026</strong>. Ganti kata sandi setelah masuk pertama. Buka menu Pengaturan.</div>
       </div>
       <button class="btn block" type="submit" style="margin-top:20px">Masuk</button>
       <button class="link-btn" type="button" data-action="forgot" style="margin-top:10px">Lupa kata sandi? Minta bantuan</button>
       <div class="login-prefs"><div class="text-size-row" id="login-text-size"></div><div class="theme-row" id="login-theme"></div></div>
-      <p class="note">Demi keamanan, sesi berakhir otomatis setelah 30 menit tidak digunakan. Gunakan akun Anda sendiri agar setiap keputusan tercatat dengan benar.</p>
+      <p class="note">Sesi berakhir otomatis setelah 30 menit tidak digunakan. Gunakan akun Anda sendiri. Keputusan Anda akan tercatat dengan benar.</p>
     </form>
   </section>
 </div>
