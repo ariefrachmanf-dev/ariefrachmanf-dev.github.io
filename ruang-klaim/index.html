@@ -1233,6 +1233,18 @@ svg.ic,svg.ic.sm,button svg.ic{width:21px;height:21px;flex:none}
 .footer-fold p{margin:0;padding:0 0 13px;line-height:1.618;color:var(--ink-2)}
 #help-btn,#bell-btn{width:55px;height:55px;min-height:55px;padding:0;border-radius:50%;position:relative;flex:none}
 @media(max-width:640px){.toolbar{grid-template-columns:1fr}.page{gap:21px}}
+
+/* ===== Perbaikan sesi, blok putih, header bersih, menu peran ===== */
+.form-error{display:none!important}
+.form-error.show{display:block!important}
+.topbar{min-height:89px;padding:13px 34px;gap:21px;background:var(--paper);border-bottom:1.5px solid var(--line)}
+.search-global{max-width:618px}
+.search-global input{border-radius:999px;padding-left:55px}
+.top-user{display:flex;align-items:center;gap:13px;margin-left:auto;min-width:0}
+.top-user .tn{font-weight:800;line-height:1.272;white-space:nowrap}
+.top-user .tr{color:var(--ink-3);font-size:.786rem;letter-spacing:.08em;text-transform:uppercase}
+#help-btn,#bell-btn,#theme-toggle{width:55px;height:55px;min-height:55px;border-radius:50%;flex:none}
+@media(max-width:1023px){.topbar{padding:13px 21px}.top-user .tn,.top-user .tr{display:none}}
 </style>
 </head>
 <body>
@@ -1389,6 +1401,16 @@ var USERS=[
   {id:"u-admin",username:"maya.kusuma",name:"Maya Kusuma",role:"admin",roleLabel:"Admin SIMRS",unit:"Teknologi Informasi",initials:"MK",active:true}
 ];
 var ROLE_LABEL={dpjp:"DPJP",koder:"Koder",verifikator:"Verifikator",apoteker:"Apoteker",casemix:"Casemix",admin:"Admin SIMRS"};
+var ROLE_VIEWS={
+  dpjp:["beranda","antrean","query","detail","notifikasi","bantuan","pengaturan","menu"],
+  koder:["beranda","antrean","episode","query","detail","unggah","notifikasi","bantuan","pengaturan","menu"],
+  verifikator:["beranda","antrean","episode","detail","audit","notifikasi","bantuan","pengaturan","menu"],
+  apoteker:["beranda","antrean","detail","notifikasi","bantuan","pengaturan","menu"],
+  casemix:["beranda","antrean","episode","detail","laporan","audit","notifikasi","bantuan","pengaturan","menu"],
+  admin:["integrasi","audit","laporan","notifikasi","bantuan","pengaturan","menu"]
+};
+function canView(v){return !currentUser||(ROLE_VIEWS[currentUser.role]||[]).indexOf(v)>-1;}
+function homeView(){return currentUser&&currentUser.role==="admin"?"integrasi":"antrean";}
 var STAGES=["Dokumen masuk","Periksa keterbacaan dokumen","Kumpulkan bukti","Usulan kode penyakit","Pertanyaan ke dokter","Periksa kode (2 petugas)","Periksa obat","Persetujuan pengurus klaim","Kirim & hasil BPJS"];
 
 /* ================= Data episode ================= */
@@ -1522,7 +1544,7 @@ var currentUser=null, view="beranda", selectedId=EPISODES[0].id;
 var SESSION_KEY="ruang-klaim-sesi", SESSION_MAX_AGE=12*60*60*1000;
 function saveSession(){
   if(!currentUser)return;
-  try{localStorage.setItem(SESSION_KEY,JSON.stringify({username:currentUser.username,role:currentUser.role,view:view,selectedId:selectedId,savedAt:Date.now()}));}catch(e){}
+  try{localStorage.setItem(SESSION_KEY,JSON.stringify({username:currentUser.username,role:currentUser.role,view:view,selectedId:selectedId,scrollY:window.scrollY||0,savedAt:Date.now()}));}catch(e){}
 }
 function clearSession(){try{localStorage.removeItem(SESSION_KEY);}catch(e){}}
 function readSession(){
@@ -1691,8 +1713,10 @@ function renderShell(){
   if(!currentUser)return;
   var navHtml="";
   NAV.forEach(function(g){
+    var items=g.items.filter(function(it){return canView(it.view);});
+    if(!items.length)return;
     navHtml+='<div class="nav-label">'+g.group+'</div>';
-    g.items.forEach(function(it){
+    items.forEach(function(it){
       var c=it.count?it.count():0;
       var cur=(view===it.view||(view==="detail"&&it.view==="episode"))?' aria-current="page"':"";
       navHtml+='<button data-action="goto" data-view="'+it.view+'"'+cur+'>'+ic(it.icon)+esc(it.label)+(c?'<span class="count'+(it.alert?" alert":"")+'">'+c+'</span>':"")+'</button>';
@@ -1704,7 +1728,8 @@ function renderShell(){
   var un=unreadCount();
   var bb=document.getElementById("bell-btn");bb.innerHTML=ic("bell")+(un?'<span class="badge">'+un+'</span>':"");bb.setAttribute("aria-label","Pemberitahuan"+(un?" ("+un+" belum dibaca)":""));bb.title="Pemberitahuan";
   var hb=document.getElementById("help-btn");hb.innerHTML=ic("help");hb.setAttribute("aria-label","Bantuan");hb.title="Bantuan";
-  var bn=[["beranda","Beranda","home"],["antrean","Tugas saya","queue"],["query","Tanya dokter","msg"],["bantuan","Bantuan","help"],["menu","Menu lain","list"]];
+  var bn=[["beranda","Beranda","home"],["antrean","Tugas saya","queue"],["query","Tanya dokter","msg"],["integrasi","Dashboard IT","plug"],["bantuan","Bantuan","help"],["menu","Menu lain","list"]].filter(function(b){return canView(b[0]);});
+  var sg=document.querySelector(".search-global");if(sg)sg.style.display=currentUser.role==="admin"?"none":"";
   document.getElementById("bottom-nav").innerHTML=bn.map(function(b){
     var badge=(b[0]==="query")?EPISODES.filter(function(e){return e.stage===4&&e.flags.querySent&&!e.flags.queryAnswer;}).length:0;
     return '<button data-action="goto" data-view="'+b[0]+'"'+(view===b[0]?' aria-current="page"':"")+'>'+ic(b[2])+'<span>'+b[1]+'</span>'+(badge?'<span class="badge">'+badge+'</span>':"")+'</button>';
@@ -1831,7 +1856,7 @@ function viewBeranda(){
   var urgent=mine.slice().sort(function(a,b){return prioRank(a.priority)-prioRank(b.priority)||b.waitHrs-a.waitHrs;}).slice(0,3);
   return '<div class="page-head"><div><h1>Selamat pagi, '+esc(currentUser.name.split(",")[0])+'</h1>'
     +'<p class="sub">Selasa, 15 Desember 2026 · Anda bertugas sebagai <strong>'+esc(currentUser.roleLabel)+'</strong> di RS Sejahtera Nusantara.</p></div>'
-    +'<div class="head-actions"><button class="btn" data-action="new-episode">'+ic("plus")+' Tambah berkas pasien baru</button></div></div>'
+    +((currentUser.role==="koder"||currentUser.role==="casemix")?'<div class="head-actions"><button class="btn" data-action="new-episode">'+ic("plus")+' Tambah berkas pasien baru</button></div>':"")+'</div>'
     +helpBox("Cara memakai halaman ini",[
       "Lihat kotak besar di bawah: itu <strong>tugas Anda</strong> hari ini.",
       "Ketuk <strong>Buka tugas saya</strong>, lalu ketuk nama pasien untuk mulai bekerja.",
@@ -1842,12 +1867,12 @@ function viewBeranda(){
         +'<div class="actions"><button class="btn" data-action="goto" data-view="antrean">Buka tugas saya ('+mine.length+' berkas)</button></div>'
         +'<h3>Kerjakan yang ini dulu:</h3><div class="queue">'+urgent.map(qrow).join("")+'</div>'
       :'<p>Tidak ada berkas yang menunggu tindakan Anda saat ini. Kerja bagus.</p>'
-        +'<div class="actions"><button class="btn secondary" data-action="goto" data-view="episode">Lihat semua berkas pasien</button></div>')
+        +(canView("episode")?'<div class="actions"><button class="btn secondary" data-action="goto" data-view="episode">Lihat semua berkas pasien</button></div>':""))
     +'</section>'
     +'<div class="metrics">'
-    +'<button class="metric" data-action="goto" data-view="episode"><div class="num">'+aktif.length+'</div><div class="lbl">Berkas sedang diproses</div><div class="sub">Ketuk untuk melihat semuanya</div></button>'
+    +(canView("episode")?'<button class="metric" data-action="goto" data-view="episode"><div class="num">'+aktif.length+'</div><div class="lbl">Berkas sedang diproses</div><div class="sub">Ketuk untuk melihat semuanya</div></button>':"")
     +'<button class="metric alert" data-action="filter-red"><div class="num">'+reds.length+'</div><div class="lbl">✕ BERHENTI</div><div class="sub">Tidak boleh diloloskan, harus diperbaiki</div></button>'
-    +'<button class="metric" data-action="goto" data-view="laporan"><div class="num">'+sent.length+'</div><div class="lbl">Sudah terkirim ke BPJS</div><div class="sub">Dikirim manual lewat e-Klaim</div></button>'
+    +(canView("laporan")?'<button class="metric" data-action="goto" data-view="laporan"><div class="num">'+sent.length+'</div><div class="lbl">Sudah terkirim ke BPJS</div><div class="sub">Dikirim manual lewat e-Klaim</div></button>':"")
     +'<button class="metric" data-action="goto" data-view="bantuan"><div class="num">?</div><div class="lbl">Bantuan &amp; arti istilah</div><div class="sub">Panduan singkat, bahasa sederhana</div></button>'
     +'</div>'
     +'<section class="card section"><h2>Keadaan berkas yang sedang diproses</h2>'
@@ -1856,7 +1881,7 @@ function viewBeranda(){
     +'<div class="item"><div class="top"><span class="t">✓ AMAN — '+greens.length+' berkas</span></div><div class="d">Bukti lengkap, boleh lanjut ke langkah berikutnya.</div></div>'
     +'<div class="item"><div class="top"><span class="t">! HATI-HATI — '+ambers.length+' berkas</span></div><div class="d">Boleh lanjut hanya dengan persetujuan 2 petugas berbeda dan alasan tertulis.</div></div>'
     +'<div class="item"><div class="top"><span class="t">✕ BERHENTI — '+reds.length+' berkas</span></div><div class="d">Tidak boleh diloloskan. Masalahnya harus diperbaiki dulu, misalnya menolak kode tanpa bukti atau memindai ulang dokumen buram.</div></div>'
-    +'</div><div class="actions"><button class="btn secondary" data-action="export-episodes">'+ic("download")+' Unduh daftar berkas (CSV/Excel)</button></div></section>';
+    +'</div>'+((currentUser.role==="koder"||currentUser.role==="casemix"||currentUser.role==="verifikator")?'<div class="actions"><button class="btn secondary" data-action="export-episodes">'+ic("download")+' Unduh daftar berkas (CSV/Excel)</button></div>':"")+'</section>';
 }
 function integrationPill(i){
   if(i.status==="terhubung")return '<span class="pill green">✓ Tersambung</span>';
@@ -1903,6 +1928,7 @@ function resultCount(n,total){
   return '<p class="result-count">Menampilkan '+n+' dari '+total+' berkas.'+(n<total?' Bila pasien tidak ketemu, ketuk <strong>“Tampilkan semua lagi”</strong> di atas.':'')+'</p>';
 }
 function viewAntrean(){
+  filters.scope="saya";
   var list=filteredEpisodes(filters.scope==="saya");
   var total=filters.scope==="saya"?myTasks().length:EPISODES.length;
   return '<div class="page-head"><div><h1>Tugas saya</h1><p class="sub">Berkas pasien yang menunggu tindakan. Yang paling penting dan paling lama menunggu ada di paling atas.</p></div></div>'
@@ -1912,7 +1938,7 @@ function viewAntrean(){
       "Di dalam berkas, kerjakan kotak <strong>“Langkah berikutnya”</strong>."])
     +'<div class="segmented" role="group" aria-label="Pilih tugas siapa yang ditampilkan">'
     +'<button data-action="scope" data-scope="saya" aria-pressed="'+(filters.scope==="saya")+'">Untuk saya ('+myTasks().length+')</button>'
-    +'<button data-action="scope" data-scope="semua" aria-pressed="'+(filters.scope==="semua")+'">Semua petugas</button></div>'
+    +'</div>'
     +toolbarHtml()+resultCount(list.length,total)
     +(list.length?'<div class="queue">'+list.map(qrow).join("")+'</div>'
       :emptyState("inbox","Tidak ada berkas di sini","Tidak ada berkas yang cocok dengan pencarian Anda. Coba hapus kata pencarian, atau ketuk tombol di bawah untuk menampilkan semua lagi.",'<button class="btn secondary" data-action="reset-filter">Tampilkan semua lagi</button>'));
@@ -1920,8 +1946,8 @@ function viewAntrean(){
 function viewEpisode(){
   var list=filteredEpisodes(false);
   return '<div class="page-head"><div><h1>Semua berkas pasien</h1><p class="sub">Semua pasien rawat inap yang klaimnya sedang disiapkan atau sudah selesai.</p></div>'
-    +'<div class="head-actions"><button class="btn secondary" data-action="export-episodes">'+ic("download")+' Unduh daftar (CSV/Excel)</button>'
-    +'<button class="btn" data-action="new-episode">'+ic("plus")+' Tambah berkas pasien baru</button></div></div>'
+    +'<div class="head-actions">'+((currentUser.role==="koder"||currentUser.role==="casemix"||currentUser.role==="verifikator")?'<button class="btn secondary" data-action="export-episodes">'+ic("download")+' Unduh daftar (CSV/Excel)</button>':"")
+    +((currentUser.role==="koder"||currentUser.role==="casemix")?'<button class="btn" data-action="new-episode">'+ic("plus")+' Tambah berkas pasien baru</button>':"")+'</div></div>'
     +helpBox("Cara memakai halaman ini",[
       "Tulis <strong>nama pasien, No. RM, atau nomor SEP</strong> di kotak pencarian.",
       "Ketuk <strong>nama pasien</strong> untuk membuka berkasnya.",
@@ -2209,6 +2235,7 @@ function viewDetail(){
 
 /* ================= Notifikasi, laporan, audit ================= */
 function viewNotifikasi(){
+  notifScope="saya";
   var all=notifications();
   var list=notifScope==="saya"?all.filter(function(n){return n.role===currentUser.role;}):all;
   return '<div class="page-head"><div><h1>Pemberitahuan</h1><p class="sub">Tugas mendesak, berkas yang berhenti, pertanyaan yang menunggu dokter, dan hasil BPJS.</p></div></div>'
@@ -2218,7 +2245,7 @@ function viewNotifikasi(){
       "Pilih <strong>“Untuk saya”</strong> agar hanya tugas Anda yang tampil."])
     +'<div class="segmented" role="group" aria-label="Pilih pemberitahuan siapa yang ditampilkan">'
     +'<button data-action="notif-scope" data-scope="saya" aria-pressed="'+(notifScope==="saya")+'">Untuk saya</button>'
-    +'<button data-action="notif-scope" data-scope="semua" aria-pressed="'+(notifScope==="semua")+'">Semua petugas</button></div>'
+    +'</div>'
     +'<div class="actions"><button class="btn ghost" data-action="notif-read-all">Tandai semua sudah dibaca</button></div>'
     +(list.length?'<div class="notif-list">'+list.map(function(n){
         var unread=!readNotifs[n.id];
@@ -2375,14 +2402,14 @@ function viewPengaturan(){
     +USERS.map(function(u){return '<button class="account'+(u.id===currentUser.id?" selected":"")+'" data-action="switch-user" data-id="'+u.id+'" aria-label="'+esc(u.roleLabel)+', '+esc(u.name)+'" '+(u.active?"":"disabled")+'>'
       +'<span><span class="an" style="display:block">'+esc(u.roleLabel)+'</span><span class="ar">'+esc(u.name)+(u.id===currentUser.id?" · Sedang masuk":u.active?"":" · Akun nonaktif")+'</span></span></button>';}).join("")
     +'</div></section>'
-    +'<section class="card"><h2>Daftar petugas &amp; perannya</h2><p class="hint">Akun staf yang berwenang memakai Ruang Klaim. '+(currentUser.role==="admin"?"Sebagai Admin SIMRS, Anda bisa mengaktifkan atau menonaktifkan akun.":"Mengelola akun adalah tugas Admin SIMRS.")+'</p>'
+    +(currentUser.role==="admin"?'<section class="card"><h2>Daftar petugas &amp; perannya</h2><p class="hint">Akun staf yang berwenang memakai Ruang Klaim. '+(currentUser.role==="admin"?"Sebagai Admin SIMRS, Anda bisa mengaktifkan atau menonaktifkan akun.":"Mengelola akun adalah tugas Admin SIMRS.")+'</p>'
     +'<table class="data"><thead><tr><th>Nama</th><th>Peran</th><th>Unit</th><th>Keadaan akun</th></tr></thead><tbody>'
     +USERS.map(function(u){return '<tr><td><strong>'+esc(u.name)+'</strong><br><span class="mono" style="color:var(--ink-3)">@'+esc(u.username)+'</span></td><td>'+esc(u.roleLabel)+'</td><td>'+esc(u.unit)+'</td><td>'
       +(currentUser.role==="admin"&&u.id!==currentUser.id
         ?'<button class="btn small '+(u.active?"danger":"secondary")+'" data-action="toggle-user" data-id="'+u.id+'">'+(u.active?"Nonaktifkan akun":"Aktifkan akun")+'</button>'
         :'<span class="pill '+(u.active?"green":"red")+'">'+(u.active?"✓ Aktif":"✕ Nonaktif")+'</span>')
       +'</td></tr>';}).join("")
-    +'</tbody></table></section>'
+    +'</tbody></table></section>':"")
     +'</div><div class="grid">'
     +'<section class="card"><h2>Pemberitahuan yang saya terima</h2><p class="hint">Geser sakelar untuk menyalakan atau mematikan. Sakelar menyala berarti pemberitahuan itu dikirim ke Anda.</p>'
     +switchRow("notifTugas","Tugas baru untuk saya","Beri tahu saya bila ada berkas masuk tugas peran saya.")
@@ -2411,7 +2438,7 @@ function viewPengaturan(){
     +'<div class="item"><div class="t">Admin SIMRS</div><div class="d">Menerima dokumen, mengelola akun petugas, dan mengatur sambungan ke sistem lain.</div></div>'
     +'</div></section>'
     +'<section class="card"><h2>Keamanan akun</h2><p class="hint">Anda keluar otomatis bila 30 menit tidak memakai aplikasi. Semua tindakan tercatat di catatan riwayat atas nama akun yang masuk.</p>'
-    +'<div class="actions"><button class="btn ghost" data-action="goto" data-view="audit">Lihat catatan riwayat</button></div></section>'
+    +(canView("audit")?'<div class="actions"><button class="btn ghost" data-action="goto" data-view="audit">Lihat catatan riwayat</button></div>':"")+'</section>'
     +'</div></div>';
 }
 function viewMenu(){
@@ -2424,6 +2451,7 @@ function viewMenu(){
     ["integrasi","plug","Dashboard IT & colokan integrasi","Akun & peran, SIMRS, kamus ICD, aturan BPJS, e-Klaim, scanner, jaringan lokal."],
     ["pengaturan","gear","Pengaturan","Tema terang/gelap, akun, ganti pengguna, pemberitahuan."]
   ];
+  items=items.filter(function(i){return canView(i[0]);});
   return '<div class="page-head"><div><h1>Menu lain</h1><p class="sub">Anda masuk sebagai '+esc(currentUser.name)+' ('+esc(currentUser.roleLabel)+'). Ketuk satu menu di bawah ini.</p></div></div>'
     +'<div class="menu-list">'+items.map(function(i){return '<button data-action="goto" data-view="'+i[0]+'">'+ic(i[1])+'<span><span class="mt" style="display:block">'+i[2]+'</span><span class="md">'+i[3]+'</span></span><span class="chev">'+ic("chev")+'</span></button>';}).join("")
     +'<button data-action="logout">'+ic("user")+'<span><span class="mt" style="display:block">Keluar dari aplikasi</span><span class="md">Akhiri pemakaian akun ini di komputer/HP ini.</span></span><span class="chev">'+ic("chev")+'</span></button></div>';
@@ -2576,6 +2604,7 @@ function startScanProcessing(e){
 /* ================= Render utama ================= */
 var VIEWS={beranda:viewBeranda,antrean:viewAntrean,episode:viewEpisode,query:viewQuery,detail:viewDetail,notifikasi:viewNotifikasi,laporan:viewLaporan,audit:viewAudit,integrasi:viewIntegrasi,pengaturan:viewPengaturan,menu:viewMenu,bantuan:viewBantuan,unggah:viewUnggah};
 function render(keepScroll){
+  if(currentUser&&!canView(view))view=homeView();
   saveSession();
   renderShell();
   var y=window.scrollY;
@@ -2583,7 +2612,7 @@ function render(keepScroll){
   bindDynamic();
   if(keepScroll)window.scrollTo(0,y);else window.scrollTo(0,0);
 }
-function goto(v){view=v;render(false);document.getElementById("main").focus({preventScroll:true});}
+function goto(v){if(!canView(v))v=homeView();view=v;render(false);document.getElementById("main").focus({preventScroll:true});}
 function bindDynamic(){
   var q=document.getElementById("f-q");
   if(q){q.addEventListener("input",function(){filters.q=q.value;var pos=q.selectionStart;render(true);var nq=document.getElementById("f-q");if(nq){nq.focus();nq.setSelectionRange(pos,pos);}});}
@@ -2835,7 +2864,7 @@ document.addEventListener("click",function(ev){
     case "switch-user":{
       var u=USERS.find(function(x){return x.id===id;});
       if(u&&u.active&&u.id!==currentUser.id){
-        currentUser=u;view="beranda";saveSession();logAudit("—","Masuk sebagai "+u.name+" ("+u.roleLabel+")");
+        currentUser=u;view=homeView();saveSession();logAudit("—","Masuk sebagai "+u.name+" ("+u.roleLabel+")");
         render(false);toast("Anda sekarang bertugas sebagai "+u.roleLabel+" ("+u.name+").");
       }break;}
     case "toggle-user":{
@@ -3031,15 +3060,15 @@ document.getElementById("login-form").addEventListener("submit",function(ev){
   document.getElementById("login-wrap").style.display="none";
   document.getElementById("app").classList.add("open");
   logAudit("—","Masuk sebagai "+u.name+" ("+u.roleLabel+")");
-  view="antrean";filters.scope="saya";
+  view=homeView();filters.scope="saya";
   saveSession();
   render(false);
   toast("Selamat datang, "+u.name.split(",")[0]+". Ini tugas Anda sebagai "+u.roleLabel+".");
 });
 
+window.addEventListener("beforeunload",function(){saveSession();});
 /* ================= Inisialisasi ================= */
 [["lp-1","eye"],["lp-2","shield"],["lp-3","send"],["search-icon","search"]].forEach(function(pair){var el=document.getElementById(pair[0]);if(el)el.innerHTML=ic(pair[1]);});
-renderTextSize();
 fillThemeSlots();
 applyTheme(themeChoice);
 (function restoreSession(){
@@ -3052,6 +3081,7 @@ applyTheme(themeChoice);
   document.getElementById("login-wrap").style.display="none";
   document.getElementById("app").classList.add("open");
   render(false);
+  if(d.scrollY)window.scrollTo(0,d.scrollY);
   toast("Selamat datang kembali, "+u.name.split(",")[0]+". Sesi Anda dipulihkan, tidak perlu masuk lagi.");
 })();
 </script>
