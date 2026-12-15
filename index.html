@@ -2609,6 +2609,47 @@ header .brand-sub{font-size:.68rem;letter-spacing:.07em}
  #beranda .hc-judul{font-size:clamp(1.3rem,6.4vw,1.65rem)}
 }
 </style>
+<style id="primovia-arus-kecil-2026-12-15">
+/* Skala Arus Naik diperkecil lagi atas permintaan Arief: area karya
+   lebih sempit dan terpusat, kartu/scene/padding/teks/jarak turun
+   satu tangga ritme 5/8/13, garis bara fajar tetap tepat di tengah,
+   kartu 01 kiri 02 kanan 03 kiri 04 kanan 05 kiri, nomor tetap
+   terbaca di titik garis. Palet Fajar dari Nol, latar solid. */
+#beranda .arus{max-width:880px;margin:13px auto 13px;padding-inline:13px}
+.arus::before{top:58px;bottom:13px}
+.arus-kepala{margin:0 auto 8px}
+.arus-kepala .story-label{font-size:.64rem}
+.arus-sub{font-size:.78rem;margin-top:3px;line-height:1.5}
+.arus-item{grid-template-columns:minmax(0,1fr) 52px minmax(0,1fr);margin:0 0 8px}
+.arus-item::after{top:16px;width:26px}
+.arus-item:nth-child(even)::after{left:calc(50% - 26px)}
+.arus-nomor{top:8px;width:34px;padding:4px 0;font-size:.76rem}
+.arus-nomor::after{width:6px;height:6px;margin-top:5px}
+.arus-card{padding:10px;border-radius:16px 16px 5px 16px;max-width:92%}
+.arus-item:nth-child(even) .arus-card{justify-self:end}
+.arus-item:nth-child(odd) .arus-card{justify-self:start}
+.arus-card .hc-browser{margin:0 0 8px;font-size:.64rem;gap:5px}
+.arus-card .hc-browser i{width:6px;height:6px}
+.arus-card .hc-scene{aspect-ratio:16/9}
+.arus-card .hc-mini{padding:9px}
+.arus-card .hc-card-copy{gap:3px;padding:8px 2px 2px}
+.arus-card .hc-card-copy .badge{font-size:.64rem;padding:2px 8px}
+.arus-card .hc-card-title{font-size:.94rem;line-height:1.2}
+.arus-sektor{font-size:.78rem;line-height:1.45}
+.arus-card .hc-card-copy p{font-size:.78rem;line-height:1.5}
+.arus-card .hc-open{padding-top:7px;font-size:.8rem}
+@media(max-width:900px){
+ #beranda .arus{margin:8px auto 13px}
+}
+@media(max-width:760px){
+ #beranda .arus{max-width:none;margin:8px clamp(10px,3vw,34px) 13px 0;padding-left:36px;padding-right:0}
+ .arus::before{left:15px;top:66px}
+ .arus-kepala{margin:0 0 8px}
+ .arus-item{display:block;margin:0 0 8px}
+ .arus-nomor{left:-36px;width:26px;top:12px;padding:0;font-size:.74rem}
+ .arus-card{max-width:none;padding:10px}
+}
+</style>
 </head><body><a class="skip-link" href="#atas">Lewati ke konten</a><header><!-- header-expo-modern-2026-12-13 | beranda-hero-2026-12-13 | header-tanpa-konsultasi-2026-12-13 --><div class="wrap nav"><a class="brand" href="#beranda" aria-label="Primovia, founder Arief Rachman Fikri, kembali ke Beranda"><span class="brand-mark" aria-hidden="true"><svg class="primovia-mark" viewBox="0 0 512 512" aria-hidden="true"><defs><mask id="pm-cut-1"><rect width="512" height="512" fill="#fff"/><path d="M408 162 C340 158 282 188 248 238 C232 264 228 290 236 312" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/><path d="M332 194 C292 218 268 250 262 286" fill="none" stroke="#000" stroke-width="8" stroke-linecap="round"/><path d="M202 318 L202 392 L262 355 Z" fill="#000"/></mask></defs><path class="pm-ink" d="M478 138 C380 118 288 146 226 200 C182 242 164 300 180 352 C192 402 230 428 274 418 C310 410 326 384 320 350 C374 278 430 202 478 138 Z" mask="url(#pm-cut-1)"/><circle class="pm-acc" cx="296" cy="344" r="9"/><circle class="pm-acc" cx="322" cy="312" r="12"/><circle class="pm-acc" cx="346" cy="278" r="15"/><circle class="pm-acc" cx="366" cy="242" r="18"/><circle cx="398" cy="196" r="46" fill="none" stroke="#BC5527" stroke-width="8"/><circle class="pm-acc-ring" cx="398" cy="196" r="32" fill="none" stroke-width="5"/><circle cx="398" cy="196" r="23" fill="#BC5527"/><circle cx="391" cy="189" r="8" fill="#fff"/></svg></span><span class="brand-text"><span class="brand-name">Primovia</span><span class="brand-sub">by Arief Rachman Fikri</span></span></a>
 <nav class="nav-links" id="primary-nav" aria-label="Navigasi utama"><a class="link active" href="#beranda" aria-current="true">Beranda</a><a class="link" href="#layanan">Layanan</a><a class="link" href="#demo">Demo</a><a class="link" href="#proses">Proses</a><a class="link" href="#harga">Harga</a><a class="link" href="#faq">FAQ</a><a class="link" href="#kontak">Kontak</a></nav>
 <a class="header-cta" href="#kontak">Mulai proyek</a><!-- toggle-ikon-2026-12-13 --><div class="theme-toggle" role="group" aria-label="Pilih tema tampilan"><button type="button" data-theme-choice="light" aria-pressed="true" aria-label="Tema terang, rumah hangat" title="Tema terang — rumah hangat"><svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.6"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/><path d="M12 3.2v2.1M12 18.7v2.1M3.2 12h2.1M18.7 12h2.1M5.8 5.8l1.5 1.5M16.7 16.7l1.5 1.5M18.2 5.8l-1.5 1.5M7.3 16.7l-1.5 1.5"/></svg></button><button type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Tema gelap, langit malam" title="Tema gelap — langit malam"><svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.2 14.6A8.4 8.4 0 1 1 9.4 3.8a6.9 6.9 0 0 0 10.8 10.8Z"/><circle cx="17.6" cy="5.4" r="1.05" fill="currentColor" stroke="none"/></svg></button></div><button class="menu-toggle" id="menu-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="primary-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 9h16M4 15h16"/></svg><span>Menu</span></button></div></header>
