@@ -1436,6 +1436,70 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
 .bottom-nav button{color:var(--sidebar-dim)}
 .bottom-nav button[aria-current="page"]{color:var(--sidebar-ink);background:rgba(241,244,241,.14)}
 .login-side h1,.login-side h2,.login-side .bname{color:var(--sidebar-ink)}
+
+/* ===== Tema gelap lembut (Arief: mint terang ngejreng, sakit mata) =====
+   Hanya tema gelap yang diubah; tema terang persis seperti sebelumnya.
+   Aksen mint menyala diturunkan jadi teal gelap desaturasi turunan
+   Napas Tenang. Blok besar tidak lagi terang: sapaan, menu aktif,
+   tombol utama, lencana prioritas, toast. Teks tetap kontras AA. */
+:root[data-theme="gelap"]{
+  --accent:#5f9a94;--accent-strong:#6fa8a1;--accent-soft:#23444d;--accent-ink:#b7d6d1;
+  --ink:#e9f2ef;--ink-2:#c9d8d3;--ink-3:#a9bcb6;
+  --ok-bg:#27545c;--ok-ink:#dcebe7;--warn-bg:#37474d;--warn-ink:#e9f2ef;
+  --stop-bg:#3d4c52;--stop-ink:#e9f2ef;
+  --sidebar-ink:#e9f2ef;--sidebar-dim:#b9cbc5;
+  --on-accent:#e9f2ef;--tint-shadow:rgba(20,40,46,.35);
+  --grad-accent:linear-gradient(120deg,#2a5a63,#1f4a52);
+  --grad-soft:linear-gradient(120deg,#23444d,#24343d);
+}
+/* Sapaan & kemajuan: teal gelap lembut, teks terang, bilah tidak putih */
+:root[data-theme="gelap"] .calm-strip{background:linear-gradient(120deg,#21454e,#1b3942);border-color:#2f5a63;color:#e9f2ef;box-shadow:0 8px 21px rgba(10,22,27,.35)}
+:root[data-theme="gelap"] .calm-strip .greet small,
+:root[data-theme="gelap"] .calm-strip .calm-tip,
+:root[data-theme="gelap"] .calm-strip .prog-label,
+:root[data-theme="gelap"] .calm-strip .calm-tip strong{color:#dcebe7}
+:root[data-theme="gelap"] .calm-strip .calm-tip{border-top-color:rgba(220,235,231,.22)}
+:root[data-theme="gelap"] .calm-strip .prog-track,
+:root[data-theme="gelap"] .calm-strip .bar{background:rgba(220,235,231,.18)}
+:root[data-theme="gelap"] .calm-strip .prog-fill,
+:root[data-theme="gelap"] .calm-strip .bar>i,
+:root[data-theme="gelap"] .calm-strip .fill{background:#7fb5ad}
+/* Menu aktif & hitungan: tint teal gelap, bukan mint menyala */
+:root[data-theme="gelap"] .nav button[aria-current="page"]{background:#23444d;color:#dcebe7;box-shadow:inset 5px 0 0 #6fa8a1}
+:root[data-theme="gelap"] .nav button[aria-current="page"] svg{color:#9fc6bf}
+:root[data-theme="gelap"] .nav .count{background:#2a5a63;color:#e9f2ef}
+:root[data-theme="gelap"] .bottom-nav button[aria-current="page"]{background:rgba(127,181,173,.16);color:#dcebe7}
+/* Tombol utama, segmented, stepper kini: teal dalam berteks terang */
+:root[data-theme="gelap"] .btn:not(.secondary):not(.ghost):not(.danger),
+:root[data-theme="gelap"] .segmented button[aria-pressed="true"],
+:root[data-theme="gelap"] .segmented button.active,
+:root[data-theme="gelap"] .stepper span.now,
+:root[data-theme="gelap"] .scan-steps span.now,
+:root[data-theme="gelap"] .doc-tabs button[aria-pressed="true"]{background:linear-gradient(120deg,#2a5a63,#1f4a52);border-color:#3a6b72;color:#e9f2ef;box-shadow:0 5px 13px rgba(10,22,27,.30)}
+:root[data-theme="gelap"] .sidebar .mark,
+:root[data-theme="gelap"] .login-side .mark{background:linear-gradient(120deg,#2a5a63,#1f4a52);color:#e9f2ef}
+/* Lencana status & prioritas: tidak ada putih menyilaukan */
+:root[data-theme="gelap"] .pill.green{background:#27545c;color:#dcebe7;border-color:#3a6b72}
+:root[data-theme="gelap"] .pill.red,
+:root[data-theme="gelap"] .lvl.C,
+:root[data-theme="gelap"] .gatebox.red{background:#3d4c52;color:#e9f2ef;border-color:#5a6d73}
+:root[data-theme="gelap"] .pill.amber{background:#37474d;color:#e9f2ef}
+:root[data-theme="gelap"] .qrow.prio-tinggi{background:linear-gradient(90deg,#203a42 0,var(--card) 34%);box-shadow:inset 8px 0 0 #5f9a94,0 5px 13px rgba(10,22,27,.28)}
+:root[data-theme="gelap"] .prio-dot{background:#7fb5ad}
+/* Toast, dokumen, pratinjau: permukaan gelap/lembut, bukan putih */
+:root[data-theme="gelap"] .toast{background:#2b3f47;color:#e6efec;border:1.5px solid #4a626a;box-shadow:0 8px 21px rgba(10,22,27,.40)}
+:root[data-theme="gelap"] .toast svg{color:#9fc6bf}
+:root[data-theme="gelap"] .doc-page{background:#b9c9c4;color:#1e2a31}
+:root[data-theme="gelap"] .doc-missing{background:#2b3f47;color:#e6efec;border-color:#7d979e}
+:root[data-theme="gelap"] .file-preview{background:#2b3f47}
+/* Sakelar, fokus, pilihan: aksen lembut tetap jelas */
+:root[data-theme="gelap"] .switch[aria-checked="true"]::before{background:#2f6b66;border-color:#5f9a94}
+:root[data-theme="gelap"] .switch[aria-checked="true"]::after{background:#dcebe7}
+:root[data-theme="gelap"] :focus-visible{outline-color:#7fb5ad}
+:root[data-theme="gelap"] .account.selected{background:linear-gradient(120deg,#23444d,#24343d)}
+:root[data-theme="gelap"] .account.selected::after{background:#2a5a63;color:#e9f2ef}
+:root[data-theme="gelap"] .topbar{border-bottom-color:#3a6b72}
+:root[data-theme="gelap"] .topbar #theme-toggle{background:linear-gradient(120deg,#23444d,#24343d);color:#b7d6d1;border-color:#4a626a}
 </style>
 </head>
 <body>
