@@ -1876,6 +1876,17 @@ function nextTask(e){
 }
 function statusLabel(e){return e.stage>=9?"Selesai":STAGES[e.stage];}
 function myTasks(){return EPISODES.filter(function(e){var t=nextTask(e);return t.role&&currentUser&&t.role===currentUser.role;});}
+/* Casemix hanya berkas yang sudah sampai tahap casemix: persetujuan akhir,
+   kirim manual e-Klaim, catat/pantau hasil & pending BPJS. */
+function casemixEpisodes(){return EPISODES.filter(function(e){return e.stage>=7;});}
+function casemixDone(){return EPISODES.filter(function(e){return e.stage>=9;});}
+function casemixStageLabel(e){
+  if(e.stage===7)return"Menunggu persetujuan casemix";
+  if(e.stage===8)return e.flags.sent?"Terkirim — menunggu hasil BPJS":"Siap kirim manual e-Klaim";
+  if(e.stage>=9)return e.flags.bpjsResult==="Pending"?"Pending BPJS — tindak lanjut casemix":e.flags.bpjsResult==="Tidak layak"?"Tidak layak — tindak lanjut casemix":"Layak — klaim selesai";
+  return statusLabel(e);
+}
+function isCasemixAudit(a){return /\(Casemix\)/.test(a.who||"")||/casemix|e-Klaim|hasil.*BPJS|klaim disetujui|persetujuan hati-hati/i.test(a.what||"");}
 function prioRank(p){return p==="Tinggi"?0:p==="Sedang"?1:2;}
 
 /* ================= Komponen render ================= */
@@ -1891,12 +1902,16 @@ function emptyState(icon,title,desc,btn){return '<div class="empty"><div class="
 function skeleton(){return '<div class="grid" aria-label="Memuat"><div class="skeleton"><div class="skl" style="width:38%"></div><div class="skl"></div><div class="skl" style="width:72%"></div></div><div class="skeleton"><div class="skl" style="width:52%"></div><div class="skl"></div><div class="skl" style="width:64%"></div></div></div>';}
 function qrow(e){
   var t=nextTask(e);
+  var isCase=currentUser&&currentUser.role==="casemix";
+  var nextLabel=isCase?(e.stage>=9?(e.flags.bpjsResult==="Layak"?"Selesai — klaim layak":"Tindak lanjuti hasil BPJS ("+(e.flags.bpjsResult||"—")+")"):t.label):t.label;
+  var owner=isCase?"Casemix":(t.role?ROLE_LABEL[t.role]:"—");
+  var tahap=isCase?casemixStageLabel(e):statusLabel(e);
   return '<button class="qrow" data-action="open-episode" data-id="'+e.id+'" aria-label="Buka berkas pasien '+esc(e.patient)+'">'
     +'<span><span class="pname">'+esc(e.patient)+' '+pillGate(e)+'</span>'
     +'<span class="dx" style="display:block">'+esc(e.dx)+'</span>'
     +'<span class="meta" style="display:block">No. RM '+esc(maskId(e.rm))+' · SEP '+esc(maskId(e.sep))+' · '+esc(e.unit)+' · Dokter '+esc(e.dpjp)+' · Pulang '+esc(e.pulang)+' ('+esc(e.los)+')</span></span>'
-    +'<span class="next"><span class="nlabel">Langkah berikutnya</span><span class="nact" style="display:block">'+esc(t.label)+'</span><span class="nowner">Dikerjakan oleh: '+(t.role?esc(ROLE_LABEL[t.role]):"—")+' · Batas waktu '+esc(e.due)+'</span></span>'
-    +'<span class="side"><span class="pill accent">Tahap: '+esc(statusLabel(e))+'</span>'+pillPrio(e)+'<span class="pill neutral">'+ic("clock","sm")+' Sudah menunggu '+e.waitHrs+' jam</span><span class="open-hint">Ketuk untuk membuka '+ic("chev","sm")+'</span></span>'
+    +'<span class="next"><span class="nlabel">'+(isCase?"Pekerjaan casemix":"Langkah berikutnya")+'</span><span class="nact" style="display:block">'+esc(nextLabel)+'</span><span class="nowner">Dikerjakan oleh: '+esc(owner)+' · Batas waktu '+esc(e.due)+'</span></span>'
+    +'<span class="side"><span class="pill accent">Tahap: '+esc(tahap)+'</span>'+pillPrio(e)+'<span class="pill neutral">'+ic("clock","sm")+' Sudah menunggu '+e.waitHrs+' jam</span><span class="open-hint">Ketuk untuk membuka '+ic("chev","sm")+'</span></span>'
     +'</button>';
 }
 function roleNotice(neededRole,what){
@@ -2064,7 +2079,8 @@ function viewBantuan(){
 /* ================= Beranda ================= */
 function filteredEpisodes(scopeMine){
   var list=EPISODES.slice();
-  if(scopeMine)list=list.filter(function(e){return nextTask(e).role===currentUser.role;});
+  if(currentUser&&currentUser.role==="casemix")list=scopeMine?myTasks():casemixDone();
+  else if(scopeMine)list=list.filter(function(e){return nextTask(e).role===currentUser.role;});
   if(filters.q){var q=filters.q.toLowerCase();list=list.filter(function(e){
     return (e.patient+" "+e.rm+" "+e.sep+" "+e.dx+" "+e.unit+" "+e.dpjp+" "+e.codes.map(function(c){return c.code;}).join(" ")).toLowerCase().indexOf(q)>-1;});}
   if(filters.status==="aktif")list=list.filter(function(e){return e.stage<9;});
@@ -2085,7 +2101,7 @@ function toolbarHtml(){
     +'<div class="field"><label for="f-q">Cari pasien</label><input id="f-q" type="search" placeholder="Tulis nama, No. RM, atau nomor SEP…" value="'+esc(filters.q)+'" /><p class="kbd-hint">Tekan <kbd>/</kbd> untuk langsung mencari</p></div>'
     +'<details class="filter-fold"'+(aktif?' open':'')+'><summary>Saring &amp; urutkan'+(aktif?' ('+aktif+' aktif)':'')+'</summary><div class="filter-grid">'
     +'<div class="field"><label for="f-status">Tampilkan berkas</label><select id="f-status">'
-    +[["semua","Semua berkas"],["aktif","Yang sedang diproses"],["merah","✕ BERHENTI"],["kuning","! HATI-HATI"],["hijau","✓ AMAN"],["selesai","Yang sudah selesai"]].map(function(o){return '<option value="'+o[0]+'"'+(filters.status===o[0]?" selected":"")+'>'+o[1]+'</option>';}).join("")
+    +[["semua",currentUser&&currentUser.role==="casemix"?"Semua berkas casemix":"Semua berkas"],["aktif","Yang sedang diproses"],["merah","✕ BERHENTI"],["kuning","! HATI-HATI"],["hijau","✓ AMAN"],["selesai","Yang sudah selesai"]].map(function(o){return '<option value="'+o[0]+'"'+(filters.status===o[0]?" selected":"")+'>'+o[1]+'</option>';}).join("")
     +'</select></div>'
     +'<div class="field"><label for="f-prio">Pentingnya</label><select id="f-prio">'
     +[["semua","Semua"],["Tinggi","Kerjakan dulu"],["Sedang","Sedang"],["Rendah","Rendah"]].map(function(o){return '<option value="'+o[0]+'"'+(filters.prio===o[0]?" selected":"")+'>'+o[1]+'</option>';}).join("")
@@ -2310,16 +2326,20 @@ function greetingHtml(mine){
 }
 function viewAntrean(){
   if(filters.scope!=="semua")filters.scope="saya";
-  var canAll=(currentUser.role==="koder"||currentUser.role==="verifikator"||currentUser.role==="casemix");
+  var isCase=currentUser.role==="casemix";
+  var canAll=(currentUser.role==="koder"||currentUser.role==="verifikator"||isCase);
   if(!canAll)filters.scope="saya";
   var list=filteredEpisodes(filters.scope==="saya");
-  var total=filters.scope==="saya"?myTasks().length:EPISODES.length;
+  var total=filters.scope==="saya"?myTasks().length:(isCase?casemixDone().length:EPISODES.length);
   var mine=myTasks().length;
-  return '<div class="page-head"><div><h1>'+(filters.scope==="semua"?"Semua berkas":"Tugas saya")+'</h1><p class="sub">'+(mine?mine+" berkas menunggu tindakan Anda. Yang paling penting ada di paling atas.":"Tidak ada berkas yang menunggu tindakan Anda.")+'</p></div>'
-    +((currentUser.role==="koder"||currentUser.role==="casemix")?'<div class="head-actions"><button class="btn" data-action="new-episode">'+ic("plus")+' Berkas baru</button></div>':"")+'</div>'
+  var judul=filters.scope==="semua"?(isCase?"Terkirim & pending BPJS":"Semua berkas"):"Tugas saya";
+  var sub=isCase&&filters.scope==="semua"?"Klaim yang sudah terkirim dan hasilnya tercatat. Pending dan tidak layak ditindaklanjuti casemix dari sini."
+    :(mine?mine+" berkas menunggu tindakan Anda. Yang paling penting ada di paling atas.":"Tidak ada berkas yang menunggu tindakan Anda.");
+  return '<div class="page-head"><div><h1>'+judul+'</h1><p class="sub">'+sub+'</p></div>'
+    +(currentUser.role==="koder"?'<div class="head-actions"><button class="btn" data-action="new-episode">'+ic("plus")+' Berkas baru</button></div>':"")+'</div>'
     +(canAll?'<div class="segmented" role="group" aria-label="Pilih berkas yang ditampilkan">'
-      +'<button data-action="scope" data-scope="saya" aria-pressed="'+(filters.scope==="saya")+'">Untuk saya ('+mine+')</button>'
-      +'<button data-action="scope" data-scope="semua" aria-pressed="'+(filters.scope==="semua")+'">Semua berkas ('+EPISODES.length+')</button></div>':"")
+      +'<button data-action="scope" data-scope="saya" aria-pressed="'+(filters.scope==="saya")+'">'+(isCase?"Menunggu saya":"Untuk saya")+' ('+mine+')</button>'
+      +'<button data-action="scope" data-scope="semua" aria-pressed="'+(filters.scope==="semua")+'">'+(isCase?"Terkirim & pending":"Semua berkas")+' ('+(isCase?casemixDone().length:EPISODES.length)+')</button></div>':"")
     +greetingHtml(mine)+toolbarHtml()+resultCount(list.length,total)
     +(list.length?'<div class="queue">'+list.map(qrow).join("")+'</div>'
       :(!filters.q&&filters.scope==="saya"&&mine===0
@@ -2328,12 +2348,17 @@ function viewAntrean(){
 }
 function viewDetail(){
   var e=byId(selectedId)||EPISODES[0];
+  if(currentUser&&currentUser.role==="casemix"&&e.stage<7){
+    return '<div class="actions"><button class="btn secondary" data-action="goto" data-view="antrean">'+ic("back")+' Kembali ke Tugas saya</button></div>'
+      +emptyState("lock","Berkas ini belum sampai casemix","Berkas "+esc(e.patient)+" masih dikerjakan peran lain. Casemix hanya membuka berkas yang menunggu persetujuan akhir, pengiriman e-Klaim, atau hasil BPJS.");
+  }
   var g=gate(e);
   if(selectedDoc>=e.docs.length)selectedDoc=0;
   if(selectedEvidence>=e.evidence.length)selectedEvidence=0;
   var ev=e.evidence[selectedEvidence];
   var doc=e.docs[selectedDoc];
   var history=auditLog.filter(function(a){return a.ep===e.id;});
+  if(currentUser&&currentUser.role==="casemix")history=history.filter(isCasemixAudit);
   var t=nextTask(e);
   var ringkas=e.stage>=9
     ?"Berkas ini sudah selesai. Hasil BPJS: "+(e.flags.bpjsResult||"—")+"."
@@ -2345,7 +2370,7 @@ function viewDetail(){
     +'<section class="card section"><h2>Ringkasan sederhana</h2><p>'+ringkas+'</p>'
     +'<p class="note">Detail teknis ada di bawah ringkasan ini. Anda cukup mengerjakan satu langkah pada kotak “Langkah berikutnya”.</p></section>'
     +'<section class="patient-banner"><div class="pb-top"><div><h1>'+esc(e.patient)+' '+pillGate(e)+'</h1><div class="dx">'+esc(e.dx)+'</div></div>'
-    +'<span class="pill accent">Tahap: '+esc(statusLabel(e))+'</span></div>'
+    +'<span class="pill accent">Tahap: '+esc(currentUser&&currentUser.role==="casemix"?casemixStageLabel(e):statusLabel(e))+'</span></div>'
     +'<div class="pb-grid">'
     +'<div><div class="k">No. Rekam Medis</div><div class="v mono">'+esc(maskId(e.rm))+'</div></div>'
     +'<div><div class="k">Nomor SEP</div><div class="v mono">'+esc(maskId(e.sep))+'</div></div>'
@@ -2365,9 +2390,11 @@ function viewDetail(){
     +'<a href="#bagian-riwayat">'+ic("clock","sm")+' Riwayat</a></nav>'
     +'<section class="card section"><h2>Semua langkah berkas ini</h2><p class="hint">Anda sekarang di langkah '+(Math.min(e.stage+1,9))+' dari 9. Tanda centang berarti langkah sudah selesai.</p><div>'+stepperHtml(e)+'</div></section>'
     +'<section class="card section" id="bagian-dokumen"><h2>'+ic("doc")+' Dokumen &amp; kumpulan bukti</h2><p class="hint">Ketuk satu bukti untuk melihat dokumen asalnya. Kutipan yang ditandai teal adalah dasar usulan kode.</p>'
-    +'<div class="big-actions"><button class="btn" data-action="open-scan" data-mode="pdf" data-id="'+e.id+'">'+ic("upload")+' Unggah PDF</button>'
-    +'<button class="btn secondary" data-action="open-scan" data-mode="scanner" data-id="'+e.id+'">'+ic("scan")+' Pindai dengan Scanner</button></div>'
-    +'<p class="note">Hasil deteksi tulisan (OCR) dari PDF atau scanner bisa diperiksa dan diperbaiki sebelum disimpan.</p>'
+    +(currentUser&&currentUser.role==="casemix"
+      ?'<p class="note">Dokumen dan bukti di bawah ini konteks baca-saja untuk persetujuan casemix. Mengunggah dan memindai dokumen bukan pekerjaan casemix.</p>'
+      :'<div class="big-actions"><button class="btn" data-action="open-scan" data-mode="pdf" data-id="'+e.id+'">'+ic("upload")+' Unggah PDF</button>'
+      +'<button class="btn secondary" data-action="open-scan" data-mode="scanner" data-id="'+e.id+'">'+ic("scan")+' Pindai dengan Scanner</button></div>'
+      +'<p class="note">Hasil deteksi tulisan (OCR) dari PDF atau scanner bisa diperiksa dan diperbaiki sebelum disimpan.</p>')
     +'<div class="doc-evidence"><div>'
     +'<div class="doc-tabs" role="group" aria-label="Pilih dokumen yang ditampilkan">'+e.docs.map(function(d,i){return '<button data-action="select-doc" data-idx="'+i+'" aria-pressed="'+(i===selectedDoc)+'">'+esc(d.name)+'</button>';}).join("")+'</div>'
     +'<div class="doc-page"><div class="rs"><span>RS Sejahtera Nusantara</span><span>'+esc(doc.src)+' · '+esc(doc.ver)+'</span></div>'
@@ -2393,7 +2420,7 @@ function viewDetail(){
         +(e.flags.queryNote?'<div class="quote">'+esc(e.flags.queryNote)+'<span class="src">Catatan tambahan dokter (addendum)</span></div>':"")
       :'<p class="hint">Tidak diperlukan. '+esc(e.queryText)+'</p>')
     +'</section></div>'
-    +'<section class="card section" id="bagian-riwayat"><h2>'+ic("clock")+' Riwayat berkas ini</h2><p class="hint">Semua keputusan pada berkas ini, yang terbaru di paling atas. Riwayat tidak bisa diubah.</p>'
+    +'<section class="card section" id="bagian-riwayat"><h2>'+ic("clock")+' '+(currentUser&&currentUser.role==="casemix"?"Riwayat keputusan casemix":"Riwayat berkas ini")+'</h2><p class="hint">'+(currentUser&&currentUser.role==="casemix"?"Persetujuan, pengiriman e-Klaim, dan hasil BPJS pada berkas ini.":"Semua keputusan pada berkas ini, yang terbaru di paling atas.")+' Riwayat tidak bisa diubah.</p>'
     +(history.length?'<div class="history">'+history.map(function(a){return '<div class="hrow"><div class="hdot"></div><div><div class="hwhat">'+esc(a.what)+'</div><div class="hmeta">'+esc(a.time)+' · '+esc(a.who)+' · <span class="mono">'+esc(a.hash)+'</span></div></div></div>';}).join("")+'</div>'
       :'<p class="hint">Belum ada tindakan yang tercatat pada berkas ini.</p>')
     +'</section>';
@@ -2401,60 +2428,45 @@ function viewDetail(){
 
 /* ================= Notifikasi, laporan, audit ================= */
 function viewLaporan(){
-  var total=EPISODES.length;
+  /* Laporan hanya untuk casemix: isinya hanya pekerjaan casemix. */
+  var eps=casemixEpisodes();
+  var total=Math.max(1,eps.length);
   function rows(map){return Object.keys(map).sort().map(function(k){return [k,map[k],Math.round(map[k]/total*100)+"%"];});}
-  var byStage=countBy(EPISODES,statusLabel);
-  var byUnit=countBy(EPISODES,function(e){return e.unit;});
-  var byGate=countBy(EPISODES,function(e){var g=gate(e).level;return g==="red"?"✕ BERHENTI":g==="amber"?"! HATI-HATI":"✓ AMAN";});
-  var byResult=countBy(EPISODES,function(e){return e.flags.bpjsResult||"Belum ada hasil";});
-  var queries=EPISODES.filter(function(e){return e.queryNeeded;});
-  var answered=queries.filter(function(e){return e.flags.queryAnswer;}).length;
-  var avgWait=Math.round(EPISODES.filter(function(e){return e.stage<9;}).reduce(function(s,e){return s+e.waitHrs;},0)/Math.max(1,EPISODES.filter(function(e){return e.stage<9;}).length));
-  return '<div class="page-head"><div><h1>Laporan ringkas</h1><p class="sub">Ringkasan pekerjaan klaim per 15 Desember 2026. Angka dihitung langsung dari berkas pasien saat ini.</p></div>'
-    +'<div class="head-actions"><button class="btn secondary" data-action="export-episodes">'+ic("download")+' Unduh daftar berkas (CSV/Excel)</button>'
-    +'<button class="btn secondary" data-action="export-audit">'+ic("download")+' Unduh catatan riwayat (CSV/Excel)</button></div></div>'
+  var menungguSetuju=eps.filter(function(e){return e.stage===7;}).length;
+  var siapKirim=eps.filter(function(e){return e.stage===8&&!e.flags.sent;}).length;
+  var menungguHasil=eps.filter(function(e){return e.stage===8&&e.flags.sent;}).length;
+  var pending=eps.filter(function(e){return e.flags.bpjsResult==="Pending"||e.flags.bpjsResult==="Tidak layak";});
+  var byGate=countBy(eps.filter(function(e){return e.stage<9;}),function(e){var g=gate(e).level;return g==="red"?"\u2715 BERHENTI":g==="amber"?"! HATI-HATI":"\u2713 AMAN";});
+  var byResult=countBy(eps,function(e){return e.flags.bpjsResult||"Belum ada hasil BPJS";});
+  var byTahap=countBy(eps,casemixStageLabel);
+  return '<div class="page-head"><div><h1>Laporan casemix</h1><p class="sub">Persetujuan akhir, pengiriman manual e-Klaim, dan hasil BPJS per 15 Desember 2026. Hanya berkas yang sudah sampai casemix.</p></div>'
+    +'<div class="head-actions"><button class="btn secondary" data-action="export-episodes">'+ic("download")+' Unduh daftar klaim casemix (CSV/Excel)</button>'
+    +'<button class="btn secondary" data-action="export-audit">'+ic("download")+' Unduh riwayat casemix (CSV/Excel)</button></div></div>'
     +'<div class="metrics">'
-    +'<div class="metric"><div class="num">'+total+'</div><div class="lbl">Semua berkas pasien</div><div class="sub">Yang tercatat di aplikasi</div></div>'
-    +'<div class="metric"><div class="num">'+EPISODES.filter(function(e){return e.flags.sent;}).length+'</div><div class="lbl">Sudah terkirim ke BPJS</div><div class="sub">Dikirim manual lewat e-Klaim</div></div>'
-    +'<div class="metric"><div class="num">'+answered+'/'+queries.length+'</div><div class="lbl">Pertanyaan ke dokter terjawab</div><div class="sub">Dari berkas yang butuh penjelasan dokter</div></div>'
-    +'<div class="metric"><div class="num">'+avgWait+' jam</div><div class="lbl">Rata-rata lama menunggu</div><div class="sub">Berkas yang sedang diproses</div></div>'
+    +'<div class="metric"><div class="num">'+menungguSetuju+'</div><div class="lbl">Menunggu persetujuan casemix</div><div class="sub">Termasuk berkas HATI-HATI dua petugas</div></div>'
+    +'<div class="metric"><div class="num">'+siapKirim+'</div><div class="lbl">Siap kirim manual e-Klaim</div><div class="sub">Sudah disetujui, belum terkirim</div></div>'
+    +'<div class="metric"><div class="num">'+menungguHasil+'</div><div class="lbl">Terkirim, menunggu hasil BPJS</div><div class="sub">Nomor referensi e-Klaim tercatat</div></div>'
+    +'<div class="metric"><div class="num">'+pending.length+'</div><div class="lbl">Pending / tidak layak</div><div class="sub">Perlu tindak lanjut casemix</div></div>'
     +'</div>'
     +'<div class="grid cols-2">'
-    +reportTable("Berkas per langkah","Berkas sekarang ada di langkah mana.",rows(byStage))
-    +reportTable("Berkas per unit perawatan","Beban klaim tiap unit.",rows(byUnit))
+    +reportTable("Berkas per tahap casemix","Berkas casemix sekarang ada di tahap mana.",rows(byTahap))
     +reportTable("Keadaan pemeriksaan keamanan (gate)","BERHENTI tidak boleh diloloskan; HATI-HATI wajib 2 persetujuan + alasan tertulis.",rows(byGate))
     +reportTable("Hasil pemeriksaan BPJS","Hasil yang sudah dicatat petugas casemix.",rows(byResult))
     +'</div>'
-    +'<section class="card"><h2>Catatan perbaikan mutu</h2><p class="hint">Hal yang perlu ditindaklanjuti pengurus klaim.</p>'
-    +'<div class="items">'
-    +'<div class="item"><div class="t">Dokumen pindai buram</div><div class="d">Berkas dengan nilai keterbacaan di bawah 80 berhenti di langkah pemeriksaan dokumen. Memindai dengan kertas lurus dan cahaya cukup mengurangi bukti yang ragu.</div></div>'
-    +'<div class="item"><div class="t">Diagnosis yang sering belum jelas</div><div class="d">Sepsis dan gagal napas paling sering membutuhkan pertanyaan ke dokter. Kesepakatan bersama dokter dan koder membantu keputusan yang konsisten.</div></div>'
-    +'<div class="item"><div class="t">Kode tanpa bukti</div><div class="d">Setiap usulan tanpa bukti yang jelas ditolak dan tercatat. Berkas BERHENTI tidak punya jalan meloloskan paksa.</div></div>'
-    +'</div></section>'
-    +'<section class="card"><h2>Penyebab berkas berhenti, pending, atau ditolak</h2><p class="hint">Untuk perbaikan: penyebab yang paling sering muncul sebaiknya diperbaiki lebih dulu.</p>'
-    +'<div class="items">'
-    +'<div class="item"><div class="t">Kode tanpa bukti yang jelas — '+EPISODES.filter(function(e){return hasUnsupported(e);}).length+' berkas</div><div class="d">Perbaikan: koder menolak usulan itu; dokter melengkapi bukti bila memang ada dasar klinisnya.</div></div>'
-    +'<div class="item"><div class="t">Dokumen buram — '+EPISODES.filter(function(e){return e.ocr<80&&!e.flags.rescanned&&e.stage<9;}).length+' berkas</div><div class="d">Perbaikan: pindai ulang dengan kertas lurus dan cahaya cukup di unit asal dokumen.</div></div>'
-    +'<div class="item"><div class="t">Menunggu jawaban dokter — '+EPISODES.filter(function(e){return e.stage===4&&e.flags.querySent&&!e.flags.queryAnswer;}).length+' berkas</div><div class="d">Perbaikan: ingatkan dokter sebelum batas waktu; pertanyaan hanya soal bukti klinis.</div></div>'
-    +'<div class="item"><div class="t">Masalah obat belum selesai — '+EPISODES.filter(function(e){return e.flags.drugFlagged&&!e.flags.drugDone;}).length+' berkas</div><div class="d">Perbaikan: apoteker menyampaikan saran ke dokter dan mencatat tindak lanjutnya.</div></div>'
-    +'<div class="item"><div class="t">Hasil BPJS pending / tidak layak — '+EPISODES.filter(function(e){return e.flags.bpjsResult==="Pending"||e.flags.bpjsResult==="Tidak layak";}).length+' berkas</div><div class="d">Perbaikan: baca alasan BPJS, lengkapi bukti, periksa ulang kode dua petugas, lalu ajukan ulang/banding lewat e-Klaim.</div></div>'
-    +'</div></section>'
-    +'<section class="card"><h2>Ukuran kenyamanan tampilan</h2><p class="hint">Patokan sederhana untuk manajemen, dihitung dari rancangan aplikasi ini (bukan dari data pemakaian petugas).</p>'
-    +'<div class="items">'
-    +'<div class="item"><div class="t">Huruf dasar besar</div><div class="d">18 piksel tetap, skala huruf mengikuti rasio emas supaya nyaman dibaca usia 40 tahun ke atas.</div></div>'
-    +'<div class="item"><div class="t">Tombol mudah diketuk</div><div class="d">Tinggi tombol utama 55 piksel (deret Fibonacci), di atas patokan umum 48 piksel untuk jari.</div></div>'
-    +'<div class="item"><div class="t">Status tidak hanya warna</div><div class="d">Setiap keadaan memakai kata, tanda, dan terang-gelap yang berbeda: ✓ AMAN, ! HATI-HATI, ✕ BERHENTI.</div></div>'
-    +'<div class="item"><div class="t">Bantuan selalu terlihat</div><div class="d">Tombol Bantuan ada di bagian atas setiap halaman, dan tiap halaman punya kotak panduan singkat.</div></div>'
-    +'<div class="item"><div class="t">Satu langkah utama per layar</div><div class="d">Kotak “Langkah berikutnya” menunjukkan satu pekerjaan dan siapa yang mengerjakannya.</div></div>'
-    +'</div></section>';
+    +'<section class="card"><h2>Pending yang perlu ditindaklanjuti</h2><p class="hint">Baca alasan BPJS, lengkapi bukti, lalu ajukan ulang atau banding lewat e-Klaim dan catat nomor referensi barunya.</p>'
+    +(pending.length?'<div class="items">'+pending.map(function(e){return '<div class="item"><div class="t">'+esc(e.patient)+' — '+esc(e.flags.bpjsResult)+'</div><div class="d">'+esc(e.flags.bpjsNote||"")+' Ref. e-Klaim '+esc(e.flags.eklaimRef||"—")+'.</div></div>';}).join("")+'</div>'
+      :'<p class="hint">Tidak ada klaim pending saat ini.</p>')
+    +'</section>';
 }
 function viewAudit(){
-  var list=auditLog.filter(function(a){return auditFilter==="semua"||a.ep===auditFilter;});
-  var eps=["semua"].concat(EPISODES.map(function(e){return e.id;}));
-  return '<div class="page-head"><div><h1>Catatan riwayat</h1><p class="sub">Semua keputusan tercatat atas nama petugas yang melakukannya (audit trail). Catatan ini tidak bisa diubah atau dihapus.</p></div>'
+  var isCase=currentUser&&currentUser.role==="casemix";
+  var sumber=isCase?auditLog.filter(isCasemixAudit):auditLog;
+  var list=sumber.filter(function(a){return auditFilter==="semua"||a.ep===auditFilter;});
+  var eps=["semua"].concat((isCase?casemixEpisodes():EPISODES).map(function(e){return e.id;}));
+  return '<div class="page-head"><div><h1>'+(isCase?"Riwayat keputusan casemix":"Catatan riwayat")+'</h1><p class="sub">'+(isCase?"Persetujuan akhir, override tercatat, pengiriman e-Klaim, dan hasil BPJS.":"Semua keputusan tercatat atas nama petugas yang melakukannya (audit trail).")+' Catatan ini tidak bisa diubah atau dihapus.</p></div>'
     +'<div class="head-actions"><button class="btn secondary" data-action="export-audit">'+ic("download")+' Unduh catatan (CSV/Excel)</button></div></div>'
     +'<div class="field" style="max-width:420px"><label for="audit-filter">Tampilkan riwayat berkas</label><select id="audit-filter">'
-    +eps.map(function(id){return '<option value="'+id+'"'+(auditFilter===id?" selected":"")+'>'+(id==="semua"?"Semua berkas":id)+'</option>';}).join("")
+    +eps.map(function(id){return '<option value="'+id+'"'+(auditFilter===id?" selected":"")+'>'+(id==="semua"?(isCase?"Semua berkas casemix":"Semua berkas"):id)+'</option>';}).join("")
     +'</select></div>'
     +(verifyAuditChain()
       ?'<div class="gatebox green"><div class="g-title">✓ Rantai catatan utuh</div><ul><li>Setiap catatan terhubung ke catatan sebelumnya dengan sidik digital (hash). Bila ada catatan yang diubah diam-diam, rantai ini akan putus dan terlihat di sini.</li></ul></div>'
@@ -2859,15 +2871,17 @@ function downloadCsv(filename,rows){
   toast("Berkas "+filename+" sudah diunduh. Berkas ini bisa dibuka di Excel.");
 }
 function exportEpisodes(){
+  var isCase=currentUser&&currentUser.role==="casemix";
   var rows=[["Episode","Pasien","No. RM","SEP","Unit","DPJP","Diagnosis","Tahap","Gate","Prioritas","Tenggat","Ref. e-Klaim","Hasil BPJS"]];
-  EPISODES.forEach(function(e){rows.push([e.id,e.patient,e.rm,e.sep,e.unit,e.dpjp,e.dx,statusLabel(e),gate(e).label,e.priority,e.due,e.flags.eklaimRef||"",e.flags.bpjsResult||""]);});
-  downloadCsv("episode-klaim-2026-12-15.csv",rows);
-  logAudit("—","Daftar berkas pasien diunduh (CSV/Excel)");
+  (isCase?casemixEpisodes():EPISODES).forEach(function(e){rows.push([e.id,e.patient,e.rm,e.sep,e.unit,e.dpjp,e.dx,isCase?casemixStageLabel(e):statusLabel(e),gate(e).label,e.priority,e.due,e.flags.eklaimRef||"",e.flags.bpjsResult||""]);});
+  downloadCsv(isCase?"klaim-casemix-2026-12-15.csv":"episode-klaim-2026-12-15.csv",rows);
+  logAudit("—",isCase?"Daftar klaim casemix diunduh (CSV/Excel)":"Daftar berkas pasien diunduh (CSV/Excel)");
 }
 function exportAudit(){
   var rows=[["Waktu","Episode","Aktivitas","Dilakukan oleh","Sidik hash"]];
-  auditLog.forEach(function(a){rows.push([a.time,a.ep,a.what,a.who,a.hash]);});
-  downloadCsv("audit-trail-2026-12-15.csv",rows);
+  var isCase=currentUser&&currentUser.role==="casemix";
+  (isCase?auditLog.filter(isCasemixAudit):auditLog).forEach(function(a){rows.push([a.time,a.ep,a.what,a.who,a.hash]);});
+  downloadCsv(isCase?"riwayat-casemix-2026-12-15.csv":"audit-trail-2026-12-15.csv",rows);
 }
 function val(id){var el=document.getElementById(id);return el?el.value.trim():"";}
 
@@ -2941,6 +2955,7 @@ document.addEventListener("click",function(ev){
       applyTheme(next,true);
       break;}
     case "open-scan":
+      if(currentUser&&currentUser.role==="casemix"){toast("Mengunggah dan memindai dokumen bukan pekerjaan casemix.");break;}
       selectedId=id;scan=newScan(e,btn.getAttribute("data-mode")||"pdf");
       view="unggah";render(false);break;
     case "scan-mode":{
@@ -3022,7 +3037,7 @@ document.addEventListener("click",function(ev){
       render(true);break;}
     case "export-episodes":exportEpisodes();renderShell();break;
     case "export-audit":exportAudit();break;
-    case "new-episode":newEpisodeModal();break;
+    case "new-episode":if(currentUser&&currentUser.role==="casemix"){toast("Membuat berkas baru bukan pekerjaan casemix.");break;}newEpisodeModal();break;
     case "create-episode":createEpisode();break;
     case "modal-cancel":closeModal();break;
     case "modal-confirm":{var fn=pendingConfirm;closeModal();if(fn)fn();break;}
