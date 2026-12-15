@@ -1076,6 +1076,39 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
 .card,.login-form input,.field input,.field select,.field textarea{border-width:1.5px}
 label,.nlabel,.nav-label,.ts-label,.login-prefs .theme-label{font-weight:850}
 body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+
+/* ===== Sidebar golden ratio phi=1,618 / Fibonacci 5-8-13-21-34-55-89 =====
+   Lebar sidebar 23,6% layar (1 : phi kuadrat terhadap area isi),
+   dibatasi 272-340px agar menu tidak kepotong dan isi tetap lega. */
+@media(min-width:1024px){.app.open{grid-template-columns:clamp(272px,23.6vw,340px) minmax(0,1fr)}}
+.sidebar{padding:34px 21px;gap:21px;overflow-x:hidden;min-width:0}
+.sidebar .brand{gap:13px;min-width:0}
+.sidebar .mark{width:34px;height:34px;border-radius:8px;font-size:.86rem}
+.sidebar .bname{font-size:1.272rem;line-height:1.272;letter-spacing:-.01em}
+.sidebar .bsub{font-size:.786rem;line-height:1.618}
+.nav{gap:8px;min-width:0}
+.nav .nav-label{font-size:.786rem;line-height:1.618;letter-spacing:.08em;text-transform:uppercase;margin:21px 13px 0}
+.nav .nav-label:first-child{margin-top:0}
+.nav button{min-height:55px;padding:13px;gap:13px;border-radius:13px;font-size:1rem;line-height:1.272;min-width:0}
+.nav button svg.ic{width:21px;height:21px;flex:none}
+.nav button span{min-width:0;overflow-wrap:anywhere}
+.nav .count{margin-left:auto;min-width:34px;height:21px;padding:0 8px;font-size:.786rem;line-height:1;flex:none}
+.sidebar .user-box{padding:21px;border-radius:21px;min-width:0}
+.sidebar .persona{gap:13px;min-width:0}
+.sidebar .avatar{width:34px;height:34px;font-size:.786rem;flex:none}
+.sidebar .pname{font-size:1rem;line-height:1.272;overflow-wrap:anywhere}
+.sidebar .prole{font-size:.786rem;line-height:1.618;overflow-wrap:anywhere}
+.sidebar .theme-row{margin-top:13px}
+.sidebar .user-box>button{min-height:55px;margin-top:13px;padding:13px;border-radius:13px;font-size:1rem}
+/* Toast tidak lagi menimpa catatan kaki: di desktop pindah ke kanan
+   bawah dan area isi diberi ruang gulir 144px di bawah. */
+main{padding-bottom:144px}
+@media(min-width:1024px){
+  .toast{left:auto;right:34px;bottom:34px;transform:translateY(21px);max-width:min(420px,calc(100vw - 68px));text-align:left;justify-content:flex-start}
+  .toast.show{transform:translateY(0)}
+  main{padding-bottom:144px}
+}
+@media(max-width:1023px){.toast{bottom:max(104px,env(safe-area-inset-bottom,0px))}}
 </style>
 </head>
 <body>
