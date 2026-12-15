@@ -1007,8 +1007,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
 .orb-ic svg.ic{width:21px;height:21px;stroke-width:1.9}
 .orb-sun{opacity:1;transform:rotate(0deg) scale(1)}
 .orb-moon{opacity:0;transform:rotate(-100deg) scale(.45)}
-[data-action="theme-toggle"].is-gelap .orb-sun,html[data-theme="gelap"] [data-action="theme-toggle"]:not(.is-terang) .orb-sun{opacity:0;transform:rotate(100deg) scale(.45)}
-[data-action="theme-toggle"].is-gelap .orb-moon,html[data-theme="gelap"] [data-action="theme-toggle"]:not(.is-terang) .orb-moon{opacity:1;transform:rotate(0deg) scale(1)}
+html[data-theme="gelap"] [data-action="theme-toggle"] .orb-sun{opacity:0;transform:rotate(100deg) scale(.45)}
+html[data-theme="gelap"] [data-action="theme-toggle"] .orb-moon{opacity:1;transform:rotate(0deg) scale(1)}
 .theme-tip{position:absolute;top:calc(100% + 8px);right:0;padding:5px 8px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:.786rem;font-weight:750;line-height:1.272;white-space:nowrap;opacity:0;transform:translateY(-3px);pointer-events:none;transition:opacity .18s ease,transform .18s ease;z-index:7}
 [data-action="theme-toggle"]:hover .theme-tip,[data-action="theme-toggle"]:focus-visible .theme-tip{opacity:1;transform:translateY(0)}
 @media(prefers-reduced-motion:no-preference){
@@ -1310,6 +1310,8 @@ kbd{font:inherit;font-weight:800;border:1.5px solid var(--line);border-bottom-wi
   .btn:hover,.qrow:hover,.btn:active,.qrow:active,.evidence:active{transform:none}
   #view.view-enter>*,.toast.show,.prog-fill{animation:none}
 }
+/* Toast tidak menimpa daftar akun contoh: ruang gulir bawah login */
+@media(min-width:960px){.login-main{padding-bottom:144px}}
 </style>
 </head>
 <body>
@@ -1971,14 +1973,15 @@ function updateThemeControls(){
       t.innerHTML='<span class="orb-icons" aria-hidden="true"><span class="orb-ic orb-sun">'+ic("sun")+'</span><span class="orb-ic orb-moon">'+ic("moon")+'</span></span><span class="theme-tip" aria-hidden="true"></span>';
       t.dataset.built="1";
     }
-    t.classList.toggle("is-gelap",gelap);t.classList.toggle("is-terang",!gelap);
     t.querySelector(".theme-tip").textContent=gelap?"Tema terang":"Tema gelap";
     t.setAttribute("aria-label",gelap?"Ganti ke tema terang":"Ganti ke tema gelap");
     t.setAttribute("aria-pressed",String(gelap));
   });
 }
 var themeAnimTimer=null;
+var themeSwitchUntil=0;
 function applyTheme(choice,animate){
+  if(choice===themeChoice&&document.documentElement.getAttribute("data-theme")===effectiveTheme()&&animate)return false;
   themeChoice=choice;
   if(animate&&!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)){
     document.documentElement.classList.add("theme-anim");
@@ -1989,6 +1992,7 @@ function applyTheme(choice,animate){
   document.documentElement.setAttribute("data-theme",effectiveTheme());
   document.documentElement.setAttribute("data-theme-choice",choice);
   updateThemeControls();
+  return true;
 }
 function fillThemeSlots(){
   updateThemeControls();
@@ -2721,11 +2725,15 @@ document.addEventListener("keydown",function(ev){
   }
 });
 var toastTimer=null;
+var toastLastMsg="";
 function toast(msg,isError){
   var t=document.getElementById("toast");
-  t.innerHTML=ic(isError?"alert":"check")+esc(msg);t.classList.add("show");
+  if(msg===toastLastMsg&&t.classList.contains("show"))return;
+  toastLastMsg=msg;
+  t.innerHTML=ic(isError?"alert":"check")+esc(msg);
+  t.classList.remove("show");void t.offsetWidth;t.classList.add("show");
   t.setAttribute("role",isError?"alert":"status");
-  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");},isError?8000:5500);
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");toastLastMsg="";},isError?8000:3600);
 }
 function openModal(title,bodyHtml,actionsHtml,wide){
   document.getElementById("modal-title").textContent=title;
@@ -2821,15 +2829,16 @@ document.addEventListener("click",function(ev){
       break;}
     case "theme":{
       var tc=btn.getAttribute("data-theme-choice");
+      if(Date.now()<themeSwitchUntil)break;
+      themeSwitchUntil=Date.now()+400;
       applyTheme(tc,true);
-      toast(tc==="perangkat"
-        ?"Tema mengikuti perangkat. Sekarang tampil tema "+effectiveTheme()+"."
-        :"Tema "+tc+" dipakai di semua halaman.");
       break;}
     case "theme-toggle":{
+      var now=Date.now();
+      if(now<themeSwitchUntil)break;
+      themeSwitchUntil=now+400;
       var next=effectiveTheme()==="gelap"?"terang":"gelap";
       applyTheme(next,true);
-      toast("Tema "+next+" dipakai di semua halaman.");
       break;}
     case "open-scan":
       selectedId=id;scan=newScan(e,btn.getAttribute("data-mode")||"pdf");
