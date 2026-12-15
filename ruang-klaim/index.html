@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<script>document.documentElement.setAttribute("data-theme",window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"gelap":"terang");document.documentElement.setAttribute("data-theme-choice","perangkat");</script>
+<script>(function(){var c="perangkat";try{c=localStorage.getItem("ruang-klaim-tema")||"perangkat";}catch(e){}if(["terang","gelap","perangkat"].indexOf(c)<0)c="perangkat";var t=c==="perangkat"?(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"gelap":"terang"):c;document.documentElement.setAttribute("data-theme",t);document.documentElement.setAttribute("data-theme-choice",c);})();</script>
 <style>
 :root{
   /* Aturan 3 palet: aksen teal, netral arang dan putih tulang.
@@ -1022,12 +1022,22 @@ tbody tr:hover{background:var(--accent-soft)}
 input,select,textarea{transition:border-color .16s ease,box-shadow .16s ease}
 input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);outline:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* ===== Tombol tema pojok kanan atas login ===== */
+.login-wrap{position:relative}
+.login-theme-toggle{position:absolute;top:21px;right:21px;z-index:6;display:inline-flex;align-items:center;gap:8px;min-height:55px;padding:8px 13px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);font-size:.95rem;font-weight:750;line-height:1.2;box-shadow:0 1px 3px var(--shadow);transition:border-color .18s ease,background-color .18s ease,color .18s ease,transform .12s ease}
+.login-theme-toggle:hover{border-color:var(--accent);color:var(--accent-ink)}
+.login-theme-toggle:active{transform:scale(.98)}
+.login-theme-toggle svg.ic{width:21px;height:21px;stroke-width:1.8;color:var(--accent);flex:none}
+@media(max-width:959px){.login-theme-toggle{top:13px;right:13px}.login-main{padding-top:89px}}
+@media(max-width:400px){.login-theme-toggle{padding:8px 13px;font-size:.9rem}}
 </style>
 </head>
 <body>
 
 <!-- ===== Layar masuk ===== -->
 <div class="login-wrap" id="login-wrap">
+  <button class="login-theme-toggle" type="button" data-action="theme-toggle" aria-label="Ganti ke tema gelap"></button>
   <section class="login-side" aria-label="Tentang Ruang Klaim">
     <div class="brand">
       <div class="mark" aria-hidden="true">RK</div>
@@ -1503,7 +1513,7 @@ function applyTextSize(size){
   renderTextSize();
 }
 /* ================= Tema terang / gelap ================= */
-var themeChoice="perangkat";
+var themeChoice=document.documentElement.getAttribute("data-theme-choice")||"perangkat";
 var themeMedia=window.matchMedia?window.matchMedia("(prefers-color-scheme: dark)"):null;
 function effectiveTheme(){
   if(themeChoice==="perangkat")return (themeMedia&&themeMedia.matches)?"gelap":"terang";
@@ -1527,15 +1537,16 @@ function updateThemeControls(){
     b.setAttribute("aria-pressed",String(b.getAttribute("data-theme-choice")===themeChoice));
   });
   document.querySelectorAll(".theme-current").forEach(function(el){el.textContent=themeCurrentText();});
-  var t=document.getElementById("theme-toggle");
-  if(t){
-    var gelap=effectiveTheme()==="gelap";
+  var gelap=effectiveTheme()==="gelap";
+  document.querySelectorAll('[data-action="theme-toggle"]').forEach(function(t){
     t.innerHTML=ic(gelap?"sun":"moon")+'<span>'+(gelap?"Tema terang":"Tema gelap")+'</span>';
     t.setAttribute("aria-label",gelap?"Ganti ke tema terang":"Ganti ke tema gelap");
-  }
+    t.setAttribute("aria-pressed",String(gelap));
+  });
 }
 function applyTheme(choice){
   themeChoice=choice;
+  try{localStorage.setItem("ruang-klaim-tema",choice);}catch(e){}
   document.documentElement.setAttribute("data-theme",effectiveTheme());
   document.documentElement.setAttribute("data-theme-choice",choice);
   updateThemeControls();
