@@ -11,20 +11,29 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --accent:#0a5c55;--accent-strong:#07423d;--accent-soft:#d7ebe6;--accent-ink:#063f3a;
-  --ink:#101a18;--ink-2:#2e3d3a;--ink-3:#43564f;
-  --paper:#e9efec;--card:#ffffff;--line:#b9c8c2;--line-2:#7e948c;
-  --red:#8f1d17;--red-bg:#fbe7e4;--amber:#6e4302;--amber-bg:#fbeecd;--green:#14532d;--green-bg:#dcf0e0;
-  --radius:16px;--sidebar:#0d1a17;--sidebar-ink:#ffffff;--sidebar-dim:#c2d4cd;
+  /* Aturan 3 palet: aksen teal, netral arang dan putih tulang.
+     Semua warna lain hanya gradasi dari tiga warna ini. */
+  --teal:#0e7569;--arang:#232a2c;--tulang:#f6f4ee;
+  --accent:#0e7569;--accent-strong:#0a5a51;--accent-soft:#e1ede9;--accent-ink:#084f47;
+  --ink:#232a2c;--ink-2:#424c4f;--ink-3:#5e696d;
+  --paper:#f6f4ee;--card:#fdfcf8;--line:#dedacf;--line-2:#868e87;
+  /* Status tanpa pelangi warna: aman = teal muda, hati-hati = tulang
+     bergaris putus-putus, berhenti = arang pekat. Kata + tanda selalu ada. */
+  --ok-bg:#e1ede9;--ok-ink:#084f47;
+  --warn-bg:#efeade;--warn-ink:#232a2c;
+  --stop-bg:#232a2c;--stop-ink:#f6f4ee;
+  --radius:14px;--sidebar:#f6f4ee;--sidebar-ink:#232a2c;--sidebar-dim:#424c4f;
   color-scheme:light dark;
 }
 @media (prefers-color-scheme:dark){
   :root{
-    --accent:#5eead4;--accent-strong:#99f6e4;--accent-soft:#123c37;--accent-ink:#b8fff2;
-    --ink:#ffffff;--ink-2:#dde7e3;--ink-3:#bccdc6;
-    --paper:#0b1110;--card:#17201e;--line:#3d4d48;--line-2:#61766e;
-    --red:#ffc9c4;--red-bg:#451f1c;--amber:#ffe0a1;--amber-bg:#453512;--green:#b9ecc6;--green-bg:#173a23;
-    --sidebar:#060c0b;--sidebar-ink:#ffffff;--sidebar-dim:#c2d4cd;
+    --accent:#63c7b8;--accent-strong:#8ad8cb;--accent-soft:#17332f;--accent-ink:#a9e7db;
+    --ink:#f4f1e8;--ink-2:#d9d6cc;--ink-3:#b6b3a7;
+    --paper:#1b1f20;--card:#24292a;--line:#3b4243;--line-2:#717b79;
+    --ok-bg:#17332f;--ok-ink:#a9e7db;
+    --warn-bg:#2f3435;--warn-ink:#f4f1e8;
+    --stop-bg:#f4f1e8;--stop-ink:#232a2c;
+    --sidebar:#1b1f20;--sidebar-ink:#f4f1e8;--sidebar-dim:#d9d6cc;
   }
 }
 *{box-sizing:border-box}
@@ -49,8 +58,8 @@ svg.ic.sm{width:20px;height:20px}
 @media(min-width:960px){.login-wrap{grid-template-columns:1.05fr 1fr}}
 .login-side{background:var(--sidebar);color:var(--sidebar-ink);padding:36px 32px;display:flex;flex-direction:column;gap:22px}
 .login-side .brand{display:flex;gap:13px;align-items:center}
-.mark{width:46px;height:46px;border-radius:13px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.08rem;flex:none}
-@media(prefers-color-scheme:dark){.mark{color:#06231f}}
+.mark{width:46px;height:46px;border-radius:13px;background:var(--accent);color:#fdfcf8;display:grid;place-items:center;font-weight:800;font-size:1.08rem;flex:none}
+@media(prefers-color-scheme:dark){.mark{color:#1b1f20}}
 .login-side .bname{font-weight:800;font-size:1.25rem;line-height:1.2}
 .login-side .bsub{font-size:.86rem;color:var(--sidebar-dim)}
 .login-side h1{font-size:clamp(1.7rem,4vw,2.5rem);font-weight:800;max-width:16ch}
@@ -58,7 +67,7 @@ svg.ic.sm{width:20px;height:20px}
 .login-points{display:grid;gap:13px;margin-top:4px}
 .login-points>div{display:flex;gap:12px;align-items:flex-start}
 .login-points>div>div:last-child{min-width:0}
-.login-points .pic{width:38px;height:38px;border-radius:11px;background:rgba(45,212,191,.14);color:#5eead4;display:grid;place-items:center;flex:none}
+.login-points .pic{width:38px;height:38px;border-radius:11px;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;flex:none}
 .login-points strong{display:block}
 .login-points span{color:var(--sidebar-dim);font-size:.9rem}
 .login-side .foot{margin-top:auto;font-size:.82rem;color:var(--sidebar-dim)}
@@ -75,7 +84,7 @@ svg.ic.sm{width:20px;height:20px}
 .account .an{font-weight:800;font-size:.94rem;line-height:1.3}
 .account .ar{font-size:.81rem;color:var(--ink-2)}
 .account .pill{margin-left:auto}
-.form-error{border:1.5px solid var(--red);background:var(--red-bg);color:var(--red);border-radius:12px;padding:11px 14px;font-weight:700;font-size:.9rem;margin-bottom:14px;display:none}
+.form-error{border:1.5px solid var(--stop-bg);background:var(--stop-bg);color:var(--stop-ink);border-radius:12px;padding:11px 14px;font-weight:700;font-size:.9rem;margin-bottom:14px;display:none}
 .form-error.show{display:block}
 
 /* ===== App shell ===== */
@@ -91,15 +100,15 @@ svg.ic.sm{width:20px;height:20px}
 .nav .nav-label{font-size:.72rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--sidebar-dim);margin:12px 10px 5px}
 .nav button{display:flex;align-items:center;gap:11px;border:1px solid transparent;background:transparent;color:var(--sidebar-dim);border-radius:12px;padding:10px 13px;font-weight:700;font-size:.94rem;text-align:left;width:100%}
 .nav button:hover{color:var(--sidebar-ink)}
-.nav button[aria-current="page"]{background:rgba(45,212,191,.14);color:var(--sidebar-ink);border-color:rgba(45,212,191,.35)}
-.nav .count{margin-left:auto;background:var(--accent);color:#fff;font-size:.72rem;font-weight:800;min-width:24px;height:24px;border-radius:999px;display:grid;place-items:center;padding:0 7px}
-@media(prefers-color-scheme:dark){.nav .count{color:#06231f}}
-.nav .count.alert{background:var(--red);color:#fff}
-.sidebar .user-box{margin-top:auto;border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);padding:14px}
+.nav button[aria-current="page"]{background:var(--accent-soft);color:var(--accent-ink);border-color:transparent}
+.nav .count{margin-left:auto;background:var(--accent);color:#fdfcf8;font-size:.72rem;font-weight:800;min-width:24px;height:24px;border-radius:999px;display:grid;place-items:center;padding:0 7px}
+@media(prefers-color-scheme:dark){.nav .count{color:#1b1f20}}
+.nav .count.alert{background:var(--ink);color:var(--paper)}
+.sidebar .user-box{margin-top:auto;border:1px solid var(--line);border-radius:var(--radius);padding:14px}
 .sidebar .persona{display:flex;gap:11px;align-items:center}
 .sidebar .pname{font-weight:800;font-size:.93rem;line-height:1.3}
 .sidebar .prole{font-size:.8rem;color:var(--sidebar-dim)}
-.sidebar .user-box button{width:100%;margin-top:12px;background:transparent;border:1px solid rgba(255,255,255,.25);color:var(--sidebar-ink);border-radius:10px;padding:8px 14px;font-weight:700;font-size:.86rem}
+.sidebar .user-box button{width:100%;margin-top:12px;background:transparent;border:1px solid var(--line-2);color:var(--sidebar-ink);border-radius:10px;padding:8px 14px;font-weight:700;font-size:.86rem}
 
 .main-col{min-width:0;display:flex;flex-direction:column}
 .topbar{position:sticky;top:0;z-index:40;background:var(--card);border-bottom:1px solid var(--line);padding:11px 16px;display:flex;gap:12px;align-items:center}
@@ -112,7 +121,7 @@ svg.ic.sm{width:20px;height:20px}
 .search-global{position:relative;flex:1;max-width:560px}
 .search-global>span{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--ink-3);display:grid;place-items:center;pointer-events:none}
 .search-global input{width:100%;border:1.5px solid var(--line-2);border-radius:12px;background:var(--paper);color:var(--ink);padding:10px 13px 10px 42px}
-.search-results{position:absolute;left:0;right:0;top:calc(100% + 8px);background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 44px rgba(10,25,22,.18);overflow:hidden;display:none;z-index:50}
+.search-results{position:absolute;left:0;right:0;top:calc(100% + 8px);background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 40px rgba(35,42,44,.14);overflow:hidden;display:none;z-index:50}
 .search-results.open{display:block}
 .search-results button{display:block;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--line);padding:12px 15px;color:var(--ink)}
 .search-results button:last-child{border-bottom:none}
@@ -121,7 +130,7 @@ svg.ic.sm{width:20px;height:20px}
 .search-results .sr-meta{font-size:.82rem;color:var(--ink-2)}
 .search-results .sr-empty{padding:16px;color:var(--ink-2);font-size:.92rem}
 .icon-btn{position:relative;width:46px;height:46px;border-radius:12px;border:1.5px solid var(--line-2);background:var(--card);color:var(--ink-2);display:grid;place-items:center;flex:none}
-.icon-btn .badge{position:absolute;top:-6px;right:-6px;background:var(--red);color:#fff;font-size:.68rem;font-weight:800;min-width:21px;height:21px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
+.icon-btn .badge{position:absolute;top:-6px;right:-6px;background:var(--ink);color:var(--paper);font-size:.68rem;font-weight:800;min-width:21px;height:21px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
 .top-user{display:none;align-items:center;gap:10px}
 @media(min-width:720px){.top-user{display:flex}}
 .top-user .avatar{width:40px;height:40px}
@@ -139,7 +148,7 @@ main{padding:20px 16px 96px;flex:1}
 @media(min-width:1024px){.bottom-nav{display:none}}
 .bottom-nav button{background:none;border:none;color:var(--ink-3);font-size:.72rem;font-weight:800;padding:9px 2px 7px;display:grid;justify-items:center;gap:3px;position:relative;min-height:3.6rem}
 .bottom-nav button[aria-current="page"]{color:var(--accent-ink)}
-.bottom-nav .badge{position:absolute;top:5px;right:calc(50% - 22px);background:var(--red);color:#fff;font-size:.64rem;min-width:19px;height:19px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
+.bottom-nav .badge{position:absolute;top:5px;right:calc(50% - 22px);background:var(--ink);color:var(--paper);font-size:.64rem;min-width:19px;height:19px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
 
 /* ===== Komponen ===== */
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
@@ -147,26 +156,26 @@ main{padding:20px 16px 96px;flex:1}
 .card .hint{font-size:.88rem;color:var(--ink-2);margin-top:4px}
 .grid{display:grid;gap:16px}
 @media(min-width:960px){.grid.cols-2{grid-template-columns:1fr 1fr}.grid.main-side{grid-template-columns:1.65fr 1fr;align-items:start}.grid.cols-3{grid-template-columns:repeat(3,1fr)}}
-.btn{border-radius:12px;padding:11px 18px;font-weight:800;font-size:.94rem;border:1.5px solid var(--accent);background:var(--accent);color:#fff;display:inline-flex;align-items:center;gap:8px;justify-content:center;text-decoration:none}
-@media(prefers-color-scheme:dark){.btn{color:#06231f}}
+.btn{border-radius:12px;padding:11px 18px;font-weight:800;font-size:.94rem;border:1.5px solid var(--accent);background:var(--accent);color:#fdfcf8;display:inline-flex;align-items:center;gap:8px;justify-content:center;text-decoration:none}
+@media(prefers-color-scheme:dark){.btn{color:#1b1f20}}
 .btn:hover{background:var(--accent-strong)}
 .btn.secondary{background:var(--card);color:var(--accent-ink)}
 .btn.secondary:hover{background:var(--accent-soft)}
 .btn.ghost{background:transparent;border-color:var(--line-2);color:var(--ink-2)}
-.btn.danger{background:var(--card);border-color:var(--red);color:var(--red)}
+.btn.danger{background:transparent;border-color:var(--ink-2);color:var(--ink)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .btn.small{padding:8px 14px;font-size:.86rem}
 .btn.block{width:100%}
 .link-btn{background:none;border:none;color:var(--accent-ink);font-weight:800;padding:6px 4px}
 .pill{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:800;padding:4px 11px;border-radius:999px;white-space:nowrap}
 .pill .dot{width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
-.pill.green{background:var(--green-bg);color:var(--green)}
-.pill.amber{background:var(--amber-bg);color:var(--amber)}
-.pill.red{background:var(--red-bg);color:var(--red)}
+.pill.green{background:var(--ok-bg);color:var(--ok-ink);border:1px solid var(--accent)}
+.pill.amber{background:var(--warn-bg);color:var(--warn-ink);border:1.5px dashed var(--ink-2)}
+.pill.red{background:var(--stop-bg);color:var(--stop-ink);border:1px solid var(--stop-bg)}
 .pill.neutral{background:var(--paper);color:var(--ink-2);border:1px solid var(--line-2)}
 .pill.accent{background:var(--accent-soft);color:var(--accent-ink)}
 .lvl{font-weight:800;font-size:.72rem;letter-spacing:.04em;padding:4px 10px;border-radius:999px;white-space:nowrap}
-.lvl.A{background:var(--green-bg);color:var(--green)}.lvl.B{background:var(--amber-bg);color:var(--amber)}.lvl.C{background:var(--red-bg);color:var(--red)}
+.lvl.A{background:var(--ok-bg);color:var(--ok-ink);border:1px solid var(--accent)}.lvl.B{background:var(--warn-bg);color:var(--warn-ink);border:1.5px dashed var(--ink-2)}.lvl.C{background:var(--stop-bg);color:var(--stop-ink);border:1px solid var(--stop-bg)}
 .field label{display:block;font-size:.84rem;font-weight:800;color:var(--ink-2);margin-bottom:6px}
 .field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line-2);border-radius:12px;background:var(--card);color:var(--ink);padding:10px 13px}
 .field textarea{min-height:96px;resize:vertical}
@@ -177,8 +186,8 @@ main{padding:20px 16px 96px;flex:1}
 @media(min-width:900px){.toolbar{grid-template-columns:1fr 190px 170px 190px auto;align-items:end}}
 .segmented{display:inline-flex;background:var(--paper);border:1.5px solid var(--line-2);border-radius:999px;padding:4px;gap:4px;flex-wrap:wrap}
 .segmented button{border:none;background:transparent;color:var(--ink-2);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.9rem;min-height:2.5rem}
-.segmented button[aria-pressed="true"]{background:var(--accent);color:#fff}
-@media(prefers-color-scheme:dark){.segmented button[aria-pressed="true"]{color:#06231f}}
+.segmented button[aria-pressed="true"]{background:var(--accent);color:#fdfcf8}
+@media(prefers-color-scheme:dark){.segmented button[aria-pressed="true"]{color:#1b1f20}}
 .empty{text-align:center;padding:44px 22px;background:var(--card);border:1.5px dashed var(--line-2);border-radius:var(--radius)}
 .empty .eic{width:58px;height:58px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;margin:0 auto 14px}
 .empty .eic svg{width:28px;height:28px}
@@ -189,19 +198,19 @@ main{padding:20px 16px 96px;flex:1}
 @keyframes shimmer{to{background-position:-200% 0}}
 .spinner{width:18px;height:18px;border-radius:50%;border:3px solid var(--line-2);border-top-color:var(--accent);animation:spin .8s linear infinite;display:inline-block;vertical-align:-4px}
 @keyframes spin{to{transform:rotate(360deg)}}
-.error-box{border:1.5px solid var(--red);background:var(--red-bg);border-radius:12px;padding:14px 16px;margin-top:12px}
-.error-box .et{font-weight:800;color:var(--red)}
+.error-box{border:1.5px solid var(--stop-bg);background:var(--stop-bg);color:var(--stop-ink);border-radius:12px;padding:14px 16px;margin-top:12px}
+.error-box .et{font-weight:800;color:inherit}
 .error-box p{font-size:.9rem;margin-top:3px}
 .result{border-radius:12px;padding:14px 16px;margin-top:14px;border:1.5px solid var(--accent);background:var(--accent-soft)}
-.result.warn{border-color:var(--amber);background:var(--amber-bg)}
-.result.bad{border-color:var(--red);background:var(--red-bg)}
+.result.warn{border:1.5px dashed var(--ink-2);background:var(--warn-bg)}
+.result.bad{border-color:var(--stop-bg);background:var(--stop-bg);color:var(--stop-ink)}
 .result .rt{font-weight:800}
 .result p{font-size:.91rem;margin-top:3px}
 .note{font-size:.86rem;color:var(--ink-3);margin-top:11px;max-width:70ch}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .bar{height:11px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:9px}
 .bar i{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .5s ease}
-.bar i.low{background:var(--amber)}
+.bar i.low{background:var(--ink-2)}
 
 /* Dashboard */
 .metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:16px}
@@ -210,10 +219,10 @@ main{padding:20px 16px 96px;flex:1}
 .metric .num{font-size:1.9rem;font-weight:800;line-height:1.1}
 .metric .lbl{font-size:.86rem;color:var(--ink-2);font-weight:700;margin-top:2px}
 .metric .sub{font-size:.8rem;color:var(--ink-3)}
-.metric.alert .num{color:var(--red)}
+.metric.alert .num{color:var(--ink)}
 .gatebar{display:flex;height:16px;border-radius:999px;overflow:hidden;background:var(--line);margin:12px 0 10px}
 .gatebar i{display:block;height:100%}
-.gatebar .g{background:var(--green)}.gatebar .a{background:var(--amber)}.gatebar .r{background:var(--red)}
+.gatebar .g{background:var(--accent)}.gatebar .a{background:var(--ink-3)}.gatebar .r{background:var(--ink)}
 .legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.86rem;color:var(--ink-2);font-weight:600}
 .legend .dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px}
 .sys-row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
@@ -251,16 +260,16 @@ main{padding:20px 16px 96px;flex:1}
 .pb-grid .k{font-size:.74rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--sidebar-dim)}
 .pb-grid .v{font-weight:700;font-size:.94rem;margin-top:2px;overflow-wrap:anywhere}
 .gatebox{border-radius:12px;padding:14px 16px;border:1.5px solid var(--line);margin-bottom:16px}
-.gatebox.green{background:var(--green-bg);border-color:var(--green)}
-.gatebox.amber{background:var(--amber-bg);border-color:var(--amber)}
-.gatebox.red{background:var(--red-bg);border-color:var(--red)}
+.gatebox.green{background:var(--ok-bg);border-color:var(--accent);color:var(--ok-ink)}
+.gatebox.amber{background:var(--warn-bg);border:2px dashed var(--ink-2);color:var(--warn-ink)}
+.gatebox.red{background:var(--stop-bg);border-color:var(--stop-bg);color:var(--stop-ink)}
 .gatebox .g-title{font-weight:800}
 .gatebox ul{margin:5px 0 0;padding-left:18px;font-size:.9rem}
 .stepper{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
 .stepper span{border:1.5px solid var(--line);background:var(--card);color:var(--ink-3);border-radius:999px;padding:7px 13px;font-size:.82rem;font-weight:700;display:inline-flex;gap:7px;align-items:center}
 .stepper span.done{color:var(--accent-ink);border-color:var(--accent);background:var(--accent-soft)}
-.stepper span.now{background:var(--accent);border-color:var(--accent);color:#fff}
-@media(prefers-color-scheme:dark){.stepper span.now{color:#06231f}}
+.stepper span.now{background:var(--accent);border-color:var(--accent);color:#fdfcf8}
+@media(prefers-color-scheme:dark){.stepper span.now{color:#1b1f20}}
 .section{margin-bottom:16px}
 .section>h2{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .role-line{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:9px 0 12px;font-size:.88rem;color:var(--ink-2)}
@@ -280,18 +289,18 @@ main{padding:20px 16px 96px;flex:1}
 @media(min-width:1024px){.doc-evidence{grid-template-columns:1fr 1fr;align-items:start}}
 .doc-tabs{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
 .doc-tabs button{border:1.5px solid var(--line-2);background:var(--paper);color:var(--ink-2);border-radius:999px;padding:7px 14px;font-size:.84rem;font-weight:700;min-height:2.5rem}
-.doc-tabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
-@media(prefers-color-scheme:dark){.doc-tabs button[aria-pressed="true"]{color:#06231f}}
-.doc-page{background:#fff;color:#26302e;border:1px solid var(--line-2);border-radius:10px;padding:20px 22px;box-shadow:0 6px 18px rgba(20,35,32,.08)}
-@media(prefers-color-scheme:dark){.doc-page{background:#e9edea}}
-.doc-page .rs{font-size:.78rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#5b6b67;border-bottom:2px solid #cfdad6;padding-bottom:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.doc-tabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fdfcf8}
+@media(prefers-color-scheme:dark){.doc-tabs button[aria-pressed="true"]{color:#1b1f20}}
+.doc-page{background:#fdfcf8;color:#2b3335;border:1px solid var(--line-2);border-radius:10px;padding:20px 22px;box-shadow:0 1px 2px rgba(35,42,44,.06)}
+@media(prefers-color-scheme:dark){.doc-page{background:#eceade}}
+.doc-page .rs{font-size:.78rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#5e696d;border-bottom:2px solid #dedacf;padding-bottom:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .doc-page .dtitle{font-weight:800;font-size:1.05rem;margin:14px 0 2px}
-.doc-page .dmeta{font-size:.82rem;color:#5b6b67}
-.doc-line{height:11px;border-radius:6px;background:#dde5e1;margin:13px 0}
+.doc-page .dmeta{font-size:.82rem;color:#5e696d}
+.doc-line{height:11px;border-radius:6px;background:#e6e2d6;margin:13px 0}
 .doc-line.short{width:58%}.doc-line.mid{width:82%}
-.doc-quote{background:#fdf3d7;border:1.5px solid #d9a514;border-radius:10px;padding:12px 14px;margin:14px 0;font-size:.94rem}
-.doc-quote .qsrc{display:block;font-size:.76rem;color:#7a5c00;font-weight:700;margin-top:6px}
-.doc-missing{background:#fbeae8;border:1.5px solid #d8a09c;border-radius:10px;padding:12px 14px;margin:14px 0;font-size:.92rem;color:#6e1b16}
+.doc-quote{background:#e1ede9;border:1.5px solid #0e7569;border-radius:10px;padding:12px 14px;margin:14px 0;font-size:.94rem}
+.doc-quote .qsrc{display:block;font-size:.76rem;color:#084f47;font-weight:700;margin-top:6px}
+.doc-missing{background:#f6f4ee;border:1.5px dashed #232a2c;border-radius:10px;padding:12px 14px;margin:14px 0;font-size:.92rem;color:#232a2c}
 .evidence-list{display:grid;gap:10px;margin-top:12px}
 .evidence{width:100%;text-align:left;border:1.5px solid var(--line);background:var(--paper);border-radius:12px;padding:13px 15px;color:var(--ink)}
 .evidence.selected{border-color:var(--accent);background:var(--accent-soft)}
@@ -319,7 +328,7 @@ table.data th{color:var(--ink-3);font-size:.74rem;letter-spacing:.06em;text-tran
 .switch{width:56px;height:32px;border-radius:999px;border:1.5px solid var(--line-2);background:var(--paper);position:relative;flex:none;min-height:2rem}
 .switch::after{content:"";position:absolute;top:3px;left:3px;width:23px;height:23px;border-radius:50%;background:var(--ink-3);transition:left .2s ease,background .2s ease}
 .switch[aria-checked="true"]{background:var(--accent);border-color:var(--accent)}
-.switch[aria-checked="true"]::after{left:27px;background:#fff}
+.switch[aria-checked="true"]::after{left:27px;background:#fdfcf8}
 
 /* Notifikasi & audit */
 .notif-list{display:grid;gap:11px}
@@ -327,7 +336,7 @@ table.data th{color:var(--ink-3);font-size:.74rem;letter-spacing:.06em;text-tran
 .notif:hover{border-color:var(--accent)}
 .notif.unread{border-color:var(--accent);background:var(--accent-soft)}
 .notif .nic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--paper);color:var(--accent-ink)}
-.notif .nic.red{background:var(--red-bg);color:var(--red)}.notif .nic.amber{background:var(--amber-bg);color:var(--amber)}.notif .nic.green{background:var(--green-bg);color:var(--green)}
+.notif .nic.red{background:var(--stop-bg);color:var(--stop-ink)}.notif .nic.amber{background:var(--warn-bg);color:var(--warn-ink);border:1.5px dashed var(--ink-2)}.notif .nic.green{background:var(--ok-bg);color:var(--ok-ink)}
 .notif .nt{font-weight:800}
 .notif .nd{font-size:.9rem;color:var(--ink-2);margin-top:2px}
 .notif .nmeta{font-size:.79rem;color:var(--ink-3);margin-top:5px}
@@ -346,19 +355,20 @@ table.data th{color:var(--ink-3);font-size:.74rem;letter-spacing:.06em;text-tran
 .menu-list .chev{margin-left:auto;color:var(--ink-3)}
 
 /* Modal & toast */
-.modal-back{position:fixed;inset:0;background:rgba(10,18,16,.58);z-index:60;display:none;place-items:end center;padding:14px;padding-bottom:max(14px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.modal-back{position:fixed;inset:0;background:rgba(35,42,44,.55);z-index:60;display:none;place-items:end center;padding:14px;padding-bottom:max(14px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 .modal-back.open{display:grid}
 @media(min-width:720px){.modal-back{place-items:center}}
-.modal{background:var(--card);color:var(--ink);border-radius:18px;padding:22px;max-width:560px;width:100%;max-height:88vh;overflow-y:auto;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.modal{background:var(--card);color:var(--ink);border-radius:18px;padding:22px;max-width:560px;width:100%;max-height:88vh;overflow-y:auto;box-shadow:0 24px 60px rgba(35,42,44,.22)}
 .modal.wide{max-width:720px}
 .modal h2{font-size:1.18rem;font-weight:800}
 .modal .mdesc{color:var(--ink-2);font-size:.95rem;margin-top:8px}
 .modal .msummary{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin-top:14px;font-size:.92rem}
 .modal .mactions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;justify-content:flex-end}
-.toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:max(86px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));z-index:70;background:var(--sidebar);color:var(--sidebar-ink);border-radius:14px;padding:13px 18px;font-weight:700;font-size:.92rem;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;max-width:min(92vw,540px);box-shadow:0 14px 36px rgba(0,0,0,.28);display:flex;gap:10px;align-items:center}
+.toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:max(86px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));z-index:70;background:var(--sidebar);color:var(--sidebar-ink);border-radius:14px;padding:13px 18px;font-weight:700;font-size:.92rem;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;max-width:min(92vw,540px);box-shadow:0 14px 36px rgba(35,42,44,.2);display:flex;gap:10px;align-items:center}
 @media(min-width:1024px){.toast{bottom:max(24px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-.toast svg{color:#2dd4bf}
+.toast svg{color:#63c7b8}
+@media(prefers-color-scheme:dark){.toast svg{color:#0a5a51}}
 .footer-note{margin-top:24px;font-size:.85rem;color:var(--ink-3);max-width:82ch}
 
 /* ===== Kenyamanan pengguna 40 tahun ke atas ===== */
@@ -375,7 +385,7 @@ table.data th{color:var(--ink-3);font-size:.74rem;letter-spacing:.06em;text-tran
 .field input,.field select,.field textarea{border-width:2px;border-radius:14px;padding:13px 15px;background:var(--card)}
 .field textarea{min-height:120px}
 .field .help{font-size:.92rem;color:var(--ink-2);margin-top:7px}
-.field input[aria-invalid="true"],.field textarea[aria-invalid="true"]{border-color:var(--red);background:var(--red-bg)}
+.field input[aria-invalid="true"],.field textarea[aria-invalid="true"]{border-color:var(--ink);border-style:dashed;background:var(--warn-bg)}
 .form-grid{gap:18px}
 .toolbar{gap:14px;margin-bottom:18px}
 @media(min-width:900px){.toolbar{grid-template-columns:1.4fr 1fr 1fr 1fr auto;align-items:end}}
@@ -525,8 +535,8 @@ table.data th{color:var(--ink-2);font-size:.88rem}
 .form-error{border-width:2px;padding:14px 16px;font-size:1rem}
 /* Bantuan di tiap halaman */
 .help-strip{display:flex;gap:14px;align-items:flex-start;background:var(--accent-soft);border:2px solid var(--accent);border-radius:var(--radius);padding:18px 20px;margin-bottom:20px}
-.help-strip .hic{width:46px;height:46px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.3rem;flex:none}
-@media(prefers-color-scheme:dark){.help-strip .hic{color:#06231f}}
+.help-strip .hic{width:46px;height:46px;border-radius:50%;background:var(--accent);color:#fdfcf8;display:grid;place-items:center;font-weight:800;font-size:1.3rem;flex:none}
+@media(prefers-color-scheme:dark){.help-strip .hic{color:#1b1f20}}
 .help-strip .ht{font-weight:800;font-size:1.05rem}
 .help-strip ol{margin:6px 0 0;padding-left:22px;color:var(--ink-2);font-size:1rem;line-height:1.65}
 .help-strip p{color:var(--ink-2);font-size:1rem;margin-top:4px}
@@ -538,8 +548,8 @@ table.data th{color:var(--ink-2);font-size:.88rem}
 .text-size-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .text-size-row .ts-label{font-weight:800}
 .text-size-row button{border:2px solid var(--line-2);background:var(--card);color:var(--ink);border-radius:13px;padding:10px 16px;font-weight:800;min-height:3.25rem}
-.text-size-row button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
-@media(prefers-color-scheme:dark){.text-size-row button[aria-pressed="true"]{color:#06231f}}
+.text-size-row button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fdfcf8}
+@media(prefers-color-scheme:dark){.text-size-row button[aria-pressed="true"]{color:#1b1f20}}
 .topbar .text-size-row{gap:6px}
 .topbar .text-size-row button{padding:8px 13px;min-height:3.25rem}
 @media(max-width:720px){.topbar .text-size-row .ts-label{display:none}}
@@ -570,18 +580,18 @@ table.data th{color:var(--ink-2);font-size:.88rem}
 .scan-steps{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
 .scan-steps span{border:2px solid var(--line);background:var(--card);color:var(--ink-2);border-radius:999px;padding:10px 16px;font-weight:800;font-size:.98rem}
 .scan-steps span.done{color:var(--accent-ink);border-color:var(--accent);background:var(--accent-soft)}
-.scan-steps span.now{background:var(--accent);border-color:var(--accent);color:#fff}
-@media(prefers-color-scheme:dark){.scan-steps span.now{color:#06231f}}
+.scan-steps span.now{background:var(--accent);border-color:var(--accent);color:#fdfcf8}
+@media(prefers-color-scheme:dark){.scan-steps span.now{color:#1b1f20}}
 .scan-layout{display:grid;gap:20px;align-items:start}
 @media(min-width:1024px){.scan-layout{grid-template-columns:1fr 1.15fr}}
 .scan-preview{position:relative;overflow:hidden}
 .scan-line{position:absolute;left:0;right:0;height:6px;background:var(--accent);opacity:.85;animation:scanmove 1.6s ease-in-out infinite alternate}
 @keyframes scanmove{from{top:4%}to{top:94%}}
 .scan-frame{border:2.5px dashed var(--line-2);border-radius:16px;padding:22px;text-align:center;color:var(--ink-2);background:var(--paper)}
-.file-preview{width:100%;max-height:560px;border:2px solid var(--line-2);border-radius:12px;background:#fff}
+.file-preview{width:100%;max-height:560px;border:2px solid var(--line-2);border-radius:12px;background:#fdfcf8}
 img.file-preview{object-fit:contain}
 .ocr-field{border:2px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--paper);display:grid;gap:9px}
-.ocr-field.check{border-color:var(--amber);background:var(--amber-bg)}
+.ocr-field.check{border:1.5px dashed var(--ink-2);background:var(--warn-bg)}
 .ocr-field.changed{border-color:var(--accent)}
 .ocr-field .of-top{display:flex;flex-wrap:wrap;gap:9px;align-items:center;justify-content:space-between}
 .ocr-field .of-label{font-weight:800;font-size:1.05rem}
@@ -647,6 +657,50 @@ img,iframe{max-width:100%}
   .topbar .text-size-row .ts-label{display:inline}
   .topbar .text-size-row button{font-size:1.05rem}
 }
+
+/* ===== Tema bersih minimalis: satu latar, garis halus, tanpa latar bertumpuk ===== */
+h1,h2,h3{letter-spacing:-.015em}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;box-shadow:none}
+.card{border-width:1px;box-shadow:0 1px 2px rgba(35,42,44,.05)}
+.metric,.qrow,.notif,.menu-list button,.choice-btn,.login-card{box-shadow:0 1px 2px rgba(35,42,44,.05)}
+.btn{border-width:1.5px;transition:background .15s ease,border-color .15s ease,color .15s ease,transform .1s ease}
+.btn.danger:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn:active,.qrow:active,.metric:active,.choice-btn:active,.menu-list button:active{transform:scale(.995)}
+.qrow,.metric,.notif,.menu-list button,.account{border-width:1px;transition:border-color .15s ease,background .15s ease,transform .1s ease}
+.qrow:hover,.metric:hover,.menu-list button:hover{border-color:var(--accent)}
+.choice-btn{border-width:1.5px;transition:border-color .15s ease,background .15s ease,transform .1s ease}
+.item,.evidence,.code-card,.ocr-field,.glossary .gitem,.role-notice,.modal .msummary,.scan-frame{background:transparent}
+.evidence,.code-card,.ocr-field{border-width:1px}
+.account{background:transparent}
+.account.selected{background:var(--accent-soft);border-color:var(--accent)}
+.account.selected .avatar{background:var(--card)}
+.search-global input{background:var(--card);border-width:1.5px}
+.segmented{background:transparent;border-width:1.5px}
+.doc-tabs button{background:transparent;border-width:1.5px}
+.field input,.field select,.field textarea{border-width:1.5px}
+.icon-btn,.toggle,.jump-row a,.text-size-row button{border-width:1.5px}
+.stepper span,.scan-steps span{border-width:1.5px}
+.empty{border-width:1.5px}
+.topbar{background:var(--paper)}
+.sidebar{border-right:1px solid var(--line)}
+@media(min-width:960px){.login-side{border-right:1px solid var(--line)}}
+@media(max-width:959px){.login-side{border-top:1px solid var(--line)}}
+.nav .nav-label{text-transform:none;letter-spacing:0;color:var(--ink-3)}
+.nav button{color:var(--ink-2)}
+.nav button:hover{color:var(--ink);background:var(--card)}
+.sidebar .user-box{background:var(--card)}
+.patient-banner{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 1px 2px rgba(35,42,44,.05)}
+.patient-banner .dx{color:var(--ink-2)}
+.pb-grid .k{color:var(--ink-3);text-transform:none;letter-spacing:0}
+.qrow .next .nlabel{text-transform:none;letter-spacing:0}
+.help-strip{background:var(--card);border:1px solid var(--line)}
+.now-step{border:none;color:var(--accent-ink)}
+.pill.neutral{background:transparent}
+.metric.alert{border:1.5px dashed var(--ink-2)}
+.gatebar .a{background:repeating-linear-gradient(45deg,var(--ink-3) 0 6px,var(--line) 6px 12px)}
+.login-card{border-radius:16px}
+.modal{border-radius:16px}
+.toast{background:var(--ink);color:var(--paper)}
 </style>
 </head>
 <body>
@@ -667,7 +721,7 @@ img,iframe{max-width:100%}
     </div>
     <div class="login-points">
       <div><div class="pic" id="lp-1"></div><div><strong>AI hanya menyiapkan bukti, bukan memutuskan</strong><span>Setiap usulan kode menunjukkan kutipan dokumen asalnya. Kalau buktinya ragu, AI berhenti mengusulkan dan meminta penjelasan dokter.</span></div></div>
-      <div><div class="pic" id="lp-2"></div><div><strong>Pemeriksaan keamanan klaim (gate)</strong><span>Kode tanpa bukti yang jelas tidak boleh diloloskan. Keadaan hati-hati (gate kuning) wajib disetujui dua petugas berbeda dan ditulis alasannya.</span></div></div>
+      <div><div class="pic" id="lp-2"></div><div><strong>Pemeriksaan keamanan klaim (gate)</strong><span>Kode tanpa bukti yang jelas tidak boleh diloloskan. Keadaan hati-hati wajib disetujui dua petugas berbeda dan ditulis alasannya.</span></div></div>
       <div><div class="pic" id="lp-3"></div><div><strong>Pengiriman selalu manual oleh petugas</strong><span>Tidak ada pengiriman otomatis ke BPJS. Petugas pengurus klaim (casemix) memeriksa dulu, lalu mengirim lewat e-Klaim dan mencatat nomor referensinya.</span></div></div>
     </div>
     <p class="foot">Hanya untuk staf yang berwenang. Semua tindakan tercatat di catatan riwayat. Bila akun Anda belum terdaftar, hubungi Admin SIMRS.</p>
@@ -824,7 +878,7 @@ ep({id:"EP-2026-1202",sep:"0301R0011226V000118",rm:"00-77-40-19",patient:"Siti R
   cbg:"Kelompok klaim (CBG): infeksi ginjal & saluran kemih (berubah bila sepsis dikonfirmasi dokter)",amberReasons:["Diagnosis sepsis bergantung pada jawaban dokter","Dosis meropenem perlu penyesuaian fungsi ginjal"]}),
 ep({id:"EP-2026-1203",sep:"0301R0011226V000124",rm:"00-91-05-63",patient:"Agus Wijaya",profil:"61 tahun · Laki-laki",kelas:"Kelas 3",unit:"Rawat Inap Penyakit Dalam",dpjp:"dr. Andi Saputra, Sp.PD",los:"6 hari",masuk:"9 Des 2026",pulang:"15 Des 2026",dx:"Diabetes tipe 2 + ulkus kaki",priority:"Tinggi",due:"Hari ini 12.00",waitHrs:7,stage:3,
   docs:[{name:"Resume medis",src:"Unggah berkas",ver:"v1"},{name:"CPPT + perawatan luka",src:"Unggah berkas",ver:"v4"},{name:"Hasil laboratorium",src:"SIMRS",ver:"v1"},{name:"Foto luka (dokumentasi)",src:"Unggah berkas",ver:"v1"}],
-  ocr:91,ocrNote:"Hasil pindai jelas. Berkas ini berhenti (gate merah) bukan karena dokumen, melainkan karena ada kode tanpa bukti.",
+  ocr:91,ocrNote:"Hasil pindai jelas. Berkas ini berhenti bukan karena dokumen, melainkan karena ada kode tanpa bukti.",
   evidence:[
     {lvl:"A",title:"Diabetes tipe 2",quote:"DM tipe 2, gula darah sewaktu 312 mg/dL, HbA1c 9,1%.",src:"Resume medis, hal. 1",doc:0},
     {lvl:"A",title:"Ulkus kaki",quote:"Ulkus plantar pedis kanan 3×2 cm, dasar granulasi, tanpa nekrosis.",src:"CPPT + perawatan luka, hal. 5",doc:1},
@@ -955,7 +1009,7 @@ function seedAudit(){
     ["EP-2026-1205","Pertanyaan ke dokter terkirim: meminta penjelasan gagal napas","Rizky Pratama (Koder)"],
     ["EP-2026-1209","Kode akhir dikunci koder, menunggu pemeriksaan verifikator","Rizky Pratama (Koder)"],
     ["EP-2026-1207","Pemeriksaan obat selesai: furosemid sesuai","Dewi Anggraini (Apoteker)"],
-    ["EP-2026-1203","BERHENTI (gate merah): usulan E11.5 tanpa bukti yang jelas","Sistem (aturan gate)"],
+    ["EP-2026-1203","BERHENTI: usulan E11.5 tanpa bukti yang jelas","Sistem (aturan gate)"],
     ["EP-2026-1204","Dokumen buram (keterbacaan 68 dari 100): diminta pindai ulang","Sistem (pemeriksaan kualitas)"],
     ["EP-2026-1202","AI berhenti mengusulkan sepsis (A41.9): bukti gangguan organ tidak ditemukan","Sistem (map bukti)"]
   ];
@@ -974,12 +1028,12 @@ function byId(id){return EPISODES.find(function(e){return e.id===id;});}
 function hasUnsupported(e){return e.codes.some(function(c){return c.unsupported;})&&!e.flags.unsupportedRemoved;}
 function gate(e){
   if(e.stage>=9)return{level:"green",label:"Selesai — hasil BPJS sudah dicatat",reasons:["Hasil pemeriksaan BPJS sudah dicatat. Berkas ini tidak perlu dikerjakan lagi."]};
-  if(hasUnsupported(e))return{level:"red",label:"BERHENTI (gate merah) — tidak boleh diloloskan",reasons:["Ada usulan kode penyakit tanpa bukti yang jelas di dokumen. Koder wajib menolak usulan itu. Keadaan ini tidak bisa diloloskan paksa (tidak ada override)."]};
-  if(e.ocr<80&&!e.flags.rescanned&&e.stage>=1)return{level:"red",label:"BERHENTI (gate merah) — dokumen belum terbaca",reasons:["Nilai keterbacaan dokumen (OCR) "+e.ocr+" dari 100, di bawah batas aman 80. Pindai ulang atau unggah ulang dokumen yang lebih jelas sebelum melanjutkan."]};
+  if(hasUnsupported(e))return{level:"red",label:"BERHENTI — tidak boleh diloloskan",reasons:["Ada usulan kode penyakit tanpa bukti yang jelas di dokumen. Koder wajib menolak usulan itu. Keadaan ini tidak bisa diloloskan paksa (tidak ada override)."]};
+  if(e.ocr<80&&!e.flags.rescanned&&e.stage>=1)return{level:"red",label:"BERHENTI — dokumen belum terbaca",reasons:["Nilai keterbacaan dokumen (OCR) "+e.ocr+" dari 100, di bawah batas aman 80. Pindai ulang atau unggah ulang dokumen yang lebih jelas sebelum melanjutkan."]};
   var reasons=(e.amberReasons||[]).slice();
   if(e.flags.drugFlagged&&!e.flags.drugDone)reasons.push("Apoteker menandai masalah obat yang belum selesai ditindaklanjuti.");
-  if(reasons.length)return{level:"amber",label:"HATI-HATI (gate kuning) — perlu persetujuan 2 petugas + alasan tertulis",reasons:reasons};
-  return{level:"green",label:"AMAN (gate hijau) — bukti lengkap",reasons:["Semua kode akhir punya bukti yang jelas dan tidak ada masalah yang masih terbuka."]};
+  if(reasons.length)return{level:"amber",label:"HATI-HATI — perlu persetujuan 2 petugas + alasan tertulis",reasons:reasons};
+  return{level:"green",label:"AMAN — bukti lengkap",reasons:["Semua kode akhir punya bukti yang jelas dan tidak ada masalah yang masih terbuka."]};
 }
 function nextTask(e){
   var f=e.flags;
@@ -1007,7 +1061,7 @@ function myTasks(){return EPISODES.filter(function(e){var t=nextTask(e);return t
 function prioRank(p){return p==="Tinggi"?0:p==="Sedang"?1:2;}
 
 /* ================= Komponen render ================= */
-function pillGate(e){var g=gate(e);var t=g.level==="red"?"✕ BERHENTI (gate merah)":g.level==="amber"?"! HATI-HATI (gate kuning)":"✓ AMAN (gate hijau)";return '<span class="pill '+g.level+'">'+esc(t)+'</span>';}
+function pillGate(e){var g=gate(e);var t=g.level==="red"?"✕ BERHENTI":g.level==="amber"?"! HATI-HATI":"✓ AMAN";return '<span class="pill '+g.level+'">'+esc(t)+'</span>';}
 function lvlLabel(l){return l==="A"?"Bukti A — jelas":l==="B"?"Bukti B — ragu, periksa lagi":"Bukti C — tidak ditemukan";}
 function maskId(v){
   if(!maskIds)return v;
@@ -1057,7 +1111,7 @@ function notifications(){
   var list=[];
   EPISODES.forEach(function(e){
     var t=nextTask(e),g=gate(e);
-    if(g.level==="red"&&e.stage<9)list.push({id:"gate-"+e.id,ep:e.id,role:"koder",kind:"red",icon:"alert",title:"BERHENTI (gate merah): "+e.patient,desc:g.reasons[0],meta:e.id+" · "+e.unit});
+    if(g.level==="red"&&e.stage<9)list.push({id:"gate-"+e.id,ep:e.id,role:"koder",kind:"red",icon:"alert",title:"BERHENTI: "+e.patient,desc:g.reasons[0],meta:e.id+" · "+e.unit});
     if(e.stage===4&&e.flags.querySent&&!e.flags.queryAnswer)list.push({id:"query-"+e.id,ep:e.id,role:"dpjp",kind:"amber",icon:"msg",title:"Pertanyaan menunggu jawaban dokter: "+e.patient,desc:e.queryText,meta:e.id+" · Batas waktu "+e.due});
     if(t.role&&e.priority==="Tinggi"&&e.stage<9)list.push({id:"task-"+e.id,ep:e.id,role:t.role,kind:"amber",icon:"clock",title:"Kerjakan dulu: "+t.label,desc:e.patient+" — "+e.dx,meta:e.id+" · Batas waktu "+e.due});
     if(e.stage>=9)list.push({id:"done-"+e.id,ep:e.id,role:"casemix",kind:"green",icon:"check",title:"Hasil BPJS sudah dicatat: "+e.patient,desc:(e.flags.bpjsResult||"")+" — "+(e.flags.bpjsNote||""),meta:e.id+" · Ref. e-Klaim "+(e.flags.eklaimRef||"—")});
@@ -1127,11 +1181,11 @@ function viewBantuan(){
     ["Koder","Petugas yang menentukan kode penyakit dan tindakan dari dokumen rekam medis."],
     ["Verifikator","Petugas kedua yang memeriksa ulang kode koder, supaya tidak ada yang memeriksa pekerjaannya sendiri."],
     ["Casemix (pengurus klaim)","Petugas yang memeriksa kelengkapan akhir klaim, menyetujui, lalu mengirim manual lewat e-Klaim."],
-    ["Gate (pemeriksaan keamanan)","Tanda keadaan berkas. <strong>AMAN / hijau</strong>: bukti lengkap. <strong>HATI-HATI / kuning</strong>: boleh lanjut hanya dengan persetujuan 2 petugas berbeda + alasan tertulis. <strong>BERHENTI / merah</strong>: tidak boleh diloloskan sama sekali; masalahnya harus diperbaiki dulu."],
+    ["Gate (pemeriksaan keamanan)","Tanda keadaan berkas, dibedakan dari kata, tanda, dan terang-gelapnya — bukan dari warna saja. <strong>✓ AMAN</strong> (teal muda): bukti lengkap. <strong>! HATI-HATI</strong> (garis putus-putus): boleh lanjut hanya dengan persetujuan 2 petugas berbeda + alasan tertulis. <strong>✕ BERHENTI</strong> (arang pekat): tidak boleh diloloskan sama sekali; masalahnya harus diperbaiki dulu."],
     ["OCR (deteksi tulisan)","Cara komputer membaca tulisan dari hasil pindai/scan dokumen. Nilai 80–100 berarti terbaca jelas. Di bawah 80 dokumen dianggap buram dan harus dipindai ulang."],
     ["Query (pertanyaan ke dokter)","Pertanyaan tertulis koder kepada dokter bila bukti di dokumen belum jelas. Maksimal 2 pertanyaan per berkas, dan tidak pernah menyebut tarif."],
     ["Abstain (AI berhenti mengusulkan)","Bila bukti ragu, AI tidak berani mengusulkan kode akhir. AI meminta penjelasan dokter dulu, bukan menebak."],
-    ["Override (meloloskan paksa)","Meloloskan berkas yang bermasalah. Untuk gate merah ini dilarang. Untuk gate kuning hanya boleh dengan 2 persetujuan + alasan tertulis."],
+    ["Override (meloloskan paksa)","Meloloskan berkas yang bermasalah. Untuk berkas BERHENTI ini dilarang. Untuk berkas HATI-HATI hanya boleh dengan 2 persetujuan + alasan tertulis."],
     ["Map bukti A / B / C","Kumpulan kutipan dari dokumen. <strong>A</strong> = bukti jelas. <strong>B</strong> = ragu, perlu diperiksa manusia. <strong>C</strong> = tidak ditemukan di dokumen."],
     ["Addendum","Catatan tambahan resmi dari dokter untuk melengkapi resume medis."],
     ["e-Klaim","Aplikasi resmi Kemenkes untuk mengirim berkas klaim ke BPJS. Pengiriman selalu manual oleh petugas casemix."],
@@ -1151,7 +1205,7 @@ function viewBantuan(){
     +'<div class="glossary">'+istilah.map(function(g){return '<div class="gitem"><div class="gterm">'+esc(g[0])+'</div><div class="gdesc">'+g[1]+'</div></div>';}).join("")+'</div></section>'
     +'<section class="card section"><h2>Kalau ada masalah</h2><div class="items">'
     +'<div class="item"><div class="t">Dokumen buram / nilai keterbacaan rendah</div><div class="d">Pindai ulang dengan kertas lurus, cahaya cukup, dan tulisan tidak terpotong. Lalu unggah atau pindai lagi dari halaman berkas pasien.</div></div>'
-    +'<div class="item"><div class="t">Tombol yang dicari tidak muncul</div><div class="d">Biasanya karena langkah itu tugas peran lain. Kotak kuning bergaris putus-putus di halaman berkas menjelaskan siapa yang harus mengerjakannya.</div></div>'
+    +'<div class="item"><div class="t">Tombol yang dicari tidak muncul</div><div class="d">Biasanya karena langkah itu tugas peran lain. Kotak bergaris putus-putus di halaman berkas menjelaskan siapa yang harus mengerjakannya.</div></div>'
     +'<div class="item"><div class="t">Salah ketik hasil deteksi tulisan</div><div class="d">Buka berkas pasien, ketuk <strong>Unggah PDF</strong> atau <strong>Pindai dengan Scanner</strong>, perbaiki kolom yang salah, lalu ketuk <strong>Simpan perbaikan</strong>. Perbaikan tercatat di catatan riwayat.</div></div>'
     +'<div class="item"><div class="t">Lupa kata sandi</div><div class="d">Hubungi Admin SIMRS untuk mengatur ulang kata sandi Anda. Jangan memakai akun staf lain.</div></div>'
     +'</div></section>';
@@ -1173,7 +1227,7 @@ function viewBeranda(){
       "Lihat kotak besar di bawah: itu <strong>tugas Anda</strong> hari ini.",
       "Ketuk <strong>Buka tugas saya</strong>, lalu ketuk nama pasien untuk mulai bekerja.",
       "Di halaman pasien, ikuti kotak <strong>“Langkah berikutnya”</strong>. Satu langkah saja setiap kali."])
-    +'<section class="card section" style="border:2.5px solid var(--accent)"><h2>'+ic("queue")+' Tugas Anda hari ini</h2>'
+    +'<section class="card section" style="border:1.5px solid var(--accent)"><h2>'+ic("queue")+' Tugas Anda hari ini</h2>'
     +(mine.length
       ?'<p style="font-size:1.15rem;margin-top:10px">Ada <strong>'+mine.length+' berkas pasien</strong> yang menunggu tindakan Anda sebagai '+esc(currentUser.roleLabel)+'.</p>'
         +'<div class="actions"><button class="btn" data-action="goto" data-view="antrean">Buka tugas saya ('+mine.length+' berkas)</button></div>'
@@ -1183,16 +1237,16 @@ function viewBeranda(){
     +'</section>'
     +'<div class="metrics">'
     +'<button class="metric" data-action="goto" data-view="episode"><div class="num">'+aktif.length+'</div><div class="lbl">Berkas sedang diproses</div><div class="sub">Ketuk untuk melihat semuanya</div></button>'
-    +'<button class="metric alert" data-action="filter-red"><div class="num">'+reds.length+'</div><div class="lbl">✕ BERHENTI (gate merah)</div><div class="sub">Tidak boleh diloloskan, harus diperbaiki</div></button>'
+    +'<button class="metric alert" data-action="filter-red"><div class="num">'+reds.length+'</div><div class="lbl">✕ BERHENTI</div><div class="sub">Tidak boleh diloloskan, harus diperbaiki</div></button>'
     +'<button class="metric" data-action="goto" data-view="laporan"><div class="num">'+sent.length+'</div><div class="lbl">Sudah terkirim ke BPJS</div><div class="sub">Dikirim manual lewat e-Klaim</div></button>'
     +'<button class="metric" data-action="goto" data-view="bantuan"><div class="num">?</div><div class="lbl">Bantuan &amp; arti istilah</div><div class="sub">Panduan singkat, bahasa sederhana</div></button>'
     +'</div>'
     +'<section class="card section"><h2>Keadaan berkas yang sedang diproses</h2>'
-    +'<p class="hint">Dari '+aktif.length+' berkas. Warna selalu disertai kata, jadi tidak perlu menghafal warna.</p>'
+    +'<p class="hint">Dari '+aktif.length+' berkas. Setiap keadaan disertai kata dan tanda, jadi tidak perlu menghafal warna.</p>'
     +'<div class="items">'
-    +'<div class="item"><div class="top"><span class="t">✓ AMAN (gate hijau) — '+greens.length+' berkas</span></div><div class="d">Bukti lengkap, boleh lanjut ke langkah berikutnya.</div></div>'
-    +'<div class="item"><div class="top"><span class="t">! HATI-HATI (gate kuning) — '+ambers.length+' berkas</span></div><div class="d">Boleh lanjut hanya dengan persetujuan 2 petugas berbeda dan alasan tertulis.</div></div>'
-    +'<div class="item"><div class="top"><span class="t">✕ BERHENTI (gate merah) — '+reds.length+' berkas</span></div><div class="d">Tidak boleh diloloskan. Masalahnya harus diperbaiki dulu, misalnya menolak kode tanpa bukti atau memindai ulang dokumen buram.</div></div>'
+    +'<div class="item"><div class="top"><span class="t">✓ AMAN — '+greens.length+' berkas</span></div><div class="d">Bukti lengkap, boleh lanjut ke langkah berikutnya.</div></div>'
+    +'<div class="item"><div class="top"><span class="t">! HATI-HATI — '+ambers.length+' berkas</span></div><div class="d">Boleh lanjut hanya dengan persetujuan 2 petugas berbeda dan alasan tertulis.</div></div>'
+    +'<div class="item"><div class="top"><span class="t">✕ BERHENTI — '+reds.length+' berkas</span></div><div class="d">Tidak boleh diloloskan. Masalahnya harus diperbaiki dulu, misalnya menolak kode tanpa bukti atau memindai ulang dokumen buram.</div></div>'
     +'</div><div class="actions"><button class="btn secondary" data-action="export-episodes">'+ic("download")+' Unduh daftar berkas (CSV/Excel)</button></div></section>';
 }
 function integrationPill(i){
@@ -1224,7 +1278,7 @@ function toolbarHtml(){
   return '<div class="toolbar">'
     +'<div class="field"><label for="f-q">Cari pasien</label><input id="f-q" type="search" placeholder="Tulis nama, No. RM, atau nomor SEP…" value="'+esc(filters.q)+'" /><div class="help">Hasil langsung berubah saat Anda mengetik.</div></div>'
     +'<div class="field"><label for="f-status">Tampilkan berkas</label><select id="f-status">'
-    +[["semua","Semua berkas"],["aktif","Yang sedang diproses"],["merah","✕ BERHENTI (gate merah)"],["kuning","! HATI-HATI (gate kuning)"],["hijau","✓ AMAN (gate hijau)"],["selesai","Yang sudah selesai"]].map(function(o){return '<option value="'+o[0]+'"'+(filters.status===o[0]?" selected":"")+'>'+o[1]+'</option>';}).join("")
+    +[["semua","Semua berkas"],["aktif","Yang sedang diproses"],["merah","✕ BERHENTI"],["kuning","! HATI-HATI"],["hijau","✓ AMAN"],["selesai","Yang sudah selesai"]].map(function(o){return '<option value="'+o[0]+'"'+(filters.status===o[0]?" selected":"")+'>'+o[1]+'</option>';}).join("")
     +'</select></div>'
     +'<div class="field"><label for="f-prio">Pentingnya</label><select id="f-prio">'
     +[["semua","Semua"],["Tinggi","Kerjakan dulu"],["Sedang","Sedang"],["Rendah","Rendah"]].map(function(o){return '<option value="'+o[0]+'"'+(filters.prio===o[0]?" selected":"")+'>'+o[1]+'</option>';}).join("")
@@ -1308,7 +1362,7 @@ function actionPanel(e){
       +'<div class="result'+(f.bpjsResult==="Layak"?"":f.bpjsResult==="Pending"?" warn":" bad")+'"><div class="rt">Hasil pemeriksaan BPJS: '+esc(f.bpjsResult||"—")+'</div><p>Alasan / keterangan: '+esc(f.bpjsNote||"—")+'</p><p>Nomor referensi e-Klaim: <span class="mono">'+esc(f.eklaimRef||"—")+'</span></p></div>'
       +appeal+'</section>';
   }
-  var head='<section class="card section" style="border:2.5px solid var(--accent)"><div class="now-step">Langkah '+(e.stage+1)+' dari 9 — '+esc(STAGES[e.stage])+'</div>'
+  var head='<section class="card section" style="border:1.5px solid var(--accent)"><div class="now-step">Langkah '+(e.stage+1)+' dari 9 — '+esc(STAGES[e.stage])+'</div>'
     +'<h2>'+ic("queue")+' Langkah berikutnya: '+esc(t.label)+'</h2>'
     +'<div class="role-line"><span class="pill accent">Dikerjakan oleh: '+esc(ROLE_LABEL[t.role]||"—")+'</span><span class="pill neutral">Batas waktu '+esc(e.due)+'</span>'+pillPrio(e)+'</div>';
   var body="";
@@ -1353,7 +1407,7 @@ function actionPanel(e){
   if(e.stage===3){
     body='<p class="explain">AI mengusulkan kode penyakit dari bukti, lalu memeriksanya ke kamus kode resmi (ICD) dan aturan pengelompokan klaim (INA-CBG/iDRG). <strong>Anda yang memutuskan.</strong> Usulan bertanda <strong>“AI berhenti mengusulkan”</strong> tidak boleh dijadikan kode akhir tanpa bukti baru dari dokter.</p>'
       +codesTable(e)
-      +(hasUnsupported(e)?'<div class="error-box"><div class="et">✕ BERHENTI (gate merah)</div><p><strong>Masalahnya:</strong> ada usulan kode tanpa bukti yang jelas.</p><p><strong>Cara memperbaikinya:</strong> ketuk tombol <strong>“Tolak usulan kode yang tanpa bukti”</strong> di bawah. Berkas ini tidak bisa diloloskan paksa.</p></div>':"")
+      +(hasUnsupported(e)?'<div class="error-box"><div class="et">✕ BERHENTI</div><p><strong>Masalahnya:</strong> ada usulan kode tanpa bukti yang jelas.</p><p><strong>Cara memperbaikinya:</strong> ketuk tombol <strong>“Tolak usulan kode yang tanpa bukti”</strong> di bawah. Berkas ini tidak bisa diloloskan paksa.</p></div>':"")
       +(canAct("koder")
         ?'<div class="actions">'+(hasUnsupported(e)?'<button class="btn danger" data-action="remove-unsupported" data-id="'+e.id+'">'+ic("x")+' Tolak usulan kode yang tanpa bukti</button>':"")
           +'<button class="btn" data-action="complete-codes" data-id="'+e.id+'" '+(hasUnsupported(e)?"disabled":"")+'>Selesai memeriksa kode — lanjut</button></div>'
@@ -1417,9 +1471,9 @@ function actionPanel(e){
     body='<p class="explain">Petugas pengurus klaim (casemix) memeriksa kelengkapan akhir: kode sudah dikunci dan diperiksa dua petugas, obat sudah diperiksa apoteker, dan keadaan pemeriksaan keamanan (gate). Kelompok klaim (CBG) hanya untuk memeriksa kewajaran, bukan mengubah diagnosis.</p>'
       +'<div class="item" style="margin-top:14px"><div class="top"><span class="t">'+esc(e.cbg)+'</span>'+pillGate(e)+'</div><div class="d">'+esc(g.reasons.join(" "))+'</div></div>';
     if(g.level==="red"){
-      body+='<div class="error-box"><div class="et">✕ BERHENTI (gate merah) — belum boleh disetujui</div><p>Berkas ini tidak bisa disetujui selama masalahnya belum diperbaiki. Keadaan ini tidak bisa diloloskan paksa oleh siapa pun.</p></div>';
+      body+='<div class="error-box"><div class="et">✕ BERHENTI — belum boleh disetujui</div><p>Berkas ini tidak bisa disetujui selama masalahnya belum diperbaiki. Keadaan ini tidak bisa diloloskan paksa oleh siapa pun.</p></div>';
     }else if(g.level==="amber"){
-      body+='<p class="explain" style="margin-top:12px"><strong>! HATI-HATI (gate kuning).</strong> Berkas ini hanya boleh disetujui bila <strong>dua petugas berbeda</strong> memberi persetujuan (petugas casemix dan verifikator) <strong>dan alasannya ditulis</strong>. Ikuti 3 langkah ini berurutan:</p>'
+      body+='<p class="explain" style="margin-top:12px"><strong>! HATI-HATI.</strong> Berkas ini hanya boleh disetujui bila <strong>dua petugas berbeda</strong> memberi persetujuan (petugas casemix dan verifikator) <strong>dan alasannya ditulis</strong>. Ikuti 3 langkah ini berurutan:</p>'
         +'<ol style="margin:10px 0 0;padding-left:24px;line-height:1.8"><li>Petugas casemix mengetuk tombol persetujuan pertama.</li><li>Verifikator mengetuk tombol persetujuan kedua.</li><li>Alasan ditulis, lalu tombol <strong>Setujui klaim</strong> diketuk.</li></ol>'
         +'<div class="toggle-row" style="margin-top:16px">'
         +'<button class="toggle" data-action="key-casemix" data-id="'+e.id+'" aria-pressed="'+f.keyCasemix+'" '+(canAct("casemix")?"":"disabled")+'>'+ic("lock","sm")+' Persetujuan 1 — Casemix'+(f.keyCasemix?" ✓ sudah diberikan":"")+'</button>'
@@ -1507,7 +1561,7 @@ function viewDetail(){
     +'<a href="#bagian-obat">'+ic("pill","sm")+' Obat &amp; pertanyaan dokter</a>'
     +'<a href="#bagian-riwayat">'+ic("clock","sm")+' Riwayat</a></nav>'
     +'<section class="card section"><h2>Semua langkah berkas ini</h2><p class="hint">Anda sekarang di langkah '+(Math.min(e.stage+1,9))+' dari 9. Tanda centang berarti langkah sudah selesai.</p><div style="margin-top:14px">'+stepperHtml(e)+'</div></section>'
-    +'<section class="card section" id="bagian-dokumen"><h2>'+ic("doc")+' Dokumen &amp; kumpulan bukti</h2><p class="hint">Ketuk satu bukti untuk melihat dokumen asalnya. Kutipan berwarna kuning adalah dasar usulan kode.</p>'
+    +'<section class="card section" id="bagian-dokumen"><h2>'+ic("doc")+' Dokumen &amp; kumpulan bukti</h2><p class="hint">Ketuk satu bukti untuk melihat dokumen asalnya. Kutipan yang ditandai teal adalah dasar usulan kode.</p>'
     +'<div class="big-actions"><button class="btn" data-action="open-scan" data-mode="pdf" data-id="'+e.id+'">'+ic("upload")+' Unggah PDF</button>'
     +'<button class="btn secondary" data-action="open-scan" data-mode="scanner" data-id="'+e.id+'">'+ic("scan")+' Pindai dengan Scanner</button></div>'
     +'<p class="note">Hasil deteksi tulisan (OCR) dari PDF atau scanner bisa diperiksa dan diperbaiki sebelum disimpan.</p>'
@@ -1549,7 +1603,7 @@ function viewNotifikasi(){
   return '<div class="page-head"><div><h1>Pemberitahuan</h1><p class="sub">Tugas mendesak, berkas yang berhenti, pertanyaan yang menunggu dokter, dan hasil BPJS.</p></div></div>'
     +helpBox("Cara memakai halaman ini",[
       "Ketuk satu pemberitahuan untuk langsung membuka berkas pasiennya.",
-      "Titik berwarna berarti <strong>belum dibaca</strong>.",
+      "Titik teal berarti <strong>belum dibaca</strong>.",
       "Pilih <strong>“Untuk saya”</strong> agar hanya tugas Anda yang tampil."])
     +'<div class="segmented" role="group" aria-label="Pilih pemberitahuan siapa yang ditampilkan" style="margin-bottom:16px">'
     +'<button data-action="notif-scope" data-scope="saya" aria-pressed="'+(notifScope==="saya")+'">Untuk saya</button>'
@@ -1576,7 +1630,7 @@ function viewLaporan(){
   function rows(map){return Object.keys(map).sort().map(function(k){return [k,map[k],Math.round(map[k]/total*100)+"%"];});}
   var byStage=countBy(EPISODES,statusLabel);
   var byUnit=countBy(EPISODES,function(e){return e.unit;});
-  var byGate=countBy(EPISODES,function(e){var g=gate(e).level;return g==="red"?"✕ BERHENTI (gate merah)":g==="amber"?"! HATI-HATI (gate kuning)":"✓ AMAN (gate hijau)";});
+  var byGate=countBy(EPISODES,function(e){var g=gate(e).level;return g==="red"?"✕ BERHENTI":g==="amber"?"! HATI-HATI":"✓ AMAN";});
   var byResult=countBy(EPISODES,function(e){return e.flags.bpjsResult||"Belum ada hasil";});
   var queries=EPISODES.filter(function(e){return e.queryNeeded;});
   var answered=queries.filter(function(e){return e.flags.queryAnswer;}).length;
@@ -1604,7 +1658,7 @@ function viewLaporan(){
     +'<div class="items">'
     +'<div class="item"><div class="t">Dokumen pindai buram</div><div class="d">Berkas dengan nilai keterbacaan di bawah 80 berhenti di langkah pemeriksaan dokumen. Memindai dengan kertas lurus dan cahaya cukup mengurangi bukti yang ragu.</div></div>'
     +'<div class="item"><div class="t">Diagnosis yang sering belum jelas</div><div class="d">Sepsis dan gagal napas paling sering membutuhkan pertanyaan ke dokter. Kesepakatan bersama dokter dan koder membantu keputusan yang konsisten.</div></div>'
-    +'<div class="item"><div class="t">Kode tanpa bukti</div><div class="d">Setiap usulan tanpa bukti yang jelas ditolak dan tercatat. Berkas BERHENTI (gate merah) tidak punya jalan meloloskan paksa.</div></div>'
+    +'<div class="item"><div class="t">Kode tanpa bukti</div><div class="d">Setiap usulan tanpa bukti yang jelas ditolak dan tercatat. Berkas BERHENTI tidak punya jalan meloloskan paksa.</div></div>'
     +'</div></section>'
     +'<section class="card" style="margin-top:20px"><h2>Penyebab berkas berhenti, pending, atau ditolak</h2><p class="hint">Untuk perbaikan: penyebab yang paling sering muncul sebaiknya diperbaiki lebih dulu.</p>'
     +'<div class="items">'
@@ -1618,7 +1672,7 @@ function viewLaporan(){
     +'<div class="items">'
     +'<div class="item"><div class="t">Huruf dasar besar</div><div class="d">18 piksel, bisa dinaikkan menjadi Besar dan Sangat besar dari tombol ukuran huruf.</div></div>'
     +'<div class="item"><div class="t">Tombol mudah diketuk</div><div class="d">Tinggi tombol utama paling sedikit 56 piksel, di atas patokan umum 48 piksel untuk jari.</div></div>'
-    +'<div class="item"><div class="t">Status tidak hanya warna</div><div class="d">Setiap keadaan memakai kata dan tanda: ✓ AMAN, ! HATI-HATI, ✕ BERHENTI.</div></div>'
+    +'<div class="item"><div class="t">Status tidak hanya warna</div><div class="d">Setiap keadaan memakai kata, tanda, dan terang-gelap yang berbeda: ✓ AMAN, ! HATI-HATI, ✕ BERHENTI.</div></div>'
     +'<div class="item"><div class="t">Bantuan selalu terlihat</div><div class="d">Tombol Bantuan ada di bagian atas setiap halaman, dan tiap halaman punya kotak panduan singkat.</div></div>'
     +'<div class="item"><div class="t">Satu langkah utama per layar</div><div class="d">Kotak “Langkah berikutnya” menunjukkan satu pekerjaan dan siapa yang mengerjakannya.</div></div>'
     +'</div></section>';
@@ -1711,15 +1765,15 @@ function viewPengaturan(){
     +'</div><div class="grid">'
     +'<section class="card"><h2>Pemberitahuan yang saya terima</h2><p class="hint">Geser sakelar untuk menyalakan atau mematikan. Sakelar menyala berarti pemberitahuan itu dikirim ke Anda.</p>'
     +switchRow("notifTugas","Tugas baru untuk saya","Beri tahu saya bila ada berkas masuk tugas peran saya.")
-    +switchRow("notifGate","Berkas BERHENTI & HATI-HATI","Beri tahu saya bila berkas berhenti (gate merah) atau butuh 2 persetujuan (gate kuning).")
+    +switchRow("notifGate","Berkas BERHENTI & HATI-HATI","Beri tahu saya bila berkas berhenti atau butuh 2 persetujuan.")
     +switchRow("notifHasil","Hasil pemeriksaan BPJS","Beri tahu saya bila hasil layak, pending, atau tidak layak dicatat.")
     +switchRow("ringkasanHarian","Ringkasan pekerjaan tiap pagi","Satu ringkasan beban kerja setiap pagi untuk pengurus klaim.")
     +'</section>'
     +'<section class="card"><h2>Aturan pemeriksaan keamanan klaim (gate)</h2><p class="hint">Berlaku untuk semua berkas dan tidak bisa diubah dari aplikasi.</p>'
     +'<div class="items">'
-    +'<div class="item"><div class="top"><span class="t">✓ AMAN (gate hijau)</span><span class="pill green">Boleh lanjut</span></div><div class="d">Semua kode akhir punya bukti yang jelas dan tidak ada masalah terbuka.</div></div>'
-    +'<div class="item"><div class="top"><span class="t">! HATI-HATI (gate kuning)</span><span class="pill amber">2 persetujuan + alasan</span></div><div class="d">Wajib persetujuan petugas casemix dan verifikator (akun berbeda) serta alasan tertulis yang tercatat di catatan riwayat.</div></div>'
-    +'<div class="item"><div class="top"><span class="t">✕ BERHENTI (gate merah)</span><span class="pill red">Tidak boleh diloloskan</span></div><div class="d">Kode tanpa bukti yang jelas, atau dokumen tidak terbaca. Tidak ada jalan meloloskan paksa; masalahnya harus diperbaiki dulu.</div></div>'
+    +'<div class="item"><div class="top"><span class="t">✓ AMAN</span><span class="pill green">Boleh lanjut</span></div><div class="d">Semua kode akhir punya bukti yang jelas dan tidak ada masalah terbuka.</div></div>'
+    +'<div class="item"><div class="top"><span class="t">! HATI-HATI</span><span class="pill amber">2 persetujuan + alasan</span></div><div class="d">Wajib persetujuan petugas casemix dan verifikator (akun berbeda) serta alasan tertulis yang tercatat di catatan riwayat.</div></div>'
+    +'<div class="item"><div class="top"><span class="t">✕ BERHENTI</span><span class="pill red">Tidak boleh diloloskan</span></div><div class="d">Kode tanpa bukti yang jelas, atau dokumen tidak terbaca. Tidak ada jalan meloloskan paksa; masalahnya harus diperbaiki dulu.</div></div>'
     +'<div class="item"><div class="top"><span class="t">AI berhenti mengusulkan &amp; bertanya ke dokter</span><span class="pill accent">Abstain + query</span></div><div class="d">Saat bukti ragu, AI tidak mengusulkan kode akhir dan meminta penjelasan dokter (maksimal 2 pertanyaan per berkas, tanpa menyebut tarif).</div></div>'
     +'</div></section>'
     +'<section class="card"><h2>Privasi data pasien</h2><p class="hint">Tampilkan data pasien seperlunya saja, apalagi di layar yang bisa dilihat orang lain.</p>'
@@ -2213,7 +2267,7 @@ document.addEventListener("click",function(ev){
     case "complete-evidence":e.flags.evidenceReviewed=true;advance(e,3,"Kumpulan bukti diperiksa koder","Lanjut periksa usulan kode penyakit.");break;
     case "remove-unsupported":
       confirmAction("Tolak usulan kode yang tanpa bukti?",
-        "Usulan kode tanpa bukti yang jelas akan ditolak, dan berkas tidak lagi berhenti (gate merah terbuka). Penolakan ini tercatat di catatan riwayat dan tidak bisa dibatalkan dari aplikasi.",
+        "Usulan kode tanpa bukti yang jelas akan ditolak, dan berkas tidak lagi berhenti. Penolakan ini tercatat di catatan riwayat dan tidak bisa dibatalkan dari aplikasi.",
         "<strong>"+esc(e.patient)+"</strong> · "+esc(e.dx),
         "Ya, tolak usulan",
         function(){e.flags.unsupportedRemoved=true;logAudit(e.id,"Usulan kode tanpa bukti ditolak koder; berkas tidak lagi berhenti");render(true);toast("Usulan tanpa bukti sudah ditolak. Berkas bisa dilanjutkan.");});
@@ -2267,18 +2321,18 @@ document.addEventListener("click",function(ev){
       advance(e,7,"Tindak lanjut masalah obat selesai","Masalah obat selesai. Lanjut persetujuan pengurus klaim.");break;
     case "key-casemix":
       e.flags.keyCasemix=!e.flags.keyCasemix;
-      if(e.flags.keyCasemix)logAudit(e.id,"Persetujuan 1 berkas hati-hati (gate kuning) diberikan petugas casemix");
+      if(e.flags.keyCasemix)logAudit(e.id,"Persetujuan 1 berkas hati-hati diberikan petugas casemix");
       render(true);break;
     case "key-verifier":
       e.flags.keyVerifier=!e.flags.keyVerifier;
-      if(e.flags.keyVerifier)logAudit(e.id,"Persetujuan 2 berkas hati-hati (gate kuning) diberikan verifikator");
+      if(e.flags.keyVerifier)logAudit(e.id,"Persetujuan 2 berkas hati-hati diberikan verifikator");
       render(true);break;
     case "casemix-approve":{
       var g=gate(e);
-      if(g.level==="red"){showError("Berkas ini BERHENTI (gate merah) dan tidak bisa disetujui. Perbaiki dulu masalahnya: tolak kode tanpa bukti atau pindai ulang dokumen buram.");break;}
+      if(g.level==="red"){showError("Berkas ini BERHENTI dan tidak bisa disetujui. Perbaiki dulu masalahnya: tolak kode tanpa bukti atau pindai ulang dokumen buram.");break;}
       if(g.level==="amber"){
         var reason=val("override-reason")||e.flags.overrideReason;
-        if(!e.flags.keyCasemix||!e.flags.keyVerifier){showError("Persetujuan belum lengkap. Berkas hati-hati (gate kuning) butuh persetujuan petugas casemix DAN verifikator. Minta petugas yang belum memberi persetujuan untuk mengetuk tombolnya.");break;}
+        if(!e.flags.keyCasemix||!e.flags.keyVerifier){showError("Persetujuan belum lengkap. Berkas hati-hati butuh persetujuan petugas casemix DAN verifikator. Minta petugas yang belum memberi persetujuan untuk mengetuk tombolnya.");break;}
         if(!reason){showError("Alasan menyetujui masih kosong. Tulis dulu alasan klinis dan dokumen pendukungnya, baru setujui.","override-reason");break;}
         e.flags.overrideReason=reason;
       }
