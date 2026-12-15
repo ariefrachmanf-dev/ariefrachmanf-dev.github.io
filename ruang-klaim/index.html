@@ -972,14 +972,11 @@ body{position:relative}
 .login-side .bsub,.login-side .lede,.login-points span,.login-side .foot{color:rgba(246,244,238,.88)}
 .login-side h1,.login-side .bname,.login-points strong{color:#f6f4ee;text-shadow:0 1px 12px rgba(16,34,32,.45)}
 .login-points .pic{background:rgba(246,244,238,.14);border:1px solid rgba(246,244,238,.28);color:#b3ecdf}
-.login-side .photo-credit{font-size:.78rem;line-height:1.5;color:rgba(246,244,238,.75)}
-.login-side .photo-credit a{color:rgba(246,244,238,.9);text-underline-offset:3px}
 
 /* ===== Login lebih bersih: sedikit kotak, ruang napas lega ===== */
 .login-side{justify-content:space-between;gap:34px}
 .login-side .lede{margin-top:13px;max-width:38ch}
 .login-side .foot{margin-top:auto}
-.login-side .photo-credit{opacity:.75}
 .login-main{background:var(--paper)}
 .login-card{background:transparent;border:0;box-shadow:none;border-radius:0;max-width:446px;padding:34px 13px}
 .login-card h2{letter-spacing:-.02em}
@@ -993,6 +990,13 @@ body{position:relative}
 .login-card .link-btn{margin-top:13px!important;font-size:.95rem}
 .login-hint{border-top:0;margin-top:21px;padding-top:0}
 .login-hint summary{font-size:.9rem;font-weight:650;color:var(--ink-2)}
+.login-hint ul{list-style:none;margin:13px 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:5px}
+.login-hint li{min-width:0}
+.login-hint button{width:100%;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:13px;padding:8px 13px;border:1px solid var(--line);border-radius:13px;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:border-color .16s ease,background-color .16s ease}
+.login-hint button:hover{border-color:var(--accent);background:var(--accent-soft)}
+.login-hint button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.login-hint .role{font-weight:800;white-space:nowrap}
+.login-hint .uname{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9rem;color:var(--ink-2);overflow-wrap:anywhere;text-align:right}
 .login-prefs{gap:13px;margin-top:34px;padding-top:21px;border-top:1px solid var(--line)}
 .login-prefs .ts-label,.login-prefs .theme-label{font-size:.85rem;font-weight:650;color:var(--ink-3)}
 .login-prefs .pref-track{border:0;background:transparent;box-shadow:none;padding:0;gap:5px}
@@ -1037,7 +1041,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
       <p class="lede">AI menunjukkan bukti. Petugas memeriksa dan memutuskan.</p>
     </div>
     <p class="foot">Khusus staf berwenang. Akun belum terdaftar? Hubungi Admin SIMRS.</p>
-    <p class="photo-credit">Foto suasana: <a href="https://www.pexels.com/photo/back-view-of-a-doctor-walking-through-a-hallway-8442619/" target="_blank" rel="noopener">Pavel Danilyuk / Pexels</a></p>
   </section>
 
   <section class="login-main" aria-label="Masuk ke Ruang Klaim">
@@ -1057,7 +1060,14 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
       <button class="btn block" type="submit" style="margin-top:20px">Masuk ke tugas saya</button>
       <button class="link-btn" type="button" data-action="forgot" style="margin-top:10px">Lupa kata sandi? Minta bantuan</button>
       <details class="login-hint"><summary>Akun contoh untuk mencoba</summary>
-      <p>DPJP <span class="mono">laras.wulandari</span> · Koder <span class="mono">rizky.pratama</span> · Verifikator <span class="mono">sari.utami</span> · Apoteker <span class="mono">dewi.anggraini</span> · Casemix <span class="mono">bambang.setiawan</span> · Admin SIMRS/IT <span class="mono">maya.kusuma</span></p></details>
+      <ul>
+        <li><button type="button" data-action="fill-login" data-username="laras.wulandari" aria-label="Isi nama pengguna DPJP: laras.wulandari"><span class="role">DPJP</span><span class="uname">laras.wulandari</span></button></li>
+        <li><button type="button" data-action="fill-login" data-username="rizky.pratama" aria-label="Isi nama pengguna Koder: rizky.pratama"><span class="role">Koder</span><span class="uname">rizky.pratama</span></button></li>
+        <li><button type="button" data-action="fill-login" data-username="sari.utami" aria-label="Isi nama pengguna Verifikator: sari.utami"><span class="role">Verifikator</span><span class="uname">sari.utami</span></button></li>
+        <li><button type="button" data-action="fill-login" data-username="dewi.anggraini" aria-label="Isi nama pengguna Apoteker: dewi.anggraini"><span class="role">Apoteker</span><span class="uname">dewi.anggraini</span></button></li>
+        <li><button type="button" data-action="fill-login" data-username="bambang.setiawan" aria-label="Isi nama pengguna Casemix: bambang.setiawan"><span class="role">Casemix</span><span class="uname">bambang.setiawan</span></button></li>
+        <li><button type="button" data-action="fill-login" data-username="maya.kusuma" aria-label="Isi nama pengguna Admin SIMRS/IT: maya.kusuma"><span class="role">Admin SIMRS/IT</span><span class="uname">maya.kusuma</span></button></li>
+      </ul></details>
       <div class="login-prefs"><div class="text-size-row" id="login-text-size"></div><div class="theme-row" id="login-theme"></div></div>
     </form>
   </section>
@@ -2483,6 +2493,10 @@ document.addEventListener("click",function(ev){
   var e=id?byId(id):null;
   switch(action){
     case "goto":goto(btn.getAttribute("data-view"));break;
+    case "fill-login":{
+      document.getElementById("login-username").value=btn.getAttribute("data-username");
+      document.getElementById("login-password").focus();
+      break;}
     case "theme":{
       var tc=btn.getAttribute("data-theme-choice");
       applyTheme(tc);
