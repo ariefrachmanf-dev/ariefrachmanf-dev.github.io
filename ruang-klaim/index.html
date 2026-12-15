@@ -833,6 +833,66 @@ main{padding:var(--s4) var(--s3) calc(var(--s6)*2 + var(--s2))}
 @media(min-width:960px){.login-wrap{grid-template-columns:minmax(0,1.618fr) minmax(480px,1fr)}.login-side{padding:var(--s6) clamp(34px,5vw,89px)}.login-main{padding:var(--s5)}}
 @media(max-width:959px){.login-evidence{display:none}.login-card{max-width:560px}}
 @media(max-width:560px){.account-list{grid-template-columns:1fr}.login-steps{grid-template-columns:1fr}.login-card{padding:var(--s4)}}
+
+/* ===== Login: skala pas, tanpa geser berlebih ===== */
+html,body{max-width:100%;overflow-x:clip;overscroll-behavior:none}
+body{position:relative}
+.login-wrap{width:100%;max-width:100%;min-height:100dvh;overflow-x:clip}
+.login-side,.login-main,.login-card,.login-evidence,.account,.account>span,.login-steps li{min-width:0;max-width:100%}
+.account .an,.account .ar{overflow-wrap:anywhere}
+.login-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+.login-evidence .ev-flow{grid-template-columns:repeat(3,minmax(0,1fr))}
+.theme-options{grid-template-columns:repeat(3,minmax(0,1fr))}
+.theme-options button{min-width:0;overflow-wrap:break-word}
+@media(min-width:960px){
+  .login-wrap{grid-template-columns:minmax(0,1.618fr) minmax(430px,1fr);height:100dvh;min-height:640px}
+  .login-side{padding:34px clamp(34px,4.5vw,72px);gap:21px;justify-content:center}
+  .login-side h1{font-size:clamp(2rem,3.2vw,2.618rem);max-width:15ch}
+  .login-side .lede{font-size:1rem;line-height:1.55;max-width:46ch}
+  .login-points{gap:13px}
+  .login-points .pic{width:40px;height:40px}
+  .login-points strong{font-size:1rem}
+  .login-points span{font-size:.92rem;line-height:1.45}
+  .login-evidence{padding:16px 18px}
+  .login-evidence blockquote{margin:10px 0;padding:10px 13px}
+  .login-side .foot{margin-top:0;font-size:.88rem}
+  .login-main{padding:24px clamp(21px,3vw,48px);align-items:center;overflow-y:auto}
+  .login-card{max-width:500px;padding:26px 28px}
+  .login-card h2{font-size:1.618rem}
+  .login-card .sub{margin:6px 0 14px}
+  .login-steps{margin-bottom:16px}
+  .account-list{gap:8px;margin-bottom:14px}
+  .account{min-height:64px;padding:10px 12px}
+  .login-card .field input{min-height:56px}
+  .login-card .btn.block{min-height:58px}
+  .login-prefs{margin-top:16px;padding-top:12px}
+}
+@media(min-width:960px) and (max-height:820px){
+  .login-evidence{display:none}
+  .login-side{gap:16px;padding-top:24px;padding-bottom:24px}
+  .login-card{padding:21px 24px}
+  .account{min-height:58px}
+  .login-steps li{font-size:.88rem}
+}
+@media(max-width:959px){
+  .login-wrap{grid-template-columns:minmax(0,1fr);min-height:100dvh}
+  .login-main{order:-1;padding:21px 16px 13px;align-items:flex-start}
+  .login-card{max-width:560px;padding:24px 20px}
+  .login-side{padding:21px 20px 34px;gap:13px;justify-content:flex-start}
+  .login-points,.login-evidence,.login-side .foot{display:none}
+  .login-side h1{font-size:1.618rem;max-width:20ch}
+  .login-side .lede{font-size:.98rem;line-height:1.55}
+}
+@media(max-width:560px){
+  .login-main{padding:13px 10px 8px}
+  .login-card{padding:21px 16px;border-radius:16px}
+  .login-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .login-steps li{flex-direction:column;align-items:flex-start;font-size:.84rem}
+  .login-steps b{width:30px;height:30px}
+  .account-list{grid-template-columns:minmax(0,1fr)}
+  .account{min-height:62px}
+  .login-side{padding:18px 16px 28px}
+}
 </style>
 </head>
 <body>
@@ -848,33 +908,33 @@ main{padding:var(--s4) var(--s3) calc(var(--s6)*2 + var(--s2))}
       </div>
     </div>
     <div>
-      <h1>Bukti rapi, keputusan tetap di tangan manusia.</h1>
-      <p class="lede" style="margin-top:14px">Tempat kerja petugas pengurus klaim (casemix) untuk menyiapkan klaim BPJS, langkah demi langkah: dokumen pasien, bukti dari rekam medis, usulan kode penyakit, pertanyaan ke dokter, pemeriksaan obat, sampai pengiriman manual lewat e-Klaim.</p>
+      <h1>Berkas klaim lebih rapi. Keputusan tetap manusia.</h1>
+      <p class="lede" style="margin-top:14px">Ruang kerja bersama dokter, koder, apoteker, dan casemix untuk menyiapkan klaim BPJS. Setiap usulan disertai bukti, lalu diperiksa dan diputuskan petugas.</p>
     </div>
     <div class="login-points">
-      <div><div class="pic" id="lp-1"></div><div><strong>AI hanya menyiapkan bukti, bukan memutuskan</strong><span>Setiap usulan kode menunjukkan kutipan dokumen asalnya. Kalau buktinya ragu, AI berhenti mengusulkan dan meminta penjelasan dokter.</span></div></div>
-      <div><div class="pic" id="lp-2"></div><div><strong>Pemeriksaan keamanan klaim (gate)</strong><span>Kode tanpa bukti yang jelas tidak boleh diloloskan. Keadaan hati-hati wajib disetujui dua petugas berbeda dan ditulis alasannya.</span></div></div>
-      <div><div class="pic" id="lp-3"></div><div><strong>Pengiriman selalu manual oleh petugas</strong><span>Tidak ada pengiriman otomatis ke BPJS. Petugas pengurus klaim (casemix) memeriksa dulu, lalu mengirim lewat e-Klaim dan mencatat nomor referensinya.</span></div></div>
+      <div><div class="pic" id="lp-1"></div><div><strong>AI menyiapkan bukti, manusia memutuskan</strong><span>Usulan kode selalu menunjukkan kutipan asalnya. Bila bukti belum jelas, AI berhenti dan meminta penjelasan dokter.</span></div></div>
+      <div><div class="pic" id="lp-2"></div><div><strong>Tidak ada kode tanpa bukti</strong><span>Berkas yang perlu hati-hati harus disetujui dua petugas berbeda, lengkap dengan alasan tertulis.</span></div></div>
+      <div><div class="pic" id="lp-3"></div><div><strong>Petugas yang mengirim, bukan sistem</strong><span>Casemix memeriksa berkas, mengirimnya lewat e-Klaim, lalu mencatat nomor referensinya.</span></div></div>
     </div>
     <div class="login-evidence" aria-hidden="true"><div class="ev-head"><span>Usulan kode E11.5</span><span class="ev-status">✓ Ada bukti</span></div><blockquote>“Luka kaki kanan tidak sembuh, gula darah tinggi…”</blockquote><div class="ev-flow"><span>Dokumen</span><span>Bukti</span><span>Keputusan manusia</span></div></div>
-    <p class="foot">Hanya untuk staf yang berwenang. Semua tindakan tercatat di catatan riwayat. Bila akun Anda belum terdaftar, hubungi Admin SIMRS.</p>
+    <p class="foot">Khusus staf berwenang. Setiap tindakan tercatat atas nama akun yang masuk. Akun belum terdaftar? Hubungi Admin SIMRS.</p>
   </section>
 
   <section class="login-main" aria-label="Masuk ke Ruang Klaim">
     <form class="login-card" id="login-form" novalidate>
-      <h2>Masuk ke Ruang Klaim</h2>
-      <p class="sub">Pilih akun staf Anda, lalu masuk. Tiga langkah sederhana:</p><ol class="login-steps"><li><b>1</b> Ketuk nama Anda</li><li><b>2</b> Tulis kata sandi</li><li><b>3</b> Ketuk Masuk</li></ol>
+      <h2>Selamat datang kembali</h2>
+      <p class="sub">Pilih nama Anda untuk mulai bekerja. Caranya mudah:</p><ol class="login-steps"><li><b>1</b> Pilih nama</li><li><b>2</b> Isi kata sandi</li><li><b>3</b> Tekan Masuk</li></ol>
       <div class="form-error" id="login-error" role="alert"></div>
       <div class="account-list" id="account-list" role="listbox" aria-label="Pilih akun staf"></div>
       <div class="field">
         <label for="login-password">Kata sandi</label>
         <input id="login-password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi Anda" aria-describedby="login-pw-help" />
-        <div class="help" id="login-pw-help">Kata sandi awal semua staf: <strong class="mono">ruangklaim2026</strong>. Setelah masuk pertama, segera ganti lewat menu Pengaturan.</div>
+        <div class="help" id="login-pw-help">Kata sandi awal staf: <strong class="mono">ruangklaim2026</strong>. Segera ganti setelah masuk pertama, melalui menu Pengaturan.</div>
       </div>
       <button class="btn block" type="submit" style="margin-top:20px">Masuk</button>
-      <button class="link-btn" type="button" data-action="forgot" style="margin-top:10px">Lupa kata sandi? Ketuk di sini</button>
+      <button class="link-btn" type="button" data-action="forgot" style="margin-top:10px">Lupa kata sandi? Minta bantuan</button>
       <div class="login-prefs"><div class="text-size-row" id="login-text-size"></div><div class="theme-row" id="login-theme"></div></div>
-      <p class="note">Demi keamanan, Anda akan keluar otomatis bila 30 menit tidak memakai aplikasi. Jangan memakai akun staf lain — setiap keputusan tercatat atas nama akun yang masuk.</p>
+      <p class="note">Demi keamanan, sesi berakhir otomatis setelah 30 menit tidak digunakan. Gunakan akun Anda sendiri agar setiap keputusan tercatat dengan benar.</p>
     </form>
   </section>
 </div>
