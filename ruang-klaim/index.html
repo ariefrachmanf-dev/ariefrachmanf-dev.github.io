@@ -332,10 +332,17 @@ table.data th{color:var(--ink-3);font-size:.786rem;letter-spacing:.06em;text-tra
 .toggle:disabled{opacity:.5;cursor:not-allowed}
 .switch-row{display:flex;justify-content:space-between;gap:13px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
 .switch-row:last-child{border-bottom:none}
-.switch{width:55px;height:34px;border-radius:999px;border:1.5px solid var(--line-2);background:var(--paper);position:relative;flex:none;min-height:2rem}
-.switch::after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:var(--ink-3);transition:left .2s ease,background .2s ease}
-.switch[aria-checked="true"]{background:var(--accent);border-color:var(--accent)}
-.switch[aria-checked="true"]::after{left:21px;background:var(--on-accent)}
+/* Sakelar: area klik 55x55, jalur pill 55x34 (rasio emas),
+   knob 26px pas di dalam jalur dengan margin rata 4px.
+   Status terbaca dari posisi knob + label barisnya, bukan warna saja. */
+.switch{width:55px;height:55px;min-height:55px;padding:0;border:0;background:transparent;position:relative;flex:none;border-radius:999px}
+.switch::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:55px;height:34px;border-radius:999px;border:2px solid var(--line-2);background:var(--paper);box-sizing:border-box;transition:background-color .25s ease,border-color .25s ease}
+.switch::after{content:"";position:absolute;top:50%;left:4px;width:26px;height:26px;border-radius:50%;background:var(--ink-3);transform:translateY(-50%);transition:left .25s cubic-bezier(.22,1,.36,1),background-color .25s ease,transform .18s ease}
+.switch:hover::before{border-color:var(--accent)}
+.switch:active::after{transform:translateY(-50%) scale(.94)}
+.switch:focus-visible{outline:4px solid var(--accent);outline-offset:2px;border-radius:999px}
+.switch[aria-checked="true"]::before{background:var(--accent);border-color:var(--accent)}
+.switch[aria-checked="true"]::after{left:25px;background:var(--on-accent)}
 
 /* Notifikasi & audit */
 .notif-list{display:grid;gap:13px}
@@ -466,9 +473,7 @@ table.data th{color:var(--ink-2);font-size:1rem}
 .history .hwhat{font-size:1rem}
 .history .hmeta{font-size:1rem;color:var(--ink-3)}
 .toggle{padding:13px 21px;border-width:2px;min-height:3.5rem;font-size:1rem}
-.switch{width:55px;height:34px}
-.switch::after{width:34px;height:34px}
-.switch[aria-checked="true"]::after{left:34px}
+/* ukuran sakelar satu-satunya diatur di aturan .switch di atas */
 .notif{padding:21px;border-width:2px;gap:13px}
 .notif .nic{width:55px;height:55px}
 .notif .nd{font-size:1rem;color:var(--ink-2)}
