@@ -147,7 +147,7 @@ dialog{border:0;border-radius:18px;padding:0;max-width:min(860px,94vw);width:100
 .upload-drop b{display:block;color:var(--navy)}.upload-drop small{color:var(--mut);font-size:13px}
 .upload-status{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:13.5px;color:var(--mut);overflow-wrap:anywhere}
 .upload-status::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--teal)}
-.data-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 18px;padding:14px 16px;background:var(--bg);border:1px solid var(--line);border-radius:14px}
+.data-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 0;padding:14px 16px;background:var(--bg);border:1px solid var(--line);border-radius:14px}
 .lock-pill{display:inline-flex;align-items:center;gap:7px;background:#e8efec;color:var(--navy);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:800}
 .lock-pill.editing{background:var(--warn-bg);color:var(--warn-ink)}
 .data-toolbar .spacer{flex:1}
@@ -584,10 +584,7 @@ PAGES.tahap1=function(){var v=muatPasien(),f=docState.fields||{};
  +'<label class="upload-drop" for="dok-file"><span class="upload-ico" aria-hidden="true">⇪</span><span><b>Upload foto / PDF dokumen</b><small>JPG, PNG, atau PDF · maks 5 MB · foto dibaca di browser, tidak dikirim ke server</small></span><input id="dok-file" type="file" accept="image/*,application/pdf" aria-describedby="dok-status"></label>'
  +'<div id="dok-status" class="upload-status" role="status">'+(docState.namaFile?((docState.contoh?"Dokumen contoh terupload: ":"Dokumen: ")+esc(docState.namaFile)):"Belum ada dokumen diunggah.")+'</div></div></div>'
  +'<div class="verif-langkah"><span class="verif-num" aria-hidden="true">2</span><div class="verif-head"><h2>Data pasien &amp; terdeteksi</h2><p class="mut">Satu set data dari dokumen. Periksa tiap kolom, betulkan bila salah baca.</p></div></div>'
- +'<div class="verif-body"><div class="data-toolbar"><span class="lock-pill" id="dok-kunci-status" role="status">🔒 Terkunci</span>'
- +'<span class="spacer"></span>'
- +'<button class="btn ghost" type="button" id="btn-edit-dok">✎ Edit</button><button class="btn" type="button" id="btn-simpan-dok" disabled>Simpan</button></div>'
- +'<div class="data-grid">'
+ +'<div class="verif-body"><div class="data-grid">'
  +'<div class="field"><label for="dok-nomor-kartu"><span>Nomor kartu <span class="req" aria-hidden="true">*</span></span></label><span class="input-eye"><input id="dok-nomor-kartu" type="password" inputmode="numeric" value="'+esc(f.nomorKartu||f.bpjs||v.nomorKartu)+'" placeholder="Nomor kartu BPJS" autocomplete="off" required><button class="eye-btn" type="button" data-eye="dok-nomor-kartu" aria-pressed="false" aria-label="Lihat Nomor kartu" title="Lihat / sembunyikan Nomor kartu">👁</button></span><span class="cocok" id="cocok-nomorKartu" aria-live="polite"></span></div>'
  +'<div class="field"><label for="dok-nama"><span>Nama <span class="req" aria-hidden="true">*</span></span></label><input id="dok-nama" type="text" value="'+esc(f.nama||v.nama)+'" placeholder="Sesuai dokumen" autocomplete="off" required><span class="cocok" id="cocok-nama" aria-live="polite"></span></div>'
  +'<div class="field span-2"><label for="dok-alamat"><span>Alamat <span class="req" aria-hidden="true">*</span></span></label><input id="dok-alamat" type="text" value="'+esc(f.alamat||v.alamat)+'" placeholder="Contoh: Jl. Melati No. 12, Beji, Depok" autocomplete="off" required><span class="cocok" id="cocok-alamat" aria-live="polite"></span></div>'
@@ -597,6 +594,9 @@ PAGES.tahap1=function(){var v=muatPasien(),f=docState.fields||{};
  +'<div class="field"><label for="dok-nama-faskes"><span id="label-nama-faskes">Nama faskes <span class="req" aria-hidden="true">*</span></span></label><input id="dok-nama-faskes" type="text" value="'+esc(f.namaFaskes||f.fasilitas||v.namaFaskes)+'" placeholder="Contoh: RS Tunas Sehat" autocomplete="off" required><span class="cocok" id="cocok-namaFaskes" aria-live="polite"></span></div>'
  +'<div class="field"><label for="dok-tgl-kunjung"><span>Tanggal kunjungan <span class="req" aria-hidden="true">*</span></span></label><input id="dok-tgl-kunjung" type="text" value="'+esc(f.tglKunjung||v.tglKunjung)+'" placeholder="Contoh: 17 Desember 2026" autocomplete="off" required><span class="cocok" id="cocok-tglKunjung" aria-live="polite"></span></div>'
  +'</div>'
+ +'<div class="data-toolbar"><span class="lock-pill" id="dok-kunci-status" role="status">🔒 Terkunci</span>'
+ +'<span class="spacer"></span>'
+ +'<button class="btn ghost" type="button" id="btn-edit-dok">✎ Edit</button><button class="btn" type="button" id="btn-simpan-dok" disabled>Simpan</button></div>'
  +'<div id="gerbang-status" class="gate" role="status"></div></div>',
  '<span></span><span class="kanan"><a class="btn" href="#/tahap2">Verifikasi &amp; lanjut →</a></span>');};
 PAGES.tahap2=function(){return tahapPage(1,
