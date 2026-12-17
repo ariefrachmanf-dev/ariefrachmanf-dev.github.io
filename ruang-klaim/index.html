@@ -123,6 +123,10 @@ dialog{border:0;border-radius:16px;padding:0;max-width:min(640px,92vw);width:100
 .upload-box input[type=file]{width:100%;font:inherit}
 .doc-preview{margin-top:12px}.doc-preview img{max-width:100%;max-height:340px;border-radius:12px;border:1px solid var(--line)}
 .banding-wrap{overflow-x:auto;margin-top:14px}
+.doc-preview:empty{display:none}.doc-preview img{width:100%;object-fit:contain;background:#fff}
+.sensor-row{display:flex;align-items:center;gap:8px;margin:10px 0;font-size:14px}
+.cocok{display:block;font-size:12px;font-weight:700;margin:-10px 0 14px}.cocok.sama{color:var(--teal)}.cocok.beda{color:#8a1f16}.cocok.belum{color:var(--mut)}
+#form-pasien-inline[hidden]{display:none}
 @media(max-width:760px){.kyc-langkah{grid-template-columns:1fr}}
 .hasil-box{margin-top:14px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;line-height:1.6}
 @media(max-width:1020px){.hero,.faq,.kontak{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}.manfaat{grid-template-columns:1fr}.auth{grid-template-columns:1fr}.auth-side{padding:28px 24px}.auth-side .mid{margin:26px 0}.tahap-grid{grid-template-columns:1fr}.berkas-panel{position:static}}
@@ -136,7 +140,7 @@ dialog{border:0;border-radius:16px;padding:0;max-width:min(640px,92vw);width:100
 <p><b>Ini simulasi demo.</b> Semua nama, berkas MG-0248, dan kelas BPJS adalah data contoh. Tidak ada data yang dikirim ke BPJS. Jangan masukkan data pasien asli.</p>
 <h3>Alur 8 tahap</h3><p>01 Verifikasi pasien → 02 Pencatatan gejala → 03 Keputusan lab → 04 Hasil laboratorium (bisa dilewati lewat Jalur tanpa laboratorium) → 05 Analisis dokter → 06 Ringkasan klasifikasi → 07 Pencocokan regulasi → 08 Penetapan dan klaim. Bila hasil pencocokan belum terkonfirmasi, berkas masuk Tinjauan manual dan penetapan ditunda.</p>
 <h3>Akun contoh per peran alur</h3><p>Kata sandi semua akun: <b>demo123</b>. administrasi@contoh.invalid (Petugas administrasi, tahap 01) · klinis@contoh.invalid (Petugas klinis, 02) · dokter@contoh.invalid (Dokter pemeriksa, 03 &amp; 05) · lab@contoh.invalid (Petugas laboratorium, 04) · verifikator@contoh.invalid (Verifikator klaim, 06 &amp; 07) · berwenang@contoh.invalid (Petugas berwenang, 08). Peran aktif tampil di kanan atas dan Profil rumah sakit.</p>
-<h3>Batasan jobdesk per peran</h3><p>Dashboard dibatasi sesuai ruang lingkup jobdesk: administrasi tahap 01 + tambah pasien; klinis 02; dokter 03, 05, dan jalur tanpa lab; laboratorium 04; verifikator 06, 07, dan tinjauan manual; petugas berwenang 08 dan pengajuan tercatat. Menu tahap lain tampil terkunci dengan nama penanggung jawabnya, dan membuka URL tahap lain langsung akan ditolak. Dashboard, profil, dan manual book terbuka untuk semua akun yang masuk.</p><h3>Verifikasi KYC dokumen (tahap 01)</h3><p>Seperti pembukaan akun bank: (1) unggah foto/PDF dokumen identitas contoh, (2) tulisan dokumen dibaca OCR lokal gratis di browser (foto tidak dikirim ke server; hanya data bahasa OCR yang diunduh) atau diketik/dikoreksi manual di kolom tulisan dokumen, (3) sistem mencocokkan per field dengan data pasien yang diisi di Tambah pasien. Tombol Verifikasi &amp; lanjut hanya aktif bila semua field wajib berstatus Sama. Jangan unggah dokumen pasien asli di demo publik ini.</p>
+<h3>Batasan jobdesk per peran</h3><p>Dashboard dibatasi sesuai ruang lingkup jobdesk: administrasi tahap 01 + tambah pasien; klinis 02; dokter 03, 05, dan jalur tanpa lab; laboratorium 04; verifikator 06, 07, dan tinjauan manual; petugas berwenang 08 dan pengajuan tercatat. Menu tahap lain tampil terkunci dengan nama penanggung jawabnya, dan membuka URL tahap lain langsung akan ditolak. Dashboard, profil, dan manual book terbuka untuk semua akun yang masuk.</p><h3>Verifikasi KYC dokumen (tahap 01)</h3><p>Seperti pembukaan akun bank: ubah/isi data pasien langsung di tahap 01, unggah foto dokumen, preview-nya tampil di atas, data terdeteksi di bawahnya bisa diubah langsung dan NIK/BPJS bisa disensor atau ditampilkan. Tanda ✓ cocok muncul bila data dokumen sama dengan data pasien; semua cocok baru tombol Verifikasi &amp; lanjut aktif. Jangan unggah dokumen pasien asli di demo publik ini.</p>
 <h3>Input kode manual (tahap 07)</h3><p>Ketik kode ICD-10 (contoh J18.9) atau ICD-9-CM (contoh 47.09), pilih mode INA-CBG atau iDRG + ICD-IM, lalu Cek Kode. Sistem memeriksa format, pasangan dagger/asterisk, dan kamus demo terbatas. Kamus ICD-IM resmi belum tersedia di demo; verifikasi ke sumber resmi sebelum kode dikunci.</p>
 <h3>AI demo (tahap 07)</h3><p>AI demo berjalan lokal di browser, gratis, tanpa layanan AI berbayar. Ia menandai kecocokan berkas untuk ditinjau petugas. AI tidak menentukan kelas BPJS; keputusan akhir tetap pada petugas berwenang.</p>
 <h3>Database demo</h3><p>Indikator di kiri bawah menunjukkan status database demo online. Hasil AI demo dan pengajuan simulasi dicoba disimpan ke database bila tersambung; bila tidak, alur tetap jalan lokal dan statusnya ditulis apa adanya.</p>
@@ -282,22 +286,31 @@ function tambahPage(contoh){
 PAGES["tambah-pasien"]=function(){return tambahPage(false);};
 PAGES["tambah-pasien-contoh"]=function(){return tambahPage(true);};
 PAGES.tahap1=function(){var v=muatPasien();return tahapPage(0,
- '<h2>Identitas dan kepesertaan</h2><p class="mut">'+(pasienTersimpan()?"Data pasien yang Anda isi dan simpan di Tambah pasien.":"Data contoh. Isi data Anda sendiri di menu Tambah pasien (dashboard), lalu kembali ke sini.")+'</p>'
+ '<h2>Identitas dan kepesertaan</h2><p class="mut">'+(pasienTersimpan()?"Data pasien Anda. Ubah langsung di sini bila perlu.":"Data contoh. Ubah / isi data Anda langsung di sini.")+'</p>'
  +kv([["Nama lengkap",v.nama],["Tanggal lahir",v.tglLahir],["NIK",v.nik],["Nomor peserta BPJS",v.bpjs],["Fasilitas",v.fasilitas],["Tanggal kunjungan",v.tglKunjung]])
- +'<p><a class="btn ghost" href="#/tambah-pasien">Ubah / isi data pasien</a></p>'
+ +'<p><button class="btn ghost" type="button" id="btn-ubah-pasien" aria-expanded="false">Ubah / isi data pasien</button></p>'
+ +'<div id="form-pasien-inline" hidden>'
+ +fieldId("Nama lengkap *","ps-nama",v.nama,"Sesuai identitas pasien")
+ +fieldId("Tanggal lahir *","ps-tgl-lahir",v.tglLahir,"Contoh: 12 Mei 1989")
+ +fieldId("NIK *","ps-nik",v.nik,"16 digit NIK (contoh boleh tersamar)")
+ +fieldId("Nomor peserta BPJS *","ps-bpjs",v.bpjs,"Nomor pada kartu peserta")
+ +fieldId("Tanggal kunjungan *","ps-tgl-kunjung",v.tglKunjung,"Contoh: 17 Desember 2026")
+ +fieldId("Fasilitas layanan","ps-fasilitas",v.fasilitas,"RS Tunas Sehat")
+ +'<div id="ps-status" role="status"></div>'
+ +'<p><button class="btn ghost" type="button" id="ps-contoh">Isi data contoh</button> <button class="btn" type="button" id="ps-simpan">Simpan data pasien</button></p></div>'
  +'<hr style="border:0;border-top:1px solid var(--line);margin:22px 0">'
- +'<h2>Verifikasi KYC dokumen identitas</h2><p class="mut">Seperti pembukaan akun bank: foto dokumen, data terbaca, dicocokkan dengan input. Semua field wajib Sama baru bisa lanjut. Jangan unggah dokumen pasien asli.</p>'
- +'<div class="kyc-langkah"><div><b>1 · Foto dokumen</b>Unggah foto/PDF KTP atau kartu BPJS contoh (maks 5 MB).</div><div><b>2 · Data terbaca</b>OCR lokal gratis membaca tulisan, atau ketik/koreksi manual.</div><div><b>3 · Cocokkan</b>Status per field: Sama, Beda, atau Belum terbaca.</div></div>'
- +'<div class="upload-box"><label for="dok-file"><b>Unggah foto / PDF dokumen</b></label><input id="dok-file" type="file" accept="image/*,application/pdf"><div id="dok-status" class="small mut" role="status">'+(docState.namaFile?"Dokumen tersimpan: "+esc(docState.namaFile):"Belum ada dokumen diunggah.")+'</div><div class="doc-preview" id="dok-preview"></div></div>'
- +'<div class="field"><label for="dok-teks">Tulisan pada dokumen (hasil OCR, bisa dikoreksi / diketik manual)</label><textarea id="dok-teks" placeholder="Contoh:\nNama lengkap: Sari Wulandari\nTanggal lahir: 12 Mei 1989\nNIK: 3273 .... .... 5048\nNomor peserta BPJS: 0001 .... ..48">'+esc(docState.teks)+'</textarea></div>'
- +'<h3>Data terbaca dari dokumen — bisa diubah sewaktu-waktu</h3><p class="mut small">Bila sistem salah membaca foto, betulkan langsung di kolom ini. Setiap perubahan langsung memperbarui panel banding dan status valid di bawah.</p>'
- +fieldId("Nama terbaca","dok-nama",docState.fields.nama,"Hasil OCR nama")
- +fieldId("Tanggal lahir terbaca","dok-tgl-lahir",docState.fields.tglLahir,"Hasil OCR tanggal lahir")
- +fieldId("NIK terbaca","dok-nik",docState.fields.nik,"Hasil OCR NIK")
- +fieldId("Nomor BPJS terbaca","dok-bpjs",docState.fields.bpjs,"Hasil OCR nomor peserta")
- +fieldId("Tanggal kunjungan terbaca","dok-tgl-kunjung",docState.fields.tglKunjung,"Hasil OCR tanggal kunjungan")
- +'<p><button class="btn ghost" type="button" id="dok-contoh">Isi tulisan dokumen contoh yang cocok</button> <button class="btn ghost" type="button" id="dok-cek">Cocokkan data</button></p>'
- +'<div id="banding-panel" aria-live="polite"></div>'
+ +'<h2>Foto dokumen identitas</h2><p class="mut">Unggah foto KTP / kartu BPJS contoh. Preview tampil di atas, data terdeteksi di bawahnya dan bisa diubah langsung. Jangan unggah dokumen pasien asli.</p>'
+ +'<div class="upload-box"><div class="doc-preview" id="dok-preview"></div>'
+ +'<label for="dok-file"><b>Upload foto / PDF dokumen</b></label><input id="dok-file" type="file" accept="image/*,application/pdf">'
+ +'<div id="dok-status" class="small mut" role="status">'+(docState.namaFile?"Dokumen: "+esc(docState.namaFile):"Belum ada dokumen diunggah.")+'</div></div>'
+ +'<h3>Data terdeteksi dari dokumen</h3>'
+ +'<label class="sensor-row"><input type="checkbox" id="dok-sensor" checked> Sensor NIK &amp; nomor BPJS</label>'
+ +fieldId("Nama","dok-nama",docState.fields.nama,"Terdeteksi dari dokumen")+'<span class="cocok" id="cocok-nama"></span>'
+ +fieldId("Tanggal lahir","dok-tgl-lahir",docState.fields.tglLahir,"Terdeteksi dari dokumen")+'<span class="cocok" id="cocok-tglLahir"></span>'
+ +fieldId("NIK","dok-nik",docState.fields.nik,"Terdeteksi dari dokumen")+'<span class="cocok" id="cocok-nik"></span>'
+ +fieldId("Nomor peserta BPJS","dok-bpjs",docState.fields.bpjs,"Terdeteksi dari dokumen")+'<span class="cocok" id="cocok-bpjs"></span>'
+ +fieldId("Tanggal kunjungan","dok-tgl-kunjung",docState.fields.tglKunjung,"Terdeteksi dari dokumen")+'<span class="cocok" id="cocok-tglKunjung"></span>'
+ +'<p><button class="btn ghost" type="button" id="dok-contoh">Pakai dokumen contoh yang cocok</button></p>'
  +'<div id="gerbang-status" role="status"></div>',
  '<span></span><span class="kanan"><a class="btn" href="#/tahap2">Verifikasi &amp; lanjut</a></span>');};
 PAGES.tahap2=function(){return tahapPage(1,
@@ -509,18 +522,16 @@ function bandingkanDokumen(){
  var valid=adaDokumen&&rows.filter(function(r){return r.wajib;}).every(function(r){return r.hasil.status==="sama";});
  return{rows:rows,valid:valid,adaDokumen:adaDokumen};}
 function renderBanding(){
- var panel=document.getElementById("banding-panel");if(!panel)return;
  var b=bandingkanDokumen();
- var chip={sama:'<span class="chip">✓ SAMA</span>',beda:'<span class="chip bad">✗ BEDA</span>',belum:'<span class="chip warn">? BELUM TERBACA</span>'};
- var h='<h3>Panel banding: data pasien vs tulisan dokumen</h3><div class="banding-wrap"><table><thead><tr><th>Field</th><th>Data pasien (input)</th><th>Tulisan dokumen</th><th>Status</th></tr></thead><tbody>';
- b.rows.forEach(function(r){h+='<tr><td><b>'+esc(r.field)+'</b>'+(r.wajib?" *":"")+'</td><td>'+esc(r.pasien)+'</td><td>'+esc(r.hasil.dokumen)+'</td><td>'+chip[r.hasil.status]+'</td></tr>';});
- h+='</tbody></table></div>';
- panel.innerHTML=h;
+ var kunci={ "Nama lengkap":"nama","Tanggal lahir":"tglLahir","NIK":"nik","Nomor peserta BPJS":"bpjs","Tanggal kunjungan":"tglKunjung"};
+ var label={sama:"✓ cocok",beda:"✗ beda dengan data pasien",belum:"belum terdeteksi"};
+ b.rows.forEach(function(r){var el=document.getElementById("cocok-"+kunci[r.field]);
+  if(el){el.className="cocok "+r.hasil.status;el.textContent=(r.hasil.dokumen&&r.hasil.dokumen!=="—"&&r.hasil.status!=="sama"?"":"")+label[r.hasil.status];}});
  var g=document.getElementById("gerbang-status");
- if(g){g.innerHTML=b.valid?'<div class="notice"><b>✓ VALID — semua field wajib Sama.</b><br>Dokumen cocok dengan data pasien. Tombol Verifikasi &amp; lanjut aktif.</div>'
-  :'<div class="notice warn"><b>Belum valid — tombol Verifikasi &amp; lanjut terkunci.</b><br>'+(!b.adaDokumen?"Unggah foto/PDF dokumen dulu (atau pakai tulisan contoh untuk demo). ":"")+'Perbaiki field berstatus Beda / Belum terbaca: koreksi tulisan dokumen atau data pasiennya, lalu Cocokkan data.</div>';}
+ if(g){g.innerHTML=b.valid?'<div class="notice"><b>✓ Cocok semua.</b> Data dokumen sama dengan data pasien, silakan Verifikasi &amp; lanjut.</div>'
+  :'<div class="notice warn"><b>Belum cocok.</b> '+(!b.adaDokumen?"Upload foto dokumen dulu, atau pakai dokumen contoh. ":"")+'Betulkan data terdeteksi yang bertanda beda / belum terdeteksi.</div>';}
  var btn=document.querySelector('[data-serah="tahap2"]');
- if(btn){btn.disabled=!b.valid;btn.title=b.valid?"Data valid, serahkan berkas ke Petugas klinis":"Terkunci: verifikasi KYC belum valid (semua field wajib harus Sama)";}
+ if(btn){btn.disabled=!b.valid;btn.title=b.valid?"Data cocok, serahkan berkas ke Petugas klinis":"Terkunci: data dokumen belum cocok semua";}
  return b;}
 function muatScript(src){return new Promise(function(res,rej){var sc=document.createElement("script");sc.src=src;sc.onload=res;sc.onerror=rej;document.head.appendChild(sc);});}
 function ocrGambar(file,statusEl){
@@ -558,47 +569,54 @@ function bindPasienForm(){
    st.innerHTML='<div class="notice warn"><b>Belum lengkap.</b> Nama, tanggal lahir, NIK, nomor BPJS, dan tanggal kunjungan wajib diisi.</div>';return;}
   try{localStorage.setItem("rk_pasien",JSON.stringify(d));}catch(e){}
   state.pasien=d.nama;
+  if(document.getElementById("dok-file")){render();return;}
   st.innerHTML='<div class="notice"><b>✓ Data pasien tersimpan.</b> Lanjut ke tahap 01 untuk unggah dokumen dan pencocokan KYC. <a href="#/tahap1">Ke tahap 01 →</a></div>';
   simpanKeDb("data-pasien",JSON.stringify({nama:d.nama,tglLahir:d.tglLahir,nik:samarkan(d.nik),bpjs:samarkan(d.bpjs),tglKunjung:d.tglKunjung}));
  });}
 function bindVerifikasi(){
+ var ubah=document.getElementById("btn-ubah-pasien");
+ if(ubah)ubah.addEventListener("click",function(){var f=document.getElementById("form-pasien-inline");
+  f.hidden=!f.hidden;ubah.setAttribute("aria-expanded",String(!f.hidden));});
  var fileEl=document.getElementById("dok-file");if(!fileEl)return;
- var teksEl=document.getElementById("dok-teks"),statusEl=document.getElementById("dok-status"),prev=document.getElementById("dok-preview");
- if(docState.preview&&prev)prev.innerHTML='<img alt="Foto dokumen yang diunggah" src="'+docState.preview+'">';
+ var statusEl=document.getElementById("dok-status"),prev=document.getElementById("dok-preview");
+ if(docState.preview&&prev)prev.innerHTML='<img alt="Preview dokumen yang diunggah" src="'+docState.preview+'">';
  var petaField=[["dok-nama","nama"],["dok-tgl-lahir","tglLahir"],["dok-nik","nik"],["dok-bpjs","bpjs"],["dok-tgl-kunjung","tglKunjung"]];
- function tampilFields(){petaField.forEach(function(pf){var el=document.getElementById(pf[0]);if(el)el.value=docState.fields[pf[1]]||"";});}
+ var sensor=document.getElementById("dok-sensor");
+ function terapkanSensor(){["dok-nik","dok-bpjs"].forEach(function(id){var el=document.getElementById(id);
+  if(el)el.type=(sensor&&sensor.checked)?"password":"text";});}
+ if(sensor)sensor.addEventListener("change",terapkanSensor);
+ function tampilFields(){petaField.forEach(function(pf){var el=document.getElementById(pf[0]);if(el)el.value=docState.fields[pf[1]]||"";});terapkanSensor();}
  function ambilFieldsDariTeks(){var hasil=parseFieldsDariTeks(docState.teks);
   petaField.forEach(function(pf){if(hasil[pf[1]])docState.fields[pf[1]]=hasil[pf[1]];});tampilFields();}
  petaField.forEach(function(pf){var el=document.getElementById(pf[0]);if(!el)return;
   el.addEventListener("input",function(){docState.fields[pf[1]]=el.value;simpanDokumen();renderBanding();});});
- teksEl.addEventListener("input",function(){docState.teks=teksEl.value;simpanDokumen();renderBanding();});
- document.getElementById("dok-cek").addEventListener("click",function(){docState.teks=teksEl.value;ambilFieldsDariTeks();simpanDokumen();renderBanding();});
  document.getElementById("dok-contoh").addEventListener("click",function(){
   var v=muatPasien();
-  docState.teks="Nama lengkap: "+v.nama+"\nTanggal lahir: "+v.tglLahir+"\nNIK: "+v.nik+"\nNomor peserta BPJS: "+v.bpjs+"\nTanggal kunjungan: "+v.tglKunjung;
-  docState.contoh=true;if(!docState.namaFile)docState.namaFile="dokumen-contoh.txt";
-  teksEl.value=docState.teks;ambilFieldsDariTeks();simpanDokumen();
-  statusEl.textContent="Tulisan dokumen contoh terisi (demo). Untuk berkas nyata, unggah foto/PDF dokumennya.";
+  docState.fields={nama:v.nama,tglLahir:v.tglLahir,nik:v.nik,bpjs:v.bpjs,tglKunjung:v.tglKunjung};
+  docState.teks="";docState.contoh=true;if(!docState.namaFile)docState.namaFile="dokumen-contoh";
+  tampilFields();simpanDokumen();
+  statusEl.textContent="Dokumen contoh dipakai (demo). Untuk berkas nyata, upload foto dokumennya.";
   renderBanding();});
  fileEl.addEventListener("change",function(){
   var f=fileEl.files&&fileEl.files[0];if(!f)return;
   if(f.size>5*1024*1024){statusEl.textContent="File terlalu besar (maks 5 MB).";return;}
   docState.namaFile=f.name;docState.contoh=false;
   var selesai=function(teks,pesan){
-   if(teks&&teks.trim()){docState.teks=teks.trim();teksEl.value=docState.teks;ambilFieldsDariTeks();}
+   if(teks&&teks.trim()){docState.teks=teks.trim();ambilFieldsDariTeks();}
    simpanDokumen();statusEl.textContent=pesan;renderBanding();};
   if(f.type.indexOf("image/")===0){
-   var rd=new FileReader();rd.onload=function(){docState.preview=rd.result;prev.innerHTML='<img alt="Foto dokumen yang diunggah" src="'+rd.result+'">';};rd.readAsDataURL(f);
+   var rd=new FileReader();rd.onload=function(){docState.preview=rd.result;prev.innerHTML='<img alt="Preview dokumen yang diunggah" src="'+rd.result+'">';};rd.readAsDataURL(f);
    ocrGambar(f,statusEl).then(function(teks){
-    selesai(teks,teks.trim()?"✓ Tulisan terbaca OCR lokal dari "+f.name+". Periksa/koreksi bila perlu, lalu lihat panel banding.":"OCR tidak menemukan tulisan di "+f.name+". Ketik tulisan dokumennya manual di kolom bawah.");
-   }).catch(function(){selesai("","OCR lokal tidak terjangkau. Foto tetap tampil; ketik tulisan dokumennya manual di kolom bawah.");});
+    selesai(teks,teks.trim()?"✓ Data terdeteksi dari "+f.name+". Betulkan langsung di bawah bila ada yang salah baca.":"Tidak ada tulisan terdeteksi di "+f.name+". Isi data di bawah manual.");
+   }).catch(function(){selesai("","Pembaca dokumen tidak terjangkau. Preview tetap tampil; isi data di bawah manual.");});
   }else if(f.type==="application/pdf"||/\.pdf$/i.test(f.name)){
-   prev.innerHTML='<p class="small mut">PDF terunggah: '+esc(f.name)+'</p>';
+   prev.innerHTML='<p class="small mut">PDF: '+esc(f.name)+'</p>';
    teksPdf(f,statusEl).then(function(teks){
-    selesai(teks,teks.trim()?"✓ Teks PDF terbaca di browser dari "+f.name+". Periksa panel banding di bawah.":"PDF "+f.name+" tidak berisi teks (mungkin hasil pindai). Ketik tulisan dokumennya manual di kolom bawah.");
-   }).catch(function(){selesai("","Pembaca PDF tidak terjangkau. Ketik tulisan dokumennya manual di kolom bawah.");});
-  }else{statusEl.textContent="Format tidak didukung. Unggah foto (JPG/PNG) atau PDF.";return;}
+    selesai(teks,teks.trim()?"✓ Data terdeteksi dari "+f.name+". Betulkan langsung di bawah bila perlu.":"PDF "+f.name+" tidak berisi teks. Isi data di bawah manual.");
+   }).catch(function(){selesai("","Pembaca PDF tidak terjangkau. Isi data di bawah manual.");});
+  }else{statusEl.textContent="Format tidak didukung. Upload foto (JPG/PNG) atau PDF.";return;}
   renderBanding();});
+ terapkanSensor();
  renderBanding();}
 
 function bindUmum(){
