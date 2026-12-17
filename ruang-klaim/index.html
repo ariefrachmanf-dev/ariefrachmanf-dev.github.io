@@ -205,14 +205,12 @@ dialog{border:0;border-radius:18px;padding:0;max-width:min(860px,94vw);width:100
 .bahaya-box{margin-top:14px;background:#fde3e0;color:#8a1f16;border:1px solid #f0b8b2;border-radius:12px;padding:14px 16px;font-weight:700}
 .bahaya-box:empty{display:none}
 .hasil-verif .bahaya-box{margin-top:10px}
-/* Tombol Keluar yang jelas: topbar, dashboard, sidebar */
+/* Satu tombol Keluar: kanan atas topbar */
 .topbar-kanan{display:flex;align-items:center;gap:14px;flex:none}
 .btn-keluar{min-height:40px;padding:8px 16px;white-space:nowrap}
-.sidebar .keluar{border:1px solid rgba(184,240,216,.55);font-weight:800;color:#fff;justify-content:center;padding:11px 10px}
-.sidebar .keluar:hover{background:rgba(184,240,216,.18)}
 @media(max-width:760px){.topbar{flex-wrap:wrap}.topbar-kanan{gap:8px;margin-left:auto}.btn-keluar{padding:8px 12px}}
 @media(max-width:1020px){.hero,.faq,.kontak{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}.manfaat{grid-template-columns:1fr}.auth{grid-template-columns:1fr}.auth-side{padding:28px 24px}.auth-side .mid{margin:26px 0}.tahap-grid{grid-template-columns:1fr}.berkas-panel{position:static}}
-@media(max-width:760px){.shell{grid-template-columns:1fr}.sidebar{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}.sidebar h4,.sidebar .fasilitas{display:none}.side-item{width:auto}.sidebar .keluar{margin:0}.topbar{padding:12px 16px}.content{padding:20px 16px 90px}.stepper{grid-template-columns:repeat(4,1fr)}.stats,.pilihan,.kv{grid-template-columns:1fr}.topnav{flex-wrap:wrap}.topnav nav{order:3;width:100%;justify-content:center;gap:18px}.grid4{grid-template-columns:1fr}}
+@media(max-width:760px){.shell{grid-template-columns:1fr}.sidebar{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}.sidebar h4,.sidebar .fasilitas{display:none}.side-item{width:auto}.topbar{padding:12px 16px}.content{padding:20px 16px 90px}.stepper{grid-template-columns:repeat(4,1fr)}.stats,.pilihan,.kv{grid-template-columns:1fr}.topnav{flex-wrap:wrap}.topnav nav{order:3;width:100%;justify-content:center;gap:18px}.grid4{grid-template-columns:1fr}}
 .histori{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
 .histori h2{font-size:18px;margin:2px 0 4px}
 .histori-wrap{overflow-x:auto;margin-top:10px}
@@ -271,7 +269,7 @@ dialog{border:0;border-radius:18px;padding:0;max-width:min(860px,94vw);width:100
 <li>Petugas administrasi: klik <b>Mulai verifikasi pasien baru</b> (administrasi tidak punya antrean, pasien datang langsung dikerjakan). Peran lain: lihat angka <b>Menunggu saya</b>, lalu klik baris berkas yang akan dikerjakan.</li>
 <li>Periksa atau isi data pada tahap Anda.</li>
 <li>Klik tombol lanjut atau serah-terima di bagian bawah halaman.</li>
-<li>Berkas berpindah ke antrean peran berikutnya. Untuk melanjutkan peran lain pada demo, klik tombol <b>↩ Keluar</b> di kanan atas portal (atau di dashboard/menu samping), lalu masuk dengan akun peran berikutnya.</li>
+<li>Berkas berpindah ke antrean peran berikutnya. Untuk melanjutkan peran lain pada demo, klik tombol <b>↩ Keluar</b> di kanan atas portal, lalu masuk dengan akun peran berikutnya.</li>
 </ol>
 <div class="manual-note"><b>Tips demo:</b> gunakan satu berkas yang sama dan ganti akun mengikuti urutan tahap. Dengan cara itu perpindahan antrean terlihat dari awal sampai pengajuan tercatat.</div>
 
@@ -303,10 +301,10 @@ dialog{border:0;border-radius:18px;padding:0;max-width:min(860px,94vw);width:100
 <li><b>Selesai hari ini:</b> pekerjaan tahap Anda yang sudah diselesaikan pada sesi demo.</li>
 <li><b>Diserahkan:</b> berkas yang sudah Anda teruskan ke peran berikutnya.</li>
 <li><b>Antrean saya:</b> klik satu baris berkas untuk membuka tahap Anda.</li>
-<li><b>Keluar:</b> tombol <b>↩ Keluar</b> ada di kanan atas portal, di kepala dashboard, dan di bagian bawah menu samping. Klik untuk mengakhiri sesi dan kembali ke halaman awal; masuk lagi dengan akun peran berikutnya bila perlu.</li>
+<li><b>Keluar:</b> tombol <b>↩ Keluar</b> ada di kanan atas portal, di samping nama akun Anda. Klik untuk mengakhiri sesi dan kembali ke halaman awal; masuk lagi dengan akun peran berikutnya bila perlu.</li>
 </ul>
 <p>Setelah serah-terima berhasil, berkas tidak lagi tampil di antrean Anda. Itu tanda berkas sudah berpindah, bukan hilang. Berkas akan muncul ketika peran berikutnya masuk.</p>
-<p><b>Histori pekerjaan berkas</b> tidak ada di dashboard, melainkan mengikuti berkasnya di setiap halaman tahap 01–08. Di bagian bawah tiap tahap ada tabel berisi berkas, pasien, tahap, petugas, waktu, dan status pekerjaan yang sudah dikerjakan, tahap yang sedang dikerjakan, dan tahap yang belum dikerjakan. Setiap serah-terima tercatat di situ, jadi petugas tahap berikutnya bisa melihat pekerjaan tahap sebelumnya tanpa kembali ke dashboard.</p>
+<p><b>Histori pekerjaan saya</b> ada di dashboard utama akun Anda, bukan di halaman tahap. Tabelnya berisi berkas, pasien, tahap, petugas, waktu, dan status pekerjaan yang sudah Anda kerjakan dengan akun itu. Setiap tahap yang Anda selesaikan dan serahkan tercatat di situ.</p>
 
 <h3 id="manual-tahap">6. Panduan tahap 01–08</h3>
 
@@ -556,9 +554,9 @@ function catatSelesai(peran,diserahkan){var d=muatAntrean(),h=hariIni();d.selesa
 function pindahBerkas(id,tahapBaru,status){var d=muatAntrean();d.berkas.forEach(function(b){if(b.id===id){b.tahap=tahapBaru;if(status)b.status=status;}});simpanAntrean(d);}
 function selesaiBerkas(id){var d=muatAntrean();d.berkas=d.berkas.filter(function(b){return b.id!==id;});simpanAntrean(d);}
 
-/* Histori pekerjaan berkas: mengikuti berkas MG-0248 di tiap tahap 01-08.
-   Setiap serah-terima / penyelesaian tahap dicatat sekali, lalu panelnya
-   tampil di semua halaman tahap (bukan di dashboard). */
+/* Histori pekerjaan: setiap penyelesaian tahap dicatat sekali atas nama
+   akun yang mengerjakan, lalu tampil di dashboard utama akun itu
+   (bukan di halaman tahap). */
 function routeKini(){return (location.hash||"").replace(/^#\//,"")||"dashboard";}
 function catatHistori(tahapRoute,status){
  var a=akunSesi(),d=muatAntrean();
@@ -572,36 +570,25 @@ function formatWaktuHistori(iso){
  var bln=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
  function dua(n){return (n<10?"0":"")+n;}
  return t.getDate()+" "+bln[t.getMonth()]+" "+t.getFullYear()+" "+dua(t.getHours())+"."+dua(t.getMinutes())+" WIB";}
-function historiPanel(idxKini){
- var d=muatAntrean(),pasien=(muatPasien().nama)||"Sari Wulandari";
- var selesai={};
- d.histori.forEach(function(x){selesai[x.tahap]=x;});
- var h='<section class="histori" aria-label="Histori pekerjaan berkas MG-0248">'
-  +'<div class="eyebrow">HISTORI PEKERJAAN BERKAS</div><h2>Histori pekerjaan berkas MG-0248</h2>'
-  +'<p class="mut small">Riwayat pekerjaan yang sudah dikerjakan mengikuti berkas ini dari tahap 01 sampai 08. Setiap serah-terima tercatat dengan petugas dan waktunya, dan panel ini tampil di semua tahap.</p>'
-  +'<div class="histori-wrap"><table><thead><tr><th>Berkas</th><th>Pasien</th><th>Tahap</th><th>Petugas</th><th>Waktu</th><th>Status</th></tr></thead><tbody>';
- STAGES.forEach(function(st,i){
-  var label=st.num+" "+st.side,catatan=selesai[label]||selesai[PAGE_LABEL[st.id]];
-  if(catatan){
-   h+='<tr><td><b>'+esc(catatan.berkas)+'</b></td><td>'+esc(catatan.pasien)+'</td><td>'+esc(label)+'</td><td>'+esc(catatan.petugas)+'</td><td>'+esc(formatWaktuHistori(catatan.waktu))+'</td><td><span class="chip">'+esc(catatan.status)+'</span></td></tr>';
-  }else if(i===idxKini){
-   h+='<tr class="histori-kini"><td><b>MG-0248</b></td><td>'+esc(pasien)+'</td><td>'+esc(label)+'</td><td>'+esc(st.role)+'</td><td>—</td><td><span class="chip warn">Sedang dikerjakan di tahap ini</span></td></tr>';
-  }else if(i<idxKini){
-   h+='<tr><td><b>MG-0248</b></td><td>'+esc(pasien)+'</td><td>'+esc(label)+'</td><td>'+esc(st.role)+'</td><td>—</td><td><span class="chip">Sudah dilewati</span></td></tr>';
-  }else{
-   h+='<tr class="histori-belum"><td><b>MG-0248</b></td><td>'+esc(pasien)+'</td><td>'+esc(label)+'</td><td>'+esc(st.role)+'</td><td>—</td><td><span class="chip warn">Belum dikerjakan</span></td></tr>';
-  }});
- /* Catatan varian (tanpa lab / tinjauan manual / pengajuan) tetap tampil */
- d.histori.forEach(function(x){
-  var dikenal=STAGES.some(function(st){return x.tahap===st.num+" "+st.side||x.tahap===PAGE_LABEL[st.id];});
-  if(!dikenal)h+='<tr><td><b>'+esc(x.berkas)+'</b></td><td>'+esc(x.pasien)+'</td><td>'+esc(x.tahap)+'</td><td>'+esc(x.petugas)+'</td><td>'+esc(formatWaktuHistori(x.waktu))+'</td><td><span class="chip">'+esc(x.status)+'</span></td></tr>';});
+function historiSayaPanel(){
+ var a=akunAktif(),d=muatAntrean();
+ var milik=d.histori.filter(function(x){return x.petugas===a.nama+" ("+a.peran+")"||x.petugas.indexOf(a.nama+" (")===0;});
+ var h='<section class="histori card" aria-label="Histori pekerjaan saya" style="margin-top:22px">'
+  +'<div class="eyebrow">HISTORI PEKERJAAN SAYA</div><h2>Histori pekerjaan saya</h2>'
+  +'<p class="mut small">Pekerjaan yang sudah Anda kerjakan dengan akun '+esc(a.nama)+' ('+esc(a.peran)+'). Setiap tahap yang Anda selesaikan dan serahkan tercatat di sini, di dashboard utama akun Anda.</p>';
+ if(!milik.length){
+  return h+'<p class="mut" style="padding:4px 2px">Belum ada pekerjaan yang tercatat untuk akun ini. Selesaikan satu tahap, lalu historinya muncul di sini.</p></section>';
+ }
+ h+='<div class="histori-wrap"><table><thead><tr><th>Berkas</th><th>Pasien</th><th>Tahap</th><th>Petugas</th><th>Waktu</th><th>Status</th></tr></thead><tbody>';
+ milik.slice().reverse().forEach(function(x){
+  h+='<tr><td><b>'+esc(x.berkas)+'</b></td><td>'+esc(x.pasien)+'</td><td>'+esc(x.tahap)+'</td><td>'+esc(x.petugas)+'</td><td>'+esc(formatWaktuHistori(x.waktu))+'</td><td><span class="chip">'+esc(x.status)+'</span></td></tr>';});
  return h+'</tbody></table></div></section>';}
 function logo(navy){return '<a class="logo'+(navy?" on-navy":"")+'" href="#/landing"><span class="plus" aria-hidden="true">+</span>Medical Go</a>';}
 function sidebar(aktif){var h='<aside class="sidebar">'+logo(true)+'<div class="fasilitas"><b>RS Tunas Sehat</b><span>Lingkungan demo</span></div><h4>RUANG KERJA</h4>'
 +'<a class="side-item'+(aktif==="dashboard"?" aktif":"")+'" href="#/dashboard">▦ Dashboard</a>'
 +'<a class="side-item'+(aktif==="profil"?" aktif":"")+'" href="#/profil">◉ Profil rumah sakit</a><h4>ALUR KLAIM</h4>';
 STAGES.forEach(function(s){if(boleh(s.id)){h+='<a class="side-item'+(aktif===s.id?" aktif":"")+'" href="#/'+s.id+'">'+s.num+' '+esc(s.side)+'</a>';}});
-return h+'<a class="side-item keluar" id="btn-keluar" data-keluar href="#/landing" title="Keluar dari portal dan bersihkan sesi">↩ Keluar</a></aside>';}
+return h+'</aside>';}
 function shell(aktif,crumb,isi){var a=akunAktif();return '<div class="shell">'+sidebar(aktif)+'<div class="main"><div class="topbar"><div class="crumb">Portal rumah sakit / <b>'+esc(crumb)+'</b></div><div class="topbar-kanan"><div class="akun"><b>'+esc(a.nama)+'</b><span>'+esc(a.peran)+'</span></div><button type="button" class="btn ghost btn-keluar" data-keluar title="Keluar dari portal dan bersihkan sesi">↩ Keluar</button></div></div><main class="content">'+isi+'</main></div></div>';}
 function stepper(i){var h='<nav class="stepper" aria-label="Tahap klaim">';STAGES.forEach(function(s,j){if(!boleh(s.id))return;h+='<button type="button" class="'+(j===i?"aktif":j<i?"selesai":"")+'" data-go="'+s.id+'"><b>'+s.num+'</b>'+esc(s.short)+'</button>';});return h+'</nav>';}
 function berkasPanel(role,note){return '<aside class="berkas-panel"><div class="eyebrow" style="color:var(--mint)">BERKAS PASIEN</div><h3>MG-0248</h3><div>'+esc(state.pasien)+'</div><div class="small">RS Tunas Sehat · 17 Des 2026</div><p><span class="chip">DATA SIMULASI</span></p><div class="pj"><div class="small">Penanggung jawab</div><div class="small">Peran pada tahap ini</div><b>'+esc(role)+'</b><p class="small">'+esc(note)+'</p></div></aside>';}
@@ -614,7 +601,7 @@ function ringkasanTahap1(){var v=muatPasien(),k=muatKepesertaan(),mode=(docState
  +'<h2>Ringkasan pasien &amp; kepesertaan</h2><p class="mut small">Data dari tahap 01, hanya untuk dibaca di tahap ini. Perubahan dilakukan petugas administrasi di tahap 01.</p>'
  +kv([["Pasien",v.nama||"-"],["Tanggal lahir",v.tglLahir||"-"],["Alamat",v.alamat||"-"],["NIK",samarkan(v.nik)],["Nomor kartu BPJS",mode==="umum"?"\u2014 (pasien umum)":(v.nomorKartu?samarkan(v.nomorKartu):"Dicari dari NIK")],["Dokumen yang dibawa",modeLabel],["Faskes",(v.faskesTingkat||"")+(v.namaFaskes?" \u00b7 "+v.namaFaskes:"")],["Tanggal kunjungan",v.tglKunjung||v.tglKunjungan||"-"],["Status kepesertaan",mode==="umum"?"Umum / non-BPJS":(k.statusKepesertaan||"-")],["Tunggakan",mode==="umum"?"\u2014":tunggakan],["Kelas rawat",k.kelasRawat||"-"],["Rujukan",mode==="umum"?"\u2014 (pasien umum)":rujukan],["SEP",mode==="umum"?"\u2014 (pasien umum)":sep],["Poli / unit tujuan",k.poliTujuan||"-"],["Keluhan awal",k.keluhanAwal||"-"]])
  +'</section>';}
-function tahapPage(idx,isi,aksi){var s=STAGES[idx];return shell(s.id,s.side,'<div class="eyebrow">BERKAS MG-0248 / TAHAP '+s.num+' DARI 08</div><h1>'+esc(s.title)+'</h1><p class="mut">'+esc(s.desc)+'</p>'+stepper(idx)+'<div class="tahap-grid"><section class="card">'+(idx>0?ringkasanTahap1():"")+isi+historiPanel(idx)+'</section>'+berkasPanel(s.role,s.note)+'</div><div class="aksi-bawah">'+aksi+'</div>');}
+function tahapPage(idx,isi,aksi){var s=STAGES[idx];return shell(s.id,s.side,'<div class="eyebrow">BERKAS MG-0248 / TAHAP '+s.num+' DARI 08</div><h1>'+esc(s.title)+'</h1><p class="mut">'+esc(s.desc)+'</p>'+stepper(idx)+'<div class="tahap-grid"><section class="card">'+(idx>0?ringkasanTahap1():"")+isi+'</section>'+berkasPanel(s.role,s.note)+'</div><div class="aksi-bawah">'+aksi+'</div>');}
 function kv(pairs){var h='<dl class="kv">';pairs.forEach(function(p){h+='<div><dt>'+esc(p[0])+'</dt><dd>'+esc(p[1])+'</dd></div>';});return h+'</dl>';}
 function field(label,val,ph,type){return '<div class="field"><label>'+esc(label)+'</label><input type="'+(type||"text")+'" value="'+esc(val||"")+'" placeholder="'+esc(ph||"")+'"></div>';}
 function fieldId(label,id,val,ph){return '<div class="field"><label for="'+id+'">'+esc(label)+'</label><input id="'+id+'" type="text" value="'+esc(val||"")+'" placeholder="'+esc(ph||"")+'" autocomplete="off"></div>';}
@@ -669,12 +656,12 @@ PAGES.dashboard=function(){
  var antrean=antreanSaya(),data=muatAntrean(),h=hariIni();
  var selesai=(data.selesai[a.peran]||{})[h]||0,diserahkan=(data.diserahkan[a.peran]||{})[h]||0;
  if(a.username==="administrasi"){
-  var ha='<div class="head-row"><div><div class="eyebrow">RUANG KERJA PETUGAS ADMINISTRASI</div><h1>Dashboard klaim</h1><p class="mut">Pasien yang datang langsung Anda input dan verifikasi di tahap 01. Tidak ada antrean berkas untuk administrasi.</p></div><button type="button" class="btn ghost btn-keluar" data-keluar title="Keluar dari portal dan bersihkan sesi">↩ Keluar</button></div>'
+  var ha='<div class="head-row"><div><div class="eyebrow">RUANG KERJA PETUGAS ADMINISTRASI</div><h1>Dashboard klaim</h1><p class="mut">Pasien yang datang langsung Anda input dan verifikasi di tahap 01. Tidak ada antrean berkas untuk administrasi.</p></div></div>'
   +'<div class="prioritas"><div><div class="eyebrow" style="color:var(--mint)">MULAI DARI SINI</div><h2>Verifikasi pasien baru</h2><p>Isi data pasien, unggah foto dokumen, periksa kepesertaan, lalu serahkan berkasnya ke petugas klinis (tahap 02). Berkas yang sama berjalan estafet sampai penetapan klaim.</p></div><a class="btn mint" href="#/tahap1">Mulai verifikasi pasien baru →</a></div>'
   +'<div class="stats"><div class="stat"><div class="ico">✓</div><div><div class="n">'+selesai+'</div><div class="mut small">Selesai hari ini</div></div></div>'
   +'<div class="stat"><div class="ico">→</div><div><div class="n">'+diserahkan+'</div><div class="mut small">Diserahkan ke klinis</div></div></div></div>';
-  return shell("dashboard","Dashboard",ha);}
- var h2='<div class="head-row"><div><div class="eyebrow">RUANG KERJA '+esc(a.peran.toUpperCase())+'</div><h1>Dashboard klaim</h1><p class="mut">Antrean tugas Anda: '+esc(a.tahap)+'.</p></div><button type="button" class="btn ghost btn-keluar" data-keluar title="Keluar dari portal dan bersihkan sesi">↩ Keluar</button></div>'
+  return shell("dashboard","Dashboard",ha+historiSayaPanel());}
+ var h2='<div class="head-row"><div><div class="eyebrow">RUANG KERJA '+esc(a.peran.toUpperCase())+'</div><h1>Dashboard klaim</h1><p class="mut">Antrean tugas Anda: '+esc(a.tahap)+'.</p></div></div>'
  +'<div class="prioritas"><div><div class="eyebrow" style="color:var(--mint)">ANTREAN SAYA</div><h2>'+(antrean.length?antrean.length+' berkas menunggu Anda':'Tidak ada berkas menunggu')+'</h2><p>'+(antrean.length?'Kerjakan berkas di antrean bawah, klik barisnya untuk masuk ke tahapnya. Sesudah diserahkan, berkas hilang dari antrean Anda dan muncul di antrean peran berikutnya.':'Antrean Anda kosong. Berkas baru muncul di sini sesudah diserahkan peran sebelumnya.')+'</p></div>'+(antrean.length?'<a class="btn mint" href="#/'+antrean[0].tahap+'">Buka berkas pertama →</a>':'')+'</div>'
  +'<div class="stats"><div class="stat"><div class="ico">▤</div><div><div class="n">'+antrean.length+'</div><div class="mut small">Menunggu saya</div></div></div>'
  +'<div class="stat"><div class="ico">✓</div><div><div class="n">'+selesai+'</div><div class="mut small">Selesai hari ini</div></div></div>'
@@ -689,7 +676,7 @@ PAGES.dashboard=function(){
   h2+='<p class="mut" style="padding:4px 2px">Tidak ada berkas di antrean '+esc(a.peran)+' saat ini.</p>';
  }
  h2+='</div>';
- return shell("dashboard","Dashboard",h2);};
+ return shell("dashboard","Dashboard",h2+historiSayaPanel());};
 PAGES.profil=function(){
  var a=akunAktif();
  var isi='<div class="eyebrow">PENGATURAN AKUN</div><h1>Profil rumah sakit</h1><p class="mut">Lihat informasi fasilitas, akun, dan cakupan akses Anda.</p>'
@@ -837,7 +824,7 @@ PAGES["tanpa-lab"]=function(){var s=STAGES[4];
  +kv([["Dokter pemeriksa","dr. Rahma Aditya"],["Status pemeriksaan lab","Tidak diperlukan"]])
  +'<div class="field"><label>Alasan melewati lab</label><textarea>Contoh: dokter mencatat bahwa evaluasi awal tidak memerlukan pemeriksaan penunjang.</textarea></div>'
  +'<div class="field"><label>Saran dokter</label><textarea>Pantau keluhan dan evaluasi ulang sesuai catatan dokter.</textarea></div>'
- +'<div class="notice"><b>Berkas tidak memuat hasil lab</b><br>Pada jalur ini alasan dokter menggantikan lampiran hasil lab dalam ringkasan.</div>'+historiPanel(4)+'</section>'
+ +'<div class="notice"><b>Berkas tidak memuat hasil lab</b><br>Pada jalur ini alasan dokter menggantikan lampiran hasil lab dalam ringkasan.</div>'+'</section>'
  +berkasPanel("Dokter pemeriksa","Laboratorium yang dilewati bukan berarti data hilang.")+'</div>'
  +'<div class="aksi-bawah"><a class="btn ghost" href="#/tahap3">Kembali</a><span class="kanan"><a class="btn ghost" href="#/dashboard">Kembali ke dashboard</a><a class="btn" href="#/tahap6">Simpan &amp; buka ringkasan</a></span></div>');};
 PAGES["tinjauan-manual"]=function(){
@@ -845,7 +832,7 @@ PAGES["tinjauan-manual"]=function(){
  +'<div class="tahap-grid"><section class="card">'+ringkasanTahap1()+'<h2>Berkas tertahan untuk tinjauan</h2><p class="mut">Penetapan kelas belum dapat dilakukan dari hasil pencocokan ini.</p>'
  +'<div class="notice warn"><b>Kecocokan belum terkonfirmasi</b><br>Rujukan setempat belum terverifikasi. Jangan konfirmasi kelas atau mengajukan klaim.</div>'
  +statusRow("Rujukan kebijakan wilayah","Periksa sumber resmi, nomor aturan, dan tanggal berlakunya.","Belum diverifikasi",true)
- +'<div class="field"><label>Catatan tindak lanjut</label><textarea>Verifikator perlu mengecek rujukan resmi dan merekam hasil konfirmasi sebelum membuka penetapan.</textarea></div>'+historiPanel(6)+'</section>'
+ +'<div class="field"><label>Catatan tindak lanjut</label><textarea>Verifikator perlu mengecek rujukan resmi dan merekam hasil konfirmasi sebelum membuka penetapan.</textarea></div>'+'</section>'
  +berkasPanel("Verifikator klaim","Dokumentasikan selisih sebelum melanjutkan.")+'</div>'
  +'<div class="aksi-bawah"><a class="btn ghost" href="#/tahap7">Kembali ke hasil pencocokan</a></div>');};
 PAGES["pengajuan-tercatat"]=function(){
@@ -854,7 +841,7 @@ PAGES["pengajuan-tercatat"]=function(){
  +'<div class="eyebrow" style="margin-top:16px">KELAS BPJS · SIMULASI</div><div class="kelas">Kelas 2</div><p><span class="chip">PENGAJUAN TERCATAT</span></p>'
  +kv([["Dasar penetapan","Hak peserta · dinyatakan sesuai pada simulasi"],["Dikonfirmasi oleh","Rani Putri · Verifikator demo"],["Berkas klaim","Gejala, hasil lab, saran, analisis, dan hasil tinjauan — Lengkap"]])
  +'<div class="notice warn"><b>Status pengajuan resmi belum tersedia</b><br>Verifikator perlu mengirim berkas melalui kanal BPJS yang resmi dan melacak hasilnya di sana.</div>'
- +'<p class="small mut" id="simpan-status" role="status"></p>'+historiPanel(7)+'</section>'
+ +'<p class="small mut" id="simpan-status" role="status"></p>'+'</section>'
  +berkasPanel("Petugas berwenang","Kelas pada simulasi bukan keputusan resmi BPJS.")+'</div>'
  +'<div class="aksi-bawah"><a class="btn ghost" href="#/tahap8">Kembali</a><span class="kanan"><a class="btn" href="#/dashboard">Kembali ke dashboard</a></span></div>');};
 /* ---------- Database demo + AI demo + kode manual ---------- */
