@@ -398,11 +398,31 @@ function render(){
  bindUmum();
 }
 function kunciTautan(){
- app.querySelectorAll('a[href^="#/"]').forEach(function(el){var r=el.getAttribute("href").replace("#/","");if(PAGE_OWNER[r]&&!boleh(r)){el.removeAttribute("href");el.classList.add("terkunci");el.setAttribute("aria-disabled","true");el.title="Di luar jobdesk Anda — penanggung jawab: "+PAGE_OWNER[r];el.innerHTML="🔒 "+el.innerHTML+' <small>(serahkan ke '+esc(PAGE_OWNER[r])+')</small>';}});
+ app.querySelectorAll('a[href^="#/"]').forEach(function(el){var r=el.getAttribute("href").replace("#/","");if(PAGE_OWNER[r]&&!boleh(r)){
+  /* Tombol aksi utama di bawah halaman = serah-terima: tetap aktif, mencatat lalu menyerahkan berkas ke peran berikutnya. */
+  if(el.classList.contains("btn")&&!el.classList.contains("ghost")&&el.closest(".aksi-bawah")){
+   var b=document.createElement("button");b.type="button";b.className=el.className;b.setAttribute("data-serah",r);
+   b.title="Catat pekerjaan tahap ini lalu serahkan berkas ke "+PAGE_OWNER[r];
+   b.innerHTML=el.innerHTML+' <small>(serahkan ke '+esc(PAGE_OWNER[r])+')</small>';
+   el.parentNode.replaceChild(b,el);return;}
+  el.removeAttribute("href");el.classList.add("terkunci");el.setAttribute("aria-disabled","true");el.title="Di luar jobdesk Anda — penanggung jawab: "+PAGE_OWNER[r];el.innerHTML="🔒 "+el.innerHTML+' <small>(serahkan ke '+esc(PAGE_OWNER[r])+')</small>';}});
  app.querySelectorAll("[data-go]").forEach(function(el){var r=el.getAttribute("data-go");if(PAGE_OWNER[r]&&!boleh(r)&&akunSesi()){el.disabled=true;el.classList.add("terkunci");el.title="Di luar jobdesk Anda — penanggung jawab: "+PAGE_OWNER[r];}});
- app.querySelectorAll("[data-lab]").forEach(function(el){var r=el.getAttribute("data-lab")==="perlu"?"tahap4":"tanpa-lab";if(!boleh(r)){el.classList.add("terkunci");el.title="Keputusan tercatat; tahap berikutnya di luar jobdesk Anda — penanggung jawab: "+PAGE_OWNER[r];var p=el.querySelector("p");if(p)p.innerHTML+=" 🔒 Serahkan ke "+esc(PAGE_OWNER[r])+".";}});
+ app.querySelectorAll("[data-lab]").forEach(function(el){var r=el.getAttribute("data-lab")==="perlu"?"tahap4":"tanpa-lab";if(!boleh(r)){el.title="Keputusan tercatat lalu berkas diserahkan ke "+PAGE_OWNER[r];var p=el.querySelector("p");if(p)p.innerHTML+=" Berkas diserahkan ke "+esc(PAGE_OWNER[r])+".";}});
 }
 function bindUmum(){
+ app.querySelectorAll("[data-serah]").forEach(function(b){b.addEventListener("click",function(){
+  var r=b.getAttribute("data-serah"),tujuan=PAGE_OWNER[r]||"peran berikutnya",a=akunSesi();
+  b.disabled=true;b.textContent="Mencatat & menyerahkan berkas…";
+  var catatan="Berkas MG-0248 diserahkan oleh "+(a?a.nama+" ("+a.peran+")":"petugas")+" ke "+tujuan+" untuk "+(PAGE_LABEL[r]||r)+" pada "+new Date().toISOString();
+  try{localStorage.setItem("rk_serah_"+r,catatan);}catch(e){}
+  simpanKeDb("serah-terima-"+r,catatan).then(function(ok){
+   b.textContent="✓ Sudah diserahkan ke "+tujuan;
+   var lama=document.getElementById("serah-konfirmasi");if(lama)lama.remove();
+   var d=document.createElement("div");d.id="serah-konfirmasi";d.className="notice";d.setAttribute("role","status");d.style.marginTop="16px";
+   d.innerHTML="<b>✓ Tercatat — berkas MG-0248 diserahkan ke "+esc(tujuan)+".</b><br>Pekerjaan tahap ini selesai dan tercatat"+(ok?" di database demo":" lokal (database demo tidak terjangkau)")+". Tahap berikutnya, "+esc(PAGE_LABEL[r]||r)+", dikerjakan "+esc(tujuan)+" dengan akunnya sendiri. <a href=\"#/dashboard\">Kembali ke dashboard</a>";
+   var bar=b.closest(".aksi-bawah");if(bar&&bar.parentNode)bar.parentNode.insertBefore(d,bar.nextSibling);else app.appendChild(d);
+   d.scrollIntoView({behavior:"smooth",block:"center"});
+  });});});
  app.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(){go(b.getAttribute("data-go"));});});
  app.querySelectorAll("[data-scroll]").forEach(function(b){b.addEventListener("click",function(e){e.preventDefault();var id=b.getAttribute("data-scroll");if(id==="top"){window.scrollTo({top:0,behavior:"smooth"});return;}var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:"smooth"});});});
  app.querySelectorAll("[data-lab]").forEach(function(b){b.addEventListener("click",function(){state.lab=b.getAttribute("data-lab")==="perlu";var r=state.lab?"tahap4":"tanpa-lab";if(!boleh(r)){b.innerHTML+='<p class="lock-note">✓ Keputusan lab tercatat (demo). Berkas diserahkan ke '+esc(PAGE_OWNER[r])+' — tahap itu terkunci untuk Anda.</p>';b.disabled=true;return;}go(r);});});
