@@ -137,13 +137,62 @@ dialog{border:0;border-radius:16px;padding:0;max-width:min(640px,92vw);width:100
 <button id="btn-manual" type="button" aria-label="Buka manual book" title="Manual book">?</button>
 <dialog id="manual-dialog" aria-labelledby="manual-title"><div class="modal-body">
 <h2 id="manual-title">Manual book Medical Go</h2>
-<p><b>Ini simulasi demo.</b> Semua nama, berkas MG-0248, dan kelas BPJS adalah data contoh. Tidak ada data yang dikirim ke BPJS. Jangan masukkan data pasien asli.</p>
-<h3>Alur 8 tahap</h3><p>01 Verifikasi pasien → 02 Pencatatan gejala → 03 Keputusan lab → 04 Hasil laboratorium (bisa dilewati lewat Jalur tanpa laboratorium) → 05 Analisis dokter → 06 Ringkasan klasifikasi → 07 Pencocokan regulasi → 08 Penetapan dan klaim. Bila hasil pencocokan belum terkonfirmasi, berkas masuk Tinjauan manual dan penetapan ditunda.</p>
-<h3>Akun contoh per peran alur</h3><p>Kata sandi semua akun: <b>demo123</b>. administrasi@contoh.invalid (Petugas administrasi, tahap 01) · klinis@contoh.invalid (Petugas klinis, 02) · dokter@contoh.invalid (Dokter pemeriksa, 03 &amp; 05) · lab@contoh.invalid (Petugas laboratorium, 04) · verifikator@contoh.invalid (Verifikator klaim, 06 &amp; 07) · berwenang@contoh.invalid (Petugas berwenang, 08). Peran aktif tampil di kanan atas dan Profil rumah sakit.</p>
-<h3>Batasan jobdesk per peran</h3><p>Dashboard dibatasi sesuai ruang lingkup jobdesk: administrasi tahap 01 (isi data pasien, upload dokumen, dan verifikasi dalam satu pintu); klinis 02; dokter 03, 05, dan jalur tanpa lab; laboratorium 04; verifikator 06, 07, dan tinjauan manual; petugas berwenang 08 dan pengajuan tercatat. Menu hanya menampilkan tahap jobdesk sendiri, dan membuka URL tahap lain langsung akan ditolak. Dashboard, profil, dan manual book terbuka untuk semua akun yang masuk.</p><h3>Verifikasi KYC dokumen (tahap 01)</h3><p>Seperti pembukaan akun bank: unggah foto dokumen, preview tampil di atas, lalu satu set data pasien &amp; terdeteksi di bawahnya: terkunci, Edit membuka, Simpan mengunci lagi, NIK/BPJS bisa disensor. Tanda ✓ cocok per field; semua cocok dan terkunci baru tombol Verifikasi &amp; lanjut aktif. Jangan unggah dokumen pasien asli di demo publik ini.</p>
-<h3>Input kode manual (tahap 07)</h3><p>Ketik kode ICD-10 (contoh J18.9) atau ICD-9-CM (contoh 47.09), pilih mode INA-CBG atau iDRG + ICD-IM, lalu Cek Kode. Sistem memeriksa format, pasangan dagger/asterisk, dan kamus demo terbatas. Kamus ICD-IM resmi belum tersedia di demo; verifikasi ke sumber resmi sebelum kode dikunci.</p>
-<h3>AI demo (tahap 07)</h3><p>AI demo berjalan lokal di browser, gratis, tanpa layanan AI berbayar. Ia menandai kecocokan berkas untuk ditinjau petugas. AI tidak menentukan kelas BPJS; keputusan akhir tetap pada petugas berwenang.</p>
-<h3>Database demo</h3><p>Indikator di kiri bawah menunjukkan status database demo online. Hasil AI demo dan pengajuan simulasi dicoba disimpan ke database bila tersambung; bila tidak, alur tetap jalan lokal dan statusnya ditulis apa adanya.</p>
+<p><b>Ini demo.</b> Semua nama dan berkas adalah contoh. Jangan masukkan data pasien asli.</p>
+<h3>Cara kerja singkatnya</h3>
+<p>Satu berkas pasien jalan melewati 8 tahap, seperti estafet. Tiap tahap dikerjakan satu peran. Selesai satu tahap, berkas pindah ke antrean peran berikutnya.</p>
+<p><b>01</b> Verifikasi pasien → <b>02</b> Gejala → <b>03</b> Keputusan lab → <b>04</b> Hasil lab → <b>05</b> Analisis dokter → <b>06</b> Ringkasan → <b>07</b> Pencocokan regulasi → <b>08</b> Penetapan klaim</p>
+<h3>Masuk dulu</h3>
+<ol>
+<li>Klik <b>Masuk</b>.</li>
+<li>Klik akun contoh sesuai peranmu, email dan kata sandi terisi sendiri. Kata sandi semua akun: <b>demo123</b>.</li>
+<li>Klik <b>Masuk</b> lagi. Kamu langsung ke dashboard antreanmu.</li>
+</ol>
+<p>Akunnya: administrasi@contoh.invalid (01) · klinis@contoh.invalid (02) · dokter@contoh.invalid (03 &amp; 05) · lab@contoh.invalid (04) · verifikator@contoh.invalid (06 &amp; 07) · berwenang@contoh.invalid (08).</p>
+<h3>Dashboard: antrean saya</h3>
+<ol>
+<li>Lihat angka <b>Menunggu saya</b>. Itu jumlah berkas yang menunggu kamu kerjakan.</li>
+<li>Klik baris berkasnya untuk mulai mengerjakan.</li>
+<li>Selesai dan diserahkan? Berkasnya hilang dari antreanmu dan muncul di antrean peran berikutnya. Itu normal.</li>
+</ol>
+<p>Menu hanya menampilkan tahap pekerjaanmu sendiri. Tahap orang lain memang tidak ditampilkan.</p>
+<h3>01 · Petugas administrasi: verifikasi pasien</h3>
+<p>Ini satu-satunya pintu masuk data pasien. Tidak ada menu Tambah pasien terpisah.</p>
+<ol>
+<li>Buka berkas dari antrean.</li>
+<li>Upload foto dokumen identitas. Fotonya langsung tampil di atas.</li>
+<li>Di bawah foto ada data hasil bacaan sistem. Awalnya terkunci.</li>
+<li>Kalau ada yang salah baca, klik <b>Edit</b>, betulkan, lalu klik <b>Simpan</b>. Data langsung terkunci lagi.</li>
+<li>NIK dan nomor BPJS bisa disensor atau ditampilkan, atur saat mode Edit.</li>
+<li>Lihat tanda di tiap kolom: <b>✓ cocok</b> atau <b>✗ beda</b>. Kalau semua cocok, klik <b>Verifikasi &amp; lanjut</b>. Berkas pindah ke petugas klinis.</li>
+</ol>
+<h3>02 · Petugas klinis: catat gejala</h3>
+<ol><li>Buka berkas dari antrean.</li><li>Isi keluhan dan gejala pasien.</li><li>Klik tombol lanjut. Berkas pindah ke dokter.</li></ol>
+<h3>03 · Dokter: perlu lab atau tidak?</h3>
+<ol><li>Buka berkas dari antrean.</li><li>Pilih <b>perlu lab</b> kalau butuh pemeriksaan, berkas pindah ke petugas lab.</li><li>Pilih <b>tidak perlu lab</b> kalau tidak butuh, berkas langsung kembali ke dokter untuk analisis.</li></ol>
+<h3>04 · Petugas lab: isi hasil</h3>
+<ol><li>Buka berkas dari antrean.</li><li>Isi hasil laboratoriumnya.</li><li>Klik tombol lanjut. Berkas kembali ke dokter.</li></ol>
+<h3>05 · Dokter: analisis dan diagnosis</h3>
+<ol><li>Buka berkas, baca gejala dan hasil lab bila ada.</li><li>Tulis analisis dan diagnosisnya.</li><li>Klik tombol lanjut. Berkas pindah ke verifikator.</li></ol>
+<h3>06 · Verifikator: ringkasan</h3>
+<ol><li>Buka berkas dari antrean.</li><li>Periksa ringkasan berkasnya, pastikan lengkap.</li><li>Klik tombol lanjut ke pencocokan regulasi.</li></ol>
+<h3>07 · Verifikator: cocokkan kode dan regulasi</h3>
+<ol>
+<li>Ketik kode diagnosis, contoh <b>J18.9</b>, atau kode tindakan contoh <b>47.09</b>.</li>
+<li>Pilih mode <b>INA-CBG</b> atau <b>iDRG + ICD-IM</b>. Jangan campur kode keduanya.</li>
+<li>Klik <b>Cek Kode</b>. Baca hasilnya: aman, hati-hati, atau berhenti.</li>
+<li>Kode bertanda bintang seperti <b>M01.3*</b> tidak boleh berdiri sendiri, harus ada pasangan dagger-nya di resume.</li>
+<li>Kalau belum yakin, masukkan ke <b>Tinjauan manual</b>. Jangan dipaksa lanjut.</li>
+</ol>
+<p>AI demo di tahap ini hanya membantu menandai. AI tidak menentukan kelas BPJS dan tidak mengunci kode. Keputusan tetap manusia.</p>
+<h3>08 · Petugas berwenang: tetapkan klaim</h3>
+<ol><li>Buka berkas dari antrean.</li><li>Periksa hasil pencocokannya sekali lagi.</li><li>Klik penetapan dan pengajuan. Berkas tercatat dan keluar dari antrean.</li></ol>
+<h3>Kalau bingung</h3>
+<ul>
+<li><b>Tombol lanjut tidak bisa diklik?</b> Biasanya ada data yang belum cocok, atau kamu masih mode Edit. Klik Simpan dulu.</li>
+<li><b>Berkas hilang dari antrean?</b> Berarti sudah diserahkan ke peran berikutnya.</li>
+<li><b>Tahap lain tidak kelihatan?</b> Memang disembunyikan, itu pekerjaan peran lain.</li>
+<li><b>Database demo tidak tersambung?</b> Demo tetap bisa dipakai, data tersimpan lokal di browser.</li>
+</ul>
 <p><button class="btn" id="manual-close" type="button">Tutup</button></p>
 </div></dialog>
 <script>
