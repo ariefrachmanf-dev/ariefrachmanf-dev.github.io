@@ -291,12 +291,14 @@ function tambahPage(contoh){
 PAGES["tambah-pasien"]=function(){return tambahPage(false);};
 PAGES["tambah-pasien-contoh"]=function(){return tambahPage(true);};
 PAGES.tahap1=function(){var v=muatPasien();return tahapPage(0,
- +'<h2>Foto dokumen identitas</h2><p class="mut">Unggah foto KTP / kartu BPJS contoh. Preview tampil di atas, data terdeteksi di bawahnya dan bisa diubah langsung. Jangan unggah dokumen pasien asli.</p>'
+ +'<h2>Foto dokumen identitas</h2><p class="mut">Unggah foto KTP / kartu BPJS contoh. Preview tampil di atas, data terdeteksi di bawahnya terkunci. Klik Edit untuk mengubah, lalu Simpan untuk mengunci lagi. Jangan unggah dokumen pasien asli.</p>'
  +'<div class="upload-box"><div class="doc-preview" id="dok-preview"></div>'
  +'<label for="dok-file"><b>Upload foto / PDF dokumen</b></label><input id="dok-file" type="file" accept="image/*,application/pdf">'
  +'<div id="dok-status" class="small mut" role="status">'+(docState.namaFile?((docState.contoh?"Dokumen contoh terupload: ":"Dokumen: ")+esc(docState.namaFile)):"Belum ada dokumen diunggah.")+'</div></div>'
- +'<h3>Data terdeteksi dari dokumen</h3>'
- +'<label class="sensor-row"><input type="checkbox" id="dok-sensor" checked> Sensor NIK &amp; nomor BPJS</label>'
+  +'<h3>Data terdeteksi dari dokumen</h3>'
+ +'<p class="small mut" id="dok-kunci-status" role="status">🔒 Data terkunci. Klik Edit untuk mengubah.</p>'
+ +'<p><button class="btn ghost" type="button" id="btn-edit-dok">Edit</button> <button class="btn" type="button" id="btn-simpan-dok" disabled>Simpan</button></p>'
+ +'<label class="sensor-row"><input type="checkbox" id="dok-sensor" checked disabled> Sensor NIK &amp; nomor BPJS</label>'
  +fieldId("Nama","dok-nama",docState.fields.nama,"Terdeteksi dari dokumen")+'<span class="cocok" id="cocok-nama"></span>'
  +fieldId("Tanggal lahir","dok-tgl-lahir",docState.fields.tglLahir,"Terdeteksi dari dokumen")+'<span class="cocok" id="cocok-tglLahir"></span>'
  +fieldId("NIK","dok-nik",docState.fields.nik,"Terdeteksi dari dokumen")+'<span class="cocok" id="cocok-nik"></span>'
@@ -529,11 +531,12 @@ function renderBanding(){
  var label={sama:"✓ cocok",beda:"✗ beda dengan data pasien",belum:"belum terdeteksi"};
  b.rows.forEach(function(r){var el=document.getElementById("cocok-"+kunci[r.field]);
   if(el){el.className="cocok "+r.hasil.status;el.textContent=(r.hasil.dokumen&&r.hasil.dokumen!=="—"&&r.hasil.status!=="sama"?"":"")+label[r.hasil.status];}});
+ if(docState._editing)b.valid=false;
  var g=document.getElementById("gerbang-status");
- if(g){g.innerHTML=b.valid?'<div class="notice"><b>✓ Cocok semua.</b> Data dokumen sama dengan data pasien, silakan Verifikasi &amp; lanjut.</div>'
+ if(g){g.innerHTML=docState._editing?'<div class="notice warn"><b>Mode edit.</b> Ubah data sampai pas, lalu klik Simpan untuk mengunci lagi.</div>':b.valid?'<div class="notice"><b>✓ Cocok semua.</b> Data dokumen sama dengan data pasien, silakan Verifikasi &amp; lanjut.</div>'
   :'<div class="notice warn"><b>Belum cocok.</b> '+(!b.adaDokumen?"Upload foto dokumen dulu, atau pakai dokumen contoh. ":"")+'Betulkan data terdeteksi yang bertanda beda / belum terdeteksi.</div>';}
  var btn=document.querySelector('[data-serah="tahap2"]');
- if(btn){btn.disabled=!b.valid;btn.title=b.valid?"Data cocok, serahkan berkas ke Petugas klinis":"Terkunci: data dokumen belum cocok semua";}
+ if(btn){btn.disabled=!b.valid;btn.title=b.valid?"Data cocok, serahkan berkas ke Petugas klinis":docState._editing?"Terkunci: klik Simpan dulu untuk mengunci data":"Terkunci: data dokumen belum cocok semua";}
  return b;}
 function muatScript(src){return new Promise(function(res,rej){var sc=document.createElement("script");sc.src=src;sc.onload=res;sc.onerror=rej;document.head.appendChild(sc);});}
 function ocrGambar(file,statusEl){
@@ -591,7 +594,21 @@ function bindVerifikasi(){
  function ambilFieldsDariTeks(){var hasil=parseFieldsDariTeks(docState.teks);
   petaField.forEach(function(pf){if(hasil[pf[1]])docState.fields[pf[1]]=hasil[pf[1]];});tampilFields();}
  petaField.forEach(function(pf){var el=document.getElementById(pf[0]);if(!el)return;
-  el.addEventListener("input",function(){docState.fields[pf[1]]=el.value;simpanDokumen();renderBanding();});});
+  el.addEventListener("input",function(){docState.fields[pf[1]]=el.value;renderBanding();});});
+ var btnEdit=document.getElementById("btn-edit-dok"),btnSimpan=document.getElementById("btn-simpan-dok"),kunciStatus=document.getElementById("dok-kunci-status");
+ function setKunciDok(editing){
+  docState._editing=!!editing;
+  petaField.forEach(function(pf){var el=document.getElementById(pf[0]);if(el)el.disabled=!editing;});
+  if(sensor)sensor.disabled=!editing;
+  if(btnEdit)btnEdit.disabled=editing;
+  if(btnSimpan)btnSimpan.disabled=!editing;
+  if(kunciStatus)kunciStatus.textContent=editing?"✏️ Mode edit: data bisa diubah. Klik Simpan bila sudah pas.":"🔒 Data terkunci. Klik Edit untuk mengubah.";
+  terapkanSensor();renderBanding();}
+ if(btnEdit)btnEdit.addEventListener("click",function(){setKunciDok(true);var f=document.getElementById("dok-nama");if(f)f.focus();});
+ if(btnSimpan)btnSimpan.addEventListener("click",function(){
+  petaField.forEach(function(pf){var el=document.getElementById(pf[0]);if(el)docState.fields[pf[1]]=el.value;});
+  simpanDokumen();setKunciDok(false);
+  if(kunciStatus)kunciStatus.textContent="✓ Tersimpan dan terkunci. Klik Edit bila perlu mengubah lagi.";});
  var btnContoh=document.getElementById("dok-contoh");if(btnContoh)btnContoh.addEventListener("click",function(){
   var v=muatPasien();
   docState.fields={nama:v.nama,tglLahir:v.tglLahir,nik:v.nik,bpjs:v.bpjs,tglKunjung:v.tglKunjung};
@@ -619,8 +636,7 @@ function bindVerifikasi(){
    }).catch(function(){selesai("","Pembaca PDF tidak terjangkau. Isi data di bawah manual.");});
   }else{statusEl.textContent="Format tidak didukung. Upload foto (JPG/PNG) atau PDF.";return;}
   renderBanding();});
- terapkanSensor();
- renderBanding();}
+ if(btnEdit)setKunciDok(false);else{terapkanSensor();renderBanding();}}
 
 function bindUmum(){
  bindPasienForm();bindVerifikasi();
