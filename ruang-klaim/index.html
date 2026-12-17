@@ -299,7 +299,7 @@ PAGES.tahap1=function(){var v=muatPasien(),f=docState.fields||{};
  +'<div id="dok-status" class="small mut" role="status">'+(docState.namaFile?((docState.contoh?"Dokumen contoh terupload: ":"Dokumen: ")+esc(docState.namaFile)):"Belum ada dokumen diunggah.")+'</div></div>'
  +'<h2>Data pasien &amp; terdeteksi</h2><p class="mut">Satu set data saja: hasil baca dokumen yang sekaligus jadi data pasien. Terkunci, klik Edit untuk mengubah, Simpan untuk mengunci lagi.</p>'
  +'<p class="small mut" id="dok-kunci-status" role="status">🔒 Data terkunci. Klik Edit untuk mengubah.</p>'
- +'<p><button class="btn ghost" type="button" id="btn-edit-dok">Edit</button> <button class="btn" type="button" id="btn-simpan-dok" disabled>Simpan</button> <button class="btn ghost" type="button" id="ps-contoh">Isi data contoh</button></p>'
+ +'<p><button class="btn ghost" type="button" id="btn-edit-dok">Edit</button> <button class="btn" type="button" id="btn-simpan-dok" disabled>Simpan</button></p>'
  +'<label class="sensor-row"><input type="checkbox" id="dok-sensor" checked disabled> Sensor NIK &amp; nomor BPJS</label>'
  +fieldId("Nama lengkap *","dok-nama",f.nama||v.nama,"Sesuai dokumen")+'<span class="cocok" id="cocok-nama"></span>'
  +fieldId("Tanggal lahir *","dok-tgl-lahir",f.tglLahir||v.tglLahir,"Contoh: 12 Mei 1989")+'<span class="cocok" id="cocok-tglLahir"></span>'
