@@ -287,19 +287,6 @@ function tambahPage(contoh){
 PAGES["tambah-pasien"]=function(){return tambahPage(false);};
 PAGES["tambah-pasien-contoh"]=function(){return tambahPage(true);};
 PAGES.tahap1=function(){var v=muatPasien();return tahapPage(0,
- '<h2>Identitas dan kepesertaan</h2><p class="mut">'+(pasienTersimpan()?"Data pasien Anda. Ubah langsung di sini bila perlu.":"Data contoh. Ubah / isi data Anda langsung di sini.")+'</p>'
- +kv([["Nama lengkap",v.nama],["Tanggal lahir",v.tglLahir],["NIK",v.nik],["Nomor peserta BPJS",v.bpjs],["Fasilitas",v.fasilitas],["Tanggal kunjungan",v.tglKunjung]])
- +'<p><button class="btn ghost" type="button" id="btn-ubah-pasien" aria-expanded="false">Ubah / isi data pasien</button></p>'
- +'<div id="form-pasien-inline" hidden>'
- +fieldId("Nama lengkap *","ps-nama",v.nama,"Sesuai identitas pasien")
- +fieldId("Tanggal lahir *","ps-tgl-lahir",v.tglLahir,"Contoh: 12 Mei 1989")
- +fieldId("NIK *","ps-nik",v.nik,"16 digit NIK (contoh boleh tersamar)")
- +fieldId("Nomor peserta BPJS *","ps-bpjs",v.bpjs,"Nomor pada kartu peserta")
- +fieldId("Tanggal kunjungan *","ps-tgl-kunjung",v.tglKunjung,"Contoh: 17 Desember 2026")
- +fieldId("Fasilitas layanan","ps-fasilitas",v.fasilitas,"RS Tunas Sehat")
- +'<div id="ps-status" role="status"></div>'
- +'<p><button class="btn ghost" type="button" id="ps-contoh">Isi data contoh</button> <button class="btn" type="button" id="ps-simpan">Simpan data pasien</button></p></div>'
- +'<hr style="border:0;border-top:1px solid var(--line);margin:22px 0">'
  +'<h2>Foto dokumen identitas</h2><p class="mut">Unggah foto KTP / kartu BPJS contoh. Preview tampil di atas, data terdeteksi di bawahnya dan bisa diubah langsung. Jangan unggah dokumen pasien asli.</p>'
  +'<div class="upload-box"><div class="doc-preview" id="dok-preview"></div>'
  +'<label for="dok-file"><b>Upload foto / PDF dokumen</b></label><input id="dok-file" type="file" accept="image/*,application/pdf">'
@@ -311,6 +298,16 @@ PAGES.tahap1=function(){var v=muatPasien();return tahapPage(0,
  +fieldId("NIK","dok-nik",docState.fields.nik,"Terdeteksi dari dokumen")+'<span class="cocok" id="cocok-nik"></span>'
  +fieldId("Nomor peserta BPJS","dok-bpjs",docState.fields.bpjs,"Terdeteksi dari dokumen")+'<span class="cocok" id="cocok-bpjs"></span>'
  +fieldId("Tanggal kunjungan","dok-tgl-kunjung",docState.fields.tglKunjung,"Terdeteksi dari dokumen")+'<span class="cocok" id="cocok-tglKunjung"></span>'
+ +'<p><button class="btn ghost" type="button" id="btn-ubah-pasien" aria-expanded="false">Ubah / isi data pasien</button></p>'
+ +'<div id="form-pasien-inline" hidden>'
+ +fieldId("Nama lengkap *","ps-nama",v.nama,"Sesuai identitas pasien")
+ +fieldId("Tanggal lahir *","ps-tgl-lahir",v.tglLahir,"Contoh: 12 Mei 1989")
+ +fieldId("NIK *","ps-nik",v.nik,"16 digit NIK (contoh boleh tersamar)")
+ +fieldId("Nomor peserta BPJS *","ps-bpjs",v.bpjs,"Nomor pada kartu peserta")
+ +fieldId("Tanggal kunjungan *","ps-tgl-kunjung",v.tglKunjung,"Contoh: 17 Desember 2026")
+ +fieldId("Fasilitas layanan","ps-fasilitas",v.fasilitas,"RS Tunas Sehat")
+ +'<div id="ps-status" role="status"></div>'
+ +'<p><button class="btn ghost" type="button" id="ps-contoh">Isi data contoh</button> <button class="btn" type="button" id="ps-simpan">Simpan data pasien</button></p></div>'
  +'<p><button class="btn ghost" type="button" id="dok-contoh">Pakai dokumen contoh yang cocok</button></p>'
  +'<div id="gerbang-status" role="status"></div>',
  '<span></span><span class="kanan"><a class="btn" href="#/tahap2">Verifikasi &amp; lanjut</a></span>');};
