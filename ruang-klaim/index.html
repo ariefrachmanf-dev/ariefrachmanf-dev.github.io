@@ -7,7 +7,7 @@
 <meta name="description" content="Demo fiktif Ruang Klaim: AI menyiapkan bukti klaim BPJS, manusia memutuskan. Data contoh, bukan sistem rumah sakit sungguhan." />
 <meta name="robots" content="noindex, nofollow" />
 <meta name="referrer" content="no-referrer" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'self'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://ruang-klaim-api.ariefrachmanf.workers.dev https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; worker-src blob: https://cdn.jsdelivr.net; base-uri 'none'; form-action 'self'" />
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#e9e6da" />
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c1117" />
 <link rel="icon" href="data:," />
@@ -566,6 +566,16 @@ img.file-preview{object-fit:contain}
   .stepper li{padding:8px 10px}
   .stepper li.now{padding-top:12px}
 }
+
+/* Panel AI demo */
+.ai-panel{border:2px solid var(--garis-kuat);padding:var(--j3);margin:var(--j3) 0;background:var(--permukaan)}
+.ai-panel h2{margin-top:0}
+.ai-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--j3)}
+@media(max-width:760px){.ai-grid{grid-template-columns:1fr}}
+.ai-box{border:1px solid var(--garis);padding:var(--j2)}
+.ai-box h3{margin:0 0 var(--j1);font-size:var(--h-sedang)}
+.ai-quote{font-style:italic}
+.ai-status{font-weight:700}
 </style>
 </head>
 <body>
@@ -1435,6 +1445,146 @@ function inlineFormHtml(e,kind){
     +'<div class="actions" style="margin-top:0"><button class="btn" type="submit">'+esc(conf.btn)+'</button>'
     +'<button class="btn netral" type="button" data-action="hide-form">Batal</button></div></form>';
 }
+
+/* ---------- AI DEMO: mesin bukti lokal browser (gratis, tanpa API berbayar) ----------
+   Pencari bukti + pengusul kode kamus demo terbatas + pemeriksa obat sederhana
+   + draf query DPJP netral. AI menyiapkan, manusia memutuskan. Kamus ICD-IM
+   resmi TIDAK ada di sini; resmi lewat RS/Kemenkes Fase 0. */
+var AI_DICT=[
+ {code:"J18.0",label:"Bronkopneumonia, organisme tidak spesifik",kind:"Diagnosis",kw:["bronkopneumonia"],need:["infiltrat","foto toraks"],rule:"BUKTI-PNEU-01",source:"PNPK pneumonia · tingkat 2"},
+ {code:"J18.9",label:"Pneumonia, organisme tidak spesifik",kind:"Diagnosis",kw:["pneumonia"],need:["infiltrat","foto toraks"],rule:"BUKTI-PNEU-01",source:"PNPK pneumonia · tingkat 2"},
+ {code:"J96.0",label:"Gagal napas akut",kind:"Diagnosis",kw:["gagal napas"],need:["gas darah","po2","spo2","saturasi"],rule:"BUKTI-J96.0-01",source:"Penuntun dr Dedi · kuning"},
+ {code:"A41.9",label:"Sepsis, tidak spesifik",kind:"Diagnosis",kw:["sepsis"],need:["kultur darah","sirs"],rule:"BUKTI-SEPSIS-01",source:"Penuntun dr Dedi · kuning"},
+ {code:"A97.9",label:"Dengue, tidak spesifik",kind:"Diagnosis",kw:["dengue","dbd","demam berdarah"],need:["ns1","trombosit"],rule:"BUKTI-DBD-01",source:"Penuntun dr Dedi · kuning"},
+ {code:"E11.9",label:"Diabetes melitus tipe 2 tanpa komplikasi",kind:"Diagnosis",kw:["diabetes"],need:["gds","gula darah","metformin","insulin"],rule:"KAIDAH-DX-02",source:"Kaidah koding ICD-10 · tingkat 2"},
+ {code:"E11.5",label:"Diabetes tipe 2 dengan komplikasi sirkulasi perifer",kind:"Diagnosis",kw:["ulkus kaki","ulkus diabetik"],need:["ulkus","kultur luka"],rule:"KAIDAH-DX-02",source:"Kaidah koding ICD-10 · tingkat 2"},
+ {code:"I50.9",label:"Gagal jantung, tidak spesifik",kind:"Diagnosis",kw:["gagal jantung"],need:["ekokardiografi","echo","bnp"],rule:"BUKTI-CHF-01",source:"Penuntun dr Dedi · kuning"},
+ {code:"I10",label:"Hipertensi esensial",kind:"Diagnosis",kw:["hipertensi"],need:["tekanan darah","amlodipin","candesartan"],rule:"KAIDAH-DX-02",source:"Kaidah koding ICD-10 · tingkat 2"},
+ {code:"K35.8",label:"Apendisitis akut lain/tidak spesifik",kind:"Diagnosis",kw:["apendisitis"],need:["laporan operasi","apendektomi"],rule:"KAIDAH-PROC-01",source:"Kaidah koding · tingkat 2"},
+ {code:"47.09",label:"Apendektomi lain",kind:"Prosedur ICD-9-CM",kw:["apendektomi"],need:["laporan operasi"],rule:"KAIDAH-PROC-01",source:"Kaidah koding ICD-9-CM · tingkat 2"},
+ {code:"S72.9",label:"Fraktur femur, bagian tidak spesifik",kind:"Diagnosis",kw:["fraktur femur"],need:["rontgen","orif"],rule:"KAIDAH-DX-01",source:"Kaidah koding · tingkat 2"},
+ {code:"79.35",label:"Reduksi terbuka fraktur femur dengan fiksasi internal",kind:"Prosedur ICD-9-CM",kw:["orif"],need:["laporan operasi","orif"],rule:"KAIDAH-PROC-01",source:"Kaidah koding ICD-9-CM · tingkat 2"},
+ {code:"O82.1",label:"Persalinan seksio sesarea darurat",kind:"Diagnosis",kw:["sectio","seksio","sesarea"],need:["indikasi","laporan sc","laporan operasi"],rule:"KAIDAH-PROC-01",source:"Kaidah koding · tingkat 2"},
+ {code:"74.1",label:"Seksio sesarea segmen bawah",kind:"Prosedur ICD-9-CM",kw:["sectio","seksio sesarea"],need:["laporan operasi","laporan sc"],rule:"KAIDAH-PROC-01",source:"Kaidah koding ICD-9-CM · tingkat 2"},
+ {code:"J45.9",label:"Asma, tidak spesifik",kind:"Diagnosis",kw:["asma"],need:["saturasi","nebulisasi"],rule:"BUKTI-ASMA-01",source:"Penuntun dr Dedi · kuning"},
+ {code:"K40.9",label:"Hernia inguinalis unilateral tanpa obstruksi/gangren",kind:"Diagnosis",kw:["hernia inguinalis"],need:["herniorafi","laporan operasi"],rule:"KAIDAH-PROC-01",source:"Kaidah koding · tingkat 2"},
+ {code:"53.00",label:"Perbaikan hernia inguinalis unilateral",kind:"Prosedur ICD-9-CM",kw:["herniorafi"],need:["laporan operasi","mesh"],rule:"KAIDAH-PROC-01",source:"Kaidah koding ICD-9-CM · tingkat 2"},
+ {code:"L03.1",label:"Selulitis tungkai",kind:"Diagnosis",kw:["selulitis"],need:["antibiotik","kultur"],rule:"KAIDAH-DX-01",source:"Kaidah koding · tingkat 2"},
+ {code:"I69.3",label:"Sekuele infark serebral",kind:"Diagnosis",kw:["rehabilitasi medik","sekuele stroke"],need:["reassessment","sp.kfr"],rule:"BA-REHAB-01",source:"BA Kemenkes-BPJS 2024 · resmi, boleh merah"},
+ {code:"93.19",label:"Latihan rehabilitasi lain",kind:"Prosedur ICD-9-CM",kw:["rehabilitasi"],need:["protokol terapi","reassessment"],rule:"BA-REHAB-01",source:"BA Kemenkes-BPJS 2024 · resmi, boleh merah"},
+ {code:"N39.0",label:"Infeksi saluran kemih",kind:"Diagnosis",kw:["infeksi saluran kemih","isk"],need:["kultur urin","leukosit urin"],rule:"KAIDAH-DX-02",source:"Kaidah koding · tingkat 2"},
+ {code:"K29.7",label:"Gastritis, tidak spesifik",kind:"Diagnosis",kw:["gastritis"],need:["endoskopi"],rule:"BUKTI-GASTRITIS-01",source:"Penuntun dr Dedi · kuning"},
+ {code:"I63.9",label:"Infark serebral, tidak spesifik",kind:"Diagnosis",kw:["stroke iskemik","infark serebral"],need:["ct-scan","ct scan"],rule:"BUKTI-STROKE-01",source:"Penuntun dr Dedi · kuning"},
+ {code:"J44.9",label:"Penyakit paru obstruktif kronik, tidak spesifik",kind:"Diagnosis",kw:["ppok"],need:["spirometri","saturasi"],rule:"KAIDAH-DX-01",source:"Kaidah koding · tingkat 2"},
+ {code:"N18.9",label:"Penyakit ginjal kronik, tidak spesifik",kind:"Diagnosis",kw:["ginjal kronik","ckd"],need:["kreatinin","egfr","hemodialisis"],rule:"KAIDAH-DX-02",source:"Kaidah koding · tingkat 2"},
+ {code:"D64.9",label:"Anemia, tidak spesifik",kind:"Diagnosis",kw:["anemia"],need:["hemoglobin","hb "],rule:"KAIDAH-DX-02",source:"Kaidah koding · tingkat 2"}
+];
+function aiSentences(e,extra){
+  var parts=[e.dx,e.alasan];
+  e.bukti.forEach(function(b){parts.push(b.t+". "+b.q);});
+  e.codes.forEach(function(c){parts.push(c.label+". "+c.conf);});
+  if(extra)parts.push(extra);
+  var out=[];
+  parts.join(" ").split(/(?<=[.!?])\s+|\n+/).forEach(function(x){x=x.trim();if(x.length>8)out.push(x);});
+  return out;
+}
+function aiDrugCheck(e,corpus){
+  var flags=[],low=corpus.toLowerCase();
+  var m=low.match(/antibiotik[^.]*?(\d+)\s*hari/);
+  var range=low.match(/(ceftriaxone|antibiotik)[^.]*hari ke-(\d+)\s*sampai ke-(\d+)/);
+  var dur=m?parseInt(m[1],10):(range?parseInt(range[3],10)-parseInt(range[2],10)+1:null);
+  if((low.indexOf("pneumonia")>=0)&&dur!==null){
+    if(dur<5)flags.push({lvl:"B",t:"Flag apoteker: antibiotik injeksi "+dur+" hari, di bawah rekomendasi TKMKB Jawa Timur 2024 pneumonia berat 5 hari. Perlu query bukti berat dan durasi terapi; bukan keputusan, bukan merah otomatis.",source:"BA Rekomendasi TKMKB Jatim 2024 · kuning sesuai provinsi/edisi"});
+    else flags.push({lvl:"A",t:"Antibiotik tercatat "+dur+" hari, sepadan dengan rekomendasi TKMKB Jatim 2024 (5 hari) untuk pneumonia berat.",source:"BA Rekomendasi TKMKB Jatim 2024 · kuning sesuai provinsi/edisi"});
+  }
+  if(low.indexOf("duplikasi")>=0)flags.push({lvl:"B",t:"Flag apoteker: duplikasi terapi tercatat, perlu telaah apoteker sebelum verifikasi.",source:"OBAT-01 · formularium RS tingkat 3"});
+  if(low.indexOf("alergi")>=0)flags.push({lvl:"B",t:"Flag apoteker: riwayat alergi obat tercatat, cocokkan dengan resep sebelum verifikasi.",source:"OBAT-01 · formularium RS tingkat 3"});
+  if(low.indexOf("iterasi")>=0)flags.push({lvl:"B",t:"Flag apoteker: iterasi/PRB perlu dicek ketentuannya (maksimal 2 kali iterasi).",source:"BA Kemenkes-BPJS 2024 · resmi"});
+  if(!flags.length)flags.push({lvl:"A",t:"Tidak ada flag obat dari teks yang tersedia. Apoteker tetap memeriksa resep aslinya.",source:"OBAT-01"});
+  return flags;
+}
+function runAIDemo(e,extraText,sourceLabel){
+  var sentences=aiSentences(e,extraText||"");
+  var corpus=sentences.join(" "),low=corpus.toLowerCase();
+  var proposals=[];
+  AI_DICT.forEach(function(d){
+    var hitKw=d.kw.filter(function(k){return low.indexOf(k)>=0;});
+    var inCodes=e.codes.some(function(c){return c.code===d.code;});
+    if(!hitKw.length&&!inCodes)return;
+    var quotes=sentences.filter(function(snt){
+      var sl=snt.toLowerCase();
+      return d.kw.some(function(k){return sl.indexOf(k)>=0;})||d.need.some(function(n){return sl.indexOf(n)>=0;});
+    }).slice(0,2);
+    var needHit=d.need.filter(function(n){
+      return sentences.some(function(snt){var sl=snt.toLowerCase();
+        return sl.indexOf(n)>=0&&!/(tanpa|belum|tidak ada|tidak ditemukan)[^.]{0,40}$/.test(sl.slice(0,sl.indexOf(n)+n.length))
+          &&sl.indexOf(n+" belum")<0&&sl.indexOf(n+" tidak")<0;});});
+    if(d.code==="J18.9"&&low.indexOf("bronkopneumonia")>=0&&!inCodes)return;
+    var lvl=needHit.length?"A":(quotes.length?"B":"C");
+    proposals.push({code:d.code,label:d.label,kind:d.kind,lvl:lvl,
+      alasan:needHit.length?("Kata kunci dan bukti penunjang ditemukan: "+needHit.join(", ")+".")
+        :(quotes.length?"Diagnosis/tindakan tertulis, bukti penunjang wajib belum ditemukan di teks. AI menahan, tidak mengarang."
+        :"Kode ada di berkas tetapi kalimat buktinya tidak ditemukan di teks yang tersedia."),
+      quotes:quotes,need:d.need,needHit:needHit,rule:d.rule,source:d.source});
+  });
+  proposals.sort(function(a,b){return ({A:0,B:1,C:2}[a.lvl]-{A:0,B:1,C:2}[b.lvl]);});
+  var missing=[];
+  if(e.buktiKurang&&e.buktiKurang.indexOf("Tidak ada")!==0)missing.push(e.buktiKurang);
+  proposals.forEach(function(pr){if(pr.lvl!=="A")missing.push("Bukti untuk "+pr.code+" ("+pr.label+"): perlu "+pr.need.join(" / ")+".");});
+  var drug=aiDrugCheck(e,corpus);
+  drug.forEach(function(f){if(f.lvl==="B")missing.push(f.t);});
+  var query="";
+  if(missing.length){
+    query="Dokter, untuk melengkapi berkas klaim "+e.id+" ("+e.dx+"), mohon bantuan penjelasan atau dokumen pendukung terkait hal berikut: "
+      +missing.slice(0,3).join(" ")
+      +" Apakah dokumen atau dasar klinis tersebut sudah tersedia, atau ada penjelasan lain yang perlu kami catat? Terima kasih.";
+  }
+  var result={episode:e.id,ranAt:new Date().toISOString(),by:currentUser?currentUser.username:"-",
+    role:currentUser?currentUser.role:"-",source:sourceLabel||"teks episode demo",
+    gate:e.gate,gateAlasan:e.alasan,proposals:proposals,missing:missing,drug:drug,query:query,
+    label:"AI DEMO lokal browser, kamus demo terbatas "+AI_DICT.length+" entri. Bukan kamus ICD-IM resmi. Manusia memutuskan."};
+  e.aiResult=result;
+  record(e,"AI demo dijalankan oleh "+(currentUser?currentUser.roleLabel:"-")+": "+proposals.length+" usulan kode, "+missing.length+" kekurangan bukti, gerbang "+GATE_WORD[e.gate]+".");
+  try{document.dispatchEvent(new CustomEvent("rk-ai-result",{detail:result}));}catch(err){}
+  return result;
+}
+function aiPanelHtml(e){
+  var r=e.aiResult;
+  var html='<section class="ai-panel" aria-label="AI menyiapkan berkas (demo)"><h2>AI menyiapkan berkas <span class="tag">demo</span></h2>'
+    +'<p class="note">AI demo berjalan lokal di browser, gratis, tanpa mengirim berkas ke layanan AI berbayar. '
+    +'Kamus demo terbatas '+AI_DICT.length+' entri dari materi yang sudah kita punya; kamus ICD-IM resmi lewat RS/Kemenkes pada Fase 0. '
+    +'AI mengutip bukti dan mengusulkan, manusia memilih dan mengunci.</p>'
+    +'<div class="actions"><button class="btn" data-action="ai-run">Jalankan AI demo</button>'
+    +(r?'<button class="btn sekunder" data-action="ai-approve">Setujui usulan AI (keputusan manusia)</button>':"")
+    +'</div><div id="ai-saved" role="status"></div>';
+  if(!r){
+    html+='<p class="ai-status">Belum dijalankan pada berkas ini. Ketuk “Jalankan AI demo”, atau unggah berkas teks/PDF/foto di panel unggah di bawah lalu AI membaca isinya.</p></section>';
+    return html;
+  }
+  html+='<p class="ai-status">Hasil terakhir: '+esc(r.ranAt.slice(0,16).replace("T"," "))+' UTC · oleh '+esc(r.by)+' · sumber: '+esc(r.source)+' · gerbang '+esc(GATE_WORD[r.gate]||r.gate)+'</p>'
+    +'<p>'+esc(r.gateAlasan)+'</p><div class="ai-grid">'
+    +'<div class="ai-box"><h3>Usulan kode + bukti terkutip</h3>'
+    +(r.proposals.length?r.proposals.map(function(pr){
+        return '<p><strong>'+esc(pr.code)+'</strong> '+esc(pr.label)+' <span class="lvl '+pr.lvl+'">'+pr.lvl+' · '+({A:"Bukti kuat",B:"Bukti lemah",C:"Tanpa bukti"}[pr.lvl])+'</span><br>'
+        +esc(pr.kind)+' · '+esc(pr.alasan)+'<br>Aturan '+esc(pr.rule)+' · '+esc(pr.source)
+        +(pr.quotes.length?pr.quotes.map(function(q){return '<br><span class="ai-quote">“'+esc(q)+'”</span>';}).join(""):'<br><span class="ai-quote">Tidak ada kutipan bukti ditemukan.</span>')
+        +'</p>';}).join(""):'<p>Tidak ada usulan kode dari kamus demo untuk teks ini. AI berhenti, tidak mengarang kode.</p>')
+    +'</div>'
+    +'<div class="ai-box"><h3>Yang kurang</h3>'
+    +(r.missing.length?'<ul>'+r.missing.map(function(m){return '<li>'+esc(m)+'</li>';}).join("")+'</ul>':'<p>Tidak ada kekurangan bukti dari pemeriksaan demo ini.</p>')
+    +'<h3>Pemeriksa obat (flag apoteker)</h3>'
+    +r.drug.map(function(f){return '<p><span class="lvl '+f.lvl+'">'+f.lvl+'</span> '+esc(f.t)+'<br><span class="note">'+esc(f.source)+'</span></p>';}).join("")
+    +'</div></div>';
+  if(r.query){
+    html+='<div class="ai-box" style="margin-top:var(--j3)"><h3>Draf pertanyaan ke DPJP (netral, tidak menggiring)</h3>'
+      +'<p id="ai-query-text">'+esc(r.query)+'</p>'
+      +'<div class="actions"><button class="btn sekunder" data-action="ai-copy-query">Salin draf pertanyaan</button></div></div>';
+  }
+  html+='<p class="note" style="margin-top:var(--j2)">'+esc(r.label)+' Gerbang merah hanya dari aturan resmi BA 2024; penuntun dr Dedi dan TKMKB adalah peringatan kuning.</p></section>';
+  return html;
+}
+window.__rkRunAI=function(extra,source){var e=byId(selectedId);if(!e)return null;var r=runAIDemo(e,extra,source);saveSession();render(true);return r;};
+
 function viewDetail(){
   var e=byId(selectedId)||episodes[0];
   selectedId=e.id;
@@ -1450,6 +1600,7 @@ function viewDetail(){
     +'<p class="kicker">Ringkasan keputusan — '+esc(STAGE_LABEL[e.stage])+'</p>'
     +decisionHtml(e,true)
     +'</section>'
+    +aiPanelHtml(e)
     +'<section class="card section" aria-label="Identitas berkas">'
     +'<div class="meta-grid" style="border-top:none;padding-top:0;margin-top:0">'
     +'<div><div class="k">Profil</div><div class="v">'+esc(e.profil)+' · '+esc(e.kelas)+'</div></div>'
@@ -2026,7 +2177,7 @@ document.addEventListener("click",function(ev){
     case "export-csv":exportCsv();break;
     case "plug-test":{
       var plug=PLUGS.filter(function(p){return p.id===id;})[0];
-      plugTested[id]="Uji tiruan demo "+nowLabel()+": colokan “"+plug.name+"” belum tersambung sungguhan. Tidak ada data yang dikirim ke mana pun.";
+      plugTested[id]="Simulasi sinkron demo "+nowLabel()+": menghubungi colokan “"+plug.name+"” (tiruan) → menunggu jawaban → tidak ada jawaban sungguhan karena belum tersambung. Tidak ada data yang dikirim ke mana pun. Sambungan asli pada Fase 0 di server rumah sakit.";
       record(null,"Admin IT menguji colokan tiruan: "+plug.name+".");
       saveSession();render(true);toast("Uji tiruan selesai — colokan belum tersambung sungguhan.");break;}
     case "plug-guide":{
@@ -2058,6 +2209,17 @@ document.addEventListener("click",function(ev){
         +'<div class="msummary">Akun contoh demo: nama pengguna dan kata sandi sama dengan perannya (dpjp, koder, verifikator, apoteker, casemix, admin).</div>',
         [{label:"Mengerti",cls:""}]);
       break;
+    case "ai-run":{var rr=runAIDemo(e,"","teks episode demo");saveSession();render(true);
+      toast("AI demo selesai: "+rr.proposals.length+" usulan kode, "+rr.missing.length+" kekurangan bukti.");break;}
+    case "ai-approve":{
+      record(e,"Usulan AI demo disetujui manusia oleh "+currentUser.roleLabel+" ("+currentUser.name+"). Keputusan akhir tetap manusia.");
+      try{document.dispatchEvent(new CustomEvent("rk-ai-approve",{detail:{episode:e.id,by:currentUser.username}}));}catch(err){}
+      saveSession();render(true);toast("Persetujuan manusia tercatat di riwayat dan audit.");break;}
+    case "ai-copy-query":{
+      var qt=document.getElementById("ai-query-text");
+      if(qt&&navigator.clipboard)navigator.clipboard.writeText(qt.textContent).then(function(){toast("Draf pertanyaan tersalin.");});
+      else toast("Salin manual teks draf pertanyaan di panel AI.");
+      break;}
     case "scan-mode":clearScan();scanState={mode:btn.getAttribute("data-mode"),step:"pick"};render(true);break;
     case "scan-cancel":clearScan();render(true);break;
     case "scan-start":
@@ -2372,6 +2534,64 @@ setInterval(function(){if(currentUser&&!token)loginApi();
 fetch(API+"/api/health").then(function(r){return r.ok?r.json():null;})
  .then(function(d){setPill(d?"Database demo: tersambung":"Database demo: mode lokal");})
  .catch(function(){setPill("Database demo: tidak terjangkau, mode lokal");});
+
+/* --- AI demo: simpan/ambil hasil ke D1 + OCR/ekstraksi lokal browser --- */
+function saveAI(result,status){
+ if(!token)return;
+ api("/api/episodes/"+encodeURIComponent(result.episode)+"/ai",{method:"POST",
+  headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({result:result,status:status||"dijalankan"})})
+ .then(function(r){setPill(r.ok?"Database demo: hasil AI tersimpan · "+result.episode:"Database demo: hasil AI gagal tersimpan");})
+ .catch(function(){setPill("Database demo: hasil AI tersimpan lokal saja");});
+}
+document.addEventListener("rk-ai-result",function(ev){saveAI(ev.detail,"dijalankan");});
+document.addEventListener("rk-ai-approve",function(ev){
+ var e=byId(ev.detail.episode);
+ if(e&&e.aiResult)saveAI(e.aiResult,"disetujui manusia oleh "+ev.detail.by);
+});
+function loadSavedAI(eid){
+ if(!token)return;
+ api("/api/episodes/"+encodeURIComponent(eid)+"/ai")
+ .then(function(r){return r.ok?r.json():null;}).then(function(d){
+  var box=document.getElementById("ai-saved");if(!box||!d||!d.ai)return;
+  var e=byId(eid);
+  box.innerHTML="<p><strong>Hasil AI tersimpan di database:</strong> "+d.ai.ts.slice(0,16).replace("T"," ")
+   +" UTC · oleh "+d.ai.username+" · status "+d.ai.status
+   +(e&&e.aiResult?"":" · ketuk Jalankan AI demo untuk melihat rincian terbaru")+"</p>";
+ }).catch(function(){});
+}
+function loadScript(src){return new Promise(function(res,rej){
+ var sc=document.createElement("script");sc.src=src;sc.onload=res;sc.onerror=rej;document.head.appendChild(sc);});}
+function extractText(file,statusEl){
+ var name=file.name.toLowerCase();
+ if(name.endsWith(".txt")||file.type.indexOf("text")===0){
+  statusEl.textContent="Membaca teks berkas di browser…";
+  return file.text();
+ }
+ if(name.endsWith(".pdf")||file.type==="application/pdf"){
+  statusEl.textContent="Mengekstrak teks PDF di browser (pdf.js gratis)…";
+  return loadScript("https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js")
+   .then(function(){window.pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
+    return file.arrayBuffer();})
+   .then(function(buf){return window.pdfjsLib.getDocument({data:buf}).promise;})
+   .then(function(pdf){var pages=[];var chain=Promise.resolve();
+    for(var i=1;i<=Math.min(pdf.numPages,10);i++)(function(n){
+     chain=chain.then(function(){return pdf.getPage(n);})
+      .then(function(pg){return pg.getTextContent();})
+      .then(function(tc){pages.push(tc.items.map(function(it){return it.str;}).join(" "));});
+    })(i);
+    return chain.then(function(){return pages.join("\n");});});
+ }
+ if(file.type.indexOf("image")===0){
+  statusEl.textContent="OCR gambar di browser (Tesseract.js gratis, bahasa Indonesia+Inggris). Bisa agak lama di HP…";
+  return loadScript("https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js")
+   .then(function(){return window.Tesseract.recognize(file,"ind+eng",{logger:function(m){
+     if(m.status==="recognizing text")statusEl.textContent="OCR berjalan "+Math.round(m.progress*100)+"%…";}});})
+   .then(function(r){return r.data.text;});
+ }
+ return Promise.reject(new Error("Format belum didukung AI demo. Pakai .txt, PDF, atau foto JPG/PNG."));
+}
+
 var origDo=window.doAction;
 if(typeof origDo==="function"){
  window.doAction=function(act,e,note){
@@ -2403,10 +2623,10 @@ var obs=new MutationObserver(function(){
  box.style.cssText="margin:12px 0;padding:12px;border:1.5px solid currentColor;border-radius:8px";
  box.innerHTML="<strong>Unggah berkas ke database demo</strong>"+
   "<p style='margin:6px 0'>Berkas tersimpan di database online untuk episode "+e.id+
-  " (maks 2 MB, demo). Jangan unggah data pasien asli.</p>"+
+  " (maks 2 MB, demo). Jangan unggah data pasien asli. Berkas .txt/PDF/foto juga dibaca AI demo lokal di browser (ekstraksi PDF/OCR gratis), lalu bukti dan usulan kode tampil di panel AI di atas.</p>"+
   "<input type='file' id='db-file' aria-label='Pilih berkas'> "+
   "<button type='button' class='btn sekunder' id='db-send'>Unggah</button> "+
-  "<span id='db-up-status' role='status'></span><div id='db-up-list'></div>";
+  "<span id='db-up-status' role='status'></span><div id='db-ocr-status' role='status'></div><div id='db-up-list'></div>";
  back.parentNode.insertBefore(box,back.nextSibling);
  function list(){
   if(!token)return;
@@ -2418,7 +2638,7 @@ var obs=new MutationObserver(function(){
      return x.filename+" ("+x.size+" byte, oleh "+x.uploaded_by+")";}).join(" · ")+"</p>":
     "<p>Belum ada unggahan di database untuk episode ini.</p>";}).catch(function(){});
  }
- list();
+ list();loadSavedAI(e.id);
  document.getElementById("db-send").addEventListener("click",function(){
   var f=document.getElementById("db-file").files[0];
   var st=document.getElementById("db-up-status");
@@ -2429,7 +2649,15 @@ var obs=new MutationObserver(function(){
   api("/api/episodes/"+encodeURIComponent(e.id)+"/upload",{method:"POST",body:fd})
   .then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d};});})
   .then(function(x){st.textContent=x.ok?("Tersimpan di database: "+x.d.filename+" ("+x.d.size+" byte)")
-   :("Gagal: "+(x.d.detail||"tidak diketahui"));list();})
+   :("Gagal: "+(x.d.detail||"tidak diketahui"));list();
+   var os=document.getElementById("db-ocr-status");
+   extractText(f,os).then(function(text){
+     text=(text||"").trim();
+     if(!text){os.textContent="Tidak ada teks terbaca dari berkas ini (demo). AI tidak mengarang isi.";return;}
+     os.textContent="Teks terbaca "+text.length+" karakter. AI demo memeriksa bukti dari berkas ini…";
+     if(window.__rkRunAI)window.__rkRunAI(text.slice(0,20000),"berkas unggahan "+f.name);
+   }).catch(function(err){os.textContent="Baca berkas demo gagal: "+err.message+" Berkas tetap tersimpan di database.";});
+  })
   .catch(function(){st.textContent="Gagal: database tidak terjangkau.";});
  });
 });
