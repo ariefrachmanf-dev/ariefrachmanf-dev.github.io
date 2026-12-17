@@ -321,10 +321,11 @@ dialog{border:0;border-radius:18px;padding:0;max-width:min(860px,94vw);width:100
 <li>Periksa tanda <b>✓ cocok</b> atau <b>✗ beda</b> pada setiap kolom data pasien.</li>
 <li>Lanjut ke bagian <b>3. Kepesertaan &amp; kunjungan</b>: periksa status kepesertaan (Aktif / Tidak aktif / Belum diketahui), tunggakan dan lama tunggakan (bulan), kelas rawat, status rujukan, nomor dan asal rujukan, status SEP dan nomor SEP, poli tujuan, serta keluhan awal. Kolom ini ikut terkunci dan hanya bisa diubah lewat <b>Edit</b> lalu <b>Simpan</b>, sama seperti data pasien. Bila dokumen memuat label kepesertaan, tunggakan, kelas rawat, rujukan, SEP, poli, atau keluhan, sistem ikut membacanya.</li>
 <li>Pasien hanya membawa KTP? Pilih <b>KTP saja</b> pada Dokumen yang dibawa pasien. Nomor kartu BPJS boleh kosong karena dicari dari NIK, dan status kepesertaan dicek dari NIK. Demo belum terhubung ke BPJS/VClaim, jadi hasil kepesertaan adalah simulasi isian petugas dan wajib dicek ke kanal resmi BPJS sebelum SEP diterbitkan.</li><li>Tidak ada BPJS sama sekali? Pilih <b>Tidak ada BPJS — pasien umum / mandiri</b>. Hasilnya layak lanjut sebagai pasien umum, bukan klaim BPJS: nomor kartu, kepesertaan, rujukan, dan SEP BPJS tidak dipaksakan, berkas berlabel Umum / non-BPJS.</li><li>Baca panel <b>Hasil verifikasi awal</b> di bawah tombol Edit/Simpan. <b>✓ Layak lanjut</b> berarti semua kolom cocok dengan dokumen atau terverifikasi petugas (kolom terisi manual karena tidak terbaca dari dokumen tetap dihitung terverifikasi dan tidak menghalangi), kepesertaan aktif, tidak ada tunggakan, rujukan sesuai (atau tidak perlu karena IGD/emergensi), SEP sudah terbit dan nomornya terisi, serta kelas rawat, poli tujuan, dan keluhan awal terisi.</li>
+<li><b>Anti-duplikat kunjungan:</b> sistem memeriksa kunjungan yang sudah pernah dikirim dari tahap 01 pada browser ini. Pengiriman diblokir bila pasien yang sama (NIK, nomor kartu, atau nama + tanggal lahir yang sama) memakai <b>nomor SEP yang sama</b>, atau <b>tanggal kunjungan + poli yang sama</b>. Panel hasil menampilkan <b>✗ Kunjungan duplikat — tidak bisa dikirim ulang</b> dan tombol lanjut terkunci, supaya data yang sama tidak terkirim berulang/spam. Pasien umum tanpa SEP dinilai dari tanggal kunjungan + poli. Daftar kunjungan terkirim demo ini tersimpan di browser ini (localStorage), jadi browser atau perangkat lain tidak ikut terblokir. Pemeriksaannya instan di browser saat data berubah dan saat tombol diklik — tanpa captcha, jeda, atau cooldown — jadi tidak memperlambat pengerjaan petugas; kunjungan baru yang sah langsung bisa dikirim.</li>
 <li>Bila panel menunjukkan <b>✗ Bermasalah sejak awal</b>, daftar alasannya tampil satu per satu, misalnya kepesertaan tidak aktif, ada tunggakan sekian bulan, rujukan tidak sesuai atau tidak ada, SEP belum terbit atau nomornya kosong, poli/keluhan/kelas kosong, atau dokumen belum cocok. Selesaikan dulu masalah itu; tombol lanjut tetap terkunci selama masih bermasalah.</li>
-<li>Jika hasil verifikasi awal layak lanjut dan data sudah tersimpan terkunci (tidak sedang mode Edit), klik <b>Verifikasi &amp; lanjut</b>. Berkas diserahkan ke petugas klinis.</li>
+<li>Jika hasil verifikasi awal layak lanjut, bukan kunjungan duplikat, dan data sudah tersimpan terkunci (tidak sedang mode Edit), klik <b>Verifikasi &amp; lanjut</b>. Berkas diserahkan ke petugas klinis dan kunjungan itu tercatat sebagai sudah terkirim, sehingga data yang sama tidak bisa dikirim lagi. Pasien yang sama boleh datang lagi sebagai kunjungan baru dengan nomor SEP baru dan tanggal kunjungan baru (pasien umum: tanggal kunjungan baru), walaupun poli dan keluhan atau penyakitnya sama.</li>
 </ol>
-<div class="manual-warn">Jangan memaksa lanjut bila identitas atau kepesertaan berbeda, ada tunggakan, rujukan tidak sesuai, atau SEP belum beres. Betulkan sumber data sesuai dokumen contoh, atau tahan berkas untuk diperiksa petugas yang berwenang.</div>
+<div class="manual-warn">Jangan memaksa lanjut bila identitas atau kepesertaan berbeda, ada tunggakan, rujukan tidak sesuai, atau SEP belum beres. Kunjungan duplikat juga tidak boleh dipaksa kirim ulang; pasien yang sama yang datang lagi harus dicatat sebagai kunjungan baru. Betulkan sumber data sesuai dokumen contoh, atau tahan berkas untuk diperiksa petugas yang berwenang.</div>
 
 <h4>Tahap 02 — Pencatatan klinis awal · Petugas klinis / perawat</h4>
 <ol>
@@ -431,7 +432,9 @@ dialog{border:0;border-radius:18px;padding:0;max-width:min(860px,94vw);width:100
 <h4>Mengapa berkas hilang dari antrean?</h4>
 <p>Berkas sudah diserahkan ke peran berikutnya atau pengajuannya sudah tercatat. Periksa angka Diserahkan, lalu masuk dengan akun peran berikutnya untuk melihatnya.</p>
 <h4>Mengapa tombol lanjut tidak bisa diklik?</h4>
-<p>Pada tahap 02, tombol <b>Serahkan ke dokter</b> terkunci bila keluhan utama kosong, ada tanda vital yang belum lengkap (lihat badge ⚠ dan panel Hasil pencatatan klinis awal), atau Anda masih dalam mode Edit — klik Simpan dulu. Pada tahap 01, biasanya data belum cocok, dokumen belum diunggah, Anda masih berada dalam mode Edit, atau panel Hasil verifikasi awal menunjukkan <b>✗ Bermasalah sejak awal</b> (misalnya kepesertaan tidak aktif, ada tunggakan, rujukan tidak sesuai, atau SEP belum terbit). Betulkan data, klik Simpan sampai terkunci, dan pastikan hasilnya <b>✓ Layak lanjut</b>, lalu coba lagi.</p>
+<p>Pada tahap 02, tombol <b>Serahkan ke dokter</b> terkunci bila keluhan utama kosong, ada tanda vital yang belum lengkap (lihat badge ⚠ dan panel Hasil pencatatan klinis awal), atau Anda masih dalam mode Edit — klik Simpan dulu. Pada tahap 01, biasanya data belum cocok, dokumen belum diunggah, Anda masih berada dalam mode Edit, panel Hasil verifikasi awal menunjukkan <b>✗ Bermasalah sejak awal</b> (misalnya kepesertaan tidak aktif, ada tunggakan, rujukan tidak sesuai, atau SEP belum terbit), atau panel menunjukkan <b>✗ Kunjungan duplikat — tidak bisa dikirim ulang</b> karena pasien yang sama dengan nomor SEP yang sama, atau tanggal kunjungan + poli yang sama, sudah pernah dikirim dari tahap 01. Betulkan data, klik Simpan sampai terkunci, dan pastikan hasilnya <b>✓ Layak lanjut</b>, lalu coba lagi. Khusus kunjungan duplikat, mengubah keluhan saja tidak cukup: untuk kunjungan baru ubah nomor SEP dan tanggal kunjungan (pasien umum tanpa SEP: ubah tanggal kunjungan atau poli), lalu klik Simpan.</p>
+<h4>Pasien yang sama datang lagi dengan penyakit yang sama. Apakah boleh dikirim?</h4>
+<p>Boleh, asal itu kunjungan baru: nomor SEP baru dan tanggal kunjungan baru untuk pasien BPJS, walaupun poli dan keluhan atau penyakitnya sama. Yang diblokir hanya pengiriman ulang kunjungan yang sama, yaitu pasien yang sama dengan nomor SEP yang sama, atau tanggal kunjungan + poli yang sama. Pasien umum tanpa SEP dinilai dari tanggal kunjungan + poli, jadi kunjungan barunya memakai tanggal kunjungan baru atau poli yang berbeda.</p>
 <h4>Hasil bacaan dokumen salah. Apa yang harus dilakukan?</h4>
 <p>Klik Edit, betulkan kolom yang salah secara manual, lalu klik Simpan. Koreksi manual dipakai sebagai data akhir tahap 01.</p>
 <h4>Foto dokumen tidak terbaca. Bagaimana?</h4>
@@ -457,6 +460,7 @@ dialog{border:0;border-radius:18px;padding:0;max-width:min(860px,94vw);width:100
 <tr><td>SEP</td><td>Surat Eligibilitas Peserta; bukti peserta berhak mendapat pelayanan pada kunjungan tersebut. Di tahap 01 status dan nomor SEP diperiksa sebelum berkas lanjut.</td></tr>
 <tr><td>Rujukan</td><td>Surat pengantar dari faskes tingkat pertama ke rumah sakit. Kunjungan IGD/emergensi dapat tidak memerlukan rujukan.</td></tr>
 <tr><td>Tunggakan</td><td>Iuran BPJS yang belum dibayar. Kepesertaan dengan tunggakan dapat bermasalah sejak awal verifikasi.</td></tr>
+<tr><td>Kunjungan duplikat</td><td>Pengiriman ulang kunjungan yang sama dari tahap 01: pasien yang sama dengan nomor SEP yang sama, atau tanggal kunjungan + poli yang sama. Kunjungan baru pasien yang sama tetap boleh dengan nomor SEP dan tanggal kunjungan baru.</td></tr>
 <tr><td>KYC</td><td>Verifikasi identitas dengan membandingkan data isian dan dokumen, seperti pembukaan akun bank.</td></tr>
 <tr><td>OCR</td><td>Teknologi membaca tulisan dari foto atau dokumen menjadi teks.</td></tr>
 <tr><td>Serah-terima</td><td>Memindahkan berkas dari antrean satu peran ke peran berikutnya.</td></tr>
@@ -473,6 +477,7 @@ dialog{border:0;border-radius:18px;padding:0;max-width:min(860px,94vw);width:100
 <li>Kamus kode demo terbatas dan kamus ICD-IM resmi belum tersedia.</li>
 <li>Hasil OCR dan AI demo dapat salah dan wajib ditinjau manusia.</li>
 <li>Akun contoh tidak boleh digunakan untuk data atau layanan produksi.</li>
+<li>Pencegahan duplikat tahap 01 pada demo hanya berlaku pada browser yang sama (localStorage), bukan pemeriksaan server atau BPJS.</li>
 </ul>
 <p><button class="btn" id="manual-close" type="button">Tutup manual</button></p>
 </main>
@@ -707,7 +712,7 @@ PAGES.tahap1=function(){var v=muatPasien(),f=docState.fields||{},k=muatKepeserta
  +'<div class="field"><label for="dok-nama-faskes"><span id="label-nama-faskes">Nama faskes <span class="req" aria-hidden="true">*</span></span></label><input id="dok-nama-faskes" type="text" value="'+esc(f.namaFaskes||f.fasilitas||v.namaFaskes)+'" placeholder="Contoh: RS Tunas Sehat" autocomplete="off" required><span class="cocok" id="cocok-namaFaskes" aria-live="polite"></span></div>'
  +'<div class="field"><label for="dok-tgl-kunjung"><span>Tanggal kunjungan <span class="req" aria-hidden="true">*</span></span></label><input id="dok-tgl-kunjung" type="text" value="'+esc(f.tglKunjung||v.tglKunjung)+'" placeholder="Contoh: 17 Desember 2026" autocomplete="off" required><span class="cocok" id="cocok-tglKunjung" aria-live="polite"></span></div>'
  +'</div></div>'
- +'<div class="verif-langkah"><span class="verif-num" aria-hidden="true">3</span><div class="verif-head"><h2>Kepesertaan &amp; kunjungan</h2><p class="mut">Status kepesertaan BPJS, tunggakan, rujukan, SEP, dan tujuan kunjungan. Panel hasil verifikasi awal di bawah menentukan berkas layak lanjut atau bermasalah sejak awal.</p></div></div>'
+ +'<div class="verif-langkah"><span class="verif-num" aria-hidden="true">3</span><div class="verif-head"><h2>Kepesertaan &amp; kunjungan</h2><p class="mut">Status kepesertaan BPJS, tunggakan, rujukan, SEP, dan tujuan kunjungan. Panel hasil verifikasi awal di bawah menentukan berkas layak lanjut atau bermasalah sejak awal. Kunjungan yang sama tidak bisa dikirim ulang.</p></div></div>'
  +'<div class="verif-body"><div class="data-grid">'
  +selKep("Status kepesertaan","kep-status","statusKepesertaan",["Aktif","Tidak aktif","Belum diketahui"])
  +selKep("Tunggakan","kep-tunggakan","tunggakan",["Tidak ada tunggakan","Ada tunggakan","Belum diketahui"])
@@ -906,8 +911,9 @@ function kunciTautan(){
    b.innerHTML=el.innerHTML+' <small>(serahkan ke '+esc(PAGE_OWNER[r])+')</small>';
    el.parentNode.replaceChild(b,el);return;}
   el.remove();}});
- app.querySelectorAll(".aksi-bawah a.btn:not(.ghost)").forEach(function(el){el.addEventListener("click",function(){
+ app.querySelectorAll(".aksi-bawah a.btn:not(.ghost)").forEach(function(el){el.addEventListener("click",function(e){
   var r=(el.getAttribute("href")||"").replace("#/",""),kini=routeKini();
+  if(kini==="tahap1"&&r==="tahap2"){if(cekKunjunganDuplikatSaatIni()){e.preventDefault();renderBanding();var panel=document.getElementById("hasil-verifikasi");if(panel)panel.scrollIntoView({behavior:"smooth",block:"center"});return;}catatKunjunganTerkirim(nilaiKunjunganSaatIni());}
   if(r&&r!==kini&&PAGE_LABEL[r]&&PAGE_LABEL[kini])catatHistori(kini,"Selesai — lanjut ke "+(PAGE_LABEL[r]||r));});});
  app.querySelectorAll("[data-go]").forEach(function(el){var r=el.getAttribute("data-go");if(PAGE_OWNER[r]&&!boleh(r)&&akunSesi()){el.remove();}});
  app.querySelectorAll("[data-lab]").forEach(function(el){var r=el.getAttribute("data-lab")==="perlu"?"tahap4":"tanpa-lab";if(!boleh(r)){el.title="Keputusan tercatat lalu berkas diserahkan ke "+PAGE_OWNER[r];var p=el.querySelector("p");if(p)p.innerHTML+=" Berkas diserahkan ke "+esc(PAGE_OWNER[r])+".";}});
@@ -1053,6 +1059,86 @@ function hitungHasilVerifikasi(k,dokumen){
  if(!String(k.poliTujuan||"").trim())alasan.push("Poli tujuan belum diisi.");
  if(!String(k.keluhanAwal||"").trim())alasan.push("Keluhan awal belum diisi.");
  return{layak:alasan.length===0,alasan:alasan};}
+/* DUPLIKAT-KUNJUNGAN-LOGIKA-MULAI */
+/* Anti-duplikat tahap 01: kunjungan yang sama tidak boleh dikirim ulang.
+   Duplikat = pasien yang sama DAN (nomor SEP sama ATAU tanggal kunjungan
+   + poli sama). Keluhan/penyakit tidak ikut menentukan, jadi pasien yang
+   sama boleh datang lagi sebagai kunjungan baru (SEP baru + tanggal baru
+   untuk BPJS) walaupun keluhannya sama. Pasien umum tanpa SEP dinilai
+   dari tanggal kunjungan + poli. Pemeriksaan lokal sinkron dan instan
+   dari localStorage: tanpa jaringan, captcha, jeda, atau cooldown, jadi
+   tidak memperlambat pengerjaan petugas. */
+function tanggalNorm(v){
+ var s=String(v||"").trim();if(!s)return "";
+ var bulan=Object.assign({},BULAN,{jan:1,feb:2,mar:3,apr:4,jun:6,jul:7,agu:8,agt:8,sep:9,sept:9,okt:10,nov:11,des:12});
+ var m=s.match(/(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/),d,bl,th;
+ if(m&&bulan[m[2].toLowerCase()]){d=+m[1];bl=bulan[m[2].toLowerCase()];th=+m[3];}
+ else{var m2=s.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if(m2){th=+m2[1];bl=+m2[2];d=+m2[3];}
+  else{var m3=s.match(/(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})/);
+   if(m3){d=+m3[1];bl=+m3[2];th=+m3[3];}}}
+ if(d&&bl&&th){var t=new Date(Date.UTC(th,bl-1,d));
+  if(t.getUTCFullYear()===th&&t.getUTCMonth()===bl-1&&t.getUTCDate()===d)
+   return th+"-"+("0"+bl).slice(-2)+"-"+("0"+d).slice(-2);}
+ return normTeks(s);}
+function sepNorm(v){return String(v||"").toUpperCase().replace(/[^A-Z0-9]+/g,"").replace(/^SEP(?=\d)/,"");}
+function identitasKunjungan(data){data=data||{};
+ return{nik:hanyaDigit(data.nik),nikTersamar:/[•*]/.test(String(data.nik||"")),
+  nomorKartu:hanyaDigit(data.nomorKartu||data.bpjs),kartuTersamar:/[•*]/.test(String(data.nomorKartu||data.bpjs||"")),
+  namaNorm:normTeks(String(data.nama||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"")),
+  tglLahirNorm:tanggalNorm(data.tglLahir),
+  sepNorm:sepNorm(data.nomorSEP),tglKunjungNorm:tanggalNorm(data.tglKunjung),
+  poliNorm:normTeks(data.poliTujuan).replace(/^poli /,"")};}
+function nomorIdentitasSama(a,tersamarA,b,tersamarB){
+ if(!a||!b)return false;
+ if(a===b)return true;
+ /* Nilai tersamar (mis. 3273 •••• •••• 5048) cocok dengan nilai penuh
+    bila awalan dan akhiran digitnya sama. */
+ if(tersamarA&&!tersamarB&&a.length>=6&&b.length>a.length)
+  return b.slice(0,4)===a.slice(0,4)&&b.slice(-(a.length-4))===a.slice(4);
+ if(tersamarB&&!tersamarA&&b.length>=6&&a.length>b.length)
+  return a.slice(0,4)===b.slice(0,4)&&a.slice(-(b.length-4))===b.slice(4);
+ return false;}
+function pasienSama(a,b){
+ if(nomorIdentitasSama(a.nik,a.nikTersamar,b.nik,b.nikTersamar))return true;
+ if(nomorIdentitasSama(a.nomorKartu,a.kartuTersamar,b.nomorKartu,b.kartuTersamar))return true;
+ return !!(a.namaNorm&&b.namaNorm&&a.namaNorm===b.namaNorm&&a.tglLahirNorm&&a.tglLahirNorm===b.tglLahirNorm);}
+function cariKunjunganDuplikat(data,daftar){
+ var kini=identitasKunjungan(data);
+ for(var i=0;i<(daftar||[]).length;i++){var lama=daftar[i]||{};
+  /* Catatan lama sudah ternormalisasi; data mentah juga diterima. */
+  var rec=(lama.sepNorm!==undefined||lama.tglKunjungNorm!==undefined)?lama:identitasKunjungan(lama);
+  if(!pasienSama(kini,rec))continue;
+  if(kini.sepNorm&&rec.sepNorm&&kini.sepNorm===rec.sepNorm)return{alasan:"sep",catatan:rec};
+  if(kini.tglKunjungNorm&&kini.tglKunjungNorm===rec.tglKunjungNorm&&kini.poliNorm&&kini.poliNorm===rec.poliNorm)
+   return{alasan:"tanggal-poli",catatan:rec};}
+ return null;}
+function pesanKunjunganDuplikat(dup,umum){
+ if(!dup)return "";
+ if(dup.alasan==="sep")return "Kunjungan duplikat: pasien yang sama dengan nomor SEP yang sama sudah pernah dikirim dari tahap 01, jadi tidak bisa dikirim ulang. Untuk kunjungan baru, gunakan nomor SEP baru dan tanggal kunjungan baru — keluhan atau penyakit yang sama tetap boleh.";
+ return "Kunjungan duplikat: pasien yang sama pada tanggal kunjungan dan poli yang sama sudah pernah dikirim dari tahap 01, jadi tidak bisa dikirim ulang. "+(umum?"Untuk kunjungan baru pasien umum, gunakan tanggal kunjungan baru atau poli yang berbeda.":"Untuk kunjungan baru, gunakan tanggal kunjungan baru dan nomor SEP baru — keluhan atau penyakit yang sama tetap boleh.");}
+/* DUPLIKAT-KUNJUNGAN-LOGIKA-SELESAI */
+function muatKunjunganTerkirim(){try{var d=JSON.parse(localStorage.getItem("rk_kunjungan_terkirim")||"null");if(Array.isArray(d))return d.filter(function(x){return x&&typeof x==="object";});}catch(e){}return [];}
+function nilaiKunjunganSaatIni(){
+ var d=Object.assign({},muatPasien(),muatKepesertaan(),docState.fields||{});
+ [["dok-nomor-kartu","nomorKartu"],["dok-nama","nama"],["dok-tgl-lahir","tglLahir"],["dok-nik","nik"],["dok-tgl-kunjung","tglKunjung"],["kep-nomor-sep","nomorSEP"],["kep-poli-tujuan","poliTujuan"]].forEach(function(pf){var el=document.getElementById(pf[0]);if(el)d[pf[1]]=el.value;});
+ /* Pasien umum tidak punya SEP: SEP lama yang masih tertulis di kolom
+    tidak boleh ikut menentukan duplikat. */
+ if(docState.modeDokumen==="umum")d.nomorSEP="";
+ return d;}
+function cekKunjunganDuplikatSaatIni(){return cariKunjunganDuplikat(nilaiKunjunganSaatIni(),muatKunjunganTerkirim());}
+function catatKunjunganTerkirim(data){
+ var daftar=muatKunjunganTerkirim();
+ if(cariKunjunganDuplikat(data,daftar))return false;
+ var rec=identitasKunjungan(data);rec.terkirimPada=new Date().toISOString();
+ daftar.push(rec);if(daftar.length>1000)daftar=daftar.slice(-1000);
+ try{localStorage.setItem("rk_kunjungan_terkirim",JSON.stringify(daftar));}catch(e){return false;}
+ return true;}
+function terapkanTombolDuplikat(btn,dup,umum){
+ if(!btn)return;
+ if(btn.dataset&&!btn.dataset.labelAsli)btn.dataset.labelAsli=btn.innerHTML;
+ if(dup){btn.disabled=true;btn.textContent="✗ Kunjungan duplikat — tidak bisa dikirim ulang";btn.title=pesanKunjunganDuplikat(dup,umum);}
+ else if(String(btn.textContent||"").indexOf("Kunjungan duplikat")>=0&&btn.dataset&&btn.dataset.labelAsli){btn.innerHTML=btn.dataset.labelAsli;}}
 function nilaiKepesertaanSaatIni(){
  var k=Object.assign({},muatKepesertaan(),docState.fields||{});
  [["kep-status","statusKepesertaan"],["kep-tunggakan","tunggakan"],["kep-tunggakan-bulan","tunggakanBulan"],["kep-kelas-rawat","kelasRawat"],["kep-status-rujukan","statusRujukan"],["kep-nomor-rujukan","nomorRujukan"],["kep-asal-rujukan","asalRujukan"],["kep-status-sep","statusSEP"],["kep-nomor-sep","nomorSEP"],["kep-poli-tujuan","poliTujuan"],["kep-keluhan-awal","keluhanAwal"]].forEach(function(pf){var el=document.getElementById(pf[0]);if(el)k[pf[1]]=el.value;});
@@ -1060,6 +1146,7 @@ function nilaiKepesertaanSaatIni(){
 function renderHasilVerifikasi(hasil){
  var el=document.getElementById("hasil-verifikasi");if(!el)return;
  var catatanKtp=docState.modeDokumen==="umum"?'<p style="margin-top:6px">Jalur <b>pasien umum / mandiri (non-BPJS)</b>: bukan klaim BPJS, tanpa SEP dan grouping BPJS. Berkas dilabeli Umum / non-BPJS untuk tahap berikutnya.</p>':docState.modeDokumen==="ktp"?'<p style="margin-top:6px">Mode KTP saja: nomor kartu dicari dari NIK dan status kepesertaan dicek dari NIK. Demo belum terhubung ke BPJS/VClaim, jadi hasil ini simulasi isian petugas — cek ke kanal resmi BPJS sebelum SEP diterbitkan.</p>':"";
+ if(hasil.duplikat){var lain=(hasil.alasan||[]).filter(function(a){return a!==hasil.duplikat;});el.innerHTML='<div class="hasil-verif bermasalah"><h3>Hasil verifikasi awal: ✗ Kunjungan duplikat — tidak bisa dikirim ulang</h3><p>'+esc(hasil.duplikat)+'</p>'+(lain.length?'<p style="margin-top:6px">Selain itu, perbaiki juga:</p><ul>'+lain.map(function(a){return "<li>"+esc(a)+"</li>";}).join("")+"</ul>":"")+(docState._editing?'<p style="margin-top:6px">Mode edit: '+(hasil.umum?"ubah tanggal kunjungan atau poli untuk kunjungan baru":"ubah nomor SEP dan tanggal kunjungan untuk kunjungan baru")+', lalu klik <b>Simpan</b>.</p>':"")+catatanKtp+"</div>";return;}
  if(hasil.layak){el.innerHTML='<div class="hasil-verif layak"><h3>Hasil verifikasi awal: ✓ '+(hasil.umum?'Layak lanjut sebagai pasien umum / mandiri — bukan klaim BPJS':'Layak lanjut')+'</h3><p>'+(hasil.umum?'Identitas terverifikasi. Kepesertaan, rujukan, dan SEP BPJS tidak dipaksakan untuk pasien umum.':'Dokumen cocok, kepesertaan aktif tanpa tunggakan, rujukan dan SEP beres.')+(docState._editing?" Klik <b>Simpan</b> untuk mengunci data, lalu tombol Verifikasi &amp; lanjut aktif.":" Berkas bisa diserahkan ke petugas klinis.")+'</p>'+catatanKtp+'</div>';}
  else{el.innerHTML='<div class="hasil-verif bermasalah"><h3>Hasil verifikasi awal: ✗ Bermasalah sejak awal</h3><p>Berkas belum layak lanjut. Perbaiki dulu:</p><ul>'+hasil.alasan.map(function(a){return "<li>"+esc(a)+"</li>";}).join("")+"</ul>"+(docState._editing?'<p style="margin-top:6px">Mode edit: ubah data di atas, lalu klik <b>Simpan</b>.</p>':"")+catatanKtp+"</div>";}}
 function renderBanding(){
@@ -1071,14 +1158,16 @@ function renderBanding(){
  var dokumenCocok=b.valid;
  var belumCocok=b.rows.filter(function(r){return r.hasil.status==="beda"||r.hasil.status==="belum";}).map(function(r){return r.field+" ("+(r.hasil.status==="beda"?"beda dengan dokumen":"belum terisi")+")";});
  var hasil=hitungHasilVerifikasi(nilaiKepesertaanSaatIni(),{valid:dokumenCocok,adaDokumen:b.adaDokumen,belumCocok:belumCocok,modeKtp:b.modeKtp,modeUmum:b.modeUmum});
- b.hasil=hasil;renderHasilVerifikasi(hasil);
+ var dup=cekKunjunganDuplikatSaatIni();
+ if(dup){hasil.duplikat=pesanKunjunganDuplikat(dup,b.modeUmum);hasil.layak=false;if(hasil.alasan.indexOf(hasil.duplikat)<0)hasil.alasan.push(hasil.duplikat);}
+ b.duplikat=dup;b.hasil=hasil;renderHasilVerifikasi(hasil);
  if(docState._editing)b.valid=false;
  var g=document.getElementById("gerbang-status");
  var cocokN=b.rows.filter(function(r){return r.hasil.status==="sama"||r.hasil.status==="manual"||r.hasil.status==="nik"||r.hasil.status==="umum";}).length;
  if(g){var pct=Math.round(cocokN/b.rows.length*100);
-  g.innerHTML='<div class="notice'+(dokumenCocok&&hasil.layak&&!docState._editing?"":" warn")+'"><span class="gate-ico" aria-hidden="true">'+(docState._editing?"✎":dokumenCocok&&hasil.layak?"✓":"!")+'</span><div style="flex:1;min-width:0"><b>'+(docState._editing?"Mode edit":dokumenCocok?"Data terverifikasi semua":"Belum terverifikasi")+'</b> <span class="gate-count">'+cocokN+" dari "+b.rows.length+' kolom terverifikasi</span><p>'+(docState._editing?"Ubah data sampai pas, lalu klik Simpan untuk mengunci lagi.":dokumenCocok?(hasil.layak?"Data cocok dengan dokumen atau terverifikasi petugas, dan kepesertaan layak. Silakan Verifikasi &amp; lanjut ke petugas klinis.":"Data terverifikasi, tetapi hasil verifikasi awal bermasalah sejak awal — lihat panel di bawah."):(!b.adaDokumen?"Upload foto dokumen dulu, lalu periksa data terdeteksinya.":"Klik Edit, betulkan kolom bertanda beda dengan dokumen atau yang belum terisi, lalu Simpan. Kolom terisi manual dihitung terverifikasi petugas."))+'</p><div class="gate-progress" role="progressbar" aria-valuemin="0" aria-valuemax="'+b.rows.length+'" aria-valuenow="'+cocokN+'" aria-label="Kolom terverifikasi"><i style="width:'+pct+'%"></i></div></div></div>';}
+  g.innerHTML='<div class="notice'+(dokumenCocok&&hasil.layak&&!docState._editing?"":" warn")+'"><span class="gate-ico" aria-hidden="true">'+(hasil.duplikat?"✗":docState._editing?"✎":dokumenCocok&&hasil.layak?"✓":"!")+'</span><div style="flex:1;min-width:0"><b>'+(hasil.duplikat?"Kunjungan duplikat — pengiriman diblokir":docState._editing?"Mode edit":dokumenCocok?"Data terverifikasi semua":"Belum terverifikasi")+'</b> <span class="gate-count">'+cocokN+" dari "+b.rows.length+' kolom terverifikasi</span><p>'+(hasil.duplikat?"Kunjungan yang sama sudah pernah dikirim dari tahap 01. Lihat panel Hasil verifikasi awal di bawah; tombol Verifikasi &amp; lanjut terkunci sampai data menjadi kunjungan baru.":docState._editing?"Ubah data sampai pas, lalu klik Simpan untuk mengunci lagi.":dokumenCocok?(hasil.layak?"Data cocok dengan dokumen atau terverifikasi petugas, dan kepesertaan layak. Silakan Verifikasi &amp; lanjut ke petugas klinis.":"Data terverifikasi, tetapi hasil verifikasi awal bermasalah sejak awal — lihat panel di bawah."):(!b.adaDokumen?"Upload foto dokumen dulu, lalu periksa data terdeteksinya.":"Klik Edit, betulkan kolom bertanda beda dengan dokumen atau yang belum terisi, lalu Simpan. Kolom terisi manual dihitung terverifikasi petugas."))+'</p><div class="gate-progress" role="progressbar" aria-valuemin="0" aria-valuemax="'+b.rows.length+'" aria-valuenow="'+cocokN+'" aria-label="Kolom terverifikasi"><i style="width:'+pct+'%"></i></div></div></div>';}
  var btn=document.querySelector('[data-serah="tahap2"]');
- if(btn){var bolehLanjut=hasil.layak&&!docState._editing;btn.disabled=!bolehLanjut;btn.title=bolehLanjut?"Layak lanjut, serahkan berkas ke Petugas klinis":docState._editing?"Terkunci: klik Simpan dulu untuk mengunci data":"Terkunci: bermasalah sejak awal — "+(hasil.alasan[0]||"periksa hasil verifikasi awal");}
+ if(btn){var bolehLanjut=hasil.layak&&!docState._editing&&!dup;terapkanTombolDuplikat(btn,dup,b.modeUmum);if(!dup){btn.disabled=!bolehLanjut;btn.title=bolehLanjut?"Layak lanjut, serahkan berkas ke Petugas klinis":docState._editing?"Terkunci: klik Simpan dulu untuk mengunci data":"Terkunci: bermasalah sejak awal — "+(hasil.alasan[0]||"periksa hasil verifikasi awal");}}
  return b;}
 function muatScript(src){return new Promise(function(res,rej){var sc=document.createElement("script");sc.src=src;sc.onload=res;sc.onerror=rej;document.head.appendChild(sc);});}
 function ocrGambar(file,statusEl){
@@ -1249,10 +1338,13 @@ function bindUmum(){
  bindPasienForm();bindVerifikasi();bindKlinisAwal();
  app.querySelectorAll("[data-serah]").forEach(function(b){b.addEventListener("click",function(){
   var r=b.getAttribute("data-serah"),tujuan=PAGE_OWNER[r]||"peran berikutnya",a=akunSesi();
+  var dariTahap1=r==="tahap2"&&routeKini()==="tahap1";
+  if(dariTahap1&&cekKunjunganDuplikatSaatIni()){renderBanding();var panel=document.getElementById("hasil-verifikasi");if(panel)panel.scrollIntoView({behavior:"smooth",block:"center"});return;}
   b.disabled=true;b.textContent="Mencatat & menyerahkan berkas…";
   var catatan="Berkas MG-0248 diserahkan oleh "+(a?a.nama+" ("+a.peran+")":"petugas")+" ke "+tujuan+" untuk "+(PAGE_LABEL[r]||r)+" pada "+new Date().toISOString();
   try{localStorage.setItem("rk_serah_"+r,catatan);}catch(e){}
    var tahapTujuan=r==="tanpa-lab"?"tahap5":(r==="tinjauan-manual"?"tahap7":r);pindahBerkas("MG-0248",tahapTujuan,"Menunggu "+tujuan);if(a)catatSelesai(a.peran,true);catatHistori(routeKini(),"Selesai — diserahkan ke "+tujuan);
+  if(dariTahap1)catatKunjunganTerkirim(nilaiKunjunganSaatIni());
   simpanKeDb("serah-terima-"+r,catatan).then(function(ok){
    b.textContent="✓ Sudah diserahkan ke "+tujuan;
    var lama=document.getElementById("serah-konfirmasi");if(lama)lama.remove();
