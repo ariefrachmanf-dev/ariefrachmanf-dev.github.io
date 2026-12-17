@@ -130,6 +130,51 @@ dialog{border:0;border-radius:18px;padding:0;max-width:min(860px,94vw);width:100
 .cocok{display:block;font-size:12px;font-weight:700;margin:-10px 0 14px}.cocok.sama{color:var(--teal)}.cocok.beda{color:#8a1f16}.cocok.belum{color:var(--mut)}
 #form-pasien-inline[hidden]{display:none}
 @media(max-width:760px){.kyc-langkah{grid-template-columns:1fr}}
+
+/* Tahap 01 produk: dua langkah, satu set data */
+.verif-langkah{display:flex;gap:14px;align-items:flex-start;margin:4px 0 16px}
+.verif-langkah+.verif-langkah{margin-top:30px;padding-top:26px;border-top:1px solid var(--line)}
+.verif-num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--navy);color:var(--mint);display:grid;place-items:center;font-weight:800;font-size:15px;margin-top:2px}
+.verif-head{flex:1;min-width:0}.verif-head h2{margin:0}.verif-head p{margin:3px 0 0}
+.verif-body{margin-left:48px}
+.doc-frame{background:linear-gradient(180deg,#eef6f3,var(--bg));border:1px solid var(--line);border-radius:16px;padding:16px}
+.doc-preview{margin:0}.doc-preview img{width:100%;max-height:300px;object-fit:contain;background:#fff;border-radius:12px;border:1px solid var(--line);box-shadow:0 10px 28px rgba(10,22,40,.12)}
+.doc-preview:empty{display:none}
+.upload-drop{display:flex;align-items:center;gap:14px;margin-top:14px;padding:16px;border:2px dashed #9db8b0;border-radius:14px;background:#fff;cursor:pointer;transition:border-color .15s,background .15s}
+.upload-drop:hover,.upload-drop:focus-within{border-color:var(--teal);background:#f2faf6}
+.upload-drop input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.upload-ico{flex:none;width:44px;height:44px;border-radius:12px;background:var(--mint);color:var(--navy);display:grid;place-items:center;font-size:20px;font-weight:800}
+.upload-drop b{display:block;color:var(--navy)}.upload-drop small{color:var(--mut);font-size:13px}
+.upload-status{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:13.5px;color:var(--mut);overflow-wrap:anywhere}
+.upload-status::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--teal)}
+.data-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 18px;padding:14px 16px;background:var(--bg);border:1px solid var(--line);border-radius:14px}
+.lock-pill{display:inline-flex;align-items:center;gap:7px;background:#e8efec;color:var(--navy);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:800}
+.lock-pill.editing{background:var(--warn-bg);color:var(--warn-ink)}
+.data-toolbar .spacer{flex:1}
+.sensor-switch{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:600;cursor:pointer;min-height:44px}
+.sensor-switch input{width:20px;height:20px;accent-color:var(--teal);flex:none}
+.sensor-switch:has(input:disabled){opacity:.55;cursor:not-allowed}
+.data-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px}
+.data-grid .field{margin:8px 0}
+.data-grid .span-2{grid-column:span 2}
+.data-grid .field label{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.req{color:#b3261e}
+.data-grid input[disabled]{background:#f1f5f3;color:var(--ink);border-color:var(--line);cursor:not-allowed}
+.data-grid input:not([disabled]){border-color:var(--teal)}
+.cocok{display:inline-flex;margin:7px 0 6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800}
+.cocok.sama{background:var(--mint);color:var(--navy)}
+.cocok.beda{background:#fde3e0;color:#8a1f16}
+.cocok.belum{background:#eef2f1;color:var(--mut)}
+.gate{margin-top:18px}
+.gate .notice{display:flex;gap:14px;align-items:flex-start;margin:0}
+.gate-ico{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:var(--mint);font-weight:800}
+.gate .notice.warn .gate-ico{background:var(--warn-ink);color:#fff}
+.gate p{margin:2px 0 0}
+.gate-progress{height:8px;background:rgba(10,22,40,.14);border-radius:999px;overflow:hidden;margin-top:12px}
+.gate-progress i{display:block;height:100%;background:var(--teal);border-radius:999px;transition:width .25s ease}
+.gate-count{font-size:12.5px;font-weight:800;letter-spacing:.04em}
+@media(max-width:760px){.verif-body{margin-left:0}.data-grid{grid-template-columns:1fr}.data-grid .span-2{grid-column:span 1}.data-toolbar .btn{flex:1;justify-content:center}.upload-drop{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){.gate-progress i,.upload-drop{transition:none}}
 .hasil-box{margin-top:14px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;line-height:1.6}
 @media(max-width:1020px){.hero,.faq,.kontak{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}.manfaat{grid-template-columns:1fr}.auth{grid-template-columns:1fr}.auth-side{padding:28px 24px}.auth-side .mid{margin:26px 0}.tahap-grid{grid-template-columns:1fr}.berkas-panel{position:static}}
 @media(max-width:760px){.shell{grid-template-columns:1fr}.sidebar{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}.sidebar h4,.sidebar .fasilitas{display:none}.side-item{width:auto}.sidebar .keluar{margin:0}.topbar{padding:12px 16px}.content{padding:20px 16px 90px}.stepper{grid-template-columns:repeat(4,1fr)}.stats,.pilihan,.kv{grid-template-columns:1fr}.topnav{flex-wrap:wrap}.topnav nav{order:3;width:100%;justify-content:center;gap:18px}.grid4{grid-template-columns:1fr}}
@@ -523,23 +568,26 @@ PAGES.profil=function(){
  +'<div class="aksi-bawah"><a class="btn ghost" href="#/dashboard">Kembali ke dashboard</a></div>';
  return shell("profil","Profil",isi);};
 PAGES.tahap1=function(){var v=muatPasien(),f=docState.fields||{};
+ function vf(label,id,val,ph,span,extra){return '<div class="field'+(span?' span-2':'')+'"><label for="'+id+'"><span>'+label+'</span></label><input id="'+id+'" type="text" value="'+esc(val||"")+'" placeholder="'+esc(ph||"")+'" autocomplete="off" '+(extra||"")+'></div>';}
  return tahapPage(0,
- '<h2>Foto dokumen identitas</h2><p class="mut">Unggah foto KTP / kartu BPJS contoh, preview tampil di sini. Jangan unggah dokumen pasien asli.</p>'
- +'<div class="upload-box"><div class="doc-preview" id="dok-preview"></div>'
- +'<label for="dok-file"><b>Upload foto / PDF dokumen</b></label><input id="dok-file" type="file" accept="image/*,application/pdf">'
- +'<div id="dok-status" class="small mut" role="status">'+(docState.namaFile?((docState.contoh?"Dokumen contoh terupload: ":"Dokumen: ")+esc(docState.namaFile)):"Belum ada dokumen diunggah.")+'</div></div>'
- +'<h2>Data pasien &amp; terdeteksi</h2><p class="mut">Satu set data saja: hasil baca dokumen yang sekaligus jadi data pasien. Terkunci, klik Edit untuk mengubah, Simpan untuk mengunci lagi.</p>'
- +'<p class="small mut" id="dok-kunci-status" role="status">🔒 Data terkunci. Klik Edit untuk mengubah.</p>'
- +'<p><button class="btn ghost" type="button" id="btn-edit-dok">Edit</button> <button class="btn" type="button" id="btn-simpan-dok" disabled>Simpan</button></p>'
- +'<label class="sensor-row"><input type="checkbox" id="dok-sensor" checked disabled> Sensor NIK &amp; nomor BPJS</label>'
- +fieldId("Nama lengkap *","dok-nama",f.nama||v.nama,"Sesuai dokumen")+'<span class="cocok" id="cocok-nama"></span>'
- +fieldId("Tanggal lahir *","dok-tgl-lahir",f.tglLahir||v.tglLahir,"Contoh: 12 Mei 1989")+'<span class="cocok" id="cocok-tglLahir"></span>'
- +fieldId("NIK *","dok-nik",f.nik||v.nik,"16 digit NIK (contoh boleh tersamar)")+'<span class="cocok" id="cocok-nik"></span>'
- +fieldId("Nomor peserta BPJS *","dok-bpjs",f.bpjs||v.bpjs,"Nomor pada kartu peserta")+'<span class="cocok" id="cocok-bpjs"></span>'
- +fieldId("Tanggal kunjungan *","dok-tgl-kunjung",f.tglKunjung||v.tglKunjung,"Contoh: 17 Desember 2026")+'<span class="cocok" id="cocok-tglKunjung"></span>'
- +fieldId("Fasilitas layanan","dok-fasilitas",f.fasilitas||v.fasilitas,"RS Tunas Sehat")
- +'<div id="gerbang-status" role="status"></div>',
- '<span></span><span class="kanan"><a class="btn" href="#/tahap2">Verifikasi &amp; lanjut</a></span>');};
+ '<div class="verif-langkah"><span class="verif-num" aria-hidden="true">1</span><div class="verif-head"><h2>Foto dokumen identitas</h2><p class="mut">Unggah KTP atau kartu BPJS. Tulisan terbaca otomatis, lalu dicocokkan dengan data di bawah. <b>Demo: jangan unggah dokumen pasien asli.</b></p></div></div>'
+ +'<div class="verif-body"><div class="doc-frame"><div class="doc-preview" id="dok-preview"></div>'
+ +'<label class="upload-drop" for="dok-file"><span class="upload-ico" aria-hidden="true">⇪</span><span><b>Upload foto / PDF dokumen</b><small>JPG, PNG, atau PDF · maks 5 MB · foto dibaca di browser, tidak dikirim ke server</small></span><input id="dok-file" type="file" accept="image/*,application/pdf" aria-describedby="dok-status"></label>'
+ +'<div id="dok-status" class="upload-status" role="status">'+(docState.namaFile?((docState.contoh?"Dokumen contoh terupload: ":"Dokumen: ")+esc(docState.namaFile)):"Belum ada dokumen diunggah.")+'</div></div></div>'
+ +'<div class="verif-langkah"><span class="verif-num" aria-hidden="true">2</span><div class="verif-head"><h2>Data pasien &amp; terdeteksi</h2><p class="mut">Satu set data dari dokumen. Periksa tiap kolom, betulkan bila salah baca.</p></div></div>'
+ +'<div class="verif-body"><div class="data-toolbar"><span class="lock-pill" id="dok-kunci-status" role="status">🔒 Terkunci</span>'
+ +'<label class="sensor-switch"><input type="checkbox" id="dok-sensor" checked disabled> Sensor NIK &amp; BPJS</label><span class="spacer"></span>'
+ +'<button class="btn ghost" type="button" id="btn-edit-dok">✎ Edit</button><button class="btn" type="button" id="btn-simpan-dok" disabled>Simpan</button></div>'
+ +'<div class="data-grid">'
+ +'<div class="field span-2"><label for="dok-nama"><span>Nama lengkap <span class="req" aria-hidden="true">*</span></span></label><input id="dok-nama" type="text" value="'+esc(f.nama||v.nama)+'" placeholder="Sesuai dokumen" autocomplete="off" required><span class="cocok" id="cocok-nama" aria-live="polite"></span></div>'
+ +'<div class="field"><label for="dok-tgl-lahir"><span>Tanggal lahir <span class="req" aria-hidden="true">*</span></span></label><input id="dok-tgl-lahir" type="text" value="'+esc(f.tglLahir||v.tglLahir)+'" placeholder="Contoh: 12 Mei 1989" autocomplete="off" required><span class="cocok" id="cocok-tglLahir" aria-live="polite"></span></div>'
+ +'<div class="field"><label for="dok-nik"><span>NIK <span class="req" aria-hidden="true">*</span></span></label><input id="dok-nik" type="text" inputmode="numeric" value="'+esc(f.nik||v.nik)+'" placeholder="16 digit NIK" autocomplete="off" required><span class="cocok" id="cocok-nik" aria-live="polite"></span></div>'
+ +'<div class="field"><label for="dok-bpjs"><span>Nomor peserta BPJS <span class="req" aria-hidden="true">*</span></span></label><input id="dok-bpjs" type="text" inputmode="numeric" value="'+esc(f.bpjs||v.bpjs)+'" placeholder="Nomor pada kartu peserta" autocomplete="off" required><span class="cocok" id="cocok-bpjs" aria-live="polite"></span></div>'
+ +'<div class="field"><label for="dok-tgl-kunjung"><span>Tanggal kunjungan <span class="req" aria-hidden="true">*</span></span></label><input id="dok-tgl-kunjung" type="text" value="'+esc(f.tglKunjung||v.tglKunjung)+'" placeholder="Contoh: 17 Desember 2026" autocomplete="off" required><span class="cocok" id="cocok-tglKunjung" aria-live="polite"></span></div>'
+ +vf("Fasilitas layanan","dok-fasilitas",f.fasilitas||v.fasilitas,"RS Tunas Sehat",true)
+ +'</div>'
+ +'<div id="gerbang-status" class="gate" role="status"></div></div>',
+ '<span></span><span class="kanan"><a class="btn" href="#/tahap2">Verifikasi &amp; lanjut →</a></span>');};
 PAGES.tahap2=function(){return tahapPage(1,
  '<h2>Catatan pemeriksaan awal</h2><p class="mut">Diisi oleh petugas klinis berdasarkan wawancara dan pemeriksaan.</p>'
  +field("Keluhan utama","Demam dan mudah lelah")+field("Durasi keluhan","3 hari")+field("Suhu saat kunjungan","38,1 °C")+field("Pencatat","dr. Rahma Aditya")
@@ -756,8 +804,9 @@ function renderBanding(){
   if(el){el.className="cocok "+r.hasil.status;el.textContent=(r.hasil.dokumen&&r.hasil.dokumen!=="—"&&r.hasil.status!=="sama"?"":"")+label[r.hasil.status];}});
  if(docState._editing)b.valid=false;
  var g=document.getElementById("gerbang-status");
- if(g){g.innerHTML=docState._editing?'<div class="notice warn"><b>Mode edit.</b> Ubah data sampai pas, lalu klik Simpan untuk mengunci lagi.</div>':b.valid?'<div class="notice"><b>✓ Cocok semua.</b> Data sesuai dokumen, silakan Verifikasi &amp; lanjut.</div>'
-  :'<div class="notice warn"><b>Belum cocok.</b> '+(!b.adaDokumen?"Upload foto dokumen dulu. ":"")+'Klik Edit, betulkan data yang bertanda beda / belum terdeteksi, lalu Simpan.</div>';}
+ var cocokN=b.rows.filter(function(r){return r.hasil.status==="sama";}).length;
+ if(g){var pct=Math.round(cocokN/b.rows.length*100);
+  g.innerHTML='<div class="notice'+(b.valid&&!docState._editing?"":" warn")+'"><span class="gate-ico" aria-hidden="true">'+(docState._editing?"✎":b.valid?"✓":"!")+'</span><div style="flex:1;min-width:0"><b>'+(docState._editing?"Mode edit":b.valid?"Cocok semua":"Belum cocok")+'</b> <span class="gate-count">'+cocokN+" dari "+b.rows.length+' kolom cocok</span><p>'+(docState._editing?"Ubah data sampai pas, lalu klik Simpan untuk mengunci lagi.":b.valid?"Data sesuai dokumen. Silakan Verifikasi &amp; lanjut ke petugas klinis.":(!b.adaDokumen?"Upload foto dokumen dulu, lalu periksa data terdeteksinya.":"Klik Edit, betulkan kolom bertanda beda / belum terdeteksi, lalu Simpan."))+'</p><div class="gate-progress" role="progressbar" aria-valuemin="0" aria-valuemax="'+b.rows.length+'" aria-valuenow="'+cocokN+'" aria-label="Kolom cocok"><i style="width:'+pct+'%"></i></div></div></div>';}
  var btn=document.querySelector('[data-serah="tahap2"]');
  if(btn){btn.disabled=!b.valid;btn.title=b.valid?"Data cocok, serahkan berkas ke Petugas klinis":docState._editing?"Terkunci: klik Simpan dulu untuk mengunci data":"Terkunci: data dokumen belum cocok semua";}
  return b;}
@@ -797,7 +846,7 @@ function bindVerifikasi(){
   if(sensor)sensor.disabled=!editing;
   if(btnEdit)btnEdit.disabled=editing;
   if(btnSimpan)btnSimpan.disabled=!editing;
-  if(kunciStatus)kunciStatus.textContent=editing?"✏️ Mode edit: data bisa diubah. Klik Simpan bila sudah pas.":"🔒 Data terkunci. Klik Edit untuk mengubah.";
+  if(kunciStatus){kunciStatus.textContent=editing?"✎ Mode edit":"🔒 Terkunci";kunciStatus.classList.toggle("editing",editing);kunciStatus.title=editing?"Data bisa diubah. Klik Simpan bila sudah pas.":"Klik Edit untuk mengubah data.";}
   terapkanSensor();renderBanding();}
  if(btnEdit)btnEdit.addEventListener("click",function(){setKunciDok(true);var f=document.getElementById("dok-nama");if(f)f.focus();});
  if(btnSimpan)btnSimpan.addEventListener("click",function(){
@@ -807,7 +856,7 @@ function bindVerifikasi(){
   state.pasien=d.nama;
   simpanDokumen();setKunciDok(false);
   simpanKeDb("data-pasien",JSON.stringify({nama:d.nama,tglLahir:d.tglLahir,nik:samarkan(d.nik),bpjs:samarkan(d.bpjs),tglKunjung:d.tglKunjung}));
-  if(kunciStatus)kunciStatus.textContent="✓ Tersimpan dan terkunci. Klik Edit bila perlu mengubah lagi.";});
+  if(kunciStatus)kunciStatus.textContent="✓ Tersimpan · terkunci";kunciStatus.title="Tersimpan. Klik Edit bila perlu mengubah lagi.";});
  var btnIsiContoh=document.getElementById("ps-contoh");
  if(btnIsiContoh)btnIsiContoh.addEventListener("click",function(){
   docState.fields={nama:PASIEN_CONTOH.nama,tglLahir:PASIEN_CONTOH.tglLahir,nik:PASIEN_CONTOH.nik,bpjs:PASIEN_CONTOH.bpjs,tglKunjung:PASIEN_CONTOH.tglKunjung,fasilitas:PASIEN_CONTOH.fasilitas};
