@@ -62,6 +62,7 @@ footer a{color:var(--mint)}
 .sidebar .fasilitas b{color:#fff;display:block}.sidebar .fasilitas span{font-size:12px;color:var(--mint)}
 .sidebar h4{font-size:11px;letter-spacing:.12em;color:var(--mint);margin:18px 4px 6px}
 .side-item{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;color:#d7e9e1;padding:8px 10px;border-radius:8px;text-decoration:none;font-size:14px}
+.side-item.terkunci{opacity:.55;cursor:not-allowed}.side-item.terkunci small{margin-left:auto;font-size:11px}.step-card.terkunci{opacity:.6;cursor:not-allowed;background:#f4f8f7}.stepper button:disabled{opacity:.55;cursor:not-allowed}.btn.terkunci{opacity:.65;cursor:not-allowed}.lock-note{font-size:12px;color:var(--mut);margin-top:6px}
 .side-item:hover{background:rgba(255,255,255,.09)}.side-item.aktif{background:var(--teal);color:#fff;font-weight:700}
 .sidebar .keluar{margin-top:auto}
 .main{min-width:0}
@@ -126,7 +127,7 @@ dialog{border:0;border-radius:16px;padding:0;max-width:min(640px,92vw);width:100
 <p><b>Ini simulasi demo.</b> Semua nama, berkas MG-0248, dan kelas BPJS adalah data contoh. Tidak ada data yang dikirim ke BPJS. Jangan masukkan data pasien asli.</p>
 <h3>Alur 8 tahap</h3><p>01 Verifikasi pasien → 02 Pencatatan gejala → 03 Keputusan lab → 04 Hasil laboratorium (bisa dilewati lewat Jalur tanpa laboratorium) → 05 Analisis dokter → 06 Ringkasan klasifikasi → 07 Pencocokan regulasi → 08 Penetapan dan klaim. Bila hasil pencocokan belum terkonfirmasi, berkas masuk Tinjauan manual dan penetapan ditunda.</p>
 <h3>Akun contoh per peran alur</h3><p>Kata sandi semua akun: <b>demo123</b>. administrasi@contoh.invalid (Petugas administrasi, tahap 01) · klinis@contoh.invalid (Petugas klinis, 02) · dokter@contoh.invalid (Dokter pemeriksa, 03 &amp; 05) · lab@contoh.invalid (Petugas laboratorium, 04) · verifikator@contoh.invalid (Verifikator klaim, 06 &amp; 07) · berwenang@contoh.invalid (Petugas berwenang, 08). Peran aktif tampil di kanan atas dan Profil rumah sakit.</p>
-<h3>Input kode manual (tahap 07)</h3><p>Ketik kode ICD-10 (contoh J18.9) atau ICD-9-CM (contoh 47.09), pilih mode INA-CBG atau iDRG + ICD-IM, lalu Cek Kode. Sistem memeriksa format, pasangan dagger/asterisk, dan kamus demo terbatas. Kamus ICD-IM resmi belum tersedia di demo; verifikasi ke sumber resmi sebelum kode dikunci.</p>
+<h3>Batasan jobdesk per peran</h3><p>Dashboard dibatasi sesuai ruang lingkup jobdesk: administrasi tahap 01 + tambah pasien; klinis 02; dokter 03, 05, dan jalur tanpa lab; laboratorium 04; verifikator 06, 07, dan tinjauan manual; petugas berwenang 08 dan pengajuan tercatat. Menu tahap lain tampil terkunci dengan nama penanggung jawabnya, dan membuka URL tahap lain langsung akan ditolak. Dashboard, profil, dan manual book terbuka untuk semua akun yang masuk.</p><h3>Input kode manual (tahap 07)</h3><p>Ketik kode ICD-10 (contoh J18.9) atau ICD-9-CM (contoh 47.09), pilih mode INA-CBG atau iDRG + ICD-IM, lalu Cek Kode. Sistem memeriksa format, pasangan dagger/asterisk, dan kamus demo terbatas. Kamus ICD-IM resmi belum tersedia di demo; verifikasi ke sumber resmi sebelum kode dikunci.</p>
 <h3>AI demo (tahap 07)</h3><p>AI demo berjalan lokal di browser, gratis, tanpa layanan AI berbayar. Ia menandai kecocokan berkas untuk ditinjau petugas. AI tidak menentukan kelas BPJS; keputusan akhir tetap pada petugas berwenang.</p>
 <h3>Database demo</h3><p>Indikator di kiri bawah menunjukkan status database demo online. Hasil AI demo dan pengajuan simulasi dicoba disimpan ke database bila tersambung; bila tidak, alur tetap jalan lokal dan statusnya ditulis apa adanya.</p>
 <p><button class="btn" id="manual-close" type="button">Tutup</button></p>
@@ -148,22 +149,27 @@ var STAGES=[
 {id:"tahap8",num:"08",side:"Penetapan dan klaim",short:"Klaim",title:"Penetapan dan klaim",desc:"Konfirmasi penetapan kelas dan siapkan pengajuan klaim melalui kanal resmi.",role:"Petugas berwenang",note:"Kelas pada simulasi bukan keputusan resmi BPJS."}];
 var state={pasien:"Sari Wulandari",lab:true};
 var AKUN=[
-{username:"administrasi",email:"administrasi@contoh.invalid",password:"demo123",nama:"Dewi Lestari",peran:"Petugas administrasi",tahap:"Tahap 01 · Verifikasi pasien",akses:"Memverifikasi identitas dan kepesertaan pasien, mencatat pasien baru, dan membuka berkas klaim."},
-{username:"klinis",email:"klinis@contoh.invalid",password:"demo123",nama:"Bimo Prasetyo",peran:"Petugas klinis",tahap:"Tahap 02 · Pencatatan gejala",akses:"Mencatat keluhan, riwayat singkat, dan hasil pemeriksaan awal pasien."},
-{username:"dokter",email:"dokter@contoh.invalid",password:"demo123",nama:"dr. Rahma Aditya",peran:"Dokter pemeriksa",tahap:"Tahap 03 & 05 · Keputusan lab dan analisis dokter",akses:"Memutuskan kebutuhan pemeriksaan laboratorium dan menyusun analisis serta klasifikasi awal."},
-{username:"lab",email:"lab@contoh.invalid",password:"demo123",nama:"Andi Saputra",peran:"Petugas laboratorium",tahap:"Tahap 04 · Hasil laboratorium",akses:"Memasukkan dan melampirkan hasil laboratorium yang sudah disahkan."},
-{username:"verifikator",email:"verifikator@contoh.invalid",password:"demo123",nama:"Rani Putri",peran:"Verifikator klaim",tahap:"Tahap 06 & 07 · Ringkasan dan pencocokan regulasi",akses:"Meninjau kelengkapan berkas, mencocokkan regulasi, dan menyiapkan pengajuan. Catatan klinis dan hasil laboratorium dikelola petugas sesuai perannya."},
-{username:"berwenang",email:"berwenang@contoh.invalid",password:"demo123",nama:"Maya Kusuma",peran:"Petugas berwenang",tahap:"Tahap 08 · Penetapan dan klaim",akses:"Mengonfirmasi penetapan kelas dan menyiapkan pengajuan klaim melalui kanal resmi."}];
+{username:"administrasi",scope:["tahap1","tambah-pasien","tambah-pasien-contoh"],email:"administrasi@contoh.invalid",password:"demo123",nama:"Dewi Lestari",peran:"Petugas administrasi",tahap:"Tahap 01 · Verifikasi pasien",akses:"Memverifikasi identitas dan kepesertaan pasien, mencatat pasien baru, dan membuka berkas klaim."},
+{username:"klinis",scope:["tahap2"],email:"klinis@contoh.invalid",password:"demo123",nama:"Bimo Prasetyo",peran:"Petugas klinis",tahap:"Tahap 02 · Pencatatan gejala",akses:"Mencatat keluhan, riwayat singkat, dan hasil pemeriksaan awal pasien."},
+{username:"dokter",scope:["tahap3","tahap5","tanpa-lab"],email:"dokter@contoh.invalid",password:"demo123",nama:"dr. Rahma Aditya",peran:"Dokter pemeriksa",tahap:"Tahap 03 & 05 · Keputusan lab dan analisis dokter",akses:"Memutuskan kebutuhan pemeriksaan laboratorium dan menyusun analisis serta klasifikasi awal."},
+{username:"lab",scope:["tahap4"],email:"lab@contoh.invalid",password:"demo123",nama:"Andi Saputra",peran:"Petugas laboratorium",tahap:"Tahap 04 · Hasil laboratorium",akses:"Memasukkan dan melampirkan hasil laboratorium yang sudah disahkan."},
+{username:"verifikator",scope:["tahap6","tahap7","tinjauan-manual"],email:"verifikator@contoh.invalid",password:"demo123",nama:"Rani Putri",peran:"Verifikator klaim",tahap:"Tahap 06 & 07 · Ringkasan dan pencocokan regulasi",akses:"Meninjau kelengkapan berkas, mencocokkan regulasi, dan menyiapkan pengajuan. Catatan klinis dan hasil laboratorium dikelola petugas sesuai perannya."},
+{username:"berwenang",scope:["tahap8","pengajuan-tercatat"],email:"berwenang@contoh.invalid",password:"demo123",nama:"Maya Kusuma",peran:"Petugas berwenang",tahap:"Tahap 08 · Penetapan dan klaim",akses:"Mengonfirmasi penetapan kelas dan menyiapkan pengajuan klaim melalui kanal resmi."}];
 function akunAktif(){try{var u=sessionStorage.getItem("rk_akun");var a=AKUN.filter(function(x){return x.username===u;})[0];if(a)return a;}catch(e){}return AKUN[4];}
 function setAkun(a){try{sessionStorage.setItem("rk_akun",a.username);}catch(e){}}
+var PAGE_OWNER={tahap1:"Petugas administrasi","tambah-pasien":"Petugas administrasi","tambah-pasien-contoh":"Petugas administrasi",tahap2:"Petugas klinis",tahap3:"Dokter pemeriksa",tahap5:"Dokter pemeriksa","tanpa-lab":"Dokter pemeriksa",tahap4:"Petugas laboratorium",tahap6:"Verifikator klaim",tahap7:"Verifikator klaim","tinjauan-manual":"Verifikator klaim",tahap8:"Petugas berwenang","pengajuan-tercatat":"Petugas berwenang"};
+var PAGE_LABEL={tahap1:"01 Verifikasi pasien","tambah-pasien":"Tambah pasien","tambah-pasien-contoh":"Tambah pasien (data contoh)",tahap2:"02 Pencatatan gejala",tahap3:"03 Keputusan lab",tahap4:"04 Hasil laboratorium",tahap5:"05 Analisis dokter","tanpa-lab":"05 Analisis tanpa laboratorium",tahap6:"06 Ringkasan klasifikasi",tahap7:"07 Pencocokan regulasi","tinjauan-manual":"07 Tinjauan manual",tahap8:"08 Penetapan dan klaim","pengajuan-tercatat":"08 Pengajuan tercatat"};
+function akunSesi(){try{var u=sessionStorage.getItem("rk_akun");return AKUN.filter(function(x){return x.username===u;})[0]||null;}catch(e){return null;}}
+function boleh(route){if(!PAGE_OWNER[route])return true;var a=akunSesi();return !!a&&a.scope.indexOf(route)>=0;}
+function tahapSaya(){var a=akunSesi();return a?a.scope.filter(function(r){return r.indexOf("tahap")===0;}):[];}
 function logo(navy){return '<a class="logo'+(navy?" on-navy":"")+'" href="#/landing"><span class="plus" aria-hidden="true">+</span>Medical Go</a>';}
 function sidebar(aktif){var h='<aside class="sidebar">'+logo(true)+'<div class="fasilitas"><b>RS Tunas Sehat</b><span>Lingkungan demo</span></div><h4>RUANG KERJA</h4>'
 +'<a class="side-item'+(aktif==="dashboard"?" aktif":"")+'" href="#/dashboard">▦ Dashboard</a>'
 +'<a class="side-item'+(aktif==="profil"?" aktif":"")+'" href="#/profil">◉ Profil rumah sakit</a><h4>ALUR KLAIM</h4>';
-STAGES.forEach(function(s){h+='<a class="side-item'+(aktif===s.id?" aktif":"")+'" href="#/'+s.id+'">'+s.num+' '+esc(s.side)+'</a>';});
+STAGES.forEach(function(s){if(boleh(s.id)){h+='<a class="side-item'+(aktif===s.id?" aktif":"")+'" href="#/'+s.id+'">'+s.num+' '+esc(s.side)+'</a>';}else{h+='<span class="side-item terkunci" aria-disabled="true" title="Di luar jobdesk Anda — penanggung jawab: '+esc(s.role)+'">🔒 '+s.num+' '+esc(s.side)+'<small>'+esc(s.role)+'</small></span>';}});
 return h+'<a class="side-item keluar" id="btn-keluar" href="#/landing">↩ Keluar</a></aside>';}
 function shell(aktif,crumb,isi){var a=akunAktif();return '<div class="shell">'+sidebar(aktif)+'<div class="main"><div class="topbar"><div class="crumb">Portal rumah sakit / <b>'+esc(crumb)+'</b></div><div class="akun"><b>'+esc(a.nama)+'</b><span>'+esc(a.peran)+'</span></div></div><main class="content">'+isi+'</main></div></div>';}
-function stepper(i){var h='<nav class="stepper" aria-label="Tahap klaim">';STAGES.forEach(function(s,j){h+='<button type="button" class="'+(j===i?"aktif":j<i?"selesai":"")+'" data-go="'+s.id+'"><b>'+s.num+'</b>'+esc(s.short)+'</button>';});return h+'</nav>';}
+function stepper(i){var h='<nav class="stepper" aria-label="Tahap klaim">';STAGES.forEach(function(s,j){var ok=boleh(s.id);h+='<button type="button" class="'+(j===i?"aktif":j<i?"selesai":"")+'" '+(ok?'data-go="'+s.id+'"':'disabled aria-disabled="true" title="Di luar jobdesk Anda — penanggung jawab: '+esc(s.role)+'"')+'><b>'+(ok?s.num:"🔒 "+s.num)+'</b>'+esc(s.short)+'</button>';});return h+'</nav>';}
 function berkasPanel(role,note){return '<aside class="berkas-panel"><div class="eyebrow" style="color:var(--mint)">BERKAS PASIEN</div><h3>MG-0248</h3><div>'+esc(state.pasien)+'</div><div class="small">RS Tunas Sehat · 17 Des 2026</div><p><span class="chip">DATA SIMULASI</span></p><div class="pj"><div class="small">Penanggung jawab</div><div class="small">Peran pada tahap ini</div><b>'+esc(role)+'</b><p class="small">'+esc(note)+'</p></div></aside>';}
 function tahapPage(idx,isi,aksi){var s=STAGES[idx];return shell(s.id,s.side,'<div class="eyebrow">BERKAS MG-0248 / TAHAP '+s.num+' DARI 08</div><h1>'+esc(s.title)+'</h1><p class="mut">'+esc(s.desc)+'</p>'+stepper(idx)+'<div class="tahap-grid"><section class="card">'+isi+'</section>'+berkasPanel(s.role,s.note)+'</div><div class="aksi-bawah">'+aksi+'</div>');}
 function kv(pairs){var h='<dl class="kv">';pairs.forEach(function(p){h+='<div><dt>'+esc(p[0])+'</dt><dd>'+esc(p[1])+'</dd></div>';});return h+'</dl>';}
@@ -217,17 +223,18 @@ PAGES["pendaftaran-tercatat"]=function(){return authShell("Satu portal. Satu alu
 PAGES.dashboard=function(){
  var a=akunAktif();
  var kartu=[["01 ↗","Verifikasi pasien","Identitas & kepesertaan"],["02 ↗","Pencatatan gejala","Keluhan & riwayat"],["03 ↗","Keputusan pemeriksaan lab","Evaluasi kebutuhan lab"],["04 ↗","Hasil laboratorium","Input & lampiran hasil"],["05 ↗","Analisis dokter","Temuan & klasifikasi awal"],["06 ↗","Ringkasan klasifikasi","Telaah seluruh berkas"],["07 ↗","Pencocokan regulasi","Pemeriksaan berbantuan AI"],["08 ↗","Penetapan dan klaim","Kelas & pengajuan"]];
- var h='<div class="head-row"><div><div class="eyebrow">RUANG KERJA '+esc(a.peran.toUpperCase())+'</div><h1>Dashboard klaim</h1><p class="mut">Pantau berkas dan buka tahapan verifikasi klaim BPJS.</p></div><a class="btn" href="#/tambah-pasien">Tambah pasien</a></div>'
- +'<div class="prioritas"><div><div class="eyebrow" style="color:var(--mint)">BERKAS CONTOH · MG-0248</div><h2>Tinjau berkas Sari Wulandari</h2><p>Hasil analisis sudah tersedia untuk pencocokan regulasi.</p></div><a class="btn mint" href="#/tahap7">Lanjutkan tinjauan →</a></div>'
+ var mine=tahapSaya(),first=STAGES.filter(function(x){return x.id===mine[0];})[0];
+ var h='<div class="head-row"><div><div class="eyebrow">RUANG KERJA '+esc(a.peran.toUpperCase())+'</div><h1>Dashboard klaim</h1><p class="mut">Ruang lingkup Anda: '+esc(a.tahap)+'. Tahap lain terkunci sesuai jobdesk penanggung jawabnya.</p></div>'+(boleh("tambah-pasien")?'<a class="btn" href="#/tambah-pasien">Tambah pasien</a>':'<span class="btn terkunci" aria-disabled="true" title="Di luar jobdesk Anda — penanggung jawab: Petugas administrasi">🔒 Tambah pasien</span>')+'</div>'
+ +'<div class="prioritas"><div><div class="eyebrow" style="color:var(--mint)">BERKAS CONTOH · MG-0248</div><h2>Tugas Anda: '+esc(first?first.side:"")+'</h2><p>'+esc(first?first.desc:"")+'</p></div><a class="btn mint" href="#/'+mine[0]+'">Buka tahap saya →</a></div>'
  +'<div class="stats"><div class="stat"><div class="ico">▤</div><div><div class="n">24</div><div class="mut small">Berkas aktif</div></div></div>'
  +'<div class="stat"><div class="ico">◷</div><div><div class="n">08</div><div class="mut small">Menunggu tinjauan</div></div></div>'
  +'<div class="stat"><div class="ico">✓</div><div><div class="n">16</div><div class="mut small">Siap diajukan</div></div></div></div>'
- +'<div class="head-row"><div><h2 style="margin:0;color:var(--navy)">Akses tahapan</h2><p class="mut">Buka salah satu dari delapan tahap di bawah.</p></div><span class="chip">8 TAHAP</span></div><div class="grid4">';
- kartu.forEach(function(k,i){h+='<button class="step-card" type="button" data-go="'+STAGES[i].id+'"><span class="ico">'+STAGES[i].num+'</span><span class="num">'+k[0]+'</span><h3>'+esc(k[1])+'</h3><p>'+esc(k[2])+'</p></button>';});
+ +'<div class="head-row"><div><h2 style="margin:0;color:var(--navy)">Akses tahapan</h2><p class="mut">Hanya tahap jobdesk Anda yang terbuka; tahap lain terkunci untuk penanggung jawabnya.</p></div><span class="chip">'+mine.length+' TAHAP SAYA</span></div><div class="grid4">';
+ kartu.forEach(function(k,i){var st=STAGES[i];if(boleh(st.id)){h+='<button class="step-card" type="button" data-go="'+st.id+'"><span class="ico">'+st.num+'</span><span class="num">'+k[0]+'</span><h3>'+esc(k[1])+'</h3><p>'+esc(k[2])+'</p></button>';}else{h+='<div class="step-card terkunci" aria-disabled="true"><span class="ico">🔒</span><span class="num">'+st.num+'</span><h3>'+esc(k[1])+'</h3><p>'+esc(k[2])+'</p><p class="lock-note">Di luar jobdesk Anda — penanggung jawab: '+esc(st.role)+'.</p></div>';}});
  h+='</div><div class="table-card"><div class="thead"><h2>Berkas terbaru</h2><span class="chip">DATA SIMULASI</span></div><table><thead><tr><th>Berkas</th><th>Pasien</th><th>Tahap saat ini</th><th>Status</th></tr></thead><tbody>'
- +'<tr><td><a href="#/tahap7"><b>MG-0248</b></a></td><td>Sari Wulandari</td><td>Pencocokan regulasi</td><td><span class="chip warn">Perlu tinjauan</span></td></tr>'
- +'<tr><td><a href="#/tahap1"><b>MG-0247</b></a></td><td>Bima Pratama</td><td>Verifikasi pasien</td><td><span class="chip">Dalam proses</span></td></tr>'
- +'<tr><td><a href="#/tahap8"><b>MG-0246</b></a></td><td>Nadia Lestari</td><td>Penetapan dan klaim</td><td><span class="chip">Siap diajukan</span></td></tr>'
+ +'<tr><td>'+(boleh("tahap7")?'<a href="#/tahap7"><b>MG-0248</b></a>':'<span title="Di luar jobdesk Anda — penanggung jawab: '+PAGE_OWNER["tahap7"]+'">🔒 <b>MG-0248</b></span>')+'</td><td>Sari Wulandari</td><td>Pencocokan regulasi</td><td><span class="chip warn">Perlu tinjauan</span></td></tr>'
+ +'<tr><td>'+(boleh("tahap1")?'<a href="#/tahap1"><b>MG-0247</b></a>':'<span title="Di luar jobdesk Anda — penanggung jawab: '+PAGE_OWNER["tahap1"]+'">🔒 <b>MG-0247</b></span>')+'</td><td>Bima Pratama</td><td>Verifikasi pasien</td><td><span class="chip">Dalam proses</span></td></tr>'
+ +'<tr><td>'+(boleh("tahap8")?'<a href="#/tahap8"><b>MG-0246</b></a>':'<span title="Di luar jobdesk Anda — penanggung jawab: '+PAGE_OWNER["tahap8"]+'">🔒 <b>MG-0246</b></span>')+'</td><td>Nadia Lestari</td><td>Penetapan dan klaim</td><td><span class="chip">Siap diajukan</span></td></tr>'
  +'</tbody></table></div>';
  return shell("dashboard","Dashboard",h);};
 PAGES.profil=function(){
@@ -236,7 +243,7 @@ PAGES.profil=function(){
  +'<div class="prioritas"><div><div class="eyebrow" style="color:var(--mint)">Fasilitas contoh · MG-RS-0062</div><h2>RS Tunas Sehat</h2></div><span class="chip">AKUN DEMO</span></div>'
  +'<section class="card"><h2>Akun petugas</h2>'+kv([["Nama lengkap",a.nama],["Email akun",a.email],["Peran",a.peran],["Tahap alur",a.tahap],["Status akun","Aktif · simulasi"]])+'</section>'
  +'<section class="card" style="margin-top:16px"><h2>Informasi fasilitas</h2>'+kv([["Nama fasilitas","RS Tunas Sehat"],["Kode fasilitas","MG-RS-0062"],["Kontak admin","admin@contoh.invalid"],["Alamat fasilitas","Belum dicantumkan"]])
- +'<div class="notice"><b>Hak akses '+esc(a.peran.toLowerCase())+'</b><br>'+esc(a.akses)+'</div></section>'
+ +'<div class="notice"><b>Hak akses '+esc(a.peran.toLowerCase())+'</b><br>'+esc(a.akses)+'<br><b>Tahap yang terbuka untuk Anda:</b> '+a.scope.map(function(r){return esc(PAGE_LABEL[r]||r);}).join(", ")+'. Tahap lain terkunci dan hanya dapat dibuka penanggung jawabnya.</div></section>'
  +'<div class="aksi-bawah"><a class="btn ghost" href="#/dashboard">Kembali ke dashboard</a></div>';
  return shell("profil","Profil",isi);};
 function tambahPage(contoh){
@@ -374,15 +381,31 @@ function jalankanAI(){
   out.innerHTML='<div class="hasil-box"><b>Hasil AI demo — rekomendasi: cocok bersyarat.</b><ul>'+temuan.map(function(t){return "<li>"+esc(t)+"</li>";}).join("")+'</ul>Kandidat kelas BPJS: Kelas 2 (ilustrasi hak peserta). AI tidak menentukan kelas; petugas berwenang yang memutuskan.</div>';
   simpanKeDb("ai-demo-mg-0248",temuan.join(" "));
  },600);}
+PAGES.ditolak=function(route){var a=akunSesi();var mine=a?tahapSaya():[];
+ return shell("dashboard","Akses ditolak",'<div class="eyebrow">BATASAN JOBDESK</div><h1>🔒 Tahap ini di luar jobdesk Anda</h1>'
+ +'<p class="mut">Anda masuk sebagai <b>'+esc(a?a.peran:"-")+'</b> ('+esc(a?a.tahap:"")+'). Halaman <b>'+esc(PAGE_LABEL[route]||route)+'</b> adalah ruang lingkup <b>'+esc(PAGE_OWNER[route]||"peran lain")+'</b>, jadi aksesnya ditolak. Serahkan berkas ke penanggung jawab tahap tersebut.</p>'
+ +'<div class="aksi-bawah"><a class="btn ghost" href="#/dashboard">Kembali ke dashboard</a>'+(mine.length?'<span class="kanan"><a class="btn" href="#/'+mine[0]+'">Buka tahap saya</a></span>':"")+'</div>');};
 /* ---------- Router ---------- */
 function render(){
  var route=(location.hash.replace(/^#\/?/,"")||"landing").split("?")[0];
  if(!PAGES[route])route="landing";
+ var publik=["landing","masuk","daftar","pendaftaran-tercatat"];
+ if(publik.indexOf(route)<0&&!akunSesi())route="masuk";
+ else if(PAGE_OWNER[route]&&!boleh(route)){app.innerHTML=PAGES.ditolak(route);window.scrollTo(0,0);bindUmum();return;}
  app.innerHTML=PAGES[route]();
  window.scrollTo(0,0);
+ kunciTautan();
+ bindUmum();
+}
+function kunciTautan(){
+ app.querySelectorAll('a[href^="#/"]').forEach(function(el){var r=el.getAttribute("href").replace("#/","");if(PAGE_OWNER[r]&&!boleh(r)){el.removeAttribute("href");el.classList.add("terkunci");el.setAttribute("aria-disabled","true");el.title="Di luar jobdesk Anda — penanggung jawab: "+PAGE_OWNER[r];el.innerHTML="🔒 "+el.innerHTML+' <small>(serahkan ke '+esc(PAGE_OWNER[r])+')</small>';}});
+ app.querySelectorAll("[data-go]").forEach(function(el){var r=el.getAttribute("data-go");if(PAGE_OWNER[r]&&!boleh(r)&&akunSesi()){el.disabled=true;el.classList.add("terkunci");el.title="Di luar jobdesk Anda — penanggung jawab: "+PAGE_OWNER[r];}});
+ app.querySelectorAll("[data-lab]").forEach(function(el){var r=el.getAttribute("data-lab")==="perlu"?"tahap4":"tanpa-lab";if(!boleh(r)){el.classList.add("terkunci");el.title="Keputusan tercatat; tahap berikutnya di luar jobdesk Anda — penanggung jawab: "+PAGE_OWNER[r];var p=el.querySelector("p");if(p)p.innerHTML+=" 🔒 Serahkan ke "+esc(PAGE_OWNER[r])+".";}});
+}
+function bindUmum(){
  app.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(){go(b.getAttribute("data-go"));});});
  app.querySelectorAll("[data-scroll]").forEach(function(b){b.addEventListener("click",function(e){e.preventDefault();var id=b.getAttribute("data-scroll");if(id==="top"){window.scrollTo({top:0,behavior:"smooth"});return;}var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:"smooth"});});});
- app.querySelectorAll("[data-lab]").forEach(function(b){b.addEventListener("click",function(){state.lab=b.getAttribute("data-lab")==="perlu";go(state.lab?"tahap4":"tanpa-lab");});});
+ app.querySelectorAll("[data-lab]").forEach(function(b){b.addEventListener("click",function(){state.lab=b.getAttribute("data-lab")==="perlu";var r=state.lab?"tahap4":"tanpa-lab";if(!boleh(r)){b.innerHTML+='<p class="lock-note">✓ Keputusan lab tercatat (demo). Berkas diserahkan ke '+esc(PAGE_OWNER[r])+' — tahap itu terkunci untuk Anda.</p>';b.disabled=true;return;}go(r);});});
  app.querySelectorAll("[data-akun]").forEach(function(b){b.addEventListener("click",function(){var a=AKUN.filter(function(x){return x.username===b.getAttribute("data-akun");})[0];if(!a)return;document.getElementById("login-email").value=a.email;document.getElementById("login-password").value=a.password;var er=document.getElementById("login-error");if(er)er.style.display="none";});});
  var bk=document.getElementById("btn-keluar");if(bk)bk.addEventListener("click",function(){try{sessionStorage.removeItem("rk_akun");}catch(e){}});
  var fm=document.getElementById("form-masuk");if(fm)fm.addEventListener("submit",function(e){e.preventDefault();var email=document.getElementById("login-email").value.trim().toLowerCase();var pw=document.getElementById("login-password").value;var a=AKUN.filter(function(x){return (x.email===email||x.username===email)&&x.password===pw;})[0];if(!a){var er=document.getElementById("login-error");er.textContent="Akun atau kata sandi contoh tidak cocok. Pilih satu akun per peran di bawah, kata sandinya demo123.";er.style.display="block";return;}setAkun(a);loginApi();go("dashboard");});
