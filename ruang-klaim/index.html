@@ -140,7 +140,7 @@ dialog{border:0;border-radius:16px;padding:0;max-width:min(640px,92vw);width:100
 <p><b>Ini simulasi demo.</b> Semua nama, berkas MG-0248, dan kelas BPJS adalah data contoh. Tidak ada data yang dikirim ke BPJS. Jangan masukkan data pasien asli.</p>
 <h3>Alur 8 tahap</h3><p>01 Verifikasi pasien → 02 Pencatatan gejala → 03 Keputusan lab → 04 Hasil laboratorium (bisa dilewati lewat Jalur tanpa laboratorium) → 05 Analisis dokter → 06 Ringkasan klasifikasi → 07 Pencocokan regulasi → 08 Penetapan dan klaim. Bila hasil pencocokan belum terkonfirmasi, berkas masuk Tinjauan manual dan penetapan ditunda.</p>
 <h3>Akun contoh per peran alur</h3><p>Kata sandi semua akun: <b>demo123</b>. administrasi@contoh.invalid (Petugas administrasi, tahap 01) · klinis@contoh.invalid (Petugas klinis, 02) · dokter@contoh.invalid (Dokter pemeriksa, 03 &amp; 05) · lab@contoh.invalid (Petugas laboratorium, 04) · verifikator@contoh.invalid (Verifikator klaim, 06 &amp; 07) · berwenang@contoh.invalid (Petugas berwenang, 08). Peran aktif tampil di kanan atas dan Profil rumah sakit.</p>
-<h3>Batasan jobdesk per peran</h3><p>Dashboard dibatasi sesuai ruang lingkup jobdesk: administrasi tahap 01 + tambah pasien; klinis 02; dokter 03, 05, dan jalur tanpa lab; laboratorium 04; verifikator 06, 07, dan tinjauan manual; petugas berwenang 08 dan pengajuan tercatat. Menu hanya menampilkan tahap jobdesk sendiri, dan membuka URL tahap lain langsung akan ditolak. Dashboard, profil, dan manual book terbuka untuk semua akun yang masuk.</p><h3>Verifikasi KYC dokumen (tahap 01)</h3><p>Seperti pembukaan akun bank: ubah/isi data pasien langsung di tahap 01, unggah foto dokumen, preview-nya tampil di atas, data terdeteksi di bawahnya bisa diubah langsung dan NIK/BPJS bisa disensor atau ditampilkan. Tanda ✓ cocok muncul bila data dokumen sama dengan data pasien; semua cocok baru tombol Verifikasi &amp; lanjut aktif. Jangan unggah dokumen pasien asli di demo publik ini.</p>
+<h3>Batasan jobdesk per peran</h3><p>Dashboard dibatasi sesuai ruang lingkup jobdesk: administrasi tahap 01 (isi data pasien, upload dokumen, dan verifikasi dalam satu pintu); klinis 02; dokter 03, 05, dan jalur tanpa lab; laboratorium 04; verifikator 06, 07, dan tinjauan manual; petugas berwenang 08 dan pengajuan tercatat. Menu hanya menampilkan tahap jobdesk sendiri, dan membuka URL tahap lain langsung akan ditolak. Dashboard, profil, dan manual book terbuka untuk semua akun yang masuk.</p><h3>Verifikasi KYC dokumen (tahap 01)</h3><p>Seperti pembukaan akun bank: ubah/isi data pasien langsung di tahap 01, unggah foto dokumen, preview-nya tampil di atas, data terdeteksi di bawahnya bisa diubah langsung dan NIK/BPJS bisa disensor atau ditampilkan. Tanda ✓ cocok muncul bila data dokumen sama dengan data pasien; semua cocok baru tombol Verifikasi &amp; lanjut aktif. Jangan unggah dokumen pasien asli di demo publik ini.</p>
 <h3>Input kode manual (tahap 07)</h3><p>Ketik kode ICD-10 (contoh J18.9) atau ICD-9-CM (contoh 47.09), pilih mode INA-CBG atau iDRG + ICD-IM, lalu Cek Kode. Sistem memeriksa format, pasangan dagger/asterisk, dan kamus demo terbatas. Kamus ICD-IM resmi belum tersedia di demo; verifikasi ke sumber resmi sebelum kode dikunci.</p>
 <h3>AI demo (tahap 07)</h3><p>AI demo berjalan lokal di browser, gratis, tanpa layanan AI berbayar. Ia menandai kecocokan berkas untuk ditinjau petugas. AI tidak menentukan kelas BPJS; keputusan akhir tetap pada petugas berwenang.</p>
 <h3>Database demo</h3><p>Indikator di kiri bawah menunjukkan status database demo online. Hasil AI demo dan pengajuan simulasi dicoba disimpan ke database bila tersambung; bila tidak, alur tetap jalan lokal dan statusnya ditulis apa adanya.</p>
@@ -171,7 +171,7 @@ try{var _dok=JSON.parse(localStorage.getItem("rk_dokumen")||"null");if(_dok&&( _
 function simpanDokumen(){try{var d={namaFile:docState.namaFile,teks:docState.teks,contoh:docState.contoh,fields:docState.fields};if(docState.preview&&docState.preview.length<1500000&&docState.preview.indexOf("data:")===0)d.preview=docState.preview;localStorage.setItem("rk_dokumen",JSON.stringify(d));}catch(e){}}
 function samarkan(v){var d=String(v||"").replace(/\D/g,"");return d.length>4?d.slice(0,4)+"\u2022\u2022\u2022\u2022"+d.slice(-2):"\u2022\u2022\u2022\u2022";}
 var AKUN=[
-{username:"administrasi",scope:["tahap1","tambah-pasien","tambah-pasien-contoh"],email:"administrasi@contoh.invalid",password:"demo123",nama:"Dewi Lestari",peran:"Petugas administrasi",tahap:"Tahap 01 · Verifikasi pasien",akses:"Memverifikasi identitas dan kepesertaan pasien, mencatat pasien baru, dan membuka berkas klaim."},
+{username:"administrasi",scope:["tahap1"],email:"administrasi@contoh.invalid",password:"demo123",nama:"Dewi Lestari",peran:"Petugas administrasi",tahap:"Tahap 01 · Verifikasi pasien",akses:"Memverifikasi identitas dan kepesertaan pasien, mencatat pasien baru, dan membuka berkas klaim."},
 {username:"klinis",scope:["tahap2"],email:"klinis@contoh.invalid",password:"demo123",nama:"Bimo Prasetyo",peran:"Petugas klinis",tahap:"Tahap 02 · Pencatatan gejala",akses:"Mencatat keluhan, riwayat singkat, dan hasil pemeriksaan awal pasien."},
 {username:"dokter",scope:["tahap3","tahap5","tanpa-lab"],email:"dokter@contoh.invalid",password:"demo123",nama:"dr. Rahma Aditya",peran:"Dokter pemeriksa",tahap:"Tahap 03 & 05 · Keputusan lab dan analisis dokter",akses:"Memutuskan kebutuhan pemeriksaan laboratorium dan menyusun analisis serta klasifikasi awal."},
 {username:"lab",scope:["tahap4"],email:"lab@contoh.invalid",password:"demo123",nama:"Andi Saputra",peran:"Petugas laboratorium",tahap:"Tahap 04 · Hasil laboratorium",akses:"Memasukkan dan melampirkan hasil laboratorium yang sudah disahkan."},
@@ -179,8 +179,8 @@ var AKUN=[
 {username:"berwenang",scope:["tahap8","pengajuan-tercatat"],email:"berwenang@contoh.invalid",password:"demo123",nama:"Maya Kusuma",peran:"Petugas berwenang",tahap:"Tahap 08 · Penetapan dan klaim",akses:"Mengonfirmasi penetapan kelas dan menyiapkan pengajuan klaim melalui kanal resmi."}];
 function akunAktif(){try{var u=sessionStorage.getItem("rk_akun");var a=AKUN.filter(function(x){return x.username===u;})[0];if(a)return a;}catch(e){}return AKUN[4];}
 function setAkun(a){try{sessionStorage.setItem("rk_akun",a.username);}catch(e){}}
-var PAGE_OWNER={tahap1:"Petugas administrasi","tambah-pasien":"Petugas administrasi","tambah-pasien-contoh":"Petugas administrasi",tahap2:"Petugas klinis",tahap3:"Dokter pemeriksa",tahap5:"Dokter pemeriksa","tanpa-lab":"Dokter pemeriksa",tahap4:"Petugas laboratorium",tahap6:"Verifikator klaim",tahap7:"Verifikator klaim","tinjauan-manual":"Verifikator klaim",tahap8:"Petugas berwenang","pengajuan-tercatat":"Petugas berwenang"};
-var PAGE_LABEL={tahap1:"01 Verifikasi pasien","tambah-pasien":"Tambah pasien","tambah-pasien-contoh":"Tambah pasien (data contoh)",tahap2:"02 Pencatatan gejala",tahap3:"03 Keputusan lab",tahap4:"04 Hasil laboratorium",tahap5:"05 Analisis dokter","tanpa-lab":"05 Analisis tanpa laboratorium",tahap6:"06 Ringkasan klasifikasi",tahap7:"07 Pencocokan regulasi","tinjauan-manual":"07 Tinjauan manual",tahap8:"08 Penetapan dan klaim","pengajuan-tercatat":"08 Pengajuan tercatat"};
+var PAGE_OWNER={tahap1:"Petugas administrasi",tahap2:"Petugas klinis",tahap3:"Dokter pemeriksa",tahap5:"Dokter pemeriksa","tanpa-lab":"Dokter pemeriksa",tahap4:"Petugas laboratorium",tahap6:"Verifikator klaim",tahap7:"Verifikator klaim","tinjauan-manual":"Verifikator klaim",tahap8:"Petugas berwenang","pengajuan-tercatat":"Petugas berwenang"};
+var PAGE_LABEL={tahap1:"01 Verifikasi pasien",tahap2:"02 Pencatatan gejala",tahap3:"03 Keputusan lab",tahap4:"04 Hasil laboratorium",tahap5:"05 Analisis dokter","tanpa-lab":"05 Analisis tanpa laboratorium",tahap6:"06 Ringkasan klasifikasi",tahap7:"07 Pencocokan regulasi","tinjauan-manual":"07 Tinjauan manual",tahap8:"08 Penetapan dan klaim","pengajuan-tercatat":"08 Pengajuan tercatat"};
 function akunSesi(){try{var u=sessionStorage.getItem("rk_akun");return AKUN.filter(function(x){return x.username===u;})[0]||null;}catch(e){return null;}}
 function boleh(route){if(!PAGE_OWNER[route])return true;var a=akunSesi();return !!a&&a.scope.indexOf(route)>=0;}
 function tahapSaya(){var a=akunSesi();return a?a.scope.filter(function(r){return r.indexOf("tahap")===0;}):[];}
@@ -247,7 +247,7 @@ PAGES.dashboard=function(){
  var a=akunAktif();
  var kartu=[["01 ↗","Verifikasi pasien","Identitas & kepesertaan"],["02 ↗","Pencatatan gejala","Keluhan & riwayat"],["03 ↗","Keputusan pemeriksaan lab","Evaluasi kebutuhan lab"],["04 ↗","Hasil laboratorium","Input & lampiran hasil"],["05 ↗","Analisis dokter","Temuan & klasifikasi awal"],["06 ↗","Ringkasan klasifikasi","Telaah seluruh berkas"],["07 ↗","Pencocokan regulasi","Pemeriksaan berbantuan AI"],["08 ↗","Penetapan dan klaim","Kelas & pengajuan"]];
  var mine=tahapSaya(),first=STAGES.filter(function(x){return x.id===mine[0];})[0];
- var h='<div class="head-row"><div><div class="eyebrow">RUANG KERJA '+esc(a.peran.toUpperCase())+'</div><h1>Dashboard klaim</h1><p class="mut">Ruang lingkup Anda: '+esc(a.tahap)+'.</p></div>'+(boleh("tambah-pasien")?'<a class="btn" href="#/tambah-pasien">Tambah pasien</a>':'')+'</div>'
+ var h='<div class="head-row"><div><div class="eyebrow">RUANG KERJA '+esc(a.peran.toUpperCase())+'</div><h1>Dashboard klaim</h1><p class="mut">Ruang lingkup Anda: '+esc(a.tahap)+'.</p></div>'+'</div>'
  +'<div class="prioritas"><div><div class="eyebrow" style="color:var(--mint)">BERKAS CONTOH · MG-0248</div><h2>Tugas Anda: '+esc(first?first.side:"")+'</h2><p>'+esc(first?first.desc:"")+'</p></div><a class="btn mint" href="#/'+mine[0]+'">Buka tahap saya →</a></div>'
  +'<div class="stats"><div class="stat"><div class="ico">▤</div><div><div class="n">24</div><div class="mut small">Berkas aktif</div></div></div>'
  +'<div class="stat"><div class="ico">◷</div><div><div class="n">08</div><div class="mut small">Menunggu tinjauan</div></div></div>'
@@ -269,28 +269,16 @@ PAGES.profil=function(){
  +'<div class="notice"><b>Hak akses '+esc(a.peran.toLowerCase())+'</b><br>'+esc(a.akses)+'<br><b>Tahap yang terbuka untuk Anda:</b> '+a.scope.map(function(r){return esc(PAGE_LABEL[r]||r);}).join(", ")+'.</div></section>'
  +'<div class="aksi-bawah"><a class="btn ghost" href="#/dashboard">Kembali ke dashboard</a></div>';
  return shell("profil","Profil",isi);};
-function tambahPage(contoh){
- var v=contoh?Object.assign({},PASIEN_CONTOH):muatPasien();
- var isi='<div class="eyebrow">PASIEN / PENDAFTARAN BARU</div><h1>Tambah pasien</h1><p class="mut">Isi data pasien dan upload foto dokumennya di sini, simpan, lalu verifikasi di tahap 01 seperti KYC bank.</p>'
- +'<div class="tahap-grid"><section class="card"><div class="head-row"><div><h2>Identitas dan kunjungan</h2><p class="mut small">Kolom bertanda * wajib diisi. Gunakan data contoh, jangan data pasien asli.</p></div><span class="chip">'+(contoh?"DATA CONTOH":pasienTersimpan()?"TERSIMPAN":"FORMULIR BARU")+'</span></div>'
+PAGES.tahap1=function(){var v=muatPasien();return tahapPage(0,
+ +'<h2>Data pasien</h2><p class="mut">Isi data pasien di sini, upload foto dokumennya di bawah, lalu verifikasi kecocokannya. Semua dalam satu pintu tahap 01.</p>'
  +fieldId("Nama lengkap *","ps-nama",v.nama,"Sesuai identitas pasien")
  +fieldId("Tanggal lahir *","ps-tgl-lahir",v.tglLahir,"Contoh: 12 Mei 1989")
  +fieldId("NIK *","ps-nik",v.nik,"16 digit NIK (contoh boleh tersamar)")
  +fieldId("Nomor peserta BPJS *","ps-bpjs",v.bpjs,"Nomor pada kartu peserta")
  +fieldId("Tanggal kunjungan *","ps-tgl-kunjung",v.tglKunjung,"Contoh: 17 Desember 2026")
  +fieldId("Fasilitas layanan","ps-fasilitas",v.fasilitas,"RS Tunas Sehat")
- +'<h3>Foto dokumen identitas</h3><p class="mut small">Upload foto KTP / kartu BPJS contoh di sini. Preview langsung kelihatan; di tahap 01 foto ini tampil lagi untuk verifikasi, data terdeteksinya bisa diubah langsung. Jangan unggah dokumen pasien asli.</p>'
- +'<div class="upload-box"><div class="doc-preview" id="dok-preview"></div>'
- +'<label for="dok-file"><b>Upload foto / PDF dokumen</b></label><input id="dok-file" type="file" accept="image/*,application/pdf">'
- +'<div id="dok-status" class="small mut" role="status">'+(docState.namaFile?((docState.contoh?"Dokumen contoh terupload: ":"Dokumen terupload: ")+esc(docState.namaFile)):"Belum ada dokumen diunggah.")+'</div></div>'
  +'<div id="ps-status" role="status"></div>'
- +'<div class="aksi-bawah"><a class="btn ghost" href="#/dashboard">Batal</a><span class="kanan"><button class="btn ghost" type="button" id="ps-contoh">Isi data contoh</button><button class="btn" type="button" id="ps-simpan">Simpan data pasien</button></span></div></section>'
- +'<aside class="card"><h2>Alur KYC verifikasi</h2><p class="mut">1. Isi data pasien &amp; upload foto/PDF dokumen di sini.<br>2. Simpan, lalu buka tahap 01.<br>3. Di tahap 01 foto dokumen tampil, data terdeteksi (OCR lokal) bisa diubah langsung.<br>4. Sistem mencocokkan per field: cocok / beda / belum terdeteksi.<br>5. Semua cocok → tombol Verifikasi &amp; lanjut aktif.</p>'
- +'<h3>Langkah berikutnya</h3><p class="mut">Sesudah tersimpan, buka tahap 01 untuk verifikasi foto dan data dokumen.</p><p><a class="btn mint" href="#/tahap1">Ke tahap 01 · Verifikasi KYC</a></p></aside></div>';
- return shell("dashboard","Tambah pasien",isi);}
-PAGES["tambah-pasien"]=function(){return tambahPage(false);};
-PAGES["tambah-pasien-contoh"]=function(){return tambahPage(true);};
-PAGES.tahap1=function(){var v=muatPasien();return tahapPage(0,
+ +'<p><button class="btn ghost" type="button" id="ps-contoh">Isi data contoh</button> <button class="btn" type="button" id="ps-simpan">Simpan data pasien</button></p>'
  +'<h2>Foto dokumen identitas</h2><p class="mut">Unggah foto KTP / kartu BPJS contoh. Preview tampil di atas, data terdeteksi di bawahnya terkunci. Klik Edit untuk mengubah, lalu Simpan untuk mengunci lagi. Jangan unggah dokumen pasien asli.</p>'
  +'<div class="upload-box"><div class="doc-preview" id="dok-preview"></div>'
  +'<label for="dok-file"><b>Upload foto / PDF dokumen</b></label><input id="dok-file" type="file" accept="image/*,application/pdf">'
@@ -304,15 +292,7 @@ PAGES.tahap1=function(){var v=muatPasien();return tahapPage(0,
  +fieldId("NIK","dok-nik",docState.fields.nik,"Terdeteksi dari dokumen")+'<span class="cocok" id="cocok-nik"></span>'
  +fieldId("Nomor peserta BPJS","dok-bpjs",docState.fields.bpjs,"Terdeteksi dari dokumen")+'<span class="cocok" id="cocok-bpjs"></span>'
  +fieldId("Tanggal kunjungan","dok-tgl-kunjung",docState.fields.tglKunjung,"Terdeteksi dari dokumen")+'<span class="cocok" id="cocok-tglKunjung"></span>'
- +'<div id="form-pasien-inline" hidden>'
- +fieldId("Nama lengkap *","ps-nama",v.nama,"Sesuai identitas pasien")
- +fieldId("Tanggal lahir *","ps-tgl-lahir",v.tglLahir,"Contoh: 12 Mei 1989")
- +fieldId("NIK *","ps-nik",v.nik,"16 digit NIK (contoh boleh tersamar)")
- +fieldId("Nomor peserta BPJS *","ps-bpjs",v.bpjs,"Nomor pada kartu peserta")
- +fieldId("Tanggal kunjungan *","ps-tgl-kunjung",v.tglKunjung,"Contoh: 17 Desember 2026")
- +fieldId("Fasilitas layanan","ps-fasilitas",v.fasilitas,"RS Tunas Sehat")
- +'<div id="ps-status" role="status"></div>'
- +'<p><button class="btn ghost" type="button" id="ps-contoh">Isi data contoh</button> <button class="btn" type="button" id="ps-simpan">Simpan data pasien</button></p></div>'
+
  +'<div id="gerbang-status" role="status"></div>',
  '<span></span><span class="kanan"><a class="btn" href="#/tahap2">Verifikasi &amp; lanjut</a></span>');};
 PAGES.tahap2=function(){return tahapPage(1,
@@ -437,7 +417,7 @@ PAGES.ditolak=function(route){var a=akunSesi();var mine=a?tahapSaya():[];
  +'<div class="aksi-bawah"><a class="btn ghost" href="#/dashboard">Kembali ke dashboard</a>'+(mine.length?'<span class="kanan"><a class="btn" href="#/'+mine[0]+'">Buka tahap saya</a></span>':"")+'</div>');};
 /* ---------- Router ---------- */
 function render(){
- var route=(location.hash.replace(/^#\/?/,"")||"landing").split("?")[0];
+ var route=(location.hash.replace(/^#\/?/,"")||"landing").split("?")[0];if(route==="tambah-pasien"||route==="tambah-pasien-contoh")route="tahap1";
  if(!PAGES[route])route="landing";
  var publik=["landing","masuk","daftar","pendaftaran-tercatat"];
  if(publik.indexOf(route)<0&&!akunSesi())route="masuk";
@@ -577,9 +557,6 @@ function bindPasienForm(){
   simpanKeDb("data-pasien",JSON.stringify({nama:d.nama,tglLahir:d.tglLahir,nik:samarkan(d.nik),bpjs:samarkan(d.bpjs),tglKunjung:d.tglKunjung}));
  });}
 function bindVerifikasi(){
- var ubah=document.getElementById("btn-ubah-pasien");
- if(ubah)ubah.addEventListener("click",function(){var f=document.getElementById("form-pasien-inline");
-  f.hidden=!f.hidden;ubah.setAttribute("aria-expanded",String(!f.hidden));});
  var fileEl=document.getElementById("dok-file");if(!fileEl)return;
  var statusEl=document.getElementById("dok-status"),prev=document.getElementById("dok-preview");
  if(docState.preview&&prev)prev.innerHTML='<img alt="Preview dokumen contoh simulasi" src="'+docState.preview+'">';
