@@ -184,6 +184,25 @@ var PAGE_LABEL={tahap1:"01 Verifikasi pasien",tahap2:"02 Pencatatan gejala",taha
 function akunSesi(){try{var u=sessionStorage.getItem("rk_akun");return AKUN.filter(function(x){return x.username===u;})[0]||null;}catch(e){return null;}}
 function boleh(route){if(!PAGE_OWNER[route])return true;var a=akunSesi();return !!a&&a.scope.indexOf(route)>=0;}
 function tahapSaya(){var a=akunSesi();return a?a.scope.filter(function(r){return r.indexOf("tahap")===0;}):[];}
+
+/* Antrean tugas per peran: berkas berpindah tahap saat serah-terima */
+var BERKAS_AWAL=[
+ {id:"MG-0248",pasien:"Sari Wulandari",tahap:"tahap1",status:"Menunggu verifikasi"},
+ {id:"MG-0247",pasien:"Bima Pratama",tahap:"tahap1",status:"Dalam proses"},
+ {id:"MG-0249",pasien:"Rina Amelia",tahap:"tahap2",status:"Menunggu pencatatan"},
+ {id:"MG-0250",pasien:"Joko Prasetyo",tahap:"tahap3",status:"Menunggu keputusan lab"},
+ {id:"MG-0251",pasien:"Dewi Anggraini",tahap:"tahap4",status:"Menunggu hasil lab"},
+ {id:"MG-0252",pasien:"Agus Salim",tahap:"tahap5",status:"Menunggu analisis"},
+ {id:"MG-0253",pasien:"Fitri Rahmawati",tahap:"tahap6",status:"Menunggu ringkasan"},
+ {id:"MG-0254",pasien:"Hendra Gunawan",tahap:"tahap7",status:"Perlu tinjauan"},
+ {id:"MG-0255",pasien:"Nadia Lestari",tahap:"tahap8",status:"Siap diajukan"}];
+function muatAntrean(){try{var d=JSON.parse(localStorage.getItem("rk_antrean")||"null");if(d&&d.berkas)return d;}catch(e){}return {berkas:JSON.parse(JSON.stringify(BERKAS_AWAL)),selesai:{},diserahkan:{}};}
+function simpanAntrean(d){try{localStorage.setItem("rk_antrean",JSON.stringify(d));}catch(e){}}
+function hariIni(){return new Date().toISOString().slice(0,10);}
+function antreanSaya(){var mine=tahapSaya();return muatAntrean().berkas.filter(function(b){return mine.indexOf(b.tahap)>=0;});}
+function catatSelesai(peran,diserahkan){var d=muatAntrean(),h=hariIni();d.selesai[peran]=d.selesai[peran]||{};d.selesai[peran][h]=(d.selesai[peran][h]||0)+1;if(diserahkan){d.diserahkan[peran]=d.diserahkan[peran]||{};d.diserahkan[peran][h]=(d.diserahkan[peran][h]||0)+1;}simpanAntrean(d);}
+function pindahBerkas(id,tahapBaru,status){var d=muatAntrean();d.berkas.forEach(function(b){if(b.id===id){b.tahap=tahapBaru;if(status)b.status=status;}});simpanAntrean(d);}
+function selesaiBerkas(id){var d=muatAntrean();d.berkas=d.berkas.filter(function(b){return b.id!==id;});simpanAntrean(d);}
 function logo(navy){return '<a class="logo'+(navy?" on-navy":"")+'" href="#/landing"><span class="plus" aria-hidden="true">+</span>Medical Go</a>';}
 function sidebar(aktif){var h='<aside class="sidebar">'+logo(true)+'<div class="fasilitas"><b>RS Tunas Sehat</b><span>Lingkungan demo</span></div><h4>RUANG KERJA</h4>'
 +'<a class="side-item'+(aktif==="dashboard"?" aktif":"")+'" href="#/dashboard">▦ Dashboard</a>'
@@ -244,22 +263,25 @@ PAGES["pendaftaran-tercatat"]=function(){return authShell("Satu portal. Satu alu
  +'<p class="mut">Dalam simulasi, permintaan akses rumah sakit telah dicatat. Pada layanan resmi, admin akan meninjau permintaan sebelum akun dapat digunakan.</p>'
  +'<p><a class="btn wide" href="#/masuk">Kembali ke halaman masuk</a></p>');};
 PAGES.dashboard=function(){
- var a=akunAktif();
- var kartu=[["01 ↗","Verifikasi pasien","Identitas & kepesertaan"],["02 ↗","Pencatatan gejala","Keluhan & riwayat"],["03 ↗","Keputusan pemeriksaan lab","Evaluasi kebutuhan lab"],["04 ↗","Hasil laboratorium","Input & lampiran hasil"],["05 ↗","Analisis dokter","Temuan & klasifikasi awal"],["06 ↗","Ringkasan klasifikasi","Telaah seluruh berkas"],["07 ↗","Pencocokan regulasi","Pemeriksaan berbantuan AI"],["08 ↗","Penetapan dan klaim","Kelas & pengajuan"]];
- var mine=tahapSaya(),first=STAGES.filter(function(x){return x.id===mine[0];})[0];
- var h='<div class="head-row"><div><div class="eyebrow">RUANG KERJA '+esc(a.peran.toUpperCase())+'</div><h1>Dashboard klaim</h1><p class="mut">Ruang lingkup Anda: '+esc(a.tahap)+'.</p></div>'+'</div>'
- +'<div class="prioritas"><div><div class="eyebrow" style="color:var(--mint)">BERKAS CONTOH · MG-0248</div><h2>Tugas Anda: '+esc(first?first.side:"")+'</h2><p>'+esc(first?first.desc:"")+'</p></div><a class="btn mint" href="#/'+mine[0]+'">Buka tahap saya →</a></div>'
- +'<div class="stats"><div class="stat"><div class="ico">▤</div><div><div class="n">24</div><div class="mut small">Berkas aktif</div></div></div>'
- +'<div class="stat"><div class="ico">◷</div><div><div class="n">08</div><div class="mut small">Menunggu tinjauan</div></div></div>'
- +'<div class="stat"><div class="ico">✓</div><div><div class="n">16</div><div class="mut small">Siap diajukan</div></div></div></div>'
- +'<div class="head-row"><div><h2 style="margin:0;color:var(--navy)">Akses tahapan</h2><p class="mut">Tahap jobdesk Anda.</p></div><span class="chip">'+mine.length+' TAHAP SAYA</span></div><div class="grid4">';
- kartu.forEach(function(k,i){var st=STAGES[i];if(boleh(st.id)){h+='<button class="step-card" type="button" data-go="'+st.id+'"><span class="ico">'+st.num+'</span><span class="num">'+k[0]+'</span><h3>'+esc(k[1])+'</h3><p>'+esc(k[2])+'</p></button>';}});
- h+='</div><div class="table-card"><div class="thead"><h2>Berkas terbaru</h2><span class="chip">DATA SIMULASI</span></div><table><thead><tr><th>Berkas</th><th>Pasien</th><th>Tahap saat ini</th><th>Status</th></tr></thead><tbody>'
- +'<tr><td>'+(boleh("tahap7")?'<a href="#/tahap7"><b>MG-0248</b></a>':'<b>MG-0248</b>')+'</td><td>Sari Wulandari</td><td>Pencocokan regulasi</td><td><span class="chip warn">Perlu tinjauan</span></td></tr>'
- +'<tr><td>'+(boleh("tahap1")?'<a href="#/tahap1"><b>MG-0247</b></a>':'<b>MG-0247</b>')+'</td><td>Bima Pratama</td><td>Verifikasi pasien</td><td><span class="chip">Dalam proses</span></td></tr>'
- +'<tr><td>'+(boleh("tahap8")?'<a href="#/tahap8"><b>MG-0246</b></a>':'<b>MG-0246</b>')+'</td><td>Nadia Lestari</td><td>Penetapan dan klaim</td><td><span class="chip">Siap diajukan</span></td></tr>'
- +'</tbody></table></div>';
- return shell("dashboard","Dashboard",h);};
+ var a=akunAktif(),mine=tahapSaya(),first=STAGES.filter(function(x){return x.id===mine[0];})[0];
+ var antrean=antreanSaya(),data=muatAntrean(),h=hariIni();
+ var selesai=(data.selesai[a.peran]||{})[h]||0,diserahkan=(data.diserahkan[a.peran]||{})[h]||0;
+ var h2='<div class="head-row"><div><div class="eyebrow">RUANG KERJA '+esc(a.peran.toUpperCase())+'</div><h1>Dashboard klaim</h1><p class="mut">Antrean tugas Anda: '+esc(a.tahap)+'.</p></div></div>'
+ +'<div class="prioritas"><div><div class="eyebrow" style="color:var(--mint)">ANTREAN SAYA</div><h2>'+(antrean.length?antrean.length+' berkas menunggu Anda':'Tidak ada berkas menunggu')+'</h2><p>'+(antrean.length?'Kerjakan berkas di antrean bawah, klik barisnya untuk masuk ke tahapnya. Sesudah diserahkan, berkas hilang dari antrean Anda dan muncul di antrean peran berikutnya.':'Antrean Anda kosong. Berkas baru muncul di sini sesudah diserahkan peran sebelumnya.')+'</p></div>'+(antrean.length?'<a class="btn mint" href="#/'+antrean[0].tahap+'">Buka berkas pertama →</a>':'')+'</div>'
+ +'<div class="stats"><div class="stat"><div class="ico">▤</div><div><div class="n">'+antrean.length+'</div><div class="mut small">Menunggu saya</div></div></div>'
+ +'<div class="stat"><div class="ico">✓</div><div><div class="n">'+selesai+'</div><div class="mut small">Selesai hari ini</div></div></div>'
+ +'<div class="stat"><div class="ico">→</div><div><div class="n">'+diserahkan+'</div><div class="mut small">Diserahkan</div></div></div></div>'
+ +'<div class="table-card"><div class="thead"><h2>Antrean saya</h2><span class="chip">DATA SIMULASI</span></div>';
+ if(antrean.length){
+  h2+='<table><thead><tr><th>Berkas</th><th>Pasien</th><th>Tahap saat ini</th><th>Status</th></tr></thead><tbody>';
+  antrean.forEach(function(b){var st=STAGES.filter(function(x){return x.id===b.tahap;})[0];
+   h2+='<tr class="baris-antrean" data-go="'+b.tahap+'" style="cursor:pointer" title="Klik untuk masuk ke tahap ini"><td><a href="#/'+b.tahap+'"><b>'+esc(b.id)+'</b></a></td><td>'+esc(b.pasien)+'</td><td>'+esc(st?st.side:b.tahap)+'</td><td><span class="chip'+(b.status.indexOf("Perlu")===0?' warn':'')+'">'+esc(b.status)+'</span></td></tr>';});
+  h2+='</tbody></table>';
+ }else{
+  h2+='<p class="mut" style="padding:4px 2px">Tidak ada berkas di antrean '+esc(a.peran)+' saat ini.</p>';
+ }
+ h2+='</div>';
+ return shell("dashboard","Dashboard",h2);};
 PAGES.profil=function(){
  var a=akunAktif();
  var isi='<div class="eyebrow">PENGATURAN AKUN</div><h1>Profil rumah sakit</h1><p class="mut">Lihat informasi fasilitas, akun, dan cakupan akses Anda.</p>'
@@ -620,6 +642,7 @@ function bindUmum(){
   b.disabled=true;b.textContent="Mencatat & menyerahkan berkas…";
   var catatan="Berkas MG-0248 diserahkan oleh "+(a?a.nama+" ("+a.peran+")":"petugas")+" ke "+tujuan+" untuk "+(PAGE_LABEL[r]||r)+" pada "+new Date().toISOString();
   try{localStorage.setItem("rk_serah_"+r,catatan);}catch(e){}
+   var tahapTujuan=r==="tanpa-lab"?"tahap5":(r==="tinjauan-manual"?"tahap7":r);pindahBerkas("MG-0248",tahapTujuan,"Menunggu "+tujuan);if(a)catatSelesai(a.peran,true);
   simpanKeDb("serah-terima-"+r,catatan).then(function(ok){
    b.textContent="✓ Sudah diserahkan ke "+tujuan;
    var lama=document.getElementById("serah-konfirmasi");if(lama)lama.remove();
@@ -630,7 +653,7 @@ function bindUmum(){
   });});});
  app.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(){go(b.getAttribute("data-go"));});});
  app.querySelectorAll("[data-scroll]").forEach(function(b){b.addEventListener("click",function(e){e.preventDefault();var id=b.getAttribute("data-scroll");if(id==="top"){window.scrollTo({top:0,behavior:"smooth"});return;}var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:"smooth"});});});
- app.querySelectorAll("[data-lab]").forEach(function(b){b.addEventListener("click",function(){state.lab=b.getAttribute("data-lab")==="perlu";var r=state.lab?"tahap4":"tanpa-lab";if(!boleh(r)){b.innerHTML+='<p class="lock-note">✓ Keputusan lab tercatat (demo). Berkas diserahkan ke '+esc(PAGE_OWNER[r])+' — tahap itu terkunci untuk Anda.</p>';b.disabled=true;return;}go(r);});});
+ app.querySelectorAll("[data-lab]").forEach(function(b){b.addEventListener("click",function(){state.lab=b.getAttribute("data-lab")==="perlu";var r=state.lab?"tahap4":"tanpa-lab";if(!boleh(r)){pindahBerkas("MG-0248","tahap4","Menunggu hasil lab");var aa=akunSesi();if(aa)catatSelesai(aa.peran,true);b.innerHTML+='<p class="lock-note">✓ Keputusan lab tercatat (demo). Berkas diserahkan ke '+esc(PAGE_OWNER[r])+' dan muncul di antreannya.</p>';b.disabled=true;return;}pindahBerkas("MG-0248","tahap5","Menunggu analisis");go(r);});});
  app.querySelectorAll("[data-akun]").forEach(function(b){b.addEventListener("click",function(){var a=AKUN.filter(function(x){return x.username===b.getAttribute("data-akun");})[0];if(!a)return;document.getElementById("login-email").value=a.email;document.getElementById("login-password").value=a.password;var er=document.getElementById("login-error");if(er)er.style.display="none";});});
  var bk=document.getElementById("btn-keluar");if(bk)bk.addEventListener("click",function(){try{sessionStorage.removeItem("rk_akun");}catch(e){}});
  var fm=document.getElementById("form-masuk");if(fm)fm.addEventListener("submit",function(e){e.preventDefault();var email=document.getElementById("login-email").value.trim().toLowerCase();var pw=document.getElementById("login-password").value;var a=AKUN.filter(function(x){return (x.email===email||x.username===email)&&x.password===pw;})[0];if(!a){var er=document.getElementById("login-error");er.textContent="Akun atau kata sandi contoh tidak cocok. Pilih satu akun per peran di bawah, kata sandinya demo123.";er.style.display="block";return;}setAkun(a);loginApi();go("dashboard");});
@@ -638,7 +661,7 @@ function bindUmum(){
  var ba=document.getElementById("btn-ai");if(ba)ba.addEventListener("click",jalankanAI);
  var bc=document.getElementById("rk-cek");if(bc){bc.addEventListener("click",cekKode);document.getElementById("rk-input").addEventListener("keydown",function(e){if(e.key==="Enter")cekKode();});}
  var bj=document.getElementById("btn-ajukan");if(bj)bj.addEventListener("click",function(){bj.disabled=true;bj.textContent="Menyimpan simulasi…";
-   simpanKeDb("pengajuan-simulasi-mg-0248","SIM-MG-0248 Kelas 2 simulasi").then(function(ok){go("pengajuan-tercatat");
+   selesaiBerkas("MG-0248");var aa2=akunSesi();if(aa2)catatSelesai(aa2.peran,false);simpanKeDb("pengajuan-simulasi-mg-0248","SIM-MG-0248 Kelas 2 simulasi").then(function(ok){go("pengajuan-tercatat");
      setTimeout(function(){var el=document.getElementById("simpan-status");if(el)el.textContent=ok?"Pengajuan simulasi tersimpan di database demo.":"Database demo tidak terjangkau; pengajuan simulasi tercatat lokal saja.";},50);});});
 }
 window.addEventListener("hashchange",render);render();
