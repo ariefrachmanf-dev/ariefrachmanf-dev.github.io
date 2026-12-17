@@ -2728,5 +2728,51 @@ var obs=new MutationObserver(function(){
 obs.observe(document.body,{childList:true,subtree:true});
 })();
 </script>
+
+<!-- Input kode manual (17 Des 2026) -->
+<style>
+#rk-kode{border:2px solid var(--garis-kuat,#333);padding:16px;margin:16px 0;background:var(--permukaan,#fff);border-radius:12px}
+#rk-kode h2{margin:0 0 6px}#rk-kode .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#rk-kode input,#rk-kode select{padding:10px;font-size:16px;border:1px solid #888;border-radius:8px}
+#rk-kode input{flex:1;min-width:180px;text-transform:uppercase}
+#rk-kode button{padding:10px 16px;font-weight:700;border-radius:8px;cursor:pointer}
+#rk-hasil{margin-top:12px;line-height:1.55}
+</style>
+<script>
+(function(){
+var KAMUS={"J18.9":"Pneumonia, organisme tidak spesifik","J18.0":"Bronkopneumonia","E11.9":"Diabetes melitus tipe 2 tanpa komplikasi","E11.5":"Diabetes tipe 2 dengan komplikasi sirkulasi perifer","A97.9":"Dengue, tidak spesifik","J96.0":"Gagal napas akut","N39.0":"Infeksi saluran kemih","A41.9":"Sepsis, organisme tidak spesifik","I50.9":"Gagal jantung, tidak spesifik","I10":"Hipertensi esensial","K35.8":"Apendisitis akut lainnya","47.09":"Apendektomi lainnya (ICD-9-CM)","Z50.1":"Perawatan rehabilitasi fisik lainnya","S72.9":"Fraktur femur, bagian tidak spesifik","79.35":"Reduksi terbuka fraktur femur (ICD-9-CM)","O33.9":"Disproporsi sefalopelvik","74.1":"Sectio caesarea segmen bawah (ICD-9-CM)","K29.7":"Gastritis, tidak spesifik","L03.1":"Selulitis tungkai","J45.9":"Asma, tidak spesifik","K40.9":"Hernia inguinalis unilateral","53.00":"Perbaikan hernia inguinalis (ICD-9-CM)","I69.3":"Sekuele infark serebral","93.19":"Latihan rehabilitasi lain (ICD-9-CM)","I63.9":"Infark serebral, tidak spesifik","J44.9":"PPOK, tidak spesifik","N18.9":"Penyakit ginjal kronik, tidak spesifik","D64.9":"Anemia, tidak spesifik","M01.3":"Artritis pada penyakit bakteri lain (asterisk, wajib pasangan dagger)"};
+function cek(){
+ var raw=document.getElementById('rk-input').value.trim().toUpperCase();
+ var mode=document.getElementById('rk-mode').value;
+ var out=document.getElementById('rk-hasil');
+ if(!raw){out.textContent='Ketik dulu kodenya, contoh J18.9 atau 47.09.';return;}
+ var bintang=raw.indexOf('*')>=0, dagger=raw.indexOf('†')>=0||raw.indexOf('+')>=0;
+ var kode=raw.replace(/[*†+]/g,'');
+ var icd10=/^[A-Z]\d{2}(\.\d{1,2})?$/.test(kode), icd9=/^\d{2}(\.\d{1,2})?$/.test(kode);
+ var lines=[];
+ if(!icd10&&!icd9){out.innerHTML='<b>BERHENTI — format tidak dikenal.</b> ICD-10 contoh J18.9, ICD-9-CM contoh 47.09.';return;}
+ lines.push('<b>Kode:</b> '+kode+' ('+(icd10?'ICD-10 diagnosis':'ICD-9-CM tindakan')+')');
+ if(KAMUS[kode])lines.push('<b>Kamus demo:</b> '+KAMUS[kode]+'.');
+ else lines.push('<b>HATI-HATI:</b> kode tidak ada di kamus demo 27 entri. Bukan berarti salah — kamus ICD-IM resmi belum tersedia, verifikasi ke buku/Vol.1 sebelum dikunci.');
+ if(bintang||kode==='M01.3')lines.push('<b>HATI-HATI dagger/asterisk:</b> kode asterisk tidak boleh berdiri sendiri sebagai diagnosis utama. Cari pasangan dagger (etiologi) di resume, jangan diasumsikan.');
+ if(dagger)lines.push('<b>Dagger:</b> pastikan pasangan asterisk-nya ikut tercatat.');
+ if(mode==='idrg')lines.push('<b>Mode iDRG:</b> gunakan kode ICD-IM sesuai kamus resmi Kemenkes. Jangan campur kode IM ke grouping INA-CBG, dan sebaliknya.');
+ else lines.push('<b>Mode INA-CBG:</b> gunakan ICD-10 WHO + ICD-9-CM. Jangan masukkan kode ICD-IM ke sini.');
+ lines.push('<b>Gerbang:</b> '+(KAMUS[kode]&&!bintang&&kode!=='M01.3'?'AMAN untuk diteruskan ke koder, tetap butuh bukti A/B di berkas.':'HATI-HATI, lengkapi bukti/pasangan kode dulu.')+' Manusia yang memutuskan, bukan sistem.');
+ out.innerHTML=lines.join('<br>');
+}
+function pasang(){
+ var view=document.getElementById('view');
+ if(!view||document.getElementById('rk-kode'))return;
+ var d=document.createElement('section');d.id='rk-kode';
+ d.innerHTML='<h2>Input Kode Manual</h2><div>Ketik kode ICD-10 / ICD-9-CM seperti di prototipe, lalu cek format, dagger/asterisk, dan kamus demo.</div><div class="row"><input id="rk-input" placeholder="Contoh: J18.9 / M01.3* / 47.09" aria-label="Kode ICD"><select id="rk-mode" aria-label="Mode grouping"><option value="inacbg">INA-CBG</option><option value="idrg">iDRG + ICD-IM</option></select><button id="rk-cek" type="button">Cek Kode</button></div><div id="rk-hasil" role="status"></div>';
+ view.insertBefore(d,view.firstChild);
+ document.getElementById('rk-cek').addEventListener('click',cek);
+ document.getElementById('rk-input').addEventListener('keydown',function(e){if(e.key==='Enter')cek();});
+}
+new MutationObserver(pasang).observe(document.body,{childList:true,subtree:true});
+pasang();
+})();
+</script>
 </body>
 </html>
