@@ -175,6 +175,14 @@ dialog{border:0;border-radius:18px;padding:0;max-width:min(860px,94vw);width:100
 .gate-count{font-size:12.5px;font-weight:800;letter-spacing:.04em}
 @media(max-width:760px){.verif-body{margin-left:0}.data-grid{grid-template-columns:1fr}.data-grid .span-2{grid-column:span 1}.data-toolbar .btn{flex:1;justify-content:center}.upload-drop{align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){.gate-progress i,.upload-drop{transition:none}}
+
+/* Mata sensor per kolom (NIK/BPJS), bisa dibuka walau data terkunci */
+.input-eye{position:relative}
+.input-eye input{padding-right:52px!important}
+.eye-btn{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;border-radius:9px;background:transparent;color:var(--mut);cursor:pointer;display:grid;place-items:center;font-size:19px;line-height:1}
+.eye-btn:hover{background:#eef4f1;color:var(--navy)}
+.eye-btn:focus-visible{outline:3px solid rgba(0,122,110,.35);outline-offset:1px}
+.eye-btn[aria-pressed="true"]{color:var(--teal)}
 .hasil-box{margin-top:14px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;line-height:1.6}
 @media(max-width:1020px){.hero,.faq,.kontak{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}.manfaat{grid-template-columns:1fr}.auth{grid-template-columns:1fr}.auth-side{padding:28px 24px}.auth-side .mid{margin:26px 0}.tahap-grid{grid-template-columns:1fr}.berkas-panel{position:static}}
 @media(max-width:760px){.shell{grid-template-columns:1fr}.sidebar{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}.sidebar h4,.sidebar .fasilitas{display:none}.side-item{width:auto}.sidebar .keluar{margin:0}.topbar{padding:12px 16px}.content{padding:20px 16px 90px}.stepper{grid-template-columns:repeat(4,1fr)}.stats,.pilihan,.kv{grid-template-columns:1fr}.topnav{flex-wrap:wrap}.topnav nav{order:3;width:100%;justify-content:center;gap:18px}.grid4{grid-template-columns:1fr}}
@@ -274,7 +282,7 @@ dialog{border:0;border-radius:18px;padding:0;max-width:min(860px,94vw);width:100
 <li>Unggah foto atau PDF dokumen identitas contoh. Pratinjau dokumen tampil di bagian atas.</li>
 <li>Sistem membaca tulisan dokumen dan mengisi data terdeteksi di bawah pratinjau.</li>
 <li>Data awalnya terkunci. Jika ada hasil bacaan yang salah, klik <b>Edit</b>, betulkan kolomnya, lalu klik <b>Simpan</b>. Data langsung terkunci lagi.</li>
-<li>Saat mode Edit, sensor NIK dan nomor BPJS dapat dinyalakan atau dimatikan.</li>
+<li>NIK dan nomor BPJS tersensor; klik ikon mata di kolomnya untuk melihat atau menyembunyikan, tanpa perlu klik Edit.</li>
 <li>Periksa tanda <b>✓ cocok</b> atau <b>✗ beda</b> pada setiap kolom.</li>
 <li>Jika semua cocok dan data sudah tersimpan terkunci, klik <b>Verifikasi &amp; lanjut</b>. Berkas diserahkan ke petugas klinis.</li>
 </ol>
@@ -366,7 +374,7 @@ dialog{border:0;border-radius:18px;padding:0;max-width:min(860px,94vw);width:100
 <ul>
 <li>Gunakan data contoh selama demo. Jangan memasukkan nama, NIK, nomor BPJS, foto identitas, atau rekam medis pasien asli.</li>
 <li>Jangan membagikan kata sandi akun. Akun demo hanya untuk latihan dan presentasi.</li>
-<li>Sensor NIK dan nomor BPJS membantu mengurangi tampilan nomor lengkap, tetapi bukan pengganti pengendalian akses.</li>
+<li>Ikon mata pada kolom NIK dan nomor BPJS membantu mengurangi tampilan nomor lengkap, tetapi bukan pengganti pengendalian akses.</li>
 <li>Periksa peran aktif di kanan atas sebelum mengerjakan berkas, terutama saat memakai perangkat bersama.</li>
 <li>Keluar dari portal setelah selesai, terutama pada komputer bersama.</li>
 <li>Foto dokumen dibaca untuk membantu pengisian. Hasil bacaan dapat salah, sehingga petugas wajib membandingkannya dengan dokumen.</li>
@@ -576,13 +584,13 @@ PAGES.tahap1=function(){var v=muatPasien(),f=docState.fields||{};
  +'<div id="dok-status" class="upload-status" role="status">'+(docState.namaFile?((docState.contoh?"Dokumen contoh terupload: ":"Dokumen: ")+esc(docState.namaFile)):"Belum ada dokumen diunggah.")+'</div></div></div>'
  +'<div class="verif-langkah"><span class="verif-num" aria-hidden="true">2</span><div class="verif-head"><h2>Data pasien &amp; terdeteksi</h2><p class="mut">Satu set data dari dokumen. Periksa tiap kolom, betulkan bila salah baca.</p></div></div>'
  +'<div class="verif-body"><div class="data-toolbar"><span class="lock-pill" id="dok-kunci-status" role="status">🔒 Terkunci</span>'
- +'<label class="sensor-switch"><input type="checkbox" id="dok-sensor" checked disabled> Sensor NIK &amp; BPJS</label><span class="spacer"></span>'
+ +'<span class="spacer"></span>'
  +'<button class="btn ghost" type="button" id="btn-edit-dok">✎ Edit</button><button class="btn" type="button" id="btn-simpan-dok" disabled>Simpan</button></div>'
  +'<div class="data-grid">'
  +'<div class="field span-2"><label for="dok-nama"><span>Nama lengkap <span class="req" aria-hidden="true">*</span></span></label><input id="dok-nama" type="text" value="'+esc(f.nama||v.nama)+'" placeholder="Sesuai dokumen" autocomplete="off" required><span class="cocok" id="cocok-nama" aria-live="polite"></span></div>'
  +'<div class="field"><label for="dok-tgl-lahir"><span>Tanggal lahir <span class="req" aria-hidden="true">*</span></span></label><input id="dok-tgl-lahir" type="text" value="'+esc(f.tglLahir||v.tglLahir)+'" placeholder="Contoh: 12 Mei 1989" autocomplete="off" required><span class="cocok" id="cocok-tglLahir" aria-live="polite"></span></div>'
- +'<div class="field"><label for="dok-nik"><span>NIK <span class="req" aria-hidden="true">*</span></span></label><input id="dok-nik" type="text" inputmode="numeric" value="'+esc(f.nik||v.nik)+'" placeholder="16 digit NIK" autocomplete="off" required><span class="cocok" id="cocok-nik" aria-live="polite"></span></div>'
- +'<div class="field"><label for="dok-bpjs"><span>Nomor peserta BPJS <span class="req" aria-hidden="true">*</span></span></label><input id="dok-bpjs" type="text" inputmode="numeric" value="'+esc(f.bpjs||v.bpjs)+'" placeholder="Nomor pada kartu peserta" autocomplete="off" required><span class="cocok" id="cocok-bpjs" aria-live="polite"></span></div>'
+ +'<div class="field"><label for="dok-nik"><span>NIK <span class="req" aria-hidden="true">*</span></span></label><span class="input-eye"><input id="dok-nik" type="password" inputmode="numeric" value="'+esc(f.nik||v.nik)+'" placeholder="16 digit NIK" autocomplete="off" required><button class="eye-btn" type="button" data-eye="dok-nik" aria-pressed="false" aria-label="Lihat NIK" title="Lihat / sembunyikan NIK">👁</button></span><span class="cocok" id="cocok-nik" aria-live="polite"></span></div>'
+ +'<div class="field"><label for="dok-bpjs"><span>Nomor peserta BPJS <span class="req" aria-hidden="true">*</span></span></label><span class="input-eye"><input id="dok-bpjs" type="password" inputmode="numeric" value="'+esc(f.bpjs||v.bpjs)+'" placeholder="Nomor pada kartu peserta" autocomplete="off" required><button class="eye-btn" type="button" data-eye="dok-bpjs" aria-pressed="false" aria-label="Lihat Nomor peserta BPJS" title="Lihat / sembunyikan Nomor peserta BPJS">👁</button></span><span class="cocok" id="cocok-bpjs" aria-live="polite"></span></div>'
  +'<div class="field"><label for="dok-tgl-kunjung"><span>Tanggal kunjungan <span class="req" aria-hidden="true">*</span></span></label><input id="dok-tgl-kunjung" type="text" value="'+esc(f.tglKunjung||v.tglKunjung)+'" placeholder="Contoh: 17 Desember 2026" autocomplete="off" required><span class="cocok" id="cocok-tglKunjung" aria-live="polite"></span></div>'
  +vf("Fasilitas layanan","dok-fasilitas",f.fasilitas||v.fasilitas,"RS Tunas Sehat",true)
  +'</div>'
@@ -830,10 +838,20 @@ function bindVerifikasi(){
  var statusEl=document.getElementById("dok-status"),prev=document.getElementById("dok-preview");
  if(docState.preview&&prev)prev.innerHTML='<img alt="Preview dokumen contoh simulasi" src="'+docState.preview+'">';
  var petaField=[["dok-nama","nama"],["dok-tgl-lahir","tglLahir"],["dok-nik","nik"],["dok-bpjs","bpjs"],["dok-tgl-kunjung","tglKunjung"],["dok-fasilitas","fasilitas"]];
- var sensor=document.getElementById("dok-sensor");
+ /* Mata per kolom: lihat/sembunyi NIK & BPJS, jalan walau data terkunci (tanpa klik Edit). */
  function terapkanSensor(){["dok-nik","dok-bpjs"].forEach(function(id){var el=document.getElementById(id);
-  if(el)el.type=(sensor&&sensor.checked)?"password":"text";});}
- if(sensor)sensor.addEventListener("change",terapkanSensor);
+  var btn=document.querySelector('[data-eye="'+id+'"]');
+  if(el&&btn)el.type=btn.getAttribute("aria-pressed")==="true"?"text":"password";});}
+ document.querySelectorAll("[data-eye]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+   var el=document.getElementById(btn.getAttribute("data-eye"));if(!el)return;
+   var lihat=el.type==="password";
+   el.type=lihat?"text":"password";
+   btn.setAttribute("aria-pressed",lihat?"true":"false");
+   btn.textContent=lihat?"🙈":"👁";
+   var nama=btn.getAttribute("data-eye")==="dok-nik"?"NIK":"Nomor peserta BPJS";
+   btn.setAttribute("aria-label",(lihat?"Sembunyikan ":"Lihat ")+nama);
+   btn.title=(lihat?"Sembunyikan ":"Lihat / sembunyikan ")+nama;});});
  function tampilFields(){petaField.forEach(function(pf){var el=document.getElementById(pf[0]);if(el)el.value=docState.fields[pf[1]]||(pf[1]==="fasilitas"?muatPasien().fasilitas:"");});terapkanSensor();}
  function ambilFieldsDariTeks(){var hasil=parseFieldsDariTeks(docState.teks);
   petaField.forEach(function(pf){if(hasil[pf[1]])docState.fields[pf[1]]=hasil[pf[1]];});tampilFields();}
@@ -843,7 +861,6 @@ function bindVerifikasi(){
  function setKunciDok(editing){
   docState._editing=!!editing;
   petaField.forEach(function(pf){var el=document.getElementById(pf[0]);if(el)el.disabled=!editing;});
-  if(sensor)sensor.disabled=!editing;
   if(btnEdit)btnEdit.disabled=editing;
   if(btnSimpan)btnSimpan.disabled=!editing;
   if(kunciStatus){kunciStatus.textContent=editing?"✎ Mode edit":"🔒 Terkunci";kunciStatus.classList.toggle("editing",editing);kunciStatus.title=editing?"Data bisa diubah. Klik Simpan bila sudah pas.":"Klik Edit untuk mengubah data.";}
