@@ -259,8 +259,8 @@ dialog{border:0;border-radius:18px;padding:0;max-width:min(860px,94vw);width:100
 <ol>
 <li>Buka portal, lalu klik <b>Masuk</b>.</li>
 <li>Klik akun contoh sesuai peran Anda. Email dan kata sandi akan terisi otomatis.</li>
-<li>Klik <b>Masuk</b>. Anda diarahkan ke dashboard antrean peran tersebut.</li>
-<li>Lihat angka <b>Menunggu saya</b>, lalu klik baris berkas yang akan dikerjakan.</li>
+<li>Klik <b>Masuk</b>. Anda diarahkan ke dashboard peran tersebut.</li>
+<li>Petugas administrasi: klik <b>Mulai verifikasi pasien baru</b> (administrasi tidak punya antrean, pasien datang langsung dikerjakan). Peran lain: lihat angka <b>Menunggu saya</b>, lalu klik baris berkas yang akan dikerjakan.</li>
 <li>Periksa atau isi data pada tahap Anda.</li>
 <li>Klik tombol lanjut atau serah-terima di bagian bawah halaman.</li>
 <li>Berkas berpindah ke antrean peran berikutnya. Untuk melanjutkan peran lain pada demo, klik tombol <b>↩ Keluar</b> di kanan atas portal (atau di dashboard/menu samping), lalu masuk dengan akun peran berikutnya.</li>
@@ -288,8 +288,8 @@ dialog{border:0;border-radius:18px;padding:0;max-width:min(860px,94vw);width:100
 </table>
 <p>Kata sandi semua akun di atas: <b>demo123</b>. Akun ini hanya untuk demo dan tidak boleh dipakai sebagai akun produksi.</p>
 
-<h3 id="manual-dashboard">5. Dashboard antrean</h3>
-<p>Dashboard adalah daftar pekerjaan peran Anda, bukan daftar seluruh berkas rumah sakit.</p>
+<h3 id="manual-dashboard">5. Dashboard</h3>
+<p>Dashboard administrasi tidak memakai antrean: pasien yang datang langsung diinput dan diverifikasi, jadi tombolnya <b>Mulai verifikasi pasien baru</b>. Dashboard peran lain adalah antrean berkas yang diserahkan peran sebelumnya, bukan daftar seluruh berkas rumah sakit. Berkas aktif yang berjalan estafet dari tahap 01 ditandai <b>BERKAS AKTIF</b>.</p>
 <ul>
 <li><b>Menunggu saya:</b> jumlah berkas yang menunggu tindakan Anda.</li>
 <li><b>Selesai hari ini:</b> pekerjaan tahap Anda yang sudah diselesaikan pada sesi demo.</li>
@@ -304,7 +304,7 @@ dialog{border:0;border-radius:18px;padding:0;max-width:min(860px,94vw);width:100
 <h4>Tahap 01 — Verifikasi pasien · Petugas administrasi</h4>
 <p>Tahap ini adalah satu-satunya pintu masuk data pasien. Tidak ada menu Tambah pasien terpisah.</p>
 <ol>
-<li>Buka berkas dari antrean.</li>
+<li>Klik <b>Mulai verifikasi pasien baru</b> di dashboard.</li>
 <li>Periksa data pasien yang tampil: nomor kartu, nama, alamat, tanggal lahir, NIK, faskes tingkat, nama klinik/puskesmas atau rumah sakitnya, dan tanggal kunjungan.</li>
 <li>Unggah foto atau PDF dokumen identitas contoh. Pratinjau dokumen tampil di bagian atas.</li>
 <li>Sistem membaca tulisan dokumen dan mengisi data terdeteksi di bawah pratinjau.</li>
@@ -532,7 +532,6 @@ function tahapSaya(){var a=akunSesi();return a?a.scope.filter(function(r){return
 /* Antrean tugas per peran: berkas berpindah tahap saat serah-terima */
 var BERKAS_AWAL=[
  {id:"MG-0248",pasien:"Sari Wulandari",tahap:"tahap1",status:"Menunggu verifikasi"},
- {id:"MG-0247",pasien:"Bima Pratama",tahap:"tahap1",status:"Dalam proses"},
  {id:"MG-0249",pasien:"Rina Amelia",tahap:"tahap2",status:"Menunggu pencatatan"},
  {id:"MG-0250",pasien:"Joko Prasetyo",tahap:"tahap3",status:"Menunggu keputusan lab"},
  {id:"MG-0251",pasien:"Dewi Anggraini",tahap:"tahap4",status:"Menunggu hasil lab"},
@@ -540,7 +539,7 @@ var BERKAS_AWAL=[
  {id:"MG-0253",pasien:"Fitri Rahmawati",tahap:"tahap6",status:"Menunggu ringkasan"},
  {id:"MG-0254",pasien:"Hendra Gunawan",tahap:"tahap7",status:"Perlu tinjauan"},
  {id:"MG-0255",pasien:"Nadia Lestari",tahap:"tahap8",status:"Siap diajukan"}];
-function muatAntrean(){try{var d=JSON.parse(localStorage.getItem("rk_antrean")||"null");if(d&&d.berkas)return d;}catch(e){}return {berkas:JSON.parse(JSON.stringify(BERKAS_AWAL)),selesai:{},diserahkan:{}};}
+function muatAntrean(){try{var d=JSON.parse(localStorage.getItem("rk_antrean")||"null");if(d&&d.berkas){d.berkas=d.berkas.filter(function(b){return b.id!=="MG-0247";});return d;}}catch(e){}return {berkas:JSON.parse(JSON.stringify(BERKAS_AWAL)),selesai:{},diserahkan:{}};}
 function simpanAntrean(d){try{localStorage.setItem("rk_antrean",JSON.stringify(d));}catch(e){}}
 function hariIni(){return new Date().toISOString().slice(0,10);}
 function antreanSaya(){var mine=tahapSaya();return muatAntrean().berkas.filter(function(b){return mine.indexOf(b.tahap)>=0;});}
@@ -619,6 +618,12 @@ PAGES.dashboard=function(){
  var a=akunAktif(),mine=tahapSaya(),first=STAGES.filter(function(x){return x.id===mine[0];})[0];
  var antrean=antreanSaya(),data=muatAntrean(),h=hariIni();
  var selesai=(data.selesai[a.peran]||{})[h]||0,diserahkan=(data.diserahkan[a.peran]||{})[h]||0;
+ if(a.username==="administrasi"){
+  var ha='<div class="head-row"><div><div class="eyebrow">RUANG KERJA PETUGAS ADMINISTRASI</div><h1>Dashboard klaim</h1><p class="mut">Pasien yang datang langsung Anda input dan verifikasi di tahap 01. Tidak ada antrean berkas untuk administrasi.</p></div><button type="button" class="btn ghost btn-keluar" data-keluar title="Keluar dari portal dan bersihkan sesi">↩ Keluar</button></div>'
+  +'<div class="prioritas"><div><div class="eyebrow" style="color:var(--mint)">MULAI DARI SINI</div><h2>Verifikasi pasien baru</h2><p>Isi data pasien, unggah foto dokumen, periksa kepesertaan, lalu serahkan berkasnya ke petugas klinis (tahap 02). Berkas yang sama berjalan estafet sampai penetapan klaim.</p></div><a class="btn mint" href="#/tahap1">Mulai verifikasi pasien baru →</a></div>'
+  +'<div class="stats"><div class="stat"><div class="ico">✓</div><div><div class="n">'+selesai+'</div><div class="mut small">Selesai hari ini</div></div></div>'
+  +'<div class="stat"><div class="ico">→</div><div><div class="n">'+diserahkan+'</div><div class="mut small">Diserahkan ke klinis</div></div></div></div>';
+  return shell("dashboard","Dashboard",ha);}
  var h2='<div class="head-row"><div><div class="eyebrow">RUANG KERJA '+esc(a.peran.toUpperCase())+'</div><h1>Dashboard klaim</h1><p class="mut">Antrean tugas Anda: '+esc(a.tahap)+'.</p></div><button type="button" class="btn ghost btn-keluar" data-keluar title="Keluar dari portal dan bersihkan sesi">↩ Keluar</button></div>'
  +'<div class="prioritas"><div><div class="eyebrow" style="color:var(--mint)">ANTREAN SAYA</div><h2>'+(antrean.length?antrean.length+' berkas menunggu Anda':'Tidak ada berkas menunggu')+'</h2><p>'+(antrean.length?'Kerjakan berkas di antrean bawah, klik barisnya untuk masuk ke tahapnya. Sesudah diserahkan, berkas hilang dari antrean Anda dan muncul di antrean peran berikutnya.':'Antrean Anda kosong. Berkas baru muncul di sini sesudah diserahkan peran sebelumnya.')+'</p></div>'+(antrean.length?'<a class="btn mint" href="#/'+antrean[0].tahap+'">Buka berkas pertama →</a>':'')+'</div>'
  +'<div class="stats"><div class="stat"><div class="ico">▤</div><div><div class="n">'+antrean.length+'</div><div class="mut small">Menunggu saya</div></div></div>'
@@ -628,7 +633,7 @@ PAGES.dashboard=function(){
  if(antrean.length){
   h2+='<table><thead><tr><th>Berkas</th><th>Pasien</th><th>Tahap saat ini</th><th>Status</th></tr></thead><tbody>';
   antrean.forEach(function(b){var st=STAGES.filter(function(x){return x.id===b.tahap;})[0];
-   h2+='<tr class="baris-antrean" data-go="'+b.tahap+'" style="cursor:pointer" title="Klik untuk masuk ke tahap ini"><td><a href="#/'+b.tahap+'"><b>'+esc(b.id)+'</b></a></td><td>'+esc(b.pasien)+'</td><td>'+esc(st?st.side:b.tahap)+'</td><td><span class="chip'+(b.status.indexOf("Perlu")===0?' warn':'')+'">'+esc(b.status)+'</span></td></tr>';});
+   h2+='<tr class="baris-antrean" data-go="'+b.tahap+'" style="cursor:pointer" title="Klik untuk masuk ke tahap ini"><td><a href="#/'+b.tahap+'"><b>'+esc(b.id)+'</b></a>'+(b.id==="MG-0248"?' <span class="chip">BERKAS AKTIF</span>':'')+'</td><td>'+esc(b.pasien)+'</td><td>'+esc(st?st.side:b.tahap)+'</td><td><span class="chip'+(b.status.indexOf("Perlu")===0?' warn':'')+'">'+esc(b.status)+'</span></td></tr>';});
   h2+='</tbody></table>';
  }else{
   h2+='<p class="mut" style="padding:4px 2px">Tidak ada berkas di antrean '+esc(a.peran)+' saat ini.</p>';
