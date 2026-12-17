@@ -8,8 +8,8 @@
 <meta name="robots" content="noindex, nofollow" />
 <meta name="referrer" content="no-referrer" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://ruang-klaim-api.ariefrachmanf.workers.dev https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; worker-src blob: https://cdn.jsdelivr.net; base-uri 'none'; form-action 'self'" />
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#e9e6da" />
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c1117" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f8f7" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a1628" />
 <link rel="icon" href="data:," />
 <title>Ruang Klaim — RS Sejahtera Nusantara</title>
 <!-- Font sistem: satu file mandiri, jalan luring dan di subpath GitHub Pages. -->
@@ -602,6 +602,229 @@ img.file-preview{object-fit:contain}
 .manual-search{width:100%;min-height:var(--tombol);padding:var(--j2);border:2px solid var(--garis-kuat);border-radius:12px;font-size:var(--h-isi);margin-bottom:var(--j2);background:var(--latar);color:var(--teks)}
 :focus-visible{outline:3px solid var(--aksen-teks);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<style>
+/* ===== Medical Go (Figma HI LO, 17 Des 2026) =====
+   Navy #0A1628 · mint #B8F0D8 · teal #007A6E · latar #F4F8F7.
+   Lapisan visual saja: struktur, peran, panel koder, AI demo,
+   manual, database, dan tema gelap tidak diubah. */
+:root{
+  --aksen:#007a6e; --gelap:#0a1628; --terang:#ffffff;
+  --navy:#0a1628; --mint:#b8f0d8; --teal:#007a6e;
+  --latar:#f4f8f7; --permukaan:#ffffff; --permukaan-2:#eef6f2;
+  --teks:#0a1628; --teks-2:#4c6070;
+  --garis:rgba(10,22,40,.12); --garis-kuat:rgba(10,22,40,.32);
+  --aksen-teks:#00665c; --aksen-pucat:#dff5ea;
+  --tombol-latar:#007a6e; --tombol-bawah:#00594f; --tombol-teks:#ffffff;
+  --pekat-latar:#0a1628; --pekat-teks:#ffffff;
+  --foto-teks:#ffffff; --foto-plat:rgba(255,255,255,.08);
+  --bayang-keras:rgba(10,22,40,.10);
+  --sans:Inter,"Helvetica Neue",Helvetica,Arial,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+:root[data-theme="gelap"]{
+  --aksen:#b8f0d8; --gelap:#0a1628; --terang:#edf6f2;
+  --latar:#0a1628; --permukaan:#12233a; --permukaan-2:#1a2f4a;
+  --teks:#edf6f2; --teks-2:#b9cbc4;
+  --garis:rgba(184,240,216,.18); --garis-kuat:rgba(184,240,216,.42);
+  --aksen-teks:#b8f0d8; --aksen-pucat:rgba(184,240,216,.16);
+  --tombol-latar:#b8f0d8; --tombol-bawah:#5dbb96; --tombol-teks:#0a1628;
+  --pekat-latar:#b8f0d8; --pekat-teks:#0a1628;
+  --bayang-keras:rgba(0,0,0,.35);
+}
+body{background:var(--latar)}
+h1,h2,h3{letter-spacing:-.03em}
+.kicker,.focus .kicker{font-family:var(--sans);text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:800;color:var(--aksen-teks)}
+svg.ic{stroke-linecap:round;stroke-linejoin:round}
+
+/* Tombol & isian */
+.btn{border-radius:10px;border-width:1.5px;box-shadow:0 6px 16px rgba(0,122,110,.18);font-weight:700}
+.btn:active{transform:translateY(1px);box-shadow:0 2px 8px rgba(0,122,110,.18)}
+.btn.sekunder{box-shadow:none;border-color:var(--garis-kuat)}
+.btn.netral{box-shadow:none;border-color:var(--garis-kuat)}
+.btn.pekat{box-shadow:none}
+.btn:disabled{border-style:solid}
+.field input,.field select,.field textarea,.search-box input,.manual-search{
+  border-radius:10px;border:1.5px solid var(--garis-kuat);background:var(--permukaan)}
+.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible,.search-box input:focus-visible{
+  border-color:var(--teal);outline:3px solid var(--aksen-pucat);outline-offset:0}
+.error-box{border-radius:12px;border:none;outline:none;background:#ffe1de;color:#8f1d12}
+:root[data-theme="gelap"] .error-box{background:#4a1f1a;color:#ffd9d4}
+
+/* Pil status pastel */
+.gate{border-radius:999px;border:none;outline:none;font-family:var(--sans);text-transform:none;letter-spacing:0;padding:6px 14px}
+.gate.aman{background:#d9f6e7;color:#00665c}
+.gate.hati{background:#fff1c7;color:#7a5200}
+.gate.berhenti{background:#ffe1de;color:#8f1d12}
+:root[data-theme="gelap"] .gate.aman{background:rgba(184,240,216,.2);color:#b8f0d8}
+:root[data-theme="gelap"] .gate.hati{background:rgba(255,209,102,.22);color:#ffd166}
+:root[data-theme="gelap"] .gate.berhenti{background:rgba(255,150,140,.22);color:#ffb3ab}
+.tag{border-radius:999px;border:1px solid var(--garis);background:var(--permukaan-2);font-family:var(--sans);text-transform:none;letter-spacing:0}
+.tag.aksen{border-color:transparent;background:var(--aksen-pucat);color:var(--aksen-teks)}
+.lvl{border-radius:999px;border:none;outline:none}
+.lvl.A{background:#d9f6e7;color:#00665c}
+.lvl.B{background:#fff1c7;color:#7a5200}
+.lvl.C{background:#ffe1de;color:#8f1d12}
+.chip{border-radius:999px;border:1.5px solid var(--garis-kuat);box-shadow:none}
+.chip[aria-pressed="true"]{box-shadow:none}
+
+/* Logo mark mint */
+.mark{background:var(--mint);color:var(--navy);border-radius:12px;outline:none;font-family:var(--sans)}
+.theme-round,.help-round{border-radius:12px;border:1.5px solid var(--garis);box-shadow:none;background:var(--permukaan)}
+.theme-round:hover,.help-round:hover{border-color:var(--teal);color:var(--aksen-teks)}
+
+/* Login split: panel navy kiri, form putih kanan */
+@media(min-width:960px){.login-wrap{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}}
+.login-photo-side{background:var(--navy)}
+.login-photo,.login-shade{display:none}
+.login-photo-inner{padding:48px;color:#fff}
+.login-photo-inner .brand{background:none;border:none;padding:0;max-width:none}
+.login-photo-inner .bname{color:#fff}
+.login-photo-inner .bsub{color:var(--mint);font-family:var(--sans)}
+.login-bottom{background:none;border:none;padding:0;max-width:520px}
+.login-bottom h1{font-size:clamp(34px,4vw,52px);line-height:1.08;color:#fff}
+.login-bottom h1::before{content:"PORTAL RUMAH SAKIT";display:block;font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--mint);margin-bottom:14px}
+.login-gates{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);border-radius:14px;padding:16px 18px}
+.login-gates strong{color:var(--mint);font-family:var(--sans)}
+.login-foot{color:#b9cbc4}
+.login-main{background:var(--permukaan);border-left:none}
+.login-form h2{border-top:none;padding-top:0;font-size:36px;color:var(--teks)}
+.login-form h2::before{content:"PORTAL RUMAH SAKIT";display:block;font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--aksen-teks);margin-bottom:10px}
+.account-list{border-top:none;gap:8px;display:grid}
+.account{border:1px solid var(--garis);border-radius:12px;background:var(--permukaan)}
+.account:hover{background:var(--permukaan-2)}
+.account.selected{background:var(--aksen-pucat);box-shadow:inset 0 0 0 1.5px var(--teal)}
+.account::before{border-right:none;color:var(--aksen-teks)}
+@media(max-width:959px){.login-photo-inner{padding:28px 21px}}
+
+/* Sidebar navy */
+@media(min-width:1024px){
+  .app.open{grid-template-columns:264px minmax(0,1fr)}
+  .sidebar{background:var(--navy);border-right:none;color:#fff;padding:24px 16px}
+}
+.sidebar .bname{color:#fff}
+.sidebar .bsub{color:var(--mint);font-family:var(--sans);text-transform:none;letter-spacing:0}
+.nav{border-top:none;gap:4px}
+.nav button{border-bottom:none;border-radius:10px;color:#c7d6e2;min-height:50px;padding:10px 14px}
+.nav button:hover{background:rgba(255,255,255,.08);color:#fff}
+.nav button[aria-current="page"]{background:var(--mint);color:var(--navy);box-shadow:none}
+.nav .count{background:var(--teal);color:#fff;border-radius:999px;font-family:var(--sans)}
+.nav button[aria-current="page"] .count{background:var(--navy);color:var(--mint)}
+.sidebar .user-box{border-top:1px solid rgba(255,255,255,.16)}
+.sidebar .persona .pname{color:#fff}
+.sidebar .persona .prole{color:#a9bfd0}
+.avatar{background:var(--mint);color:var(--navy);border:none;outline:none;border-radius:12px;font-family:var(--sans)}
+.sidebar .btn.netral{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.sidebar .btn.netral:hover{background:rgba(255,255,255,.1)}
+
+/* Topbar & navigasi bawah */
+.topbar{background:var(--permukaan);border-bottom:1px solid var(--garis)}
+.topbar .page-name{border-left:none;padding-left:0}
+.bottom-nav{background:var(--navy);border-top:none}
+.bottom-nav button{color:#c7d6e2;border-top:none}
+.bottom-nav button[aria-current="page"]{color:var(--navy);background:var(--mint)}
+.bottom-nav .badge{background:var(--teal);color:#fff;border-radius:999px;font-family:var(--sans)}
+
+/* Kepala halaman: eyebrow teal + judul besar navy */
+.page-head{border-bottom:none;padding-bottom:0}
+.page-head h1,.detail-head h1{font-size:clamp(30px,3.4vw,40px);color:var(--teks)}
+.page-head h1::before{content:"RUANG KERJA";display:block;font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--aksen-teks);margin-bottom:8px}
+.section>h2{font-size:26px}
+.section>h2::after{border-top:1px solid var(--garis)}
+
+/* Kartu putih radius 16, border tipis */
+.card,.section .card,details.fold,.role-notice,.inline-form,.empty,.doc-page,.ai-panel,.lock-card{
+  background:var(--permukaan);border:1px solid var(--garis);border-radius:16px;
+  box-shadow:0 2px 10px rgba(10,22,40,.05)}
+details.fold>summary::after{color:var(--aksen-teks)}
+.doc-page{box-shadow:0 2px 10px rgba(10,22,40,.05)}
+.doc-quote{background:var(--aksen-pucat);border-left:4px solid var(--teal);border-radius:0 12px 12px 0}
+.doc-missing{border-radius:12px}
+
+/* Banner berkas navy, tombol mint */
+.focus{background:var(--navy);color:#fff;border:none;border-radius:16px;box-shadow:0 10px 28px rgba(10,22,40,.22);padding:26px}
+.focus.aman,.focus.hati,.focus.berhenti{border:none;box-shadow:0 10px 28px rgba(10,22,40,.22)}
+.focus .kicker{color:var(--mint)}
+.focus h2{color:#fff;font-size:28px}
+.focus .note,.focus p{color:#c7d6e2}
+.focus .decision{border-top:1px solid rgba(255,255,255,.18)}
+.focus .decision .drow{border-bottom:1px solid rgba(255,255,255,.12)}
+.focus .decision .dk{color:var(--mint);font-family:var(--sans)}
+.focus .btn{background:var(--mint);border-color:var(--mint);color:var(--navy);box-shadow:none}
+.focus .btn.sekunder,.focus .btn.netral{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.focus .gate.aman{background:var(--mint);color:var(--navy)}
+.decision{border-top:1px solid var(--garis)}
+.decision .dk{font-family:var(--sans)}
+
+/* Kartu statistik ikon mint */
+.numbers{gap:14px}
+.number-btn{border:1px solid var(--garis);border-radius:16px;background:var(--permukaan);
+  box-shadow:0 2px 10px rgba(10,22,40,.05);position:relative;padding-top:64px}
+.number-btn:hover{border-color:var(--teal);background:var(--permukaan)}
+.number-btn::before{content:"+";position:absolute;top:16px;left:16px;width:36px;height:36px;
+  border-radius:10px;background:var(--aksen-pucat);color:var(--aksen-teks);
+  display:grid;place-items:center;font-size:22px;font-weight:800}
+.number-btn .num{font-family:var(--sans);color:var(--teks)}
+
+/* Kartu tahapan bernomor */
+.menu-rows{border-top:none;display:grid;gap:14px;counter-reset:tahap}
+@media(min-width:760px){.menu-rows{grid-template-columns:1fr 1fr}}
+.menu-rows button{border:1px solid var(--garis);border-radius:14px;background:var(--permukaan);
+  box-shadow:0 2px 10px rgba(10,22,40,.05);counter-increment:tahap;position:relative;padding-right:64px}
+.menu-rows button:hover{background:var(--permukaan);border-color:var(--teal)}
+.menu-rows button::after{content:counter(tahap,decimal-leading-zero) " ↗";position:absolute;top:16px;right:16px;
+  font-size:13px;font-weight:800;color:var(--aksen-teks)}
+
+/* Tabel berkas terbaru */
+.rows{border:1px solid var(--garis);border-radius:16px;background:var(--permukaan);
+  overflow:hidden;box-shadow:0 2px 10px rgba(10,22,40,.05)}
+.row{background:var(--permukaan);border-bottom:1px solid var(--garis);border-radius:0}
+.row:last-child{border-bottom:none}
+.row:hover{background:var(--permukaan-2)}
+.row.aman,.row.hati,.row.berhenti{box-shadow:none}
+.row::before{border-right:none;color:var(--aksen-teks);font-family:var(--sans);font-weight:800}
+.row .r-meta{font-family:var(--sans)}
+.meta-grid{border-top:1px solid var(--garis)}
+.meta-grid>div{border:1px solid var(--garis);border-radius:12px;background:var(--permukaan);padding:14px}
+.meta-grid .k{font-family:var(--sans)}
+.stepper{border-bottom:none;gap:6px}
+.stepper li{border:1px solid var(--garis);border-radius:999px;background:var(--permukaan)}
+.stepper li.done{background:var(--aksen-pucat);color:var(--aksen-teks);border-color:transparent}
+.stepper li.now{background:var(--teal);border-color:var(--teal);color:#fff;padding-top:9px}
+:root[data-theme="gelap"] .stepper li.now{background:var(--mint);color:var(--navy)}
+
+/* Bukti, kode, aturan: kartu */
+.evidence-list,.code-list{gap:10px;border-top:none;display:grid}
+.evidence,.code-card,.rule-row,.plug-row,.ocr-field{
+  border:1px solid var(--garis);border-radius:14px;background:var(--permukaan);margin-bottom:10px}
+.evidence:hover{background:var(--permukaan-2)}
+.evidence.selected{background:var(--aksen-pucat);box-shadow:inset 0 0 0 1.5px var(--teal)}
+.choice-btn{border:1.5px solid var(--garis);border-radius:14px;background:var(--permukaan)}
+.choice-btn:hover{border-color:var(--teal)}
+.choice-btn.selected{border-color:var(--teal);background:var(--aksen-pucat);box-shadow:none}
+.demo-strip button{border-radius:999px;border:1.5px solid var(--garis-kuat)}
+.history .hdot{border-radius:50%;background:var(--mint);border-color:var(--teal)}
+.file-preview{border-radius:14px;border:1.5px solid var(--garis-kuat)}
+
+/* AI demo & panel kode manual */
+.ai-panel{border-radius:16px}
+.ai-box{background:var(--permukaan-2);border:none;border-radius:12px;padding:16px}
+.ai-quote{background:var(--aksen-pucat);border-radius:12px}
+html #rk-kode{border:1px solid var(--garis);border-radius:16px;background:var(--permukaan);
+  box-shadow:0 2px 10px rgba(10,22,40,.05);padding:22px}
+html #rk-kode h2{color:var(--teks)}
+html #rk-kode h2::before{content:"KHUSUS KODER";display:block;font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--aksen-teks);margin-bottom:6px}
+html #rk-kode input,html #rk-kode select{border-radius:10px;border:1.5px solid var(--garis-kuat);background:var(--permukaan);color:var(--teks);min-height:52px}
+html #rk-kode button{background:var(--teal);border-color:var(--teal);color:#fff;border-radius:10px;min-height:52px;padding:10px 22px}
+:root[data-theme="gelap"] html #rk-kode button{background:var(--mint);border-color:var(--mint);color:var(--navy)}
+
+/* Modal, toast, status database */
+.modal{border:1px solid var(--garis);border-radius:16px;box-shadow:0 18px 48px rgba(10,22,40,.28)}
+.modal .msummary{border-radius:12px}
+.toast{background:var(--navy);color:#fff;border-top:none;border-radius:12px}
+#db-status{border:1px solid var(--garis)!important;border-radius:999px!important;background:var(--permukaan)!important;color:var(--teks)!important;box-shadow:0 4px 16px rgba(10,22,40,.12)}
+#db-upload{border:1px solid var(--garis)!important;border-radius:16px!important;background:var(--permukaan)!important}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+:root[data-theme="gelap"] :focus-visible{outline-color:var(--mint)}
 </style>
 </head>
 <body>
@@ -2733,9 +2956,9 @@ obs.observe(document.body,{childList:true,subtree:true});
 <style>
 #rk-kode{border:2px solid var(--garis-kuat,#333);padding:16px;margin:16px 0;background:var(--permukaan,#fff);border-radius:12px}
 #rk-kode h2{margin:0 0 6px}#rk-kode .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-#rk-kode input,#rk-kode select{padding:10px;font-size:16px;border:1px solid #888;border-radius:8px}
+#rk-kode input,#rk-kode select{padding:10px;font-size:16px;border:1px solid var(--garis-kuat,#888);border-radius:8px;background:var(--permukaan-2,#fff);color:var(--teks,#111)}
 #rk-kode input{flex:1;min-width:180px;text-transform:uppercase}
-#rk-kode button{padding:10px 16px;font-weight:700;border-radius:8px;cursor:pointer}
+#rk-kode button{padding:10px 16px;font-weight:700;border-radius:8px;cursor:pointer;background:var(--aksen,#173f6e);color:var(--terang,#fff);border:1px solid var(--aksen,#173f6e)}
 #rk-hasil{margin-top:12px;line-height:1.55}
 </style>
 <script>
@@ -2753,7 +2976,7 @@ function cek(){
  if(!icd10&&!icd9){out.innerHTML='<b>BERHENTI — format tidak dikenal.</b> ICD-10 contoh J18.9, ICD-9-CM contoh 47.09.';return;}
  lines.push('<b>Kode:</b> '+kode+' ('+(icd10?'ICD-10 diagnosis':'ICD-9-CM tindakan')+')');
  if(KAMUS[kode])lines.push('<b>Kamus demo:</b> '+KAMUS[kode]+'.');
- else lines.push('<b>HATI-HATI:</b> kode tidak ada di kamus demo 27 entri. Bukan berarti salah — kamus ICD-IM resmi belum tersedia, verifikasi ke buku/Vol.1 sebelum dikunci.');
+ else lines.push('<b>HATI-HATI:</b> kode tidak ada di kamus demo 29 entri. Bukan berarti salah — kamus ICD-IM resmi belum tersedia, verifikasi ke buku/Vol.1 sebelum dikunci.');
  if(bintang||kode==='M01.3')lines.push('<b>HATI-HATI dagger/asterisk:</b> kode asterisk tidak boleh berdiri sendiri sebagai diagnosis utama. Cari pasangan dagger (etiologi) di resume, jangan diasumsikan.');
  if(dagger)lines.push('<b>Dagger:</b> pastikan pasangan asterisk-nya ikut tercatat.');
  if(mode==='idrg')lines.push('<b>Mode iDRG:</b> gunakan kode ICD-IM sesuai kamus resmi Kemenkes. Jangan campur kode IM ke grouping INA-CBG, dan sebaliknya.');
@@ -2763,7 +2986,10 @@ function cek(){
 }
 function pasang(){
  var view=document.getElementById('view');
- if(!view||document.getElementById('rk-kode'))return;
+ var boleh=window.currentUser&&window.currentUser.role==='koder'&&window.view==='tugas';
+ var ada=document.getElementById('rk-kode');
+ if(!boleh){if(ada)ada.remove();return;}
+ if(!view||ada)return;
  var d=document.createElement('section');d.id='rk-kode';
  d.innerHTML='<h2>Input Kode Manual</h2><div>Ketik kode ICD-10 / ICD-9-CM seperti di prototipe, lalu cek format, dagger/asterisk, dan kamus demo.</div><div class="row"><input id="rk-input" placeholder="Contoh: J18.9 / M01.3* / 47.09" aria-label="Kode ICD"><select id="rk-mode" aria-label="Mode grouping"><option value="inacbg">INA-CBG</option><option value="idrg">iDRG + ICD-IM</option></select><button id="rk-cek" type="button">Cek Kode</button></div><div id="rk-hasil" role="status"></div>';
  view.insertBefore(d,view.firstChild);
