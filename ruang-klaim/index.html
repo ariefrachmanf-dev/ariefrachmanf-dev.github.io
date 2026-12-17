@@ -113,6 +113,7 @@ dialog{border:0;border-radius:16px;padding:0;max-width:min(640px,92vw);width:100
 .inline-form{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .inline-form input,.inline-form select{padding:11px 12px;border:1px solid #9db8b0;border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
 .inline-form input{flex:1;min-width:170px;text-transform:uppercase}
+.akun-demo{display:grid;gap:8px;margin-top:14px}.akun-demo button{display:flex;justify-content:space-between;gap:10px;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--ink);font:inherit;cursor:pointer}.akun-demo button:hover{border-color:var(--teal)}.akun-demo small{color:var(--mut)}.login-error{display:none;background:var(--warn-bg);color:var(--warn-ink);border-radius:10px;padding:10px 12px;margin-top:12px;font-size:14px}
 .hasil-box{margin-top:14px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;line-height:1.6}
 @media(max-width:1020px){.hero,.faq,.kontak{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}.manfaat{grid-template-columns:1fr}.auth{grid-template-columns:1fr}.auth-side{padding:28px 24px}.auth-side .mid{margin:26px 0}.tahap-grid{grid-template-columns:1fr}.berkas-panel{position:static}}
 @media(max-width:760px){.shell{grid-template-columns:1fr}.sidebar{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}.sidebar h4,.sidebar .fasilitas{display:none}.side-item{width:auto}.sidebar .keluar{margin:0}.topbar{padding:12px 16px}.content{padding:20px 16px 90px}.stepper{grid-template-columns:repeat(4,1fr)}.stats,.pilihan,.kv{grid-template-columns:1fr}.topnav{flex-wrap:wrap}.topnav nav{order:3;width:100%;justify-content:center;gap:18px}.grid4{grid-template-columns:1fr}}
@@ -124,6 +125,7 @@ dialog{border:0;border-radius:16px;padding:0;max-width:min(640px,92vw);width:100
 <h2 id="manual-title">Manual book Medical Go</h2>
 <p><b>Ini simulasi demo.</b> Semua nama, berkas MG-0248, dan kelas BPJS adalah data contoh. Tidak ada data yang dikirim ke BPJS. Jangan masukkan data pasien asli.</p>
 <h3>Alur 8 tahap</h3><p>01 Verifikasi pasien → 02 Pencatatan gejala → 03 Keputusan lab → 04 Hasil laboratorium (bisa dilewati lewat Jalur tanpa laboratorium) → 05 Analisis dokter → 06 Ringkasan klasifikasi → 07 Pencocokan regulasi → 08 Penetapan dan klaim. Bila hasil pencocokan belum terkonfirmasi, berkas masuk Tinjauan manual dan penetapan ditunda.</p>
+<h3>Akun contoh per peran alur</h3><p>Kata sandi semua akun: <b>demo123</b>. administrasi@contoh.invalid (Petugas administrasi, tahap 01) · klinis@contoh.invalid (Petugas klinis, 02) · dokter@contoh.invalid (Dokter pemeriksa, 03 &amp; 05) · lab@contoh.invalid (Petugas laboratorium, 04) · verifikator@contoh.invalid (Verifikator klaim, 06 &amp; 07) · berwenang@contoh.invalid (Petugas berwenang, 08). Peran aktif tampil di kanan atas dan Profil rumah sakit.</p>
 <h3>Input kode manual (tahap 07)</h3><p>Ketik kode ICD-10 (contoh J18.9) atau ICD-9-CM (contoh 47.09), pilih mode INA-CBG atau iDRG + ICD-IM, lalu Cek Kode. Sistem memeriksa format, pasangan dagger/asterisk, dan kamus demo terbatas. Kamus ICD-IM resmi belum tersedia di demo; verifikasi ke sumber resmi sebelum kode dikunci.</p>
 <h3>AI demo (tahap 07)</h3><p>AI demo berjalan lokal di browser, gratis, tanpa layanan AI berbayar. Ia menandai kecocokan berkas untuk ditinjau petugas. AI tidak menentukan kelas BPJS; keputusan akhir tetap pada petugas berwenang.</p>
 <h3>Database demo</h3><p>Indikator di kiri bawah menunjukkan status database demo online. Hasil AI demo dan pengajuan simulasi dicoba disimpan ke database bila tersambung; bila tidak, alur tetap jalan lokal dan statusnya ditulis apa adanya.</p>
@@ -145,13 +147,22 @@ var STAGES=[
 {id:"tahap7",num:"07",side:"Pencocokan regulasi",short:"Regulasi AI",title:"Pencocokan regulasi BPJS",desc:"Tinjau temuan AI terhadap regulasi BPJS dan ketentuan setempat.",role:"Verifikator klaim",note:"Temuan AI merupakan saran. Periksa sumber dan keputusan secara manual."},
 {id:"tahap8",num:"08",side:"Penetapan dan klaim",short:"Klaim",title:"Penetapan dan klaim",desc:"Konfirmasi penetapan kelas dan siapkan pengajuan klaim melalui kanal resmi.",role:"Petugas berwenang",note:"Kelas pada simulasi bukan keputusan resmi BPJS."}];
 var state={pasien:"Sari Wulandari",lab:true};
+var AKUN=[
+{username:"administrasi",email:"administrasi@contoh.invalid",password:"demo123",nama:"Dewi Lestari",peran:"Petugas administrasi",tahap:"Tahap 01 · Verifikasi pasien",akses:"Memverifikasi identitas dan kepesertaan pasien, mencatat pasien baru, dan membuka berkas klaim."},
+{username:"klinis",email:"klinis@contoh.invalid",password:"demo123",nama:"Bimo Prasetyo",peran:"Petugas klinis",tahap:"Tahap 02 · Pencatatan gejala",akses:"Mencatat keluhan, riwayat singkat, dan hasil pemeriksaan awal pasien."},
+{username:"dokter",email:"dokter@contoh.invalid",password:"demo123",nama:"dr. Rahma Aditya",peran:"Dokter pemeriksa",tahap:"Tahap 03 & 05 · Keputusan lab dan analisis dokter",akses:"Memutuskan kebutuhan pemeriksaan laboratorium dan menyusun analisis serta klasifikasi awal."},
+{username:"lab",email:"lab@contoh.invalid",password:"demo123",nama:"Andi Saputra",peran:"Petugas laboratorium",tahap:"Tahap 04 · Hasil laboratorium",akses:"Memasukkan dan melampirkan hasil laboratorium yang sudah disahkan."},
+{username:"verifikator",email:"verifikator@contoh.invalid",password:"demo123",nama:"Rani Putri",peran:"Verifikator klaim",tahap:"Tahap 06 & 07 · Ringkasan dan pencocokan regulasi",akses:"Meninjau kelengkapan berkas, mencocokkan regulasi, dan menyiapkan pengajuan. Catatan klinis dan hasil laboratorium dikelola petugas sesuai perannya."},
+{username:"berwenang",email:"berwenang@contoh.invalid",password:"demo123",nama:"Maya Kusuma",peran:"Petugas berwenang",tahap:"Tahap 08 · Penetapan dan klaim",akses:"Mengonfirmasi penetapan kelas dan menyiapkan pengajuan klaim melalui kanal resmi."}];
+function akunAktif(){try{var u=sessionStorage.getItem("rk_akun");var a=AKUN.filter(function(x){return x.username===u;})[0];if(a)return a;}catch(e){}return AKUN[4];}
+function setAkun(a){try{sessionStorage.setItem("rk_akun",a.username);}catch(e){}}
 function logo(navy){return '<a class="logo'+(navy?" on-navy":"")+'" href="#/landing"><span class="plus" aria-hidden="true">+</span>Medical Go</a>';}
 function sidebar(aktif){var h='<aside class="sidebar">'+logo(true)+'<div class="fasilitas"><b>RS Tunas Sehat</b><span>Lingkungan demo</span></div><h4>RUANG KERJA</h4>'
 +'<a class="side-item'+(aktif==="dashboard"?" aktif":"")+'" href="#/dashboard">▦ Dashboard</a>'
 +'<a class="side-item'+(aktif==="profil"?" aktif":"")+'" href="#/profil">◉ Profil rumah sakit</a><h4>ALUR KLAIM</h4>';
 STAGES.forEach(function(s){h+='<a class="side-item'+(aktif===s.id?" aktif":"")+'" href="#/'+s.id+'">'+s.num+' '+esc(s.side)+'</a>';});
-return h+'<a class="side-item keluar" href="#/landing">↩ Keluar</a></aside>';}
-function shell(aktif,crumb,isi){return '<div class="shell">'+sidebar(aktif)+'<div class="main"><div class="topbar"><div class="crumb">Portal rumah sakit / <b>'+esc(crumb)+'</b></div><div class="akun"><b>Rani Putri</b><span>Verifikator</span></div></div><main class="content">'+isi+'</main></div></div>';}
+return h+'<a class="side-item keluar" id="btn-keluar" href="#/landing">↩ Keluar</a></aside>';}
+function shell(aktif,crumb,isi){var a=akunAktif();return '<div class="shell">'+sidebar(aktif)+'<div class="main"><div class="topbar"><div class="crumb">Portal rumah sakit / <b>'+esc(crumb)+'</b></div><div class="akun"><b>'+esc(a.nama)+'</b><span>'+esc(a.peran)+'</span></div></div><main class="content">'+isi+'</main></div></div>';}
 function stepper(i){var h='<nav class="stepper" aria-label="Tahap klaim">';STAGES.forEach(function(s,j){h+='<button type="button" class="'+(j===i?"aktif":j<i?"selesai":"")+'" data-go="'+s.id+'"><b>'+s.num+'</b>'+esc(s.short)+'</button>';});return h+'</nav>';}
 function berkasPanel(role,note){return '<aside class="berkas-panel"><div class="eyebrow" style="color:var(--mint)">BERKAS PASIEN</div><h3>MG-0248</h3><div>'+esc(state.pasien)+'</div><div class="small">RS Tunas Sehat · 17 Des 2026</div><p><span class="chip">DATA SIMULASI</span></p><div class="pj"><div class="small">Penanggung jawab</div><div class="small">Peran pada tahap ini</div><b>'+esc(role)+'</b><p class="small">'+esc(note)+'</p></div></aside>';}
 function tahapPage(idx,isi,aksi){var s=STAGES[idx];return shell(s.id,s.side,'<div class="eyebrow">BERKAS MG-0248 / TAHAP '+s.num+' DARI 08</div><h1>'+esc(s.title)+'</h1><p class="mut">'+esc(s.desc)+'</p>'+stepper(idx)+'<div class="tahap-grid"><section class="card">'+isi+'</section>'+berkasPanel(s.role,s.note)+'</div><div class="aksi-bawah">'+aksi+'</div>');}
@@ -183,10 +194,14 @@ function authShell(judul,sub,isi){
  +'<div class="akses-box"><div class="ico">🛡</div><div><b>Akses khusus rumah sakit</b><div class="small">Gunakan email resmi fasilitas Anda.</div></div></div></div>'
  +'<div class="small" style="letter-spacing:.12em;color:var(--mint)">MEDICAL GO / VERIFIKASI KLAIM BPJS</div></aside>'
  +'<main class="auth-main"><div class="auth-form">'+isi+'</div></main></div>';}
-PAGES.masuk=function(){return authShell("Satu portal. Satu alur klaim.","Kelola berkas pasien, tinjau kecocokan regulasi, dan siapkan pengajuan klaim BPJS.",
- '<a class="backlink" href="#/landing">← Kembali ke beranda</a><h2>Masuk ke portal</h2><p class="mut">Gunakan akun resmi rumah sakit untuk melanjutkan.</p>'
- +'<form id="form-masuk">'+field("Email resmi rumah sakit","","nama@rumahsakit.id","email")+field("Kata sandi","","Masukkan kata sandi","password")
+PAGES.masuk=function(){var daftar=AKUN.map(function(a){return '<button type="button" data-akun="'+a.username+'"><span><b>'+esc(a.peran)+'</b><br><small>'+esc(a.email)+'</small></span><small>'+esc(a.tahap.split(" · ")[0])+'</small></button>';}).join("");
+ return authShell("Satu portal. Satu alur klaim.","Kelola berkas pasien, tinjau kecocokan regulasi, dan siapkan pengajuan klaim BPJS.",
+ '<a class="backlink" href="#/landing">← Kembali ke beranda</a><h2>Masuk ke portal</h2><p class="mut">Gunakan akun sesuai peran Anda pada alur klaim. Peran ditentukan dari akun yang masuk.</p>'
+ +'<form id="form-masuk"><div class="field"><label>Email resmi rumah sakit</label><input id="login-email" type="email" placeholder="nama@contoh.invalid" autocomplete="username" required></div>'
+ +'<div class="field"><label>Kata sandi</label><input id="login-password" type="password" placeholder="Masukkan kata sandi" autocomplete="current-password" required></div>'
+ +'<div class="login-error" id="login-error" role="alert"></div>'
  +'<p class="small mut">🛡 Lupa kata sandi? Hubungi admin rumah sakit.</p><button class="btn wide" type="submit">Masuk →</button></form>'
+ +'<h3 style="margin:22px 0 4px;color:var(--navy)">Akun contoh per peran</h3><p class="small mut" style="margin:0">Klik satu akun untuk mengisi formulir. Kata sandi semua akun contoh: <b>demo123</b>.</p><div class="akun-demo">'+daftar+'</div>'
  +'<p style="text-align:center">Belum punya akun? <a href="#/daftar"><b>Daftar rumah sakit</b></a></p>');};
 PAGES.daftar=function(){return authShell("Mulai di Medical Go.","Daftarkan fasilitas dan akun penanggung jawab untuk meminta akses portal.",
  '<a class="backlink" href="#/landing">← Kembali ke beranda</a><h2>Daftar rumah sakit</h2><p class="mut">Ajukan akses untuk rumah sakit Anda.</p>'
@@ -200,8 +215,9 @@ PAGES["pendaftaran-tercatat"]=function(){return authShell("Satu portal. Satu alu
  +'<p class="mut">Dalam simulasi, permintaan akses rumah sakit telah dicatat. Pada layanan resmi, admin akan meninjau permintaan sebelum akun dapat digunakan.</p>'
  +'<p><a class="btn wide" href="#/masuk">Kembali ke halaman masuk</a></p>');};
 PAGES.dashboard=function(){
+ var a=akunAktif();
  var kartu=[["01 ↗","Verifikasi pasien","Identitas & kepesertaan"],["02 ↗","Pencatatan gejala","Keluhan & riwayat"],["03 ↗","Keputusan pemeriksaan lab","Evaluasi kebutuhan lab"],["04 ↗","Hasil laboratorium","Input & lampiran hasil"],["05 ↗","Analisis dokter","Temuan & klasifikasi awal"],["06 ↗","Ringkasan klasifikasi","Telaah seluruh berkas"],["07 ↗","Pencocokan regulasi","Pemeriksaan berbantuan AI"],["08 ↗","Penetapan dan klaim","Kelas & pengajuan"]];
- var h='<div class="head-row"><div><div class="eyebrow">RUANG KERJA VERIFIKATOR</div><h1>Dashboard klaim</h1><p class="mut">Pantau berkas dan buka tahapan verifikasi klaim BPJS.</p></div><a class="btn" href="#/tambah-pasien">Tambah pasien</a></div>'
+ var h='<div class="head-row"><div><div class="eyebrow">RUANG KERJA '+esc(a.peran.toUpperCase())+'</div><h1>Dashboard klaim</h1><p class="mut">Pantau berkas dan buka tahapan verifikasi klaim BPJS.</p></div><a class="btn" href="#/tambah-pasien">Tambah pasien</a></div>'
  +'<div class="prioritas"><div><div class="eyebrow" style="color:var(--mint)">BERKAS CONTOH · MG-0248</div><h2>Tinjau berkas Sari Wulandari</h2><p>Hasil analisis sudah tersedia untuk pencocokan regulasi.</p></div><a class="btn mint" href="#/tahap7">Lanjutkan tinjauan →</a></div>'
  +'<div class="stats"><div class="stat"><div class="ico">▤</div><div><div class="n">24</div><div class="mut small">Berkas aktif</div></div></div>'
  +'<div class="stat"><div class="ico">◷</div><div><div class="n">08</div><div class="mut small">Menunggu tinjauan</div></div></div>'
@@ -215,11 +231,12 @@ PAGES.dashboard=function(){
  +'</tbody></table></div>';
  return shell("dashboard","Dashboard",h);};
 PAGES.profil=function(){
+ var a=akunAktif();
  var isi='<div class="eyebrow">PENGATURAN AKUN</div><h1>Profil rumah sakit</h1><p class="mut">Lihat informasi fasilitas, akun, dan cakupan akses Anda.</p>'
  +'<div class="prioritas"><div><div class="eyebrow" style="color:var(--mint)">Fasilitas contoh · MG-RS-0062</div><h2>RS Tunas Sehat</h2></div><span class="chip">AKUN DEMO</span></div>'
- +'<section class="card"><h2>Akun petugas</h2>'+kv([["Nama lengkap","Rani Putri"],["Email akun","rani.putri@contoh.invalid"],["Peran","Verifikator klaim"],["Status akun","Aktif · simulasi"]])+'</section>'
+ +'<section class="card"><h2>Akun petugas</h2>'+kv([["Nama lengkap",a.nama],["Email akun",a.email],["Peran",a.peran],["Tahap alur",a.tahap],["Status akun","Aktif · simulasi"]])+'</section>'
  +'<section class="card" style="margin-top:16px"><h2>Informasi fasilitas</h2>'+kv([["Nama fasilitas","RS Tunas Sehat"],["Kode fasilitas","MG-RS-0062"],["Kontak admin","admin@contoh.invalid"],["Alamat fasilitas","Belum dicantumkan"]])
- +'<div class="notice"><b>Hak akses verifikator</b><br>Meninjau data administratif, mencocokkan regulasi, dan menyiapkan pengajuan. Catatan klinis dan hasil laboratorium dikelola oleh petugas sesuai perannya.</div></section>'
+ +'<div class="notice"><b>Hak akses '+esc(a.peran.toLowerCase())+'</b><br>'+esc(a.akses)+'</div></section>'
  +'<div class="aksi-bawah"><a class="btn ghost" href="#/dashboard">Kembali ke dashboard</a></div>';
  return shell("profil","Profil",isi);};
 function tambahPage(contoh){
@@ -366,7 +383,9 @@ function render(){
  app.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(){go(b.getAttribute("data-go"));});});
  app.querySelectorAll("[data-scroll]").forEach(function(b){b.addEventListener("click",function(e){e.preventDefault();var id=b.getAttribute("data-scroll");if(id==="top"){window.scrollTo({top:0,behavior:"smooth"});return;}var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:"smooth"});});});
  app.querySelectorAll("[data-lab]").forEach(function(b){b.addEventListener("click",function(){state.lab=b.getAttribute("data-lab")==="perlu";go(state.lab?"tahap4":"tanpa-lab");});});
- var fm=document.getElementById("form-masuk");if(fm)fm.addEventListener("submit",function(e){e.preventDefault();loginApi();go("dashboard");});
+ app.querySelectorAll("[data-akun]").forEach(function(b){b.addEventListener("click",function(){var a=AKUN.filter(function(x){return x.username===b.getAttribute("data-akun");})[0];if(!a)return;document.getElementById("login-email").value=a.email;document.getElementById("login-password").value=a.password;var er=document.getElementById("login-error");if(er)er.style.display="none";});});
+ var bk=document.getElementById("btn-keluar");if(bk)bk.addEventListener("click",function(){try{sessionStorage.removeItem("rk_akun");}catch(e){}});
+ var fm=document.getElementById("form-masuk");if(fm)fm.addEventListener("submit",function(e){e.preventDefault();var email=document.getElementById("login-email").value.trim().toLowerCase();var pw=document.getElementById("login-password").value;var a=AKUN.filter(function(x){return (x.email===email||x.username===email)&&x.password===pw;})[0];if(!a){var er=document.getElementById("login-error");er.textContent="Akun atau kata sandi contoh tidak cocok. Pilih satu akun per peran di bawah, kata sandinya demo123.";er.style.display="block";return;}setAkun(a);loginApi();go("dashboard");});
  var fd=document.getElementById("form-daftar");if(fd)fd.addEventListener("submit",function(e){e.preventDefault();go("pendaftaran-tercatat");});
  var ba=document.getElementById("btn-ai");if(ba)ba.addEventListener("click",jalankanAI);
  var bc=document.getElementById("rk-cek");if(bc){bc.addEventListener("click",cekKode);document.getElementById("rk-input").addEventListener("keydown",function(e){if(e.key==="Enter")cekKode();});}
