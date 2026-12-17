@@ -99,6 +99,11 @@ th{color:var(--mut);font-size:12px;letter-spacing:.06em;text-transform:uppercase
 .berkas-panel .pj b{color:var(--mint)}
 .aksi-bawah{display:flex;justify-content:space-between;gap:12px;margin-top:20px;flex-wrap:wrap}
 .aksi-bawah .kanan{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto}
+.ringkasan-tahap1{background:#f4f8f7;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:20px}
+.ringkasan-tahap1 h2{font-size:17px;margin:2px 0 4px}
+.ringkasan-tahap1 .kv{margin-top:10px}
+.ringkasan-tahap1 dt{color:#5b6b66;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.ringkasan-tahap1 dd{margin:2px 0 8px;font-weight:600}
 .notice{background:var(--mint);color:var(--navy);border-radius:12px;padding:16px 18px;margin-top:16px}
 .notice.warn{background:var(--warn-bg);color:var(--warn-ink)}
 .baris-status{display:flex;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
@@ -551,7 +556,16 @@ return h+'<a class="side-item keluar" id="btn-keluar" data-keluar href="#/landin
 function shell(aktif,crumb,isi){var a=akunAktif();return '<div class="shell">'+sidebar(aktif)+'<div class="main"><div class="topbar"><div class="crumb">Portal rumah sakit / <b>'+esc(crumb)+'</b></div><div class="topbar-kanan"><div class="akun"><b>'+esc(a.nama)+'</b><span>'+esc(a.peran)+'</span></div><button type="button" class="btn ghost btn-keluar" data-keluar title="Keluar dari portal dan bersihkan sesi">↩ Keluar</button></div></div><main class="content">'+isi+'</main></div></div>';}
 function stepper(i){var h='<nav class="stepper" aria-label="Tahap klaim">';STAGES.forEach(function(s,j){if(!boleh(s.id))return;h+='<button type="button" class="'+(j===i?"aktif":j<i?"selesai":"")+'" data-go="'+s.id+'"><b>'+s.num+'</b>'+esc(s.short)+'</button>';});return h+'</nav>';}
 function berkasPanel(role,note){return '<aside class="berkas-panel"><div class="eyebrow" style="color:var(--mint)">BERKAS PASIEN</div><h3>MG-0248</h3><div>'+esc(state.pasien)+'</div><div class="small">RS Tunas Sehat · 17 Des 2026</div><p><span class="chip">DATA SIMULASI</span></p><div class="pj"><div class="small">Penanggung jawab</div><div class="small">Peran pada tahap ini</div><b>'+esc(role)+'</b><p class="small">'+esc(note)+'</p></div></aside>';}
-function tahapPage(idx,isi,aksi){var s=STAGES[idx];return shell(s.id,s.side,'<div class="eyebrow">BERKAS MG-0248 / TAHAP '+s.num+' DARI 08</div><h1>'+esc(s.title)+'</h1><p class="mut">'+esc(s.desc)+'</p>'+stepper(idx)+'<div class="tahap-grid"><section class="card">'+isi+'</section>'+berkasPanel(s.role,s.note)+'</div><div class="aksi-bawah">'+aksi+'</div>');}
+function ringkasanTahap1(){var v=muatPasien(),k=muatKepesertaan(),mode=(docState&&docState.modeDokumen)||"lengkap";
+ var modeLabel=mode==="umum"?"Tidak ada BPJS \u2014 pasien umum / mandiri":mode==="ktp"?"KTP saja (nomor kartu dicari dari NIK)":"KTP + kartu BPJS";
+ var tunggakan=k.tunggakan+(Number(k.tunggakanBulan)>0?" ("+k.tunggakanBulan+" bulan)":"");
+ var rujukan=k.statusRujukan+(k.nomorRujukan?" \u00b7 "+k.nomorRujukan:"")+(k.asalRujukan?" \u00b7 dari "+k.asalRujukan:"");
+ var sep=k.statusSEP+(k.nomorSEP?" \u00b7 "+k.nomorSEP:"");
+ return '<section class="ringkasan-tahap1" aria-label="Ringkasan data tahap 01"><div class="eyebrow">DARI TAHAP 01 \u00b7 VERIFIKASI PASIEN</div>'
+ +'<h2>Ringkasan pasien &amp; kepesertaan</h2><p class="mut small">Data dari tahap 01, hanya untuk dibaca di tahap ini. Perubahan dilakukan petugas administrasi di tahap 01.</p>'
+ +kv([["Pasien",v.nama||"-"],["Tanggal lahir",v.tglLahir||"-"],["Alamat",v.alamat||"-"],["NIK",samarkan(v.nik)],["Nomor kartu BPJS",mode==="umum"?"\u2014 (pasien umum)":(v.nomorKartu?samarkan(v.nomorKartu):"Dicari dari NIK")],["Dokumen yang dibawa",modeLabel],["Faskes",(v.faskesTingkat||"")+(v.namaFaskes?" \u00b7 "+v.namaFaskes:"")],["Tanggal kunjungan",v.tglKunjung||v.tglKunjungan||"-"],["Status kepesertaan",mode==="umum"?"Umum / non-BPJS":(k.statusKepesertaan||"-")],["Tunggakan",mode==="umum"?"\u2014":tunggakan],["Kelas rawat",k.kelasRawat||"-"],["Rujukan",mode==="umum"?"\u2014 (pasien umum)":rujukan],["SEP",mode==="umum"?"\u2014 (pasien umum)":sep],["Poli / unit tujuan",k.poliTujuan||"-"],["Keluhan awal",k.keluhanAwal||"-"]])
+ +'</section>';}
+function tahapPage(idx,isi,aksi){var s=STAGES[idx];return shell(s.id,s.side,'<div class="eyebrow">BERKAS MG-0248 / TAHAP '+s.num+' DARI 08</div><h1>'+esc(s.title)+'</h1><p class="mut">'+esc(s.desc)+'</p>'+stepper(idx)+'<div class="tahap-grid"><section class="card">'+(idx>0?ringkasanTahap1():"")+isi+'</section>'+berkasPanel(s.role,s.note)+'</div><div class="aksi-bawah">'+aksi+'</div>');}
 function kv(pairs){var h='<dl class="kv">';pairs.forEach(function(p){h+='<div><dt>'+esc(p[0])+'</dt><dd>'+esc(p[1])+'</dd></div>';});return h+'</dl>';}
 function field(label,val,ph,type){return '<div class="field"><label>'+esc(label)+'</label><input type="'+(type||"text")+'" value="'+esc(val||"")+'" placeholder="'+esc(ph||"")+'"></div>';}
 function fieldId(label,id,val,ph){return '<div class="field"><label for="'+id+'">'+esc(label)+'</label><input id="'+id+'" type="text" value="'+esc(val||"")+'" placeholder="'+esc(ph||"")+'" autocomplete="off"></div>';}
@@ -764,7 +778,7 @@ PAGES.tahap8=function(){return tahapPage(7,penetapanCard("SIAP DIAJUKAN")
  '<a class="btn ghost" href="#/tahap7">Kembali</a><span class="kanan"><button class="btn" type="button" id="btn-ajukan">Simulasikan pengajuan</button></span>');};
 PAGES["tanpa-lab"]=function(){var s=STAGES[4];
  return shell("tahap5","Analisis dokter",'<div class="eyebrow">BERKAS MG-0248 / TAHAP 05 DARI 08</div><h1>Analisis tanpa laboratorium</h1><p class="mut">Simpan alasan klinis ketika pemeriksaan lab tidak diperlukan.</p>'+stepper(4)
- +'<div class="tahap-grid"><section class="card"><h2>Analisis tanpa pemeriksaan lab</h2><p class="mut">Jalur alternatif bila dokter memutuskan bahwa lab tidak diperlukan.</p>'
+ +'<div class="tahap-grid"><section class="card">'+ringkasanTahap1()+'<h2>Analisis tanpa pemeriksaan lab</h2><p class="mut">Jalur alternatif bila dokter memutuskan bahwa lab tidak diperlukan.</p>'
  +kv([["Dokter pemeriksa","dr. Rahma Aditya"],["Status pemeriksaan lab","Tidak diperlukan"]])
  +'<div class="field"><label>Alasan melewati lab</label><textarea>Contoh: dokter mencatat bahwa evaluasi awal tidak memerlukan pemeriksaan penunjang.</textarea></div>'
  +'<div class="field"><label>Saran dokter</label><textarea>Pantau keluhan dan evaluasi ulang sesuai catatan dokter.</textarea></div>'
@@ -773,7 +787,7 @@ PAGES["tanpa-lab"]=function(){var s=STAGES[4];
  +'<div class="aksi-bawah"><a class="btn ghost" href="#/tahap3">Kembali</a><span class="kanan"><a class="btn ghost" href="#/dashboard">Kembali ke dashboard</a><a class="btn" href="#/tahap6">Simpan &amp; buka ringkasan</a></span></div>');};
 PAGES["tinjauan-manual"]=function(){
  return shell("tahap7","Pencocokan regulasi",'<div class="eyebrow">BERKAS MG-0248 / TAHAP 07 DARI 08</div><h1>Tinjauan manual regulasi</h1><p class="mut">Tunda penetapan jika hasil pencocokan belum dapat dikonfirmasi.</p>'+stepper(6)
- +'<div class="tahap-grid"><section class="card"><h2>Berkas tertahan untuk tinjauan</h2><p class="mut">Penetapan kelas belum dapat dilakukan dari hasil pencocokan ini.</p>'
+ +'<div class="tahap-grid"><section class="card">'+ringkasanTahap1()+'<h2>Berkas tertahan untuk tinjauan</h2><p class="mut">Penetapan kelas belum dapat dilakukan dari hasil pencocokan ini.</p>'
  +'<div class="notice warn"><b>Kecocokan belum terkonfirmasi</b><br>Rujukan setempat belum terverifikasi. Jangan konfirmasi kelas atau mengajukan klaim.</div>'
  +statusRow("Rujukan kebijakan wilayah","Periksa sumber resmi, nomor aturan, dan tanggal berlakunya.","Belum diverifikasi",true)
  +'<div class="field"><label>Catatan tindak lanjut</label><textarea>Verifikator perlu mengecek rujukan resmi dan merekam hasil konfirmasi sebelum membuka penetapan.</textarea></div></section>'
@@ -781,7 +795,7 @@ PAGES["tinjauan-manual"]=function(){
  +'<div class="aksi-bawah"><a class="btn ghost" href="#/tahap7">Kembali ke hasil pencocokan</a></div>');};
 PAGES["pengajuan-tercatat"]=function(){
  return shell("tahap8","Pengajuan tercatat",'<div class="eyebrow">BERKAS MG-0248 / TAHAP 08 DARI 08</div><h1>Pengajuan klaim tercatat</h1><p class="mut">Simulasi pengajuan selesai. Tidak ada data yang dikirim ke BPJS.</p>'+stepper(7)
- +'<div class="tahap-grid"><section class="card"><h2>Ringkasan pengajuan simulasi</h2><p class="mut">Nomor referensi contoh: SIM-MG-0248.</p>'
+ +'<div class="tahap-grid"><section class="card">'+ringkasanTahap1()+'<h2>Ringkasan pengajuan simulasi</h2><p class="mut">Nomor referensi contoh: SIM-MG-0248.</p>'
  +'<div class="eyebrow" style="margin-top:16px">KELAS BPJS · SIMULASI</div><div class="kelas">Kelas 2</div><p><span class="chip">PENGAJUAN TERCATAT</span></p>'
  +kv([["Dasar penetapan","Hak peserta · dinyatakan sesuai pada simulasi"],["Dikonfirmasi oleh","Rani Putri · Verifikator demo"],["Berkas klaim","Gejala, hasil lab, saran, analisis, dan hasil tinjauan — Lengkap"]])
  +'<div class="notice warn"><b>Status pengajuan resmi belum tersedia</b><br>Verifikator perlu mengirim berkas melalui kanal BPJS yang resmi dan melacak hasilnya di sana.</div>'
