@@ -391,7 +391,8 @@ img{max-width:100%}
 <li>Langkah 2 <b>Terapi, tindakan, dan tindak lanjut</b> wajib lengkap. Tulis terapi dan tindakan yang benar-benar diberikan; bila tidak ada tindakan prosedural, tulis apa adanya.</li>
 <li>Langkah 3 <b>Usulan kode AI demo dan sikap dokter</b> berlabel <b>DEMO — BUKAN KODE FINAL</b>: pencocokan kata kunci diagnosis/tindakan ke kamus demo kecil. Pilih sikap dokter atas usulan itu. Koder memeriksa bukti dan mengunci kode di tahap 07.</li>
 <li>Panel hasil menampilkan <b>✓ Lengkap</b> hanya bila keputusan lab tahap 03 lengkap, hasil laboratorium tahap 04 lengkap dan sudah disahkan pada jalur perlu lab (jalur tanpa lab tidak dipaksakan hasil lab), serta analisis, diagnosis utama, terapi, tindakan, tindak lanjut, dan sikap atas usulan terisi. Bila <b>✗ Belum lengkap</b>, tombol serah terkunci dengan daftar kekurangannya.</li>
-<li>Klik <b>Serahkan ke verifikator — ringkasan tahap 06</b> hanya bila panel Lengkap dan analisis sudah tersimpan terkunci. Ringkasan analisis tampil hanya-baca di tahap 06.</li>
+<li>Langkah 4 <b>Opsional — penyakit memburuk, rujuk lab dulu</b>: bawaan <b>Tidak</b> (lanjut ringkasan seperti biasa). Bila keadaan pasien memburuk dan dokter perlu hasil lab baru, pilih <b>Ya</b>, isi alasan memburuk, jenis pemeriksaan, indikasi, dan prioritas, klik <b>Simpan</b>, lalu <b>Rujuk ke laboratorium — tahap 04</b>. Berkas diarahkan ke petugas laboratorium dengan order baru; hasil lab lama tidak dipakai lagi dan tombol ke verifikator terkunci. Sesudah hasil baru lengkap dan disahkan, dokter meninjau ulang analisis di tahap 05, mengubah pilihan rujuk menjadi <b>Tidak</b>, melengkapi terapi/tindakan/sikap, baru menyerahkan ke verifikator.</li>
+<li>Klik <b>Serahkan ke verifikator — ringkasan tahap 06</b> hanya bila panel Lengkap, analisis sudah tersimpan terkunci, dan pilihan rujuk lab adalah <b>Tidak</b>. Ringkasan analisis tampil hanya-baca di tahap 06.</li>
 </ol>
 <div class="manual-warn">Catatan dokter adalah sumber utama interpretasi klinis. Usulan kode AI demo tidak menegakkan diagnosis dan bukan kode klaim; jangan mengubah diagnosis agar cocok dengan usulan kode atau tarif.</div>
 
@@ -705,8 +706,8 @@ function ringkasanHasilLab(){var d=muatHasilLab(),h=hitungHasilLab(d);
 /* HASIL-LAB-LOGIKA-SELESAI */
 /* ANALISIS-DOKTER-LOGIKA-MULAI */
 var SIKAP_USULAN=["Setuju diteruskan ke koder","Perlu koreksi koder sebelum dikunci","Tidak ada usulan yang cocok — koder menilai dari resume"];
-var ANALISIS_CONTOH={analisisDokter:"Demam hari ke-3 dengan suhu 38,1 °C. Leukosit 12,4 dan CRP 48 di atas nilai rujukan mendukung proses infeksi/inflamasi; tanda vital lain stabil dan tidak ada sesak. Fokus infeksi paling sesuai saluran napas atas, belum ada bukti komplikasi.",diagnosisUtama:"Infeksi saluran napas atas akut",diagnosisSekunder:"Tidak ada diagnosis sekunder yang ditegakkan saat ini",terapi:"Parasetamol bila demam, cairan cukup, istirahat. Antibiotik belum diberikan karena fokus bakteri belum pasti; evaluasi ulang bila demam menetap atau memburuk.",tindakan:"Tidak ada tindakan prosedural; observasi dan edukasi tanda bahaya",tindakLanjut:"Kontrol 2 hari, atau segera kembali bila sesak, demam di atas 39 °C menetap, muntah terus, atau kesadaran menurun.",sikapUsulan:"Setuju diteruskan ke koder"};
-function muatAnalisisDokter(){try{var d=JSON.parse(localStorage.getItem("rk_analisis_dokter")||"null");if(d&&typeof d==="object")return Object.assign({},ANALISIS_CONTOH,d);}catch(e){}return JSON.parse(JSON.stringify(ANALISIS_CONTOH));}
+var ANALISIS_CONTOH={analisisDokter:"Demam hari ke-3 dengan suhu 38,1 °C. Leukosit 12,4 dan CRP 48 di atas nilai rujukan mendukung proses infeksi/inflamasi; tanda vital lain stabil dan tidak ada sesak. Fokus infeksi paling sesuai saluran napas atas, belum ada bukti komplikasi.",diagnosisUtama:"Infeksi saluran napas atas akut",diagnosisSekunder:"Tidak ada diagnosis sekunder yang ditegakkan saat ini",terapi:"Parasetamol bila demam, cairan cukup, istirahat. Antibiotik belum diberikan karena fokus bakteri belum pasti; evaluasi ulang bila demam menetap atau memburuk.",tindakan:"Tidak ada tindakan prosedural; observasi dan edukasi tanda bahaya",tindakLanjut:"Kontrol 2 hari, atau segera kembali bila sesak, demam di atas 39 °C menetap, muntah terus, atau kesadaran menurun.",sikapUsulan:"Setuju diteruskan ke koder",keputusanRujukLab:"tidak",alasanMemburuk:"",pemeriksaanRujuk:[],pemeriksaanRujukLain:"",indikasiRujuk:"",prioritasRujuk:"",persiapanRujuk:"",catatanRujuk:""};
+function muatAnalisisDokter(){try{var d=JSON.parse(localStorage.getItem("rk_analisis_dokter")||"null");if(d&&typeof d==="object"){var r=Object.assign({},ANALISIS_CONTOH,d);if(!Array.isArray(r.pemeriksaanRujuk))r.pemeriksaanRujuk=[];r.pemeriksaanRujuk=r.pemeriksaanRujuk.filter(function(x){return PEMERIKSAAN_LAB.indexOf(x)>=0;});if(r.keputusanRujukLab!=="ya")r.keputusanRujukLab="tidak";return r;}}catch(e){}return JSON.parse(JSON.stringify(ANALISIS_CONTOH));}
 var analisisEditing=false;
 /* Usulan kode AI demo: pencocokan kata kunci diagnosis/tindakan
    dokter ke kamus demo kecil. Berlabel demo, bukan kode final;
@@ -754,10 +755,38 @@ function hitungAnalisisDokter(d){d=d||{};var alasan=[];
    hasil laboratorium tahap 04 lengkap serta sudah disahkan.
    Jalur tanpa lab tidak dipaksakan hasil lab. */
 function gerbangAnalisisDokter(d){var h=hitungAnalisisDokter(d),hd=hitungKeputusanLab(muatKeputusanLab()),alasan=h.alasan.slice();
+ var rj=hitungRujukLab(d);
+ if(rj.ya)alasan.push("Dokter memilih rujuk lab dulu karena penyakit memburuk — berkas belum boleh ke verifikator. "+(rj.lengkap?"Klik Rujuk ke laboratorium — tahap 04, hasil baru diisi petugas lab, lalu dokter meninjau ulang di tahap 05 dan mengubah pilihan ini menjadi Tidak.":"Lengkapi order rujukan dulu: "+rj.alasan.join(" ")));
  if(!hd.lengkap)alasan.push("Keputusan pemeriksaan lab tahap 03 belum lengkap: "+hd.alasan.join(" "));
  else if(hd.perlu){var hl=hitungHasilLab(muatHasilLab());
   if(!hl.lengkap)alasan.push("Hasil laboratorium tahap 04 belum lengkap: "+hl.alasan.join(" "));}
- return{lengkap:alasan.length===0,alasan:alasan,analisis:h,keputusan:hd};}
+ return{lengkap:alasan.length===0,alasan:alasan,analisis:h,keputusan:hd,rujuk:rj};}
+/* Rujuk lab (ulang) opsional dari tahap 05: bila penyakit
+   memburuk, dokter boleh mengarahkan berkas ke laboratorium
+   dulu sebelum ringkasan tahap 06. Opsional dan tidak mengubah
+   jalur normal: pilihan bawaan "tidak" dan gerbang tahap 06
+   tetap seperti semula. Bila "ya", alasan memburuk, order
+   pemeriksaan, indikasi, dan prioritas wajib lengkap; berkas
+   TIDAK boleh lanjut ke verifikator sampai hasil lab baru
+   tahap 04 lengkap dan dokter meninjau ulang di tahap 05. */
+function hitungRujukLab(d){d=d||{};var ya=d.keputusanRujukLab==="ya",alasan=[];
+ var daftar=Array.isArray(d.pemeriksaanRujuk)?d.pemeriksaanRujuk.filter(function(x){return PEMERIKSAAN_LAB.indexOf(x)>=0;}):[];
+ if(ya){
+  if(!String(d.analisisDokter||"").trim())alasan.push("Analisis dokter belum terisi — tulis dulu keadaan memburuknya di langkah 1.");
+  if(!String(d.diagnosisUtama||"").trim())alasan.push("Diagnosis utama / dugaan saat ini belum terisi.");
+  if(!String(d.alasanMemburuk||"").trim())alasan.push("Alasan penyakit memburuk belum terisi.");
+  if(!daftar.length&&!String(d.pemeriksaanRujukLain||"").trim())alasan.push("Jenis pemeriksaan lab rujukan belum dipilih — pilih minimal satu atau tulis pemeriksaan lain.");
+  if(!String(d.indikasiRujuk||"").trim())alasan.push("Indikasi / alasan rujuk lab belum terisi.");
+  if(["Rutin","Segera (cito)"].indexOf(d.prioritasRujuk)<0)alasan.push("Prioritas pemeriksaan rujukan belum dipilih.");
+ }
+ return{ya:ya,lengkap:ya&&alasan.length===0,alasan:alasan,daftar:daftar};}
+function muatRujukLabUlang(){try{var d=JSON.parse(localStorage.getItem("rk_rujuk_lab_ulang")||"null");if(d&&typeof d==="object"&&d.alasanMemburuk)return d;}catch(e){}return null;}
+function ringkasanRujukLabUlang(){var d=muatRujukLabUlang();if(!d)return "";
+ return '<div class="notice warn" style="margin-top:12px"><b>⚠ Rujuk lab (ulang) dari tahap 05 — penyakit memburuk</b><br>'
+ +'Dokter mengarahkan berkas ke laboratorium dulu sebelum ringkasan tahap 06'
+ +(d.jumlah>1?" (rujukan ke-"+d.jumlah+")":"")+'. Alasan memburuk: '+esc(d.alasanMemburuk)
+ +'<br>Order: '+esc((d.daftar||[]).join(", "))+' · Prioritas '+esc(d.prioritasRujuk||"—")
+ +'<br>Indikasi: '+esc(d.indikasiRujuk||"—")+'</div>';}
 function htmlUsulanKode(d,denganJudul){var u=usulanKodeAnalisis(d);
  var kepala=(denganJudul?'<b>Usulan kode AI demo</b> ':'')+'<span class="chip warn">DEMO — BUKAN KODE FINAL</span><br><span class="mut">Pencocokan kata kunci dari diagnosis dan tindakan dokter ke kamus demo kecil. Bukan keluaran model klinis, bukan kode klaim. Koder memeriksa bukti dan mengunci kode di tahap 07; dokter tetap sumber diagnosis.</span>';
  if(!u.length)return kepala+'<p style="margin-top:8px"><b>HATI-HATI:</b> tidak ada kata kunci diagnosis/tindakan yang cocok dengan kamus demo. Bukan berarti diagnosis salah — koder menilai dari resume dan kamus resmi.</p>';
@@ -767,6 +796,7 @@ function htmlUsulanKode(d,denganJudul){var u=usulanKodeAnalisis(d);
 function ringkasanAnalisisDokter(){var d=muatAnalisisDokter(),h=hitungAnalisisDokter(d);
  return '<div class="verif-langkah"><span class="verif-num" aria-hidden="true">✓</span><div class="verif-head"><h2>Analisis dokter (tahap 05)</h2><p class="mut">Ringkasan tahap sebelumnya · hanya-baca. Analisis, diagnosis, terapi, dan tindakan dari dokter pemeriksa.</p></div></div>'
  +'<div class="verif-body">'+kv([["Analisis dokter",d.analisisDokter||"—"],["Diagnosis utama",d.diagnosisUtama||"—"],["Diagnosis sekunder",d.diagnosisSekunder||"—"],["Terapi",d.terapi||"—"],["Tindakan",d.tindakan||"—"],["Rencana tindak lanjut",d.tindakLanjut||"—"],["Sikap atas usulan kode AI demo",d.sikapUsulan||"—"]])
+ +ringkasanRujukLabUlang()
  +'<div class="notice warn" style="margin-top:12px">'+htmlUsulanKode(d,true)+"</div>"
  +(!h.lengkap?'<div class="bahaya-box" role="alert">⚠ Analisis dokter tahap 05 belum lengkap: '+esc(h.alasan.join(" "))+"</div>":"")
  +"</div>";}
@@ -1480,7 +1510,7 @@ PAGES.tahap4=function(){var d=muatHasilLab(),params=parameterOrder();
   +'<td>'+esc(rujukanLab(pr))+'</td><td><span class="flag-lab flag-'+f.flag+'" id="flag-'+pr.kunci+'">'+esc(f.label)+'</span></td></tr>';}).join("");
  return tahapPage(3,
  '<h2>Tugas petugas laboratorium di tahap 04</h2><p class="mut">Baca order dokter tahap 03 (✓), isi hasil terstruktur tiap parameter (langkah 1), lalu lengkapi bukti dan pengesahan hasil (langkah 2). Flag abnormal/kritis dihitung dari nilai rujukan. Data terkunci — klik <b>Edit</b> untuk mengubah, <b>Simpan</b> untuk mengunci lagi. Nilai rujukan di demo ini contoh — rujukan resmi mengikuti laboratorium fasilitas.</p>'
- +ringkasanKeputusanLab()
+ +ringkasanKeputusanLab()+ringkasanRujukLabUlang()
  +'<div class="verif-langkah"><span class="verif-num" aria-hidden="true">1</span><div class="verif-head"><h2>Hasil laboratorium terstruktur</h2><p class="mut">Satu baris per parameter dari pemeriksaan yang diminta dokter. Semua parameter wajib terisi; angka boleh memakai koma desimal.</p></div></div>'
  +'<div class="verif-body">'
  +(params.length?'<div class="table-card" style="overflow-x:auto"><table><thead><tr><th>Parameter</th><th>Hasil</th><th>Nilai rujukan</th><th>Flag</th></tr></thead><tbody>'+baris+'</tbody></table></div>'
@@ -1504,7 +1534,7 @@ PAGES.tahap4=function(){var d=muatHasilLab(),params=parameterOrder();
 function kartuAnalisisDokter(jalurLab){var d=muatAnalisisDokter();
  function area(label,id,key,ph,rows){return '<div class="field"><label for="'+id+'">'+label+' <span aria-hidden="true">*</span></label><textarea id="'+id+'" rows="'+(rows||3)+'" placeholder="'+esc(ph)+'" disabled>'+esc(d[key]||"")+"</textarea></div>";}
  function txt(label,id,key,ph,wajib){return '<div class="field"><label for="'+id+'">'+label+(wajib?' <span aria-hidden="true">*</span>':"")+'</label><input id="'+id+'" type="text" value="'+esc(d[key]||"")+'" placeholder="'+esc(ph)+'" autocomplete="off" disabled></div>';}
- return '<h2>Tugas dokter pemeriksa di tahap 05'+(jalurLab?"":" (jalur tanpa laboratorium)")+'</h2><p class="mut">'+(jalurLab?"Baca pencatatan klinis awal tahap 02 dan hasil laboratorium tahap 04 (✓)":"Baca pencatatan klinis awal tahap 02 dan keputusan tanpa lab tahap 03 (✓)")+', tulis analisis dan diagnosis (langkah 1), terapi dan tindakan (langkah 2), lalu pilih sikap atas usulan kode AI demo (langkah 3). Data terkunci — klik <b>Edit</b> untuk mengubah, <b>Simpan</b> untuk mengunci lagi.</p>'
+ return '<h2>Tugas dokter pemeriksa di tahap 05'+(jalurLab?"":" (jalur tanpa laboratorium)")+'</h2><p class="mut">'+(jalurLab?"Baca pencatatan klinis awal tahap 02 dan hasil laboratorium tahap 04 (✓)":"Baca pencatatan klinis awal tahap 02 dan keputusan tanpa lab tahap 03 (✓)")+', tulis analisis dan diagnosis (langkah 1), terapi dan tindakan (langkah 2), lalu pilih sikap atas usulan kode AI demo (langkah 3). Langkah 4 opsional: bila penyakit memburuk, dokter bisa merujuk lab dulu sebelum ringkasan. Data terkunci — klik <b>Edit</b> untuk mengubah, <b>Simpan</b> untuk mengunci lagi.</p>'
  +ringkasanKlinisAwal()
  +(jalurLab?ringkasanHasilLab():ringkasanKeputusanLab())
  +'<div class="verif-langkah"><span class="verif-num" aria-hidden="true">1</span><div class="verif-head"><h2>Analisis dan diagnosis dokter pemeriksa</h2><p class="mut">Dokter pemeriksa: dr. Rahma Aditya. Catatan dokter adalah sumber utama interpretasi klinis; AI demo di bawah hanya mengusulkan kode, tidak menegakkan diagnosis.</p></div></div>'
@@ -1525,13 +1555,27 @@ function kartuAnalisisDokter(jalurLab){var d=muatAnalisisDokter();
  +'<div class="field" style="margin-top:12px"><label for="analisis-sikap">Sikap dokter atas usulan kode <span aria-hidden="true">*</span></label><select id="analisis-sikap" disabled><option value="">— pilih —</option>'
  +SIKAP_USULAN.map(function(o){return '<option value="'+esc(o)+'"'+(d.sikapUsulan===o?" selected":"")+">"+esc(o)+"</option>";}).join("")
  +"</select></div>"
+ +'</div>'
+ +'<div class="verif-langkah"><span class="verif-num" aria-hidden="true">4</span><div class="verif-head"><h2>Opsional — penyakit memburuk, rujuk lab dulu</h2><p class="mut">Hanya bila keadaan pasien memburuk dan dokter perlu hasil lab (baru) sebelum ringkasan tahap 06. Bawaan: tidak. Bila dipilih ya, berkas diarahkan ke petugas laboratorium tahap 04 dengan order baru, tombol ke verifikator terkunci, dan sesudah hasil baru lengkap dokter meninjau ulang analisis di tahap 05 ini.</p></div></div>'
+ +'<div class="verif-body">'
+ +'<div class="field"><label for="analisis-rujuk-keputusan">Keputusan rujuk lab dari tahap 05</label><select id="analisis-rujuk-keputusan" disabled><option value="tidak"'+(d.keputusanRujukLab!=="ya"?" selected":"")+'>Tidak — lanjut ringkasan tahap 06 seperti biasa</option><option value="ya"'+(d.keputusanRujukLab==="ya"?" selected":"")+'>Ya — penyakit memburuk, rujuk lab dulu sebelum ringkasan</option></select></div>'
+ +'<div id="analisis-rujuk-blok"'+(d.keputusanRujukLab==="ya"?"":" hidden")+'>'
+ +area("Alasan penyakit memburuk","analisis-rujuk-alasan","alasanMemburuk","Perubahan keadaan yang membuat dokter perlu lab (baru) — contoh: demam naik 39,5 °C, mulai sesak",3)
+ +'<p class="mut" style="margin:10px 0 4px"><b>Jenis pemeriksaan yang diminta</b> <span aria-hidden="true">*</span> — pilih minimal satu, atau tulis pemeriksaan lain.</p>'
+ +'<div class="lab-cek-grid">'+PEMERIKSAAN_LAB.map(function(nama,i){var terpilih=(d.pemeriksaanRujuk||[]).indexOf(nama)>=0;return '<label class="lab-cek rujuk-cek'+(terpilih?" terpilih":"")+'"><input type="checkbox" class="rujuk-cek-input" id="rujuk-cek-'+i+'" value="'+esc(nama)+'"'+(terpilih?" checked":"")+' disabled><span>'+esc(nama)+"</span></label>";}).join("")+"</div>"
+ +txt("Pemeriksaan lain (bila tidak ada di daftar)","analisis-rujuk-lain","pemeriksaanRujukLain","Contoh: NS1 dengue",false)
+ +area("Indikasi / alasan rujuk lab","analisis-rujuk-indikasi","indikasiRujuk","Mengapa pemeriksaan ini dibutuhkan sekarang",2)
+ +'<div class="field"><label for="analisis-rujuk-prioritas">Prioritas pemeriksaan <span aria-hidden="true">*</span></label><select id="analisis-rujuk-prioritas" disabled><option value="">— pilih —</option>'+["Rutin","Segera (cito)"].map(function(o){return '<option value="'+esc(o)+'"'+(d.prioritasRujuk===o?" selected":"")+">"+esc(o)+"</option>";}).join("")+"</select></div>"
+ +txt("Persiapan pasien","analisis-rujuk-persiapan","persiapanRujuk","Contoh: Tidak perlu puasa / puasa 8 jam",false)
+ +area("Catatan untuk laboratorium","analisis-rujuk-catatan","catatanRujuk","Catatan spesimen atau hal yang perlu diperhatikan lab",2)
+ +"</div>"
  +'<div class="data-toolbar"><span class="lock-pill" id="analisis-kunci-status" role="status">🔒 Terkunci</span>'
  +'<span class="spacer"></span>'
  +'<button class="btn ghost" type="button" id="btn-edit-analisis">✎ Edit</button><button class="btn" type="button" id="btn-simpan-analisis" disabled>Simpan</button></div>'
  +'<div id="hasil-analisis-dokter" role="status" aria-live="polite"></div></div>';}
 PAGES.tahap5=function(){return tahapPage(4,
  kartuAnalisisDokter(hitungKeputusanLab(muatKeputusanLab()).tidak?false:true),
- '<a class="btn ghost" href="#/tahap4">← Tahap 04</a><span class="kanan"><button class="btn" type="button" data-serah="tahap6" id="btn-serah-analisis">Serahkan ke verifikator — ringkasan tahap 06 →</button></span>');};
+ '<a class="btn ghost" href="#/tahap4">← Tahap 04</a><span class="kanan"><button class="btn ghost" type="button" id="btn-rujuk-lab"'+(muatAnalisisDokter().keputusanRujukLab==="ya"?"":" hidden")+'>Rujuk ke laboratorium — tahap 04 →</button><button class="btn" type="button" data-serah="tahap6" id="btn-serah-analisis">Serahkan ke verifikator — ringkasan tahap 06 →</button></span>');};
 PAGES.tahap6=function(){return tahapPage(5,
  kartuResume(),
  '<a class="btn ghost" href="#/tahap5">← Tahap 05</a><span class="kanan"><button class="btn" type="button" data-serah="tahap7" id="btn-serah-resume">Lanjut pencocokan regulasi tahap 07 →</button></span>');};
@@ -1548,7 +1592,7 @@ PAGES["tanpa-lab"]=function(){var s=STAGES[4];
  return shell("tahap5","Analisis dokter",'<div class="eyebrow">BERKAS '+esc(berkasAktif().id)+' / TAHAP 05 DARI 10 · JALUR TANPA LAB</div><h1>Analisis dokter tanpa laboratorium</h1><p class="mut">Jalur tanpa lab: alasan dokter tahap 03 menggantikan lampiran hasil lab. Analisis, diagnosis, terapi, dan tindakan tetap wajib lengkap.</p>'+stepper(4)
  +'<div class="tahap-grid"><section class="card">'+ringkasanTahap1()+kartuAnalisisDokter(false)+'</section>'
  +berkasPanel("Dokter pemeriksa","Laboratorium yang dilewati bukan berarti data hilang.")+'</div>'
- +'<div class="aksi-bawah"><a class="btn ghost" href="#/tahap3">← Tahap 03</a><span class="kanan"><button class="btn" type="button" data-serah="tahap6" id="btn-serah-analisis">Serahkan ke verifikator — ringkasan tahap 06 →</button></span></div>');};
+ +'<div class="aksi-bawah"><a class="btn ghost" href="#/tahap3">← Tahap 03</a><span class="kanan"><button class="btn ghost" type="button" id="btn-rujuk-lab"'+(muatAnalisisDokter().keputusanRujukLab==="ya"?"":" hidden")+'>Rujuk ke laboratorium — tahap 04 →</button><button class="btn" type="button" data-serah="tahap6" id="btn-serah-analisis">Serahkan ke verifikator — ringkasan tahap 06 →</button></span></div>');};
 PAGES["tinjauan-manual"]=function(){
  return shell("tahap7","Pencocokan regulasi",'<div class="eyebrow">BERKAS '+esc(berkasAktif().id)+' / TAHAP 07 DARI 10</div><h1>Tinjauan manual regulasi</h1><p class="mut">Tunda konfirmasi dan penetapan jika hasil pencocokan belum dapat dikonfirmasi.</p>'+stepper(6)
  +'<div class="tahap-grid"><section class="card">'+ringkasanTahap1()+ringkasanRegulasi()
@@ -2170,18 +2214,29 @@ function bindHasilLab(){
   setKunciHasil(false);
   if(kunciStatus){kunciStatus.textContent="✓ Tersimpan · terkunci";kunciStatus.title="Tersimpan. Klik Edit bila perlu mengubah lagi.";}});
  setKunciHasil(false);}
-var PETA_ANALISIS=[["analisis-dokter","analisisDokter"],["analisis-diag-utama","diagnosisUtama"],["analisis-diag-sekunder","diagnosisSekunder"],["analisis-terapi","terapi"],["analisis-tindakan","tindakan"],["analisis-tindak-lanjut","tindakLanjut"],["analisis-sikap","sikapUsulan"]];
+var PETA_ANALISIS=[["analisis-dokter","analisisDokter"],["analisis-diag-utama","diagnosisUtama"],["analisis-diag-sekunder","diagnosisSekunder"],["analisis-terapi","terapi"],["analisis-tindakan","tindakan"],["analisis-tindak-lanjut","tindakLanjut"],["analisis-sikap","sikapUsulan"],["analisis-rujuk-keputusan","keputusanRujukLab"],["analisis-rujuk-alasan","alasanMemburuk"],["analisis-rujuk-lain","pemeriksaanRujukLain"],["analisis-rujuk-indikasi","indikasiRujuk"],["analisis-rujuk-prioritas","prioritasRujuk"],["analisis-rujuk-persiapan","persiapanRujuk"],["analisis-rujuk-catatan","catatanRujuk"]];
 function nilaiAnalisisSaatIni(){var d=muatAnalisisDokter();
  PETA_ANALISIS.forEach(function(pf){var el=document.getElementById(pf[0]);if(el)d[pf[1]]=el.value;});
+ var cek=document.querySelectorAll(".rujuk-cek-input");
+ if(cek.length)d.pemeriksaanRujuk=Array.prototype.filter.call(cek,function(c){return c.checked;}).map(function(c){return c.value;});
  return d;}
 function renderHasilAnalisis(){
  if(!document.getElementById("analisis-dokter"))return null;
  var d=nilaiAnalisisSaatIni(),g=gerbangAnalisisDokter(d),h=g.analisis;
  var usulan=document.getElementById("usulan-kode-analisis");
  if(usulan)usulan.innerHTML=htmlUsulanKode(d);
+ var blokRujuk=document.getElementById("analisis-rujuk-blok");
+ if(blokRujuk)blokRujuk.hidden=d.keputusanRujukLab!=="ya";
+ document.querySelectorAll(".rujuk-cek").forEach(function(l){var c=l.querySelector(".rujuk-cek-input");if(c)l.classList.toggle("terpilih",c.checked);});
+ var btnRujuk=document.getElementById("btn-rujuk-lab"),rj=g.rujuk||hitungRujukLab(d);
+ if(btnRujuk){btnRujuk.hidden=!rj.ya;var bolehRujuk=rj.ya&&rj.lengkap&&!analisisEditing;btnRujuk.disabled=!bolehRujuk;
+  btnRujuk.title=bolehRujuk?"Order rujukan lengkap, serahkan berkas ke Petugas laboratorium tahap 04"
+   :analisisEditing?"Terkunci: klik Simpan dulu untuk mengunci order rujukan"
+   :"Terkunci: order rujukan belum lengkap — "+rj.alasan.join(" ");}
  var el=document.getElementById("hasil-analisis-dokter");
  if(el){
-  if(g.lengkap)el.innerHTML='<div class="hasil-verif layak"><h3>Analisis dokter: ✓ Lengkap — siap diserahkan ke verifikator</h3>'
+  if(rj.ya&&rj.lengkap)el.innerHTML='<div class="hasil-verif layak"><h3>Rujuk lab dulu: ✓ Order lengkap — penyakit memburuk</h3><p>Order: '+esc(rj.daftar.concat(String(d.pemeriksaanRujukLain||"").trim()?[d.pemeriksaanRujukLain.trim()]:[]).join(", "))+' · Prioritas '+esc(d.prioritasRujuk)+'.</p><p>'+(analisisEditing?"Klik <b>Simpan</b> untuk mengunci order rujukan, lalu tombol Rujuk ke laboratorium aktif.":"Berkas diarahkan ke petugas laboratorium tahap 04. Tombol ke verifikator terkunci sampai hasil lab baru lengkap dan dokter meninjau ulang di tahap 05.")+"</p></div>";
+  else if(g.lengkap)el.innerHTML='<div class="hasil-verif layak"><h3>Analisis dokter: ✓ Lengkap — siap diserahkan ke verifikator</h3>' 
    +"<p>Diagnosis utama: <b>"+esc(d.diagnosisUtama)+"</b>. "+(h.usulan.length?"Usulan kode AI demo: "+esc(h.usulan.map(function(x){return x.kode;}).join(", "))+" ("+esc(d.sikapUsulan)+").":"Tidak ada usulan kode AI demo yang cocok; koder menilai dari resume.")+"</p>"
    +"<p>"+(analisisEditing?"Klik <b>Simpan</b> untuk mengunci analisis, lalu tombol Serahkan ke verifikator aktif.":"Berkas bisa diserahkan ke verifikator klaim untuk ringkasan tahap 06.")+"</p></div>";
   else el.innerHTML='<div class="hasil-verif bermasalah"><h3>Analisis dokter: ✗ Belum lengkap</h3><p>Berkas belum bisa lanjut ke ringkasan tahap 06. Lengkapi dulu:</p><ul>'+g.alasan.map(function(a){return "<li>"+esc(a)+"</li>";}).join("")+"</ul>"
@@ -2197,15 +2252,44 @@ function bindAnalisisDokter(){
  PETA_ANALISIS.forEach(function(pf){var el=document.getElementById(pf[0]);if(!el)return;
   el.addEventListener("input",renderHasilAnalisis);
   el.addEventListener("change",renderHasilAnalisis);});
+ document.querySelectorAll(".rujuk-cek-input").forEach(function(c){c.addEventListener("change",renderHasilAnalisis);});
  var btnEdit=document.getElementById("btn-edit-analisis"),btnSimpan=document.getElementById("btn-simpan-analisis"),kunciStatus=document.getElementById("analisis-kunci-status");
  function setKunciAnalisis(editing){
   analisisEditing=!!editing;
   PETA_ANALISIS.forEach(function(pf){var el=document.getElementById(pf[0]);if(el)el.disabled=!editing;});
+  document.querySelectorAll(".rujuk-cek-input").forEach(function(c){c.disabled=!editing;});
   if(btnEdit)btnEdit.disabled=editing;
   if(btnSimpan)btnSimpan.disabled=!editing;
   if(kunciStatus){kunciStatus.textContent=editing?"✎ Mode edit":"🔒 Terkunci";kunciStatus.classList.toggle("editing",editing);kunciStatus.title=editing?"Data bisa diubah. Klik Simpan bila sudah pas.":"Klik Edit untuk mengubah data.";}
   renderHasilAnalisis();}
  if(btnEdit)btnEdit.addEventListener("click",function(){setKunciAnalisis(true);root.focus();});
+ var btnRujuk=document.getElementById("btn-rujuk-lab");
+ if(btnRujuk)btnRujuk.addEventListener("click",function(){
+  var d=muatAnalisisDokter(),rj=hitungRujukLab(d);
+  if(analisisEditing||!rj.lengkap){renderHasilAnalisis();var p=document.getElementById("hasil-analisis-dokter");if(p)p.scrollIntoView({behavior:"smooth",block:"center"});return;}
+  var daftar=rj.daftar.concat(String(d.pemeriksaanRujukLain||"").trim()?[d.pemeriksaanRujukLain.trim()]:[]);
+  var lama=muatRujukLabUlang();
+  try{
+   localStorage.setItem("rk_rujuk_lab_ulang",JSON.stringify({alasanMemburuk:d.alasanMemburuk,daftar:daftar,indikasiRujuk:d.indikasiRujuk,prioritasRujuk:d.prioritasRujuk,jumlah:(lama&&lama.jumlah?lama.jumlah:0)+1,waktu:new Date().toISOString()}));
+   var kd=muatKeputusanLab();
+   kd.penilaianDokter=d.analisisDokter;kd.diagnosisKerja=d.diagnosisUtama;kd.keputusan="perlu";
+   kd.pemeriksaan=rj.daftar;kd.pemeriksaanLain=d.pemeriksaanRujukLain||"";kd.indikasiLab=d.indikasiRujuk;
+   kd.prioritasLab=d.prioritasRujuk;kd.persiapanLab=d.persiapanRujuk||"";kd.catatanLab=d.catatanRujuk||"";
+   localStorage.setItem("rk_keputusan_lab",JSON.stringify(kd));
+   var kosong={nomorLaporan:"",tanggalHasil:"",petugasLab:"",pengesahan:"",lampiran:"",catatanHasil:"",kritisDilaporkan:"",hasil:{}};
+   Object.keys(PARAMETER_LAB).forEach(function(k){PARAMETER_LAB[k].forEach(function(pr){kosong.hasil[pr.kunci]="";});});
+   kosong.hasil.pemeriksaan_lain_hasil="";
+   localStorage.setItem("rk_hasil_lab",JSON.stringify(kosong));
+  }catch(e){}
+  pindahBerkas(berkasAktif().id,"tahap4","Menunggu hasil lab — rujukan tahap 05 (memburuk)");
+  var aa=akunSesi();if(aa)catatSelesai(aa.peran,true);
+  catatHistori(routeKini(),"Rujuk lab dulu — penyakit memburuk, diserahkan ke Petugas laboratorium");
+  btnRujuk.disabled=true;btnRujuk.textContent="✓ Sudah dirujuk ke laboratorium";
+  var lama2=document.getElementById("serah-konfirmasi");if(lama2)lama2.remove();
+  var box=document.createElement("div");box.id="serah-konfirmasi";box.className="notice";box.setAttribute("role","status");box.style.marginTop="16px";
+  box.innerHTML="<b>✓ Tercatat — berkas "+esc(berkasAktif().id)+" dirujuk ke laboratorium tahap 04 karena penyakit memburuk.</b><br>Order baru: "+esc(daftar.join(", "))+" · Prioritas "+esc(d.prioritasRujuk)+". Hasil lab lama tidak dipakai lagi; petugas laboratorium mengisi hasil baru, lalu dokter meninjau ulang analisis di tahap 05 sebelum ringkasan tahap 06. <a href=\"#/dashboard\">Kembali ke dashboard</a>";
+  var bar=btnRujuk.closest(".aksi-bawah");if(bar&&bar.parentNode)bar.parentNode.insertBefore(box,bar.nextSibling);else app.appendChild(box);
+  box.scrollIntoView({behavior:"smooth",block:"center"});});
  if(btnSimpan)btnSimpan.addEventListener("click",function(){
   var d=nilaiAnalisisSaatIni();
   PETA_ANALISIS.forEach(function(pf){d[pf[1]]=String(d[pf[1]]||"").trim();});
