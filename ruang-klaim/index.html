@@ -246,7 +246,7 @@ img{max-width:100%}
 <p class="eyebrow">RUANG KLAIM · PANDUAN PENGGUNA</p>
 <h2 id="manual-title">Manual Book Medical Go</h2>
 <p>Panduan resmi memakai portal verifikasi klaim: masuk sesuai peran, mengerjakan antrean, memeriksa berkas tahap demi tahap, sampai pengajuan tercatat.</p>
-<div class="manual-meta"><span>Versi demo 1.1</span><span>18 Desember 2026</span><span>Data simulasi</span></div>
+<div class="manual-meta"><span>Versi demo 1.2</span><span>18 Desember 2026</span><span>Data simulasi</span></div>
 </header>
 <main class="manual-main">
 <div class="manual-warn"><b>Status produk: demo.</b> Nama pasien, nomor berkas, kelas BPJS, dan hasil pemeriksaan di portal ini adalah contoh simulasi. Jangan masukkan data pasien asli dan jangan unggah dokumen identitas asli. Portal demo tidak mengirim pengajuan ke BPJS.</div>
@@ -260,7 +260,7 @@ img{max-width:100%}
 <li><a href="#manual-akun">Akun dan peran</a></li>
 <li><a href="#manual-dashboard">Dashboard antrean</a></li>
 <li><a href="#manual-tahap">Panduan tahap 01–10</a></li>
-<li><a href="#manual-kode-ai">Input kode dan bantuan AI</a></li>
+<li><a href="#manual-kode-ai">Alat bantu cek kode dan bantuan AI</a></li>
 <li><a href="#manual-keamanan">Keamanan dan privasi data</a></li>
 <li><a href="#manual-faq">Pertanyaan umum dan pemecahan masalah</a></li>
 <li><a href="#manual-glosarium">Glosarium</a></li>
@@ -270,7 +270,7 @@ img{max-width:100%}
 
 <h3 id="manual-tentang">1. Tentang Medical Go</h3>
 <p>Medical Go adalah portal kerja untuk menyiapkan dan memeriksa berkas klaim secara berurutan. Satu berkas berjalan seperti estafet melalui sepuluh tahap. Setiap tahap mempunyai satu peran penanggung jawab, sehingga pengguna hanya melihat pekerjaan yang menjadi tugasnya.</p>
-<div class="manual-flow"><span>01 Verifikasi pasien</span><span>02 Gejala</span><span>03 Keputusan lab</span><span>04 Hasil lab</span><span>05 Analisis dokter</span><span>06 Ringkasan</span><span>07 Pencocokan regulasi</span><span>08 Konfirmasi manusia</span><span>09 Penetapan &amp; pengajuan klaim</span><span>10 Audit &amp; umpan balik</span></div>
+<div class="manual-flow"><span>01 Verifikasi pasien</span><span>02 Pencatatan klinis awal</span><span>03 Keputusan pemeriksaan lab</span><span>04 Hasil laboratorium</span><span>05 Analisis dokter</span><span>06 Ringkasan klasifikasi</span><span>07 Pencocokan regulasi BPJS</span><span>08 Konfirmasi manusia</span><span>09 Penetapan dan pengajuan klaim</span><span>10 Audit &amp; umpan balik</span></div>
 <p>Tujuan portal ini adalah membuat serah-terima berkas jelas: siapa mengerjakan apa, berkas sedang menunggu siapa, dan keputusan apa yang sudah dicatat. Sistem membantu menandai hal yang perlu diperiksa, tetapi keputusan klinis, kode, kelas, dan pengajuan tetap ditetapkan manusia yang berwenang.</p>
 <h4>Prinsip kerja</h4>
 <ul>
@@ -278,6 +278,7 @@ img{max-width:100%}
 <li><b>Satu tahap, satu penanggung jawab.</b> Menu tahap peran lain tidak ditampilkan.</li>
 <li><b>Antrean menunjukkan pekerjaan Anda.</b> Berkas yang sudah diserahkan hilang dari antrean Anda dan muncul pada peran berikutnya.</li>
 <li><b>Bantuan sistem bukan keputusan.</b> Hasil bacaan dokumen, cek kode, dan AI demo wajib ditinjau petugas.</li>
+<li><b>Cara membaca kartu tahap.</b> Kartu bertanda <b>✓</b> adalah ringkasan tahap sebelumnya, hanya untuk dibaca. Kartu bernomor <b>1, 2, 3…</b> adalah langkah yang Anda kerjakan di tahap ini, di bawah judul <b>Tugas &lt;peran&gt; di tahap …</b>. Nama pasien, faskes, dan tanggal kunjungan ada di panel berkas samping; penanggung jawab tahap ini juga tertulis di panel itu.</li>
 </ul>
 
 <h3 id="manual-mulai">2. Mulai cepat</h3>
@@ -285,7 +286,7 @@ img{max-width:100%}
 <li>Buka portal, lalu klik <b>Masuk</b>.</li>
 <li>Klik akun contoh sesuai peran Anda. Email dan kata sandi akan terisi otomatis.</li>
 <li>Klik <b>Masuk</b>. Anda diarahkan ke dashboard peran tersebut.</li>
-<li>Petugas administrasi: klik <b>Mulai verifikasi pasien baru</b> (administrasi tidak punya antrean, pasien datang langsung dikerjakan). Peran lain: lihat angka <b>Menunggu saya</b>, lalu klik baris berkas yang akan dikerjakan.</li>
+<li>Petugas administrasi: klik <b>Mulai verifikasi pasien baru</b> (administrasi tidak punya antrean, pasien datang langsung dikerjakan). Peran lain: lihat kartu <b>Antrean saya</b> (jumlah berkas menunggu Anda), lalu klik baris berkas pada tabel <b>Berkas yang menunggu Anda</b>.</li>
 <li>Periksa atau isi data pada tahap Anda.</li>
 <li>Klik tombol lanjut atau serah-terima di bagian bawah halaman.</li>
 <li>Berkas berpindah ke antrean peran berikutnya. Untuk melanjutkan peran lain pada demo, klik tombol <b>↩ Keluar</b> di kanan atas portal, lalu masuk dengan akun peran berikutnya.</li>
@@ -316,10 +317,9 @@ img{max-width:100%}
 <h3 id="manual-dashboard">5. Dashboard</h3>
 <p>Dashboard administrasi tidak memakai antrean: pasien yang datang langsung diinput dan diverifikasi, jadi tombolnya <b>Mulai verifikasi pasien baru</b>. Dashboard peran lain adalah antrean berkas yang diserahkan peran sebelumnya, bukan daftar seluruh berkas rumah sakit. Berkas aktif yang berjalan estafet dari tahap 01 ditandai <b>BERKAS AKTIF</b>.</p>
 <ul>
-<li><b>Menunggu saya:</b> jumlah berkas yang menunggu tindakan Anda.</li>
+<li><b>Antrean saya:</b> kartu teratas menunjukkan jumlah berkas yang menunggu tindakan Anda; klik <b>Buka berkas pertama</b> atau baris berkas pada tabel <b>Berkas yang menunggu Anda</b> untuk membuka tahap Anda.</li>
 <li><b>Selesai hari ini:</b> pekerjaan tahap Anda yang sudah diselesaikan pada sesi demo.</li>
 <li><b>Diserahkan:</b> berkas yang sudah Anda teruskan ke peran berikutnya.</li>
-<li><b>Antrean saya:</b> klik satu baris berkas untuk membuka tahap Anda.</li>
 <li><b>Keluar:</b> tombol <b>↩ Keluar</b> ada di kanan atas portal, di samping nama akun Anda. Klik untuk mengakhiri sesi dan kembali ke halaman awal; masuk lagi dengan akun peran berikutnya bila perlu.</li>
 </ul>
 <p>Setelah serah-terima berhasil, berkas tidak lagi tampil di antrean Anda. Itu tanda berkas sudah berpindah, bukan hilang. Berkas akan muncul ketika peran berikutnya masuk.</p>
@@ -333,7 +333,7 @@ img{max-width:100%}
 <li>Klik <b>Mulai verifikasi pasien baru</b> di dashboard.</li>
 <li>Kartu tahap 01 adalah <b>penerimaan berkas baru</b>: nomor berkas barunya tampil di header dan panel samping (mulai <b>MG-0256</b>), kartunya kosong, dan mode dokumennya <b>KTP + kartu BPJS</b>. Isi nomor kartu, nama, alamat, tanggal lahir, NIK, faskes tingkat, nama klinik/puskesmas atau rumah sakitnya, dan tanggal kunjungan pasien yang baru datang.</li>
 <li>Unggah foto atau PDF dokumen identitas contoh. Pratinjau dokumen tampil di bagian atas.</li>
-<li>Sistem membaca tulisan dokumen dan mengisi data terdeteksi di bawah pratinjau.</li>
+<li>Sistem membaca tulisan dokumen dan mengisi kartu <b>2. Data pasien dari dokumen</b> di bawah pratinjau.</li>
 <li>Kartu berkas baru mulai kosong dan bisa langsung diisi. Sesudah data terisi atau terbaca dari dokumen, klik <b>Simpan</b> untuk mengunci; bila ada yang salah, klik <b>Edit</b>, betulkan kolomnya, lalu klik <b>Simpan</b> lagi.</li>
 <li>Nomor kartu dan NIK tersensor; klik ikon mata di kolomnya untuk melihat atau menyembunyikan, tanpa perlu klik Edit.</li>
 <li>Periksa tanda <b>✓ cocok</b> atau <b>✗ beda</b> pada setiap kolom data pasien.</li>
@@ -341,7 +341,7 @@ img{max-width:100%}
 <li>Pasien hanya membawa KTP? Pilih <b>KTP saja</b> pada Dokumen yang dibawa pasien. Nomor kartu BPJS boleh kosong karena dicari dari NIK, dan status kepesertaan dicek dari NIK. Demo belum terhubung ke BPJS/VClaim, jadi hasil kepesertaan adalah simulasi isian petugas dan wajib dicek ke kanal resmi BPJS sebelum SEP diterbitkan.</li><li>Tidak ada BPJS sama sekali? Pilih <b>Tidak ada BPJS — pasien umum / mandiri</b>. Hasilnya layak lanjut sebagai pasien umum, bukan klaim BPJS: nomor kartu, kepesertaan, rujukan, dan SEP BPJS tidak dipaksakan, berkas berlabel Umum / non-BPJS.</li><li>Baca panel <b>Hasil verifikasi awal</b> di bawah tombol Edit/Simpan. <b>✓ Layak lanjut</b> berarti semua kolom cocok dengan dokumen atau terverifikasi petugas (kolom terisi manual karena tidak terbaca dari dokumen tetap dihitung terverifikasi dan tidak menghalangi), kepesertaan aktif, tidak ada tunggakan, rujukan sesuai beserta nomor dan asal rujukannya (atau tidak perlu karena IGD/emergensi), SEP sudah terbit dan nomornya terisi, serta kelas rawat, poli tujuan, dan keluhan awal terisi.</li>
 <li><b>Anti-duplikat kunjungan:</b> sistem memeriksa kunjungan yang sudah pernah dikirim dari tahap 01 pada browser ini. Pengiriman diblokir bila pasien yang sama (NIK, nomor kartu, atau nama + tanggal lahir yang sama) memakai <b>nomor SEP yang sama</b>, atau <b>tanggal kunjungan + poli yang sama</b>. Panel hasil menampilkan <b>✗ Kunjungan duplikat — tidak bisa dikirim ulang</b> dan tombol lanjut terkunci, supaya data yang sama tidak terkirim berulang/spam. Pasien umum tanpa SEP dinilai dari tanggal kunjungan + poli. Daftar kunjungan terkirim demo ini tersimpan di browser ini (localStorage), jadi browser atau perangkat lain tidak ikut terblokir. Pemeriksaannya instan di browser saat data berubah dan saat tombol diklik — tanpa captcha, jeda, atau cooldown — jadi tidak memperlambat pengerjaan petugas; kunjungan baru yang sah langsung bisa dikirim.</li>
 <li>Bila panel menunjukkan <b>✗ Bermasalah sejak awal</b>, daftar alasannya tampil satu per satu, misalnya kepesertaan tidak aktif, ada tunggakan sekian bulan, rujukan tidak sesuai atau tidak ada, SEP belum terbit atau nomornya kosong, poli/keluhan/kelas kosong, atau dokumen belum cocok. Selesaikan dulu masalah itu; tombol lanjut tetap terkunci selama masih bermasalah.</li>
-<li>Jika hasil verifikasi awal layak lanjut, bukan kunjungan duplikat, dan data sudah tersimpan terkunci (tidak sedang mode Edit), klik <b>Verifikasi &amp; lanjut</b>. Berkas diserahkan ke petugas klinis, kunjungan itu tercatat sebagai sudah terkirim sehingga data yang sama tidak bisa dikirim lagi, berkas itu masuk antrean petugas klinis dengan nomor berkas barunya, dan <b>kartu tahap 01 langsung dikosongkan total</b> — foto dokumen, data pasien, dan kepesertaan bersih, mode kembali KTP + kartu BPJS, siap untuk pasien berikutnya dengan nomor berkas berikutnya (misalnya MG-0257). Data berkas yang diserahkan tetap tampil sebagai ringkasan di tahap berikutnya. Pasien yang sama boleh datang lagi sebagai kunjungan baru dengan nomor SEP baru dan tanggal kunjungan baru (pasien umum: tanggal kunjungan baru), walaupun poli dan keluhan atau penyakitnya sama.</li>
+<li>Jika hasil verifikasi awal layak lanjut, bukan kunjungan duplikat, dan data sudah tersimpan terkunci (tidak sedang mode Edit), klik <b>Serahkan ke petugas klinis — tahap 02</b>. Berkas diserahkan ke petugas klinis, kunjungan itu tercatat sebagai sudah terkirim sehingga data yang sama tidak bisa dikirim lagi, berkas itu masuk antrean petugas klinis dengan nomor berkas barunya, dan <b>kartu tahap 01 langsung dikosongkan total</b> — foto dokumen, data pasien, dan kepesertaan bersih, mode kembali KTP + kartu BPJS, siap untuk pasien berikutnya dengan nomor berkas berikutnya (misalnya MG-0257). Data berkas yang diserahkan tetap tampil sebagai ringkasan di tahap berikutnya. Pasien yang sama boleh datang lagi sebagai kunjungan baru dengan nomor SEP baru dan tanggal kunjungan baru (pasien umum: tanggal kunjungan baru), walaupun poli dan keluhan atau penyakitnya sama.</li>
 </ol>
 <div class="manual-warn">Jangan memaksa lanjut bila identitas atau kepesertaan berbeda, ada tunggakan, rujukan tidak sesuai, atau SEP belum beres. Kunjungan duplikat juga tidak boleh dipaksa kirim ulang; pasien yang sama yang datang lagi harus dicatat sebagai kunjungan baru. Betulkan sumber data sesuai dokumen contoh, atau tahan berkas untuk diperiksa petugas yang berwenang.</div>
 
@@ -356,40 +356,40 @@ img{max-width:100%}
 <li>Bila pasien anak dan tarikan dinding dada <b>Ada</b>, tampil peringatan <b>tanda bahaya pneumonia berat — segera serahkan/panggil dokter</b>. Jangan menunggu berkas selesai diproses.</li>
 <li>Baca panel <b>Hasil pencatatan klinis awal</b> di bawah tombol Edit/Simpan. <b>✓ Lengkap</b> berarti keluhan utama terisi dan semua tanda vital lengkap. <b>✗ Belum lengkap</b> menampilkan daftar yang masih kosong satu per satu.</li>
 <li>Khusus anak: bila ada tanda vital yang kosong, panel menampilkan aturan <b>TKMKB Jatim — klaim pneumonia anak tanpa tanda vital tidak disetujui</b>. Lengkapi tanda vital anak sebelum berkas diserahkan.</li>
-<li>Klik <b>Serahkan ke dokter</b> hanya bila panel menunjukkan Lengkap dan data sudah tersimpan terkunci. Tombol itu terkunci bila keluhan utama kosong, tanda vital belum lengkap, atau masih mode Edit.</li>
+<li>Klik <b>Serahkan ke dokter pemeriksa — tahap 03</b> hanya bila panel menunjukkan Lengkap dan data sudah tersimpan terkunci. Tombol itu terkunci bila keluhan utama kosong, tanda vital belum lengkap, atau masih mode Edit.</li>
 </ol>
 <div class="manual-warn">Jangan menyerahkan berkas dengan tanda vital kosong, terutama pada anak. Peringatan napas cepat dan tarikan dinding dada adalah tanda untuk segera melibatkan dokter, bukan diagnosis akhir.</div>
 
 <h4>Tahap 03 — Keputusan pemeriksaan lab · Dokter pemeriksa</h4>
 <ol>
-<li>Buka berkas dari antrean. Bagian 1 menampilkan <b>ringkasan klinis awal tahap 02</b> hanya-baca: keluhan, gejala, riwayat, alergi, kelompok umur, dan tanda vital, beserta peringatan napas cepat / tarikan dinding dada bila ada.</li>
+<li>Buka berkas dari antrean. Kartu ✓ menampilkan <b>pencatatan klinis awal tahap 02</b> hanya-baca: keluhan, gejala, riwayat, alergi, kelompok umur, dan tanda vital, beserta peringatan napas cepat / tarikan dinding dada bila ada.</li>
 <li>Data terkunci. Klik <b>Edit</b> untuk mengubah, lalu <b>Simpan</b> untuk mengunci lagi.</li>
-<li>Bagian 2 <b>Penilaian dokter</b>: tulis penilaian dokter dan <b>diagnosis kerja / dugaan awal</b> (wajib), diagnosis banding bila ada. Diagnosis kerja bukan kode klaim dan bukan diagnosis akhir.</li>
-<li>Bagian 3 <b>Keputusan</b>: pilih <b>Perlu pemeriksaan lab</b> atau <b>Tidak perlu pemeriksaan lab</b>.</li>
+<li>Langkah 1 <b>Penilaian dan diagnosis kerja dokter</b>: tulis penilaian dokter dan <b>diagnosis kerja / dugaan awal</b> (wajib), diagnosis banding bila ada. Diagnosis kerja bukan kode klaim dan bukan diagnosis akhir.</li>
+<li>Langkah 2 <b>Pilih jalur: perlu atau tanpa lab</b>: pilih <b>Perlu pemeriksaan lab</b> atau <b>Tidak perlu pemeriksaan lab</b>.</li>
 <li>Bila perlu lab: centang <b>jenis pemeriksaan</b> yang diminta (minimal satu) atau tulis pemeriksaan lain, isi <b>indikasi / alasan</b> dan <b>prioritas</b> (Rutin / Segera cito), persiapan pasien dan catatan untuk laboratorium bila ada. Order ini tampil hanya-baca di tahap 04 untuk petugas laboratorium.</li>
 <li>Bila tidak perlu lab: isi <b>alasan</b>, <b>rencana pemantauan / tindak lanjut</b>, dan <b>tanda bahaya untuk segera kembali</b>. Keputusan ini tampil hanya-baca di jalur analisis tanpa laboratorium.</li>
 <li>Panel hasil menampilkan <b>✓ Lengkap</b> hanya bila pencatatan klinis awal tahap 02 lengkap, serta penilaian, diagnosis kerja, keputusan, dan isian jalurnya lengkap. Bila <b>✗ Belum lengkap</b>, tombol lanjut terkunci dengan daftar kekurangannya.</li>
-<li>Klik <b>Serahkan ke laboratorium</b> (jalur perlu lab) atau <b>Lanjut analisis tanpa lab</b> hanya bila panel Lengkap dan keputusan sudah tersimpan terkunci.</li>
+<li>Klik <b>Serahkan ke petugas laboratorium — tahap 04</b> (jalur perlu lab) atau <b>Lanjut analisis dokter tanpa lab — tahap 05</b> hanya bila panel Lengkap dan keputusan sudah tersimpan terkunci.</li>
 </ol>
 <div class="manual-warn">Keputusan lab wajib disertai alasan agar dapat ditelusuri: order tanpa indikasi, atau melewati lab tanpa alasan dan rencana pemantauan, tidak bisa dilanjutkan.</div>
 
 <h4>Tahap 04 — Hasil laboratorium · Petugas laboratorium</h4>
 <ol>
-<li>Buka berkas dari antrean. Bagian 1 menampilkan <b>order dokter tahap 03</b> hanya-baca: pemeriksaan yang diminta, indikasi, prioritas, dan catatan.</li>
-<li>Bagian 2 <b>Hasil terstruktur</b>: isi satu baris per parameter dari pemeriksaan yang diminta. Angka boleh memakai koma desimal. Setiap baris menampilkan <b>nilai rujukan</b> dan <b>flag</b> otomatis: Normal, ⚠ Abnormal (di luar rujukan), atau 🚨 KRITIS.</li>
-<li>Bagian 3 <b>Bukti hasil</b> wajib lengkap: nomor laporan, tanggal hasil, nama petugas, status <b>Sudah disahkan laboratorium</b>, dan lampiran laporan (nama berkas). Catatan laboratorium bila ada.</li>
+<li>Buka berkas dari antrean. Kartu ✓ menampilkan <b>order pemeriksaan lab tahap 03</b> hanya-baca: pemeriksaan yang diminta, indikasi, prioritas, dan catatan.</li>
+<li>Langkah 1 <b>Hasil laboratorium terstruktur</b>: isi satu baris per parameter dari pemeriksaan yang diminta. Angka boleh memakai koma desimal. Setiap baris menampilkan <b>nilai rujukan</b> dan <b>flag</b> otomatis: Normal, ⚠ Abnormal (di luar rujukan), atau 🚨 KRITIS.</li>
+<li>Langkah 2 <b>Bukti dan pengesahan hasil</b> wajib lengkap: nomor laporan, tanggal hasil, nama petugas, status <b>Sudah disahkan laboratorium</b>, dan lampiran laporan (nama berkas). Catatan laboratorium bila ada.</li>
 <li>Bila ada nilai <b>KRITIS</b>, laporkan ke dokter segera dan isi kolom <b>sudah dilaporkan ke dokter (nama + jam)</b> — tanpa catatan itu berkas tidak bisa lanjut.</li>
 <li>Panel hasil menampilkan <b>✓ Lengkap</b> hanya bila semua parameter terisi, bukti lengkap, dan nilai kritis (bila ada) sudah dicatat dilaporkan. Bila <b>✗ Belum lengkap</b>, tombol serah terkunci dengan daftar kekurangannya.</li>
-<li>Klik <b>Serahkan hasil ke dokter</b> hanya bila panel Lengkap dan hasil sudah tersimpan terkunci. Ringkasan hasil beserta flag-nya tampil hanya-baca di tahap 05 untuk dokter.</li>
+<li>Klik <b>Serahkan hasil ke dokter pemeriksa — tahap 05</b> hanya bila panel Lengkap dan hasil sudah tersimpan terkunci. Ringkasan hasil beserta flag-nya tampil hanya-baca di tahap 05 untuk dokter.</li>
 </ol>
 <div class="manual-warn">Gunakan hanya hasil yang sudah disahkan laboratorium. Jangan mengubah nilai hasil agar terlihat sesuai diagnosis. Nilai rujukan di demo ini contoh — rujukan resmi mengikuti laboratorium fasilitas.</div>
 
 <h4>Tahap 05 — Analisis dokter · Dokter pemeriksa</h4>
 <ol>
-<li>Buka berkas dari antrean. Bagian 1 menampilkan <b>ringkasan klinis awal tahap 02</b> dan <b>hasil laboratorium tahap 04</b> (dengan flag abnormal/kritis), atau <b>keputusan tanpa lab tahap 03</b> pada jalur tanpa lab — semuanya hanya-baca.</li>
-<li>Bagian 2 <b>Analisis dan diagnosis dokter</b>: tulis analisis berdasarkan bukti, <b>diagnosis utama</b> yang ditegakkan, dan diagnosis sekunder bila ada.</li>
-<li>Bagian 3 <b>Terapi, tindakan, dan tindak lanjut</b> wajib lengkap. Tulis terapi dan tindakan yang benar-benar diberikan; bila tidak ada tindakan prosedural, tulis apa adanya.</li>
-<li>Bagian 4 <b>Usulan kode AI demo</b> berlabel <b>DEMO — BUKAN KODE FINAL</b>: pencocokan kata kunci diagnosis/tindakan ke kamus demo kecil. Pilih sikap dokter atas usulan itu. Koder memeriksa bukti dan mengunci kode di tahap 07.</li>
+<li>Buka berkas dari antrean. Kartu ✓ menampilkan <b>pencatatan klinis awal tahap 02</b> dan <b>hasil laboratorium tahap 04</b> (dengan flag abnormal/kritis), atau <b>keputusan tanpa lab tahap 03</b> pada jalur tanpa lab — semuanya hanya-baca.</li>
+<li>Langkah 1 <b>Analisis dan diagnosis dokter pemeriksa</b>: tulis analisis berdasarkan bukti, <b>diagnosis utama</b> yang ditegakkan, dan diagnosis sekunder bila ada.</li>
+<li>Langkah 2 <b>Terapi, tindakan, dan tindak lanjut</b> wajib lengkap. Tulis terapi dan tindakan yang benar-benar diberikan; bila tidak ada tindakan prosedural, tulis apa adanya.</li>
+<li>Langkah 3 <b>Usulan kode AI demo dan sikap dokter</b> berlabel <b>DEMO — BUKAN KODE FINAL</b>: pencocokan kata kunci diagnosis/tindakan ke kamus demo kecil. Pilih sikap dokter atas usulan itu. Koder memeriksa bukti dan mengunci kode di tahap 07.</li>
 <li>Panel hasil menampilkan <b>✓ Lengkap</b> hanya bila keputusan lab tahap 03 lengkap, hasil laboratorium tahap 04 lengkap dan sudah disahkan pada jalur perlu lab (jalur tanpa lab tidak dipaksakan hasil lab), serta analisis, diagnosis utama, terapi, tindakan, tindak lanjut, dan sikap atas usulan terisi. Bila <b>✗ Belum lengkap</b>, tombol serah terkunci dengan daftar kekurangannya.</li>
 <li>Klik <b>Serahkan ke verifikator — ringkasan tahap 06</b> hanya bila panel Lengkap dan analisis sudah tersimpan terkunci. Ringkasan analisis tampil hanya-baca di tahap 06.</li>
 </ol>
@@ -397,31 +397,31 @@ img{max-width:100%}
 
 <h4>Tahap 06 — Ringkasan klasifikasi · Verifikator klaim</h4>
 <ol>
-<li>Buka berkas dari antrean. Resume terstruktur menampilkan bukti tahap 02 klinis awal, tahap 03–04 keputusan dan hasil lab (atau alasan tanpa lab), dan tahap 05 analisis dokter — semuanya hanya-baca, di bawah ringkasan pasien &amp; kepesertaan tahap 01.</li>
-<li>Bagian <b>Cek kelengkapan bukti tahap 01–05</b> menilai setiap tahap dari data yang tercatat: ✓ Lengkap, ⚠ Perhatian (misalnya nilai lab di luar rujukan, diagnosis berkembang dari diagnosis kerja, atau pasien umum non-BPJS), atau ✗ Kurang. Perhatian dicatat untuk tahap 07 dan tidak menghalangi; kekurangan menghalangi lanjut sampai dilengkapi petugas tahap terkait.</li>
+<li>Buka berkas dari antrean. Di bawah judul <b>Tugas verifikator klaim di tahap 06</b>, kartu ✓ menampilkan resume terstruktur tahap 01–05: verifikasi pasien tahap 01, pencatatan klinis awal tahap 02, keputusan dan hasil lab tahap 03–04 (atau alasan tanpa lab), dan analisis dokter tahap 05 — semuanya hanya-baca.</li>
+<li>Langkah 1 <b>Cek kelengkapan bukti tahap 01–05</b> menilai setiap tahap dari data yang tercatat: ✓ Lengkap, ⚠ Perhatian (misalnya nilai lab di luar rujukan, diagnosis berkembang dari diagnosis kerja, atau pasien umum non-BPJS), atau ✗ Kurang. Perhatian dicatat untuk tahap 07 dan tidak menghalangi; kekurangan menghalangi lanjut sampai dilengkapi petugas tahap terkait.</li>
 <li>Data terkunci. Klik <b>Edit</b>, tulis ringkasan kasus dengan kata sendiri berdasarkan bukti, catatan kekurangan/perhatian, lalu pilih keputusan kelengkapan. Klik <b>Simpan</b> untuk mengunci lagi.</li>
 <li>Keputusan <b>Lengkap — lanjut pencocokan regulasi</b> hanya bisa dipilih bila bukti tahap 01–05 lengkap. Bila memilih <b>Belum lengkap — tahan</b>, catatan kekurangan wajib diisi dan berkas ditahan di tahap 06.</li>
 <li>Klik <b>Lanjut pencocokan regulasi tahap 07</b> hanya bila panel Lengkap dan resume sudah tersimpan terkunci. Resume tampil hanya-baca di tahap 07.</li>
 </ol>
 
-<h4>Tahap 07 — Pencocokan regulasi · Koder dan verifikator klaim</h4>
+<h4>Tahap 07 — Pencocokan regulasi BPJS · Koder dan verifikator klaim</h4>
 <ol>
-<li>Baca resume tahap 06 hanya-baca dan usulan kode AI demo. AI demo bukan AI sungguhan dan usulannya bukan kode final.</li>
-<li>Koder klik <b>Edit</b>, isi kode diagnosis utama, sekunder, dan tindakan dari resume dan bukti, pilih mode grouping INA-CBG atau iDRG + ICD-IM, tulis catatan dasar kode, lalu pilih keputusan mengunci atau menahan.</li>
-<li>Baca temuan mesin aturan empat lapis: kamus ICD-10/ICD-9-CM, kaidah INA-CBG/iDRG, kriteria bukti, dan BA Kemenkes–BPJS 2024. Peringkat sumber 1 BA resmi/peraturan, 2 kamus standar, 3 materi workshop, 4 penuntun pribadi; aturan peringkat 3–4 hanya Bersyarat/HATI-HATI (kuning) sampai divalidasi komite klaim, pelanggaran peringkat 1–2 Tidak ditanggung/BERHENTI (merah). Hasil akhir tahap 07 dibaca sebagai <b>Ditanggung</b> (gerbang AMAN), <b>Bersyarat</b> (HATI-HATI), atau <b>Tidak ditanggung</b> (BERHENTI).</li>
-<li>Gunakan <b>Input Kode Manual</b> untuk cek cepat format dan dagger/asterisk. Kode asterisk seperti M01.3 tidak boleh berdiri sendiri; pasangan dagger etiologi wajib ditemukan di resume, jangan diasumsikan.</li>
-<li>Verifikator memeriksa kode terkunci terhadap resume dan dokumen asli, menulis catatan, lalu menyetujui atau menolak. Hasil Bersyarat (HATI-HATI) wajib alasan verifikator (dua kunci). Klik <b>Simpan</b> untuk mengunci.</li>
+<li>Baca kartu ✓ <b>ringkasan klasifikasi tahap 06</b> hanya-baca, lalu langkah 1 <b>usulan kode AI demo</b>. AI demo bukan AI sungguhan dan usulannya bukan kode final.</li>
+<li>Langkah 2 <b>Koder mengunci kode</b>: koder klik <b>Edit</b>, isi kode diagnosis utama, sekunder, dan tindakan dari resume dan bukti, pilih mode grouping INA-CBG atau iDRG + ICD-IM, tulis catatan dasar kode, lalu pilih keputusan mengunci atau menahan.</li>
+<li>Langkah 3 <b>Mesin aturan empat lapis</b>: baca temuannya — kamus ICD-10/ICD-9-CM, kaidah INA-CBG/iDRG, kriteria bukti, dan BA Kemenkes–BPJS 2024. Peringkat sumber 1 BA resmi/peraturan, 2 kamus standar, 3 materi workshop, 4 penuntun pribadi; aturan peringkat 3–4 hanya Bersyarat/HATI-HATI (kuning) sampai divalidasi komite klaim, pelanggaran peringkat 1–2 Tidak ditanggung/BERHENTI (merah). Hasil akhir tahap 07 dibaca sebagai <b>Ditanggung</b> (gerbang AMAN), <b>Bersyarat</b> (HATI-HATI), atau <b>Tidak ditanggung</b> (BERHENTI).</li>
+<li>Bila perlu, gunakan <b>Alat bantu: cek kode manual</b> di bawah langkah 1–4 untuk cek cepat format dan dagger/asterisk. Alat bantu ini opsional dan tidak mengunci kode. Kode asterisk seperti M01.3 tidak boleh berdiri sendiri; pasangan dagger etiologi wajib ditemukan di resume, jangan diasumsikan.</li>
+<li>Langkah 4 <b>Verifikator klaim memeriksa</b> kode terkunci terhadap resume dan dokumen asli, menulis catatan, lalu menyetujui atau menolak. Hasil Bersyarat (HATI-HATI) wajib alasan verifikator (dua kunci). Klik <b>Simpan</b> untuk mengunci.</li>
 <li>Klik <b>Lanjut konfirmasi manusia tahap 08</b> hanya bila hasil bukan Tidak ditanggung (gerbang bukan BERHENTI), koder mengunci, verifikator menyetujui, dan formulir tersimpan terkunci. Hasil Ditanggung/Bersyarat belum boleh disampaikan ke pasien sebelum konfirmasi manusia tahap 08. Jika bukti belum cukup, klik <b>Tidak cocok / perlu verifikasi</b> untuk masuk Tinjauan manual.</li>
 </ol>
 <p>Kamus ICD-IM resmi belum ada di demo dan merupakan syarat Fase 0. Demo lokal/sesi; jangan unggah data pasien asli. Di produksi koder dan verifikator adalah orang berbeda.</p>
 <p>Pada Tinjauan manual, tulis catatan tindak lanjut dan sumber resmi yang harus dikonfirmasi. Konfirmasi ke pasien dan penetapan ditunda sampai verifikator kembali ke hasil pencocokan dan menyelesaikannya.</p>
 
-<h4>Tahap 08 — Konfirmasi manusia · Verifikator klaim (koder/verifikator internal)</h4>
+<h4>Tahap 08 — Konfirmasi manusia · Verifikator klaim</h4>
 <ol>
 <li>Buka berkas dari antrean. Baca ringkasan tahap 07 hanya-baca: hasil <b>Ditanggung</b> (gerbang AMAN), <b>Bersyarat</b> (HATI-HATI), atau <b>Tidak ditanggung</b> (BERHENTI), kode terkunci koder, dan keputusan verifikator. Bila tahap 07 belum lengkap, berkas ditahan dan konfirmasi tidak bisa dilanjutkan.</li>
 <li><b>AI tidak memutuskan sendiri.</b> Konfirmasi manusia wajib sebelum pasien/keluarga diberi tahu, terutama untuk hasil Bersyarat. Hasil Tidak ditanggung tertahan di tahap 07: konfirmasi dan penyampaian tidak dilanjutkan sampai bukti/pasangan kode dilengkapi lewat tahap 07 / Tinjauan manual. Jangan menyampaikan hasil mentah dari AI/sistem.</li>
-<li>Koder/verifikator internal klik <b>Edit</b>, tulis catatan dasar konfirmasi (wajib), lalu pilih <b>Konfirmasi — hasil boleh disampaikan</b> atau <b>Tahan — jangan sampaikan dulu</b>. Penahanan menghentikan penyampaian dan penetapan.</li>
-<li>Sesudah konfirmasi, pilih siapa yang menyampaikan ke pasien/keluarga: <b>Admin</b> atau <b>Dokter</b>. Lalu catat <b>Sudah disampaikan admin/dokter</b> atau <b>Belum disampaikan</b>.</li>
+<li>Langkah 1 <b>Keputusan konfirmasi internal</b>: verifikator klaim klik <b>Edit</b>, tulis catatan dasar konfirmasi (wajib), lalu pilih <b>Konfirmasi — hasil boleh disampaikan</b> atau <b>Tahan — jangan sampaikan dulu</b>. Penahanan menghentikan penyampaian dan penetapan.</li>
+<li>Langkah 2 <b>Penyampaian ke pasien/keluarga oleh admin/dokter</b>: sesudah konfirmasi, pilih siapa yang menyampaikan ke pasien/keluarga: <b>Admin</b> atau <b>Dokter</b>. Lalu catat <b>Sudah disampaikan admin/dokter</b> atau <b>Belum disampaikan</b>.</li>
 <li>Klik <b>Simpan</b> untuk mengunci. Klik <b>Serahkan ke petugas berwenang — penetapan tahap 09</b> hanya bila tahap 07 lengkap, keputusan Konfirmasi, catatan terisi, penyampai dipilih, hasil sudah disampaikan, dan formulir tersimpan terkunci.</li>
 </ol>
 
@@ -432,7 +432,7 @@ img{max-width:100%}
 <li>Petugas berwenang klik <b>Edit</b>, tulis catatan penetapan (wajib), lalu pilih <b>Tetapkan dan ajukan</b> atau <b>Tahan — jangan tetapkan/ajukan dulu</b>. Penahanan menghentikan pengajuan.</li>
 <li>Manusia mengajukan klaim lewat e-Klaim. Di demo ini pengajuan adalah <b>simulasi berlabel jelas</b>, bukan VClaim/e-Klaim sungguhan: BPJS/SEP/e-Klaim belum tersambung, konektor disediakan tim pengembang dan kredensial dipasang rumah sakit. Sistem tidak mengajukan sendiri.</li>
 <li>Catat <b>Sudah diajukan manusia lewat e-Klaim (simulasi)</b> atau <b>Belum diajukan</b>, klik <b>Simpan</b> untuk mengunci, lalu klik <b>Lanjut audit &amp; umpan balik tahap 10</b> hanya bila tahap 08 lengkap, keputusan Tetapkan dan ajukan, catatan terisi, sudah diajukan, dan formulir tersimpan terkunci. Hasil verifikasi BPJS tidak dicatat di tahap ini.</li>
-<li>Kartu <b>contoh pilot dari klien</b> di tahap 09 (bronchopneumonia anak, grouping turun karena antibiotik injeksi &lt;5 hari) hanya ilustrasi dampak grouping, bukan data berkas aktif dan bukan tarif berkas yang sedang dibuka.</li>
+<li>Catatan <b>contoh terpisah dari klien</b> di langkah 2 tahap 09 (bronchopneumonia anak, grouping turun karena antibiotik injeksi &lt;5 hari) hanya ilustrasi dampak grouping, bukan data berkas aktif dan bukan tarif berkas yang sedang dibuka.</li>
 </ol>
 
 <h4>Tahap 10 — Audit log dan umpan balik · Petugas berwenang / tim klaim</h4>
@@ -445,8 +445,9 @@ img{max-width:100%}
 </ol>
 <div class="manual-note">Demo lokal/sesi dan berhenti pada pengajuan tercatat simulasi. Jangan unggah data pasien asli teridentifikasi. AI demo bukan AI sungguhan, AI tidak memutuskan sendiri, dan kamus ICD-IM resmi adalah syarat Fase 0. Pengajuan resmi tetap dilakukan manusia melalui kanal BPJS atau sistem rumah sakit yang berlaku.</div>
 
-<h3 id="manual-kode-ai">7. Input kode dan bantuan AI</h3>
-<h4>Input Kode Manual</h4>
+<h3 id="manual-kode-ai">7. Alat bantu cek kode dan bantuan AI</h3>
+<h4>Alat bantu: cek kode manual (tahap 07)</h4>
+<p>Alat bantu ini ada di bawah langkah 1–4 tahap 07, bersifat opsional, dan tidak mengunci kode maupun mengubah keputusan koder/verifikator.</p>
 <ol>
 <li>Ketik kode diagnosis, misalnya <b>J18.9</b>, atau kode tindakan, misalnya <b>47.09</b>.</li>
 <li>Pilih mode <b>INA-CBG</b> atau <b>iDRG + ICD-IM</b>.</li>
@@ -479,7 +480,7 @@ img{max-width:100%}
 <h4>Mengapa berkas hilang dari antrean?</h4>
 <p>Berkas sudah diserahkan ke peran berikutnya atau pengajuannya sudah tercatat. Periksa angka Diserahkan, lalu masuk dengan akun peran berikutnya untuk melihatnya.</p>
 <h4>Mengapa tombol lanjut tidak bisa diklik?</h4>
-<p>Pada tahap 02, tombol <b>Serahkan ke dokter</b> terkunci bila keluhan utama kosong, ada tanda vital yang belum lengkap (lihat badge ⚠ dan panel Hasil pencatatan klinis awal), atau Anda masih dalam mode Edit — klik Simpan dulu. Pada tahap 01, biasanya data belum cocok, dokumen belum diunggah, Anda masih berada dalam mode Edit, panel Hasil verifikasi awal menunjukkan <b>✗ Bermasalah sejak awal</b> (misalnya kepesertaan tidak aktif, ada tunggakan, rujukan tidak sesuai, atau SEP belum terbit), atau panel menunjukkan <b>✗ Kunjungan duplikat — tidak bisa dikirim ulang</b> karena pasien yang sama dengan nomor SEP yang sama, atau tanggal kunjungan + poli yang sama, sudah pernah dikirim dari tahap 01. Betulkan data, klik Simpan sampai terkunci, dan pastikan hasilnya <b>✓ Layak lanjut</b>, lalu coba lagi. Khusus kunjungan duplikat, mengubah keluhan saja tidak cukup: untuk kunjungan baru ubah nomor SEP dan tanggal kunjungan (pasien umum tanpa SEP: ubah tanggal kunjungan atau poli), lalu klik Simpan.</p>
+<p>Pada tahap 02, tombol <b>Serahkan ke dokter pemeriksa — tahap 03</b> terkunci bila keluhan utama kosong, ada tanda vital yang belum lengkap (lihat badge ⚠ dan panel Hasil pencatatan klinis awal), atau Anda masih dalam mode Edit — klik Simpan dulu. Pada tahap 01, biasanya data belum cocok, dokumen belum diunggah, Anda masih berada dalam mode Edit, panel Hasil verifikasi awal menunjukkan <b>✗ Bermasalah sejak awal</b> (misalnya kepesertaan tidak aktif, ada tunggakan, rujukan tidak sesuai, atau SEP belum terbit), atau panel menunjukkan <b>✗ Kunjungan duplikat — tidak bisa dikirim ulang</b> karena pasien yang sama dengan nomor SEP yang sama, atau tanggal kunjungan + poli yang sama, sudah pernah dikirim dari tahap 01. Betulkan data, klik Simpan sampai terkunci, dan pastikan hasilnya <b>✓ Layak lanjut</b>, lalu coba lagi. Khusus kunjungan duplikat, mengubah keluhan saja tidak cukup: untuk kunjungan baru ubah nomor SEP dan tanggal kunjungan (pasien umum tanpa SEP: ubah tanggal kunjungan atau poli), lalu klik Simpan.</p>
 <h4>Pasien yang sama datang lagi dengan penyakit yang sama. Apakah boleh dikirim?</h4>
 <p>Boleh, asal itu kunjungan baru: nomor SEP baru dan tanggal kunjungan baru untuk pasien BPJS, walaupun poli dan keluhan atau penyakitnya sama. Yang diblokir hanya pengiriman ulang kunjungan yang sama, yaitu pasien yang sama dengan nomor SEP yang sama, atau tanggal kunjungan + poli yang sama. Pasien umum tanpa SEP dinilai dari tanggal kunjungan + poli, jadi kunjungan barunya memakai tanggal kunjungan baru atau poli yang berbeda.</p>
 <h4>Hasil bacaan dokumen salah. Apa yang harus dilakukan?</h4>
@@ -512,7 +513,7 @@ img{max-width:100%}
 <tr><td>OCR</td><td>Teknologi membaca tulisan dari foto atau dokumen menjadi teks.</td></tr>
 <tr><td>Serah-terima</td><td>Memindahkan berkas dari antrean satu peran ke peran berikutnya.</td></tr>
 <tr><td>Ditanggung / Bersyarat / Tidak ditanggung</td><td>Hasil pencocokan regulasi tahap 07. Istilah gerbangnya: AMAN = Ditanggung, HATI-HATI = Bersyarat, BERHENTI = Tidak ditanggung.</td></tr>
-<tr><td>Konfirmasi manusia</td><td>Keputusan koder/verifikator internal tahap 08 bahwa hasil tahap 07 boleh disampaikan ke pasien/keluarga oleh admin/dokter. Wajib terutama untuk Bersyarat; hasil Tidak ditanggung tertahan di tahap 07 dan tidak disampaikan. AI tidak memutuskan sendiri.</td></tr>
+<tr><td>Konfirmasi manusia</td><td>Keputusan verifikator klaim tahap 08 bahwa hasil tahap 07 boleh disampaikan ke pasien/keluarga oleh admin/dokter. Wajib terutama untuk Bersyarat; hasil Tidak ditanggung tertahan di tahap 07 dan tidak disampaikan. AI tidak memutuskan sendiri.</td></tr>
 <tr><td>Audit log hash-chain</td><td>Ringkasan berantai tahap 01–10 di demo lokal; tiap entri mengikat hash entri sebelumnya sehingga perubahan isi entri mengubah hash sesudahnya. Bukan log server produksi.</td></tr>
 <tr><td>Umpan balik</td><td>Hasil verifikasi BPJS simulasi tahap 10 (disetujui/pending/dikoreksi) beserta alasan dan tindak lanjut. Perubahan aturan/model hanya lewat peninjauan, validasi, dan rilis berversi.</td></tr>
 <tr><td>Tinjauan manual</td><td>Penundaan konfirmasi dan penetapan karena bukti atau dasar aturan belum terkonfirmasi.</td></tr>
@@ -522,6 +523,7 @@ img{max-width:100%}
 <table class="manual-table"><tr><th>Versi</th><th>Tanggal</th><th>Catatan</th></tr>
 <tr><td>Demo 1.0</td><td>17 Desember 2026</td><td>Manual book produk di dalam portal: alur delapan tahap, antrean per peran, verifikasi dokumen tahap 01, input kode manual, AI demo, keamanan, FAQ, dan glosarium.</td></tr>
 <tr><td>Demo 1.1</td><td>18 Desember 2026</td><td>Penyelarasan alur sepuluh tahap: tahap 08 konfirmasi manusia, tahap 09 penetapan dan pengajuan klaim simulasi, tahap 10 audit log hash-chain 01–10 dan umpan balik hasil verifikasi BPJS simulasi.</td></tr>
+<tr><td>Demo 1.2</td><td>18 Desember 2026</td><td>Perapihan kartu: satu istilah resmi per tahap di semua tempat, kartu ✓ ringkasan tahap sebelumnya dan langkah bernomor tugas peran ini, judul tugas per peran, duplikat panel/ringkasan/tombol digabung, alat bantu cek kode dipisah dari keputusan koder.</td></tr>
 </table>
 <ul>
 <li>Data pasien, berkas, kelas, dan referensi pengajuan adalah simulasi.</li>
@@ -541,16 +543,16 @@ var app=document.getElementById("app");
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function go(p){location.hash="#/"+p;}
 var STAGES=[
-{id:"tahap1",num:"01",side:"Verifikasi pasien",short:"Identitas",title:"Verifikasi pasien",desc:"Periksa identitas dan kepesertaan sebelum membuka pemeriksaan klinis.",role:"Petugas administrasi",note:"Cocokkan data pada dokumen pasien dengan data kepesertaan."},
-{id:"tahap2",num:"02",side:"Pencatatan klinis awal",short:"Gejala",title:"Pencatatan klinis awal",desc:"Petugas klinis/perawat mencatat keluhan, riwayat singkat, tanda vital lengkap, dan penilaian anak sebelum berkas diserahkan ke dokter.",role:"Petugas klinis",note:"Tanda vital wajib lengkap. Pada anak, perhatikan napas cepat dan tarikan dinding dada."},
-{id:"tahap3",num:"03",side:"Keputusan lab",short:"Keputusan lab",title:"Keputusan pemeriksaan lab",desc:"Dokter menilai keluhan dan memutuskan apakah pemeriksaan lab diperlukan.",role:"Dokter pemeriksa",note:"Keputusan lab wajib disertai alasan agar dapat ditelusuri."},
-{id:"tahap4",num:"04",side:"Hasil laboratorium",short:"Hasil lab",title:"Hasil laboratorium",desc:"Tambahkan hasil laboratorium dan lampiran agar dokter dapat meninjaunya.",role:"Petugas laboratorium",note:"Gunakan hasil yang sudah disahkan laboratorium."},
-{id:"tahap5",num:"05",side:"Analisis dokter",short:"Analisis",title:"Analisis dokter",desc:"Dokter meninjau gejala dan hasil laboratorium untuk menyusun temuan serta klasifikasi awal.",role:"Dokter pemeriksa",note:"AI tidak menggantikan analisis dan catatan dokter."},
-{id:"tahap6",num:"06",side:"Ringkasan klasifikasi",short:"Ringkasan",title:"Ringkasan klasifikasi",desc:"Verifikator menyusun resume terstruktur tahap 01–05 dan memeriksa kelengkapan bukti sebelum pencocokan regulasi.",role:"Verifikator klaim",note:"Bukti kurang menahan berkas di tahap 06; perhatian dicatat untuk tahap 07."},
-{id:"tahap7",num:"07",side:"Pencocokan regulasi",short:"Regulasi",title:"Pencocokan regulasi BPJS",desc:"Koder dan AI mencocokkan kode ke regulasi dan grouping; hasil Ditanggung (AMAN), Bersyarat (HATI-HATI), atau Tidak ditanggung (BERHENTI) diperiksa verifikator.",role:"Verifikator klaim",note:"Temuan AI merupakan saran. Periksa sumber dan keputusan secara manual."},
-{id:"tahap8",num:"08",side:"Konfirmasi manusia",short:"Konfirmasi",title:"Konfirmasi manusia",desc:"Koder/verifikator internal mengonfirmasi hasil tahap 07 sebelum pasien diberi tahu; sesudah konfirmasi admin/dokter menyampaikan ke pasien/keluarga.",role:"Verifikator klaim",note:"Konfirmasi manusia wajib untuk hasil Bersyarat; hasil Tidak ditanggung tertahan di tahap 07 dan jangan disampaikan. AI tidak memutuskan sendiri."},
-{id:"tahap9",num:"09",side:"Penetapan dan pengajuan klaim",short:"Penetapan",title:"Penetapan dan pengajuan klaim",desc:"Petugas berwenang menetapkan klaim dan manusia mengajukan lewat e-Klaim/INA-CBG (simulasi berlabel) dengan nomor SEP dan grouping final.",role:"Petugas berwenang",note:"e-Klaim/BPJS di demo ini simulasi, belum tersambung. Manusia yang mengajukan."},
-{id:"tahap10",num:"10",side:"Audit log dan umpan balik",short:"Audit",title:"Audit log dan umpan balik",desc:"Audit trail hash-chain tahap 01-10 dan umpan balik hasil verifikasi BPJS simulasi: disetujui, pending, atau dikoreksi.",role:"Petugas berwenang / tim klaim",note:"Perubahan aturan/model hanya lewat peninjauan, validasi, dan rilis berversi; tidak belajar otomatis."}];
+{id:"tahap1",num:"01",side:"Verifikasi pasien",short:"Verifikasi pasien",title:"Verifikasi pasien",desc:"Periksa identitas dan kepesertaan sebelum membuka pemeriksaan klinis.",role:"Petugas administrasi",note:"Cocokkan data pada dokumen pasien dengan data kepesertaan."},
+{id:"tahap2",num:"02",side:"Pencatatan klinis awal",short:"Pencatatan klinis awal",title:"Pencatatan klinis awal",desc:"Petugas klinis/perawat mencatat keluhan, riwayat singkat, tanda vital lengkap, dan penilaian anak sebelum berkas diserahkan ke dokter.",role:"Petugas klinis",note:"Catat keluhan, riwayat, tanda vital, dan penilaian anak, lalu serahkan ke dokter."},
+{id:"tahap3",num:"03",side:"Keputusan pemeriksaan lab",short:"Keputusan pemeriksaan lab",title:"Keputusan pemeriksaan lab",desc:"Dokter menilai keluhan dan memutuskan apakah pemeriksaan lab diperlukan.",role:"Dokter pemeriksa",note:"Keputusan lab wajib disertai alasan agar dapat ditelusuri."},
+{id:"tahap4",num:"04",side:"Hasil laboratorium",short:"Hasil laboratorium",title:"Hasil laboratorium",desc:"Tambahkan hasil laboratorium dan lampiran agar dokter dapat meninjaunya.",role:"Petugas laboratorium",note:"Gunakan hasil yang sudah disahkan laboratorium."},
+{id:"tahap5",num:"05",side:"Analisis dokter",short:"Analisis dokter",title:"Analisis dokter",desc:"Dokter meninjau pencatatan klinis awal dan hasil laboratorium (atau alasan tanpa lab) untuk menyusun analisis, diagnosis, terapi, dan tindakan.",role:"Dokter pemeriksa",note:"Tulis analisis, diagnosis, terapi, dan tindakan, lalu serahkan ke verifikator."},
+{id:"tahap6",num:"06",side:"Ringkasan klasifikasi",short:"Ringkasan klasifikasi",title:"Ringkasan klasifikasi",desc:"Verifikator menyusun resume terstruktur tahap 01–05 dan memeriksa kelengkapan bukti sebelum pencocokan regulasi.",role:"Verifikator klaim",note:"Bukti kurang menahan berkas di tahap 06; perhatian dicatat untuk tahap 07."},
+{id:"tahap7",num:"07",side:"Pencocokan regulasi BPJS",short:"Pencocokan regulasi BPJS",title:"Pencocokan regulasi BPJS",desc:"Koder mengunci kode dari resume tahap 06, mesin aturan memeriksa empat lapis, lalu verifikator memeriksa. Hasilnya Ditanggung (AMAN), Bersyarat (HATI-HATI), atau Tidak ditanggung (BERHENTI).",role:"Koder + verifikator klaim",note:"Dua keputusan terpisah: koder mengunci kode, verifikator memeriksa."},
+{id:"tahap8",num:"08",side:"Konfirmasi manusia",short:"Konfirmasi manusia",title:"Konfirmasi manusia",desc:"Verifikator internal mengonfirmasi hasil tahap 07 sebelum pasien diberi tahu; sesudah konfirmasi, admin atau dokter menyampaikan hasil ke pasien/keluarga.",role:"Verifikator klaim",note:"Konfirmasi internal dulu, baru sampaikan ke pasien/keluarga."},
+{id:"tahap9",num:"09",side:"Penetapan dan pengajuan klaim",short:"Penetapan dan pengajuan klaim",title:"Penetapan dan pengajuan klaim",desc:"Petugas berwenang menetapkan klaim dan manusia mengajukan lewat e-Klaim/INA-CBG (simulasi berlabel) dengan nomor SEP dan grouping final.",role:"Petugas berwenang",note:"Tetapkan klaim, lalu ajukan sendiri lewat e-Klaim (simulasi)."},
+{id:"tahap10",num:"10",side:"Audit log dan umpan balik",short:"Audit log dan umpan balik",title:"Audit log dan umpan balik",desc:"Catat umpan balik hasil verifikasi BPJS simulasi (disetujui, pending, atau dikoreksi) dan periksa audit trail hash-chain tahap 01–10.",role:"Petugas berwenang / tim klaim",note:"Catat hasil verifikasi, lalu periksa rantai audit tahap 01–10."}];
 var PASIEN_CONTOH={nomorKartu:"0001 \u2022\u2022\u2022\u2022 \u2022\u202248",nama:"Sari Wulandari",alamat:"Jl. Melati No. 12, Beji, Depok",tglLahir:"12 Mei 1989",nik:"3273 \u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022 5048",faskesTingkat:"Faskes Tingkat 2",namaFaskes:"RS Tunas Sehat",tglKunjung:"17 Desember 2026"};
 var PASIEN_KOSONG={nomorKartu:"",nama:"",alamat:"",tglLahir:"",nik:"",faskesTingkat:"",namaFaskes:"",tglKunjung:""};
 function tahap1Kosong(){try{return localStorage.getItem("rk_tahap1_kosong")==="1";}catch(e){return false;}}
@@ -622,14 +624,14 @@ function ringkasanKlinisAwal(){var d=muatKlinisAwal(),h=hitungKlinisAwal(d);
  if(h.napasCepat)warn+='<div class="bahaya-box" role="alert">⚠ Napas cepat dari tahap 02: '+esc(String(d.napas))+'/menit, ambang ≥'+h.ambang+'/menit untuk '+esc(d.kelompokUmur||"Dewasa")+' (WHO).</div>';
  if(h.bahayaPneumonia)warn+='<div class="bahaya-box" role="alert">⚠ TANDA BAHAYA PNEUMONIA BERAT dari tahap 02: anak dengan tarikan dinding dada.</div>';
  if(!h.lengkap)warn+='<div class="bahaya-box" role="alert">⚠ Pencatatan klinis awal tahap 02 belum lengkap: '+esc([h.keluhanKosong?"keluhan utama kosong":""].concat(h.kosongVital.map(function(v){return "tanda vital kosong: "+v;})).filter(Boolean).join("; "))+'.</div>';
- return '<div class="verif-langkah"><span class="verif-num" aria-hidden="true">1</span><div class="verif-head"><h2>Ringkasan klinis awal (tahap 02)</h2><p class="mut">Dasar penilaian dokter, hanya-baca. Perubahan data klinis awal hanya oleh petugas klinis di tahap 02.</p></div></div>'
+ return '<div class="verif-langkah"><span class="verif-num" aria-hidden="true">✓</span><div class="verif-head"><h2>Pencatatan klinis awal (tahap 02)</h2><p class="mut">Ringkasan tahap sebelumnya · hanya-baca. Keluhan, riwayat, dan tanda vital dari petugas klinis; perubahan hanya di tahap 02.</p></div></div>'
  +'<div class="verif-body">'+kv([["Keluhan utama",(d.keluhanUtama||"—")+(d.durasi?" · "+d.durasi:"")],["Gejala penyerta",d.gejalaPenyerta||"—"],["Riwayat singkat",d.riwayatSekarang||"—"],["Riwayat dahulu / komorbid",d.riwayatDahulu||"—"],["Alergi obat",d.alergiObat||"—"],["Kelompok umur",(d.kelompokUmur||"Dewasa")+(h.anak?" · tarikan dinding dada: "+(d.tarikanDindingDada||"belum dinilai"):"")],["Tanda vital",vital]])+warn+'</div>';}
 function ringkasanKeputusanLab(){var d=muatKeputusanLab(),h=hitungKeputusanLab(d);
  if(!h.lengkap)return '<div class="notice warn"><b>Keputusan lab tahap 03 belum lengkap</b><br>'+esc(h.alasan.join(" "))+'</div>';
  if(h.perlu){var daftar=h.daftar.concat(String(d.pemeriksaanLain||"").trim()?[d.pemeriksaanLain.trim()]:[]);
-  return '<div class="verif-langkah"><span class="verif-num" aria-hidden="true">✓</span><div class="verif-head"><h2>Order pemeriksaan lab (tahap 03)</h2><p class="mut">Order dokter, hanya-baca. Hasil diisi petugas laboratorium di bawah.</p></div></div><div class="verif-body">'
+  return '<div class="verif-langkah"><span class="verif-num" aria-hidden="true">✓</span><div class="verif-head"><h2>Order pemeriksaan lab (tahap 03)</h2><p class="mut">Ringkasan tahap sebelumnya · hanya-baca. Order dari dokter pemeriksa; hasil diisi petugas laboratorium di tahap 04.</p></div></div><div class="verif-body">'
   +kv([["Diagnosis kerja",d.diagnosisKerja],["Pemeriksaan diminta",daftar.join(", ")],["Indikasi",d.indikasiLab],["Prioritas",d.prioritasLab],["Persiapan",d.persiapanLab||"—"],["Catatan untuk lab",d.catatanLab||"—"]])+'</div>';}
- return '<div class="verif-langkah"><span class="verif-num" aria-hidden="true">✓</span><div class="verif-head"><h2>Keputusan tanpa lab (tahap 03)</h2><p class="mut">Keputusan dokter, hanya-baca.</p></div></div><div class="verif-body">'
+ return '<div class="verif-langkah"><span class="verif-num" aria-hidden="true">✓</span><div class="verif-head"><h2>Keputusan tanpa lab (tahap 03)</h2><p class="mut">Ringkasan tahap sebelumnya · hanya-baca. Alasan dokter pemeriksa melewati laboratorium, beserta rencana pemantauan dan tanda bahaya.</p></div></div><div class="verif-body">'
  +kv([["Diagnosis kerja",d.diagnosisKerja],["Alasan tanpa lab",d.alasanTanpaLab],["Rencana pemantauan",d.rencanaPemantauan],["Tanda bahaya segera kembali",d.tandaBahayaKembali]])+'</div>';}
 /* KEPUTUSAN-LAB-LOGIKA-SELESAI */
 /* HASIL-LAB-LOGIKA-MULAI */
@@ -694,7 +696,7 @@ function ringkasanHasilLab(){var d=muatHasilLab(),h=hitungHasilLab(d);
  if(!h.params.length)return "";
  var baris=h.params.map(function(pr){var v=(d.hasil||{})[pr.kunci]||"—",f=flagParameter(pr,(d.hasil||{})[pr.kunci]);
   return "<tr"+(f.flag==="kritis"?' class="baris-kritis"':"")+"><td>"+esc(pr.nama)+"</td><td>"+esc(String(v))+(pr.satuan?" "+esc(pr.satuan):"")+"</td><td>"+esc(rujukanLab(pr))+'</td><td><span class="flag-lab flag-'+f.flag+'">'+esc(f.label)+"</span></td></tr>";}).join("");
- return '<div class="verif-langkah"><span class="verif-num" aria-hidden="true">✓</span><div class="verif-head"><h2>Hasil laboratorium (tahap 04)</h2><p class="mut">Hasil terstruktur dari petugas laboratorium, hanya-baca. Nilai rujukan contoh demo — rujukan resmi mengikuti laboratorium fasilitas.</p></div></div>'
+ return '<div class="verif-langkah"><span class="verif-num" aria-hidden="true">✓</span><div class="verif-head"><h2>Hasil laboratorium (tahap 04)</h2><p class="mut">Ringkasan tahap sebelumnya · hanya-baca. Hasil terstruktur dari petugas laboratorium. Nilai rujukan contoh demo — rujukan resmi mengikuti laboratorium fasilitas.</p></div></div>'
  +'<div class="verif-body">'+kv([["Nomor laporan",d.nomorLaporan||"—"],["Tanggal hasil",d.tanggalHasil||"—"],["Petugas laboratorium",d.petugasLab||"—"],["Pengesahan",d.pengesahan||"—"],["Lampiran laporan",d.lampiran||"—"]])
  +(h.kritis.length?'<div class="bahaya-box" role="alert">🚨 Nilai KRITIS: '+esc(h.kritis.join(", "))+(String(d.kritisDilaporkan||"").trim()?" — sudah dilaporkan: "+esc(d.kritisDilaporkan):" — BELUM dicatat dilaporkan ke dokter.")+"</div>":"")
  +(h.abnormal.length?'<div class="notice warn" style="margin-top:10px"><b>⚠ Di luar nilai rujukan:</b> '+esc(h.abnormal.join(", "))+".</div>":"")
@@ -756,16 +758,16 @@ function gerbangAnalisisDokter(d){var h=hitungAnalisisDokter(d),hd=hitungKeputus
  else if(hd.perlu){var hl=hitungHasilLab(muatHasilLab());
   if(!hl.lengkap)alasan.push("Hasil laboratorium tahap 04 belum lengkap: "+hl.alasan.join(" "));}
  return{lengkap:alasan.length===0,alasan:alasan,analisis:h,keputusan:hd};}
-function htmlUsulanKode(d){var u=usulanKodeAnalisis(d);
- var kepala='<b>Usulan kode AI demo</b> <span class="chip warn">DEMO — BUKAN KODE FINAL</span><br><span class="mut">Pencocokan kata kunci dari diagnosis dan tindakan dokter ke kamus demo kecil. Bukan keluaran model klinis, bukan kode klaim. Koder memeriksa bukti dan mengunci kode di tahap 07; dokter tetap sumber diagnosis.</span>';
+function htmlUsulanKode(d,denganJudul){var u=usulanKodeAnalisis(d);
+ var kepala=(denganJudul?'<b>Usulan kode AI demo</b> ':'')+'<span class="chip warn">DEMO — BUKAN KODE FINAL</span><br><span class="mut">Pencocokan kata kunci dari diagnosis dan tindakan dokter ke kamus demo kecil. Bukan keluaran model klinis, bukan kode klaim. Koder memeriksa bukti dan mengunci kode di tahap 07; dokter tetap sumber diagnosis.</span>';
  if(!u.length)return kepala+'<p style="margin-top:8px"><b>HATI-HATI:</b> tidak ada kata kunci diagnosis/tindakan yang cocok dengan kamus demo. Bukan berarti diagnosis salah — koder menilai dari resume dan kamus resmi.</p>';
  return kepala+'<div class="table-card" style="margin-top:10px;overflow-x:auto"><table><thead><tr><th>Usulan kode</th><th>Nama (kamus demo)</th><th>Jenis</th><th>Dasar usulan</th></tr></thead><tbody>'
   +u.map(function(x){return "<tr><td><b>"+esc(x.kode)+"</b></td><td>"+esc(x.nama)+"</td><td>"+esc(x.jenis)+"</td><td>"+esc(x.dasar)+"</td></tr>";}).join("")
   +"</tbody></table></div>";}
 function ringkasanAnalisisDokter(){var d=muatAnalisisDokter(),h=hitungAnalisisDokter(d);
- return '<div class="verif-langkah"><span class="verif-num" aria-hidden="true">✓</span><div class="verif-head"><h2>Analisis dokter (tahap 05)</h2><p class="mut">Diagnosis, terapi, dan tindakan dari dokter pemeriksa, hanya-baca.</p></div></div>'
+ return '<div class="verif-langkah"><span class="verif-num" aria-hidden="true">✓</span><div class="verif-head"><h2>Analisis dokter (tahap 05)</h2><p class="mut">Ringkasan tahap sebelumnya · hanya-baca. Analisis, diagnosis, terapi, dan tindakan dari dokter pemeriksa.</p></div></div>'
  +'<div class="verif-body">'+kv([["Analisis dokter",d.analisisDokter||"—"],["Diagnosis utama",d.diagnosisUtama||"—"],["Diagnosis sekunder",d.diagnosisSekunder||"—"],["Terapi",d.terapi||"—"],["Tindakan",d.tindakan||"—"],["Rencana tindak lanjut",d.tindakLanjut||"—"],["Sikap atas usulan kode AI demo",d.sikapUsulan||"—"]])
- +'<div class="notice warn" style="margin-top:12px">'+htmlUsulanKode(d)+"</div>"
+ +'<div class="notice warn" style="margin-top:12px">'+htmlUsulanKode(d,true)+"</div>"
  +(!h.lengkap?'<div class="bahaya-box" role="alert">⚠ Analisis dokter tahap 05 belum lengkap: '+esc(h.alasan.join(" "))+"</div>":"")
  +"</div>";}
 /* ANALISIS-DOKTER-LOGIKA-SELESAI */
@@ -825,7 +827,7 @@ function hitungResume(d){d=d||{};var bukti=cekKelengkapanBukti(),alasan=[];
  return{lengkap:alasan.length===0,alasan:alasan,bukti:bukti};}
 function htmlCekBukti(){var b=cekKelengkapanBukti();
  var chip={ok:"✓ Lengkap",warn:"⚠ Perhatian",bad:"✗ Kurang"};
- return '<div class="verif-langkah"><span class="verif-num" aria-hidden="true">2</span><div class="verif-head"><h2>Cek kelengkapan bukti tahap 01–05</h2><p class="mut">Setiap tahap dinilai dari data yang benar-benar tercatat. ⚠ Perhatian dicatat untuk tahap 07 dan tidak menghalangi; ✗ Kurang menghalangi lanjut sampai dilengkapi tahap terkait.</p></div></div>'
+ return '<div class="verif-langkah"><span class="verif-num" aria-hidden="true">1</span><div class="verif-head"><h2>Cek kelengkapan bukti tahap 01–05</h2><p class="mut">Periksa tiap tahap dari data yang benar-benar tercatat. ⚠ Perhatian dicatat untuk tahap 07 dan tidak menghalangi; ✗ Kurang menghalangi lanjut sampai dilengkapi tahap terkait.</p></div></div>'
  +'<div class="verif-body">'
  +b.items.map(function(i){return statusRow("Tahap "+i.tahap+" — "+i.label,i.detail,chip[i.status],i.status!=="ok");}).join("")
  +(b.lengkap?'<div class="notice" style="margin-top:12px"><b>✓ Bukti tahap 01–05 lengkap</b><br>'+(b.perhatian?b.perhatian+" catatan perhatian diteruskan ke pencocokan regulasi tahap 07.":"Tidak ada catatan perhatian.")+'</div>'
@@ -833,12 +835,12 @@ function htmlCekBukti(){var b=cekKelengkapanBukti();
  +'</div>';}
 function kartuResume(){var d=muatResume(),hd=hitungKeputusanLab(muatKeputusanLab());
  function area(label,id,key,ph,rows,wajib){return '<div class="field"><label for="'+id+'">'+label+(wajib?' <span aria-hidden="true">*</span>':"")+'</label><textarea id="'+id+'" rows="'+(rows||3)+'" placeholder="'+esc(ph)+'" disabled>'+esc(d[key]||"")+"</textarea></div>";}
- return '<h2>Resume terstruktur tahap 01–05</h2><p class="mut">Verifikator klaim: Rani Putri. Resume ini menggabungkan bukti tahap 01–05 apa adanya, hanya-baca. Perubahan data hanya oleh petugas tahap terkait; resume tidak mengubah diagnosis dan tidak mengunci kode.</p>'
+ return '<h2>Tugas verifikator klaim di tahap 06</h2><p class="mut">Verifikator klaim: Rani Putri. Baca resume terstruktur tahap 01–05 di bawah (bertanda ✓, hanya-baca), cek kelengkapan buktinya (langkah 1), lalu tulis ringkasan kasus dan putuskan lengkap atau ditahan (langkah 2). Perubahan data hanya oleh petugas tahap terkait; resume tidak mengubah diagnosis dan tidak mengunci kode.</p>'
  +ringkasanKlinisAwal()
  +(hd.tidak?ringkasanKeputusanLab():ringkasanKeputusanLab()+ringkasanHasilLab())
  +ringkasanAnalisisDokter()
  +htmlCekBukti()
- +'<div class="verif-langkah"><span class="verif-num" aria-hidden="true">3</span><div class="verif-head"><h2>Keputusan verifikator</h2><p class="mut">Tulis ringkasan kasus dengan kata sendiri berdasarkan bukti di atas, lalu putuskan lengkap atau ditahan. Data terkunci — klik <b>Edit</b> untuk mengubah, <b>Simpan</b> untuk mengunci lagi.</p></div></div>'
+ +'<div class="verif-langkah"><span class="verif-num" aria-hidden="true">2</span><div class="verif-head"><h2>Ringkasan kasus dan keputusan verifikator klaim</h2><p class="mut">Tulis ringkasan kasus dengan kata sendiri berdasarkan bukti di atas, lalu putuskan lengkap atau ditahan. Data terkunci — klik <b>Edit</b> untuk mengubah, <b>Simpan</b> untuk mengunci lagi.</p></div></div>'
  +'<div class="verif-body">'
  +area("Ringkasan kasus","resume-ringkasan","ringkasanKasus","Keluhan, temuan klinis/lab atau alasan tanpa lab, diagnosis utama, terapi/tindakan, dan tindak lanjut dalam satu ringkasan",5,true)
  +area("Catatan kekurangan / perhatian","resume-kekurangan","catatanKekurangan","Kekurangan bukti atau catatan perhatian untuk tahap 07 — wajib bila resume ditahan",3,false)
@@ -851,7 +853,7 @@ function kartuResume(){var d=muatResume(),hd=hitungKeputusanLab(muatKeputusanLab
  +'<div id="hasil-resume" role="status" aria-live="polite"></div></div>';}
 function ringkasanResume(){var d=muatResume(),h=hitungResume(d),b=h.bukti;
  var okCount=b.items.filter(function(i){return i.status==="ok";}).length;
- return '<div class="verif-langkah"><span class="verif-num" aria-hidden="true">✓</span><div class="verif-head"><h2>Resume verifikator (tahap 06)</h2><p class="mut">Resume terstruktur dan keputusan kelengkapan bukti tahap 01–05, hanya-baca.</p></div></div>'
+ return '<div class="verif-langkah"><span class="verif-num" aria-hidden="true">✓</span><div class="verif-head"><h2>Ringkasan klasifikasi (tahap 06)</h2><p class="mut">Ringkasan tahap sebelumnya · hanya-baca. Ringkasan kasus dan keputusan kelengkapan bukti tahap 01–05 dari verifikator klaim.</p></div></div>'
  +'<div class="verif-body">'+kv([["Keputusan kelengkapan",d.keputusanResume||"—"],["Ringkasan kasus",d.ringkasanKasus||"—"],["Catatan kekurangan / perhatian",d.catatanKekurangan||"—"],["Bukti tahap 01–05",okCount+" dari "+b.items.length+" pemeriksaan lengkap"+(b.perhatian?", "+b.perhatian+" catatan perhatian":"")]])
  +(!h.lengkap?'<div class="bahaya-box" role="alert">⚠ Resume tahap 06 belum lengkap: '+esc(h.alasan.join(" "))+"</div>":"")
  +"</div>";}
@@ -892,8 +894,8 @@ function labelHasilRegulasi(status){return status==="AMAN"?"Ditanggung":status==
 function hitungRegulasi(d){d=d||{};var temuan=[];
  function t(lapis,status,judul,detail){temuan.push({lapis:lapis,status:status,judul:judul,detail:detail});}
  var resume=hitungResume(muatResume());
- if(resume.lengkap)t(0,"ok","Resume tahap 06","Resume lengkap dan keputusan verifikator lanjut pencocokan regulasi.");
- else t(0,"bad","Resume tahap 06","Resume belum lengkap: "+resume.alasan.join(" ")+" Berkas ditahan sampai tahap 06 beres.");
+ if(resume.lengkap)t(0,"ok","Kelengkapan resume","Resume lengkap dan keputusan verifikator lanjut pencocokan regulasi.");
+ else t(0,"bad","Kelengkapan resume","Resume belum lengkap: "+resume.alasan.join(" ")+" Berkas ditahan sampai tahap 06 beres.");
  var utama=formatKode(d.kodeUtama),sekunder=formatKode(d.kodeSekunder),tindakan=formatKode(d.kodeTindakan);
  var daftar=[["Diagnosis utama",utama,true],["Diagnosis sekunder",sekunder,false],["Tindakan",tindakan,false]];
  /* Lapis 1 kamus */
@@ -923,7 +925,7 @@ function hitungRegulasi(d){d=d||{};var temuan=[];
    var catatan=(String(d.catatanKoder||"")+" "+String(d.catatanVerifikator||"")).toLowerCase();
    if(/reassessment|sp\.kfr|protokol terapi|supervisi/.test(catatan))t(4,"warn","BA 2024 "+f.kode,"Pemicu BA Kesepakatan 2024 terdeteksi dan dokumen wajib dinyatakan ada di catatan. Verifikator tetap memeriksa dokumen aslinya: "+PEMICU_BA[f.kode]+".");
    else t(4,"bad","BA 2024 "+f.kode,"BERHENTI: "+PEMICU_BA[f.kode]+". Dokumen wajib belum dinyatakan ada di catatan koder/verifikator.");}});
- if(!temuan.some(function(x){return x.lapis===4;}))t(4,"ok","BA Kemenkes–BPJS 2024","Tidak ada pemicu BA 2024 terdeteksi dari kode terkunci (rehabilitasi medik, konsul vs rujukan internal, PRB/iterasi obat maks 2 kali, soft tissue tumor, matriks IGD, odontektomi tetap diperiksa verifikator dari berkas).");
+ if(!temuan.some(function(x){return x.lapis===4;}))t(4,"ok","Pemicu BA 2024","Tidak ada pemicu terdeteksi dari kode terkunci (rehabilitasi medik, konsul vs rujukan internal, PRB/iterasi obat maks 2 kali, soft tissue tumor, matriks IGD, odontektomi tetap diperiksa verifikator dari berkas).");
  var status=temuan.some(function(x){return x.status==="bad";})?"BERHENTI":temuan.some(function(x){return x.status==="warn";})?"HATI-HATI":"AMAN";
  var alasan=[];
  if(status==="BERHENTI")alasan.push("Hasil Tidak ditanggung (gerbang BERHENTI): "+temuan.filter(function(x){return x.status==="bad";}).map(function(x){return x.judul;}).join("; ")+".");
@@ -938,7 +940,7 @@ function htmlTemuanRegulasi(h){var chip={ok:"✓ Aman",warn:"⚠ Hati-hati",bad:
  var namaLapis={0:"Resume tahap 06",1:"Lapis 1 · Kamus ICD-10 / ICD-9-CM",2:"Lapis 2 · Kaidah INA-CBG / iDRG",3:"Lapis 3 · Kriteria bukti",4:"Lapis 4 · BA Kemenkes–BPJS 2024"};
  return [0,1,2,3,4].map(function(l){
   var items=h.temuan.filter(function(x){return x.lapis===l;});
-  if(!items.length)return"";
+  if(!items.length)return l===3?'<h3 style="margin:16px 0 8px">'+namaLapis[l]+'</h3>'+statusRow("Kriteria bukti khusus","Tidak ada kriteria bukti khusus untuk kode yang dikunci koder.",chip.ok,false):"";
   return '<h3 style="margin:16px 0 8px">'+namaLapis[l]+'</h3>'
    +items.map(function(x){return statusRow(x.judul,x.detail,chip[x.status],x.status!=="ok");}).join("");}).join("");}
 function kartuRegulasi(){var d=muatRegulasi(),h=hitungRegulasi(d);
@@ -946,10 +948,10 @@ function kartuRegulasi(){var d=muatRegulasi(),h=hitungRegulasi(d);
  function area(label,id,key,ph,rows,wajib){return '<div class="field"><label for="'+id+'">'+label+(wajib?' <span aria-hidden="true">*</span>':"")+'</label><textarea id="'+id+'" rows="'+(rows||3)+'" placeholder="'+esc(ph)+'" disabled>'+esc(d[key]||"")+"</textarea></div>";}
  function sel(label,id,key,opsi,wajib){return '<div class="field"><label for="'+id+'">'+label+(wajib?' <span aria-hidden="true">*</span>':"")+'</label><select id="'+id+'" disabled><option value="">— pilih —</option>'
   +opsi.map(function(o){return '<option value="'+esc(o)+'"'+(d[key]===o?" selected":"")+">"+esc(o)+"</option>";}).join("")+"</select></div>";}
- return '<h2>Pencocokan regulasi dan kode</h2><p class="mut">Koder mengunci kode dari resume tahap 06, mesin aturan demo memeriksa empat lapis, verifikator memeriksa keputusan koder. Di demo satu akun menjalankan dua keputusan terpisah; di produksi koder dan verifikator orang berbeda. Data terkunci — klik <b>Edit</b> untuk mengubah, <b>Simpan</b> untuk mengunci lagi.</p>'
+ return '<h2>Tugas koder + verifikator klaim di tahap 07</h2><p class="mut">Urutan kerja: periksa usulan kode AI demo (langkah 1), koder mengunci kode dari resume tahap 06 (langkah 2), periksa temuan mesin aturan empat lapis (langkah 3), lalu verifikator klaim memeriksa dan memutuskan (langkah 4). Di demo satu akun menjalankan dua keputusan terpisah; di produksi koder dan verifikator orang berbeda. Data terkunci — klik <b>Edit</b> untuk mengubah, <b>Simpan</b> untuk mengunci lagi.</p>'
  +'<div class="notice warn"><b>AI demo — bukan AI sungguhan.</b><br>Usulan kode berasal dari pencocokan kata kunci ke kamus demo kecil. Kamus ICD-IM resmi belum ada (syarat Fase 0). Demo lokal/sesi; jangan unggah data pasien asli. Manusia yang memutuskan: koder mengunci, verifikator menyetujui. Hasil akhir: <b>Ditanggung</b> (gerbang AMAN), <b>Bersyarat</b> (HATI-HATI), atau <b>Tidak ditanggung</b> (BERHENTI).</div>'
  +ringkasanResume()
- +'<div class="verif-langkah"><span class="verif-num" aria-hidden="true">1</span><div class="verif-head"><h2>Usulan kode AI demo</h2><p class="mut">Dari diagnosis dan tindakan dokter tahap 05. Usulan bukan kode final.</p></div></div>'
+ +'<div class="verif-langkah"><span class="verif-num" aria-hidden="true">1</span><div class="verif-head"><h2>Usulan kode AI demo</h2><p class="mut">Dari diagnosis dan tindakan dokter tahap 05. Usulan bukan kode final; koder yang mengunci kode di langkah 2.</p></div></div>'
  +'<div class="verif-body"><div class="notice warn">'+htmlUsulanKode(muatAnalisisDokter())+"</div></div>"
  +'<div class="verif-langkah"><span class="verif-num" aria-hidden="true">2</span><div class="verif-head"><h2>Koder mengunci kode</h2><p class="mut">Isi kode dari resume dan bukti, bukan dari tarif. AI dan query tidak melihat tarif.</p></div></div>'
  +'<div class="verif-body">'
@@ -962,7 +964,7 @@ function kartuRegulasi(){var d=muatRegulasi(),h=hitungRegulasi(d);
  +'</div>'
  +'<div class="verif-langkah"><span class="verif-num" aria-hidden="true">3</span><div class="verif-head"><h2>Mesin aturan empat lapis</h2><p class="mut">Peringkat kepercayaan sumber: 1 BA resmi/peraturan, 2 kamus standar, 3 materi workshop, 4 penuntun pribadi. Aturan peringkat 3–4 hanya Bersyarat/HATI-HATI (kuning) sampai divalidasi komite klaim; pelanggaran peringkat 1–2 Tidak ditanggung/BERHENTI (merah). Tanpa temuan peringatan hasilnya Ditanggung/AMAN.</p></div></div>'
  +'<div class="verif-body" id="temuan-regulasi">'+htmlTemuanRegulasi(h)+"</div>"
- +'<div class="verif-langkah"><span class="verif-num" aria-hidden="true">4</span><div class="verif-head"><h2>Verifikator memeriksa</h2><p class="mut">Periksa kode terkunci terhadap resume, temuan mesin aturan, dan dokumen aslinya. Hasil Bersyarat (HATI-HATI) wajib alasan tercatat.</p></div></div>'
+ +'<div class="verif-langkah"><span class="verif-num" aria-hidden="true">4</span><div class="verif-head"><h2>Verifikator klaim memeriksa</h2><p class="mut">Periksa kode terkunci terhadap resume, temuan mesin aturan, dan dokumen aslinya. Hasil Bersyarat (HATI-HATI) wajib alasan tercatat.</p></div></div>'
  +'<div class="verif-body">'
  +area("Catatan verifikator","reg-catatan-verifikator","catatanVerifikator","Bukti yang diperiksa; wajib bila hasil Bersyarat (HATI-HATI)",3,false)
  +sel("Keputusan verifikator","reg-keputusan-verifikator","keputusanVerifikator",KEPUTUSAN_VERIFIKATOR,true)
@@ -970,11 +972,11 @@ function kartuRegulasi(){var d=muatRegulasi(),h=hitungRegulasi(d);
  +'<span class="spacer"></span>'
  +'<button class="btn ghost" type="button" id="btn-edit-regulasi">✎ Edit</button><button class="btn" type="button" id="btn-simpan-regulasi" disabled>Simpan</button></div>'
  +'<div id="hasil-regulasi" role="status" aria-live="polite"></div></div>'
- +'<hr style="border:0;border-top:1px solid var(--line);margin:24px 0"><h2>Input Kode Manual</h2><p class="mut">Perangkat cek cepat: ketik kode ICD-10 / ICD-9-CM, lalu cek format, dagger/asterisk, dan kamus demo.</p>'
+ +'<hr style="border:0;border-top:1px solid var(--line);margin:24px 0"><h2>Alat bantu: cek kode manual</h2><p class="mut">Opsional, di luar langkah 1–4: ketik kode ICD-10 / ICD-9-CM untuk cek format, dagger/asterisk, dan kamus demo. Hasil cek ini tidak mengunci kode dan tidak mengubah keputusan koder/verifikator di atas.</p>'
  +'<div class="inline-form"><input id="rk-input" placeholder="Contoh: J18.9 / M01.3* / 47.09" aria-label="Kode ICD"><select id="rk-mode" aria-label="Mode grouping"><option value="inacbg">INA-CBG</option><option value="idrg">iDRG + ICD-IM</option></select><button class="btn" type="button" id="rk-cek">Cek Kode</button></div>'
  +'<div id="rk-hasil" role="status"></div>';}
 function ringkasanRegulasi(){var d=muatRegulasi(),h=hitungRegulasi(d);
- return '<div class="verif-langkah"><span class="verif-num" aria-hidden="true">✓</span><div class="verif-head"><h2>Pencocokan regulasi (tahap 07)</h2><p class="mut">Kode terkunci koder, temuan mesin aturan, dan keputusan verifikator, hanya-baca.</p></div></div>'
+ return '<div class="verif-langkah"><span class="verif-num" aria-hidden="true">✓</span><div class="verif-head"><h2>Pencocokan regulasi BPJS (tahap 07)</h2><p class="mut">Ringkasan tahap sebelumnya · hanya-baca. Kode terkunci koder, hasil pencocokan, dan keputusan verifikator klaim.</p></div></div>'
  +'<div class="verif-body">'+kv([["Kode diagnosis utama",d.kodeUtama||"—"],["Kode diagnosis sekunder",d.kodeSekunder||"—"],["Kode tindakan",d.kodeTindakan||"— (tanpa tindakan prosedural)"],["Mode grouping",d.modeGrouping||"—"],["Hasil pencocokan",h.labelHasil],["Keputusan koder",d.keputusanKoder||"—"],["Keputusan verifikator",d.keputusanVerifikator||"—"]])
  +(!h.lengkap?'<div class="bahaya-box" role="alert">⚠ Pencocokan regulasi tahap 07 belum lengkap: '+esc(h.alasan.join(" "))+"</div>":"")
  +"</div>";}
@@ -1020,16 +1022,16 @@ function kartuKonfirmasi(){var d=muatKonfirmasi(),h=hitungKonfirmasi(d),reg=hitu
  function sel(label,id,key,opsi,wajib){return '<div class="field"><label for="'+id+'">'+label+(wajib?' <span aria-hidden="true">*</span>':"")+'</label><select id="'+id+'" disabled><option value="">— pilih —</option>'
   +opsi.map(function(o){return '<option value="'+esc(o)+'"'+(d[key]===o?" selected":"")+">"+esc(o)+"</option>";}).join("")+"</select></div>";}
  var wajibTegas=reg.status!=="AMAN";
- return '<h2>Konfirmasi manusia sebelum pasien diberi tahu</h2><p class="mut">Koder/verifikator internal mengonfirmasi hasil tahap 07 di atas sebelum hasil disampaikan ke pasien/keluarga. Data terkunci — klik <b>Edit</b> untuk mengubah, <b>Simpan</b> untuk mengunci lagi.</p>'
+ return '<h2>Tugas verifikator klaim di tahap 08</h2><p class="mut">Langkah 1: konfirmasi internal hasil tahap 07 sebelum pasien diberi tahu. Langkah 2: catat penyampaian hasil ke pasien/keluarga oleh admin atau dokter. Data terkunci — klik <b>Edit</b> untuk mengubah, <b>Simpan</b> untuk mengunci lagi.</p>'
  +'<div class="notice warn"><b>AI tidak memutuskan sendiri.</b><br>Hasil tahap 07 adalah <b>'+esc(reg.labelHasil)+'</b>. Pemetaan istilah: AMAN = Ditanggung, HATI-HATI = Bersyarat, BERHENTI = Tidak ditanggung.'
  +(reg.status==="BERHENTI"?' <b>Hasil Tidak ditanggung tertahan:</b> konfirmasi dan penyampaian ke pasien/keluarga tidak bisa dilanjutkan dari tahap ini. Kembali ke tahap 07 / Tinjauan manual untuk melengkapi bukti atau pasangan kode; jangan sampaikan hasil mentah dari AI/sistem.':wajibTegas?' <b>Konfirmasi manusia wajib untuk hasil Bersyarat</b> sebelum pasien/keluarga diberi tahu; jangan sampaikan hasil mentah dari AI/sistem.':" Konfirmasi manusia tetap wajib sebelum pasien/keluarga diberi tahu.")
  +'<br>Demo lokal/sesi; jangan unggah data pasien asli teridentifikasi. AI demo bukan AI sungguhan; kamus ICD-IM resmi syarat Fase 0.</div>'
- +'<div class="verif-langkah"><span class="verif-num" aria-hidden="true">1</span><div class="verif-head"><h2>Keputusan konfirmasi manusia</h2><p class="mut">Periksa ringkasan tahap 07 di atas: hasil, kode terkunci, keputusan koder dan verifikator. Penahanan menghentikan penyampaian dan penetapan.</p></div></div>'
+ +'<div class="verif-langkah"><span class="verif-num" aria-hidden="true">1</span><div class="verif-head"><h2>Keputusan konfirmasi internal</h2><p class="mut">Periksa ringkasan tahap 07 di atas: hasil, kode terkunci, keputusan koder dan verifikator. Penahanan menghentikan penyampaian dan penetapan.</p></div></div>'
  +'<div class="verif-body">'
  +area("Catatan dasar konfirmasi","konf-catatan","catatanKonfirmasi","Dasar manusia mengonfirmasi atau menahan hasil tahap 07",3,true)
  +sel("Keputusan konfirmasi manusia","konf-keputusan","keputusanKonfirmasi",KEPUTUSAN_KONFIRMASI,true)
  +'</div>'
- +'<div class="verif-langkah"><span class="verif-num" aria-hidden="true">2</span><div class="verif-head"><h2>Penyampaian ke pasien/keluarga</h2><p class="mut">Sesudah konfirmasi manusia, admin atau dokter menyampaikan hasil ke pasien/keluarga. Catat siapa yang menyampaikan dan konfirmasinya.</p></div></div>'
+ +'<div class="verif-langkah"><span class="verif-num" aria-hidden="true">2</span><div class="verif-head"><h2>Penyampaian ke pasien/keluarga oleh admin/dokter</h2><p class="mut">Sesudah konfirmasi manusia, admin atau dokter menyampaikan hasil ke pasien/keluarga. Catat siapa yang menyampaikan dan konfirmasinya.</p></div></div>'
  +'<div class="verif-body">'
  +sel("Disampaikan oleh","konf-penyampai","penyampai",PENYAMPAI_HASIL,true)
  +sel("Konfirmasi penyampaian","konf-penyampaian","konfirmasiPenyampaian",KONFIRMASI_PENYAMPAIAN,true)
@@ -1038,8 +1040,8 @@ function kartuKonfirmasi(){var d=muatKonfirmasi(),h=hitungKonfirmasi(d),reg=hitu
  +'<button class="btn ghost" type="button" id="btn-edit-konfirmasi">✎ Edit</button><button class="btn" type="button" id="btn-simpan-konfirmasi" disabled>Simpan</button></div>'
  +'<div id="hasil-konfirmasi" role="status" aria-live="polite"></div></div>';}
 function ringkasanKonfirmasi(){var d=muatKonfirmasi(),h=hitungKonfirmasi(d);
- return '<div class="verif-langkah"><span class="verif-num" aria-hidden="true">✓</span><div class="verif-head"><h2>Konfirmasi manusia (tahap 08)</h2><p class="mut">Keputusan konfirmasi internal dan penyampaian ke pasien/keluarga, hanya-baca.</p></div></div>'
- +'<div class="verif-body">'+kv([["Hasil tahap 07",h.hasilRegulasi+" (gerbang "+h.gerbangRegulasi+")"],["Keputusan konfirmasi",d.keputusanKonfirmasi||"—"],["Catatan dasar",d.catatanKonfirmasi||"—"],["Disampaikan oleh",d.penyampai||"—"],["Konfirmasi penyampaian",d.konfirmasiPenyampaian||"—"]])
+ return '<div class="verif-langkah"><span class="verif-num" aria-hidden="true">✓</span><div class="verif-head"><h2>Konfirmasi manusia (tahap 08)</h2><p class="mut">Ringkasan tahap sebelumnya · hanya-baca. Keputusan konfirmasi internal dan penyampaian ke pasien/keluarga.</p></div></div>'
+ +'<div class="verif-body">'+kv([["Keputusan konfirmasi",d.keputusanKonfirmasi||"—"],["Catatan dasar",d.catatanKonfirmasi||"—"],["Disampaikan oleh",d.penyampai||"—"],["Konfirmasi penyampaian",d.konfirmasiPenyampaian||"—"]])
  +(!h.lengkap?'<div class="bahaya-box" role="alert">⚠ Konfirmasi manusia tahap 08 belum lengkap: '+esc(h.alasan.join(" "))+"</div>":"")
  +"</div>";}
 var KEPUTUSAN_PENETAPAN=["Tetapkan dan ajukan","Tahan — jangan tetapkan/ajukan dulu"];
@@ -1062,25 +1064,25 @@ function kartuPenetapan(){var d=muatPenetapan(),reg=muatRegulasi(),sep=dataSepBe
  function area(label,id,key,ph,rows,wajib){return '<div class="field"><label for="'+id+'">'+label+(wajib?' <span aria-hidden="true">*</span>':"")+'</label><textarea id="'+id+'" rows="'+(rows||3)+'" placeholder="'+esc(ph)+'" disabled>'+esc(d[key]||"")+"</textarea></div>";}
  function sel(label,id,key,opsi,wajib){return '<div class="field"><label for="'+id+'">'+label+(wajib?' <span aria-hidden="true">*</span>':"")+'</label><select id="'+id+'" disabled><option value="">— pilih —</option>'
   +opsi.map(function(o){return '<option value="'+esc(o)+'"'+(d[key]===o?" selected":"")+">"+esc(o)+"</option>";}).join("")+"</select></div>";}
- return '<h2>Penetapan dan pengajuan klaim</h2><p class="mut">Petugas berwenang menetapkan, manusia mengajukan. Hasil verifikasi BPJS dicatat sebagai umpan balik di tahap 10, bukan di sini. Data terkunci — klik <b>Edit</b> untuk mengubah, <b>Simpan</b> untuk mengunci lagi.</p>'
+ return '<h2>Tugas petugas berwenang di tahap 09</h2><p class="mut">Langkah 1: tetapkan klaim berdasarkan ringkasan tahap 07 dan 08. Langkah 2: ajukan sendiri lewat e-Klaim (simulasi) dan catat konfirmasinya. Hasil verifikasi BPJS dicatat sebagai umpan balik di tahap 10, bukan di sini. Data terkunci — klik <b>Edit</b> untuk mengubah, <b>Simpan</b> untuk mengunci lagi.</p>'
  +'<div class="notice warn"><b>Simulasi — belum tersambung BPJS.</b><br>Pengajuan lewat e-Klaim/INA-CBG di halaman ini simulasi berlabel jelas, bukan VClaim/e-Klaim sungguhan. BPJS/SEP/e-Klaim belum tersambung; konektor disediakan tim pengembang dan kredensial dipasang rumah sakit. Demo lokal/sesi, jangan unggah data pasien asli teridentifikasi. AI demo bukan AI sungguhan; kamus ICD-IM resmi syarat Fase 0.</div>'
- +'<div class="verif-langkah"><span class="verif-num" aria-hidden="true">1</span><div class="verif-head"><h2>Petugas berwenang menetapkan</h2><p class="mut">Periksa ringkasan tahap 07 dan 08 di atas. Penahanan menghentikan pengajuan.</p></div></div>'
+ +'<div class="verif-langkah"><span class="verif-num" aria-hidden="true">1</span><div class="verif-head"><h2>Penetapan klaim oleh petugas berwenang</h2><p class="mut">Periksa ringkasan tahap 07 dan 08 di atas. Penahanan menghentikan pengajuan.</p></div></div>'
  +'<div class="verif-body">'
- +kv([["Nomor SEP (dari berkas tahap 01)",sep.nomorSEP||"— (belum terisi di tahap 01)"],["Status SEP",sep.statusSEP||"—"],["Grouping final",(reg.modeGrouping||"—")+" · kode utama "+(reg.kodeUtama||"—")],["Nomor referensi contoh","SIM-"+berkasAktif().id],["Kelas BPJS · simulasi",(sep.kelasRawat||"Kelas 2")+" (bukan keputusan resmi BPJS)"]])
+ +kv([["Nomor SEP (dari berkas tahap 01)",sep.nomorSEP||"— (belum terisi di tahap 01)"],["Grouping final",(reg.modeGrouping||"—")+" · kode utama "+(reg.kodeUtama||"—")],["Nomor referensi contoh","SIM-"+berkasAktif().id],["Kelas BPJS · simulasi",(sep.kelasRawat||"Kelas 2")+" (bukan keputusan resmi BPJS)"]])
  +area("Catatan penetapan (dasar penetapan/penahanan)","tetap-catatan","catatanPenetapan","Dasar petugas berwenang menetapkan atau menahan pengajuan",3,true)
  +sel("Keputusan penetapan","tetap-keputusan","keputusanPenetapan",KEPUTUSAN_PENETAPAN,true)
  +'</div>'
- +'<div class="verif-langkah"><span class="verif-num" aria-hidden="true">2</span><div class="verif-head"><h2>Manusia mengajukan lewat e-Klaim (simulasi)</h2><p class="mut">Sistem tidak mengajukan sendiri dan tidak ada auto-submit. Petugas manusia yang mengajukan; di demo ini hanya dicatat sebagai simulasi berlabel.</p></div></div>'
+ +'<div class="verif-langkah"><span class="verif-num" aria-hidden="true">2</span><div class="verif-head"><h2>Pengajuan oleh manusia lewat e-Klaim (simulasi)</h2><p class="mut">Sistem tidak mengajukan sendiri dan tidak ada auto-submit. Petugas manusia yang mengajukan; di demo ini hanya dicatat sebagai simulasi berlabel.</p></div></div>'
  +'<div class="verif-body">'
  +sel("Konfirmasi pengajuan manusia","tetap-konfirmasi-ajukan","konfirmasiPengajuan",KONFIRMASI_PENGAJUAN,true)
- +'<div class="notice"><b>Contoh pilot dari klien — bukan data berkas aktif.</b><br>Kasus bronchopneumonia anak: grouping J-4-16-I Rp4.911.300 turun menjadi J-4-21-I Rp3.803.900, selisih Rp1.107.400, karena antibiotik injeksi &lt;5 hari. Contoh ini hanya ilustrasi dampak grouping; jangan pakai sebagai data atau tarif berkas yang sedang dibuka.</div>'
+ +'<div class="notice"><b>Contoh terpisah dari klien — bukan data berkas aktif.</b><br>Kasus bronchopneumonia anak: grouping J-4-16-I Rp4.911.300 turun menjadi J-4-21-I Rp3.803.900, selisih Rp1.107.400, karena antibiotik injeksi &lt;5 hari. Contoh ini hanya ilustrasi dampak grouping; jangan pakai sebagai data atau tarif berkas yang sedang dibuka.</div>'
  +'<div class="data-toolbar"><span class="lock-pill" id="penetapan-kunci-status" role="status">🔒 Terkunci</span>'
  +'<span class="spacer"></span>'
  +'<button class="btn ghost" type="button" id="btn-edit-penetapan">✎ Edit</button><button class="btn" type="button" id="btn-simpan-penetapan" disabled>Simpan</button></div>'
  +'<div id="hasil-penetapan" role="status" aria-live="polite"></div></div>';}
 function ringkasanPenetapan(){var d=muatPenetapan(),h=hitungPenetapan(d),reg=muatRegulasi(),sep=dataSepBerkas();
- return '<div class="verif-langkah"><span class="verif-num" aria-hidden="true">✓</span><div class="verif-head"><h2>Penetapan dan pengajuan klaim (tahap 09)</h2><p class="mut">Keputusan petugas berwenang dan pengajuan manusia simulasi, hanya-baca.</p></div></div>'
- +'<div class="verif-body">'+kv([["Keputusan penetapan",d.keputusanPenetapan||"—"],["Catatan penetapan",d.catatanPenetapan||"—"],["Nomor SEP",sep.nomorSEP||"—"],["Grouping final",(reg.modeGrouping||"—")+" · kode utama "+(reg.kodeUtama||"—")],["Pengajuan manusia",d.konfirmasiPengajuan||"—"],["Nomor referensi contoh","SIM-"+berkasAktif().id]])
+ return '<div class="verif-langkah"><span class="verif-num" aria-hidden="true">✓</span><div class="verif-head"><h2>Penetapan dan pengajuan klaim (tahap 09)</h2><p class="mut">Ringkasan tahap sebelumnya · hanya-baca. Keputusan petugas berwenang dan pengajuan oleh manusia (simulasi).</p></div></div>'
+ +'<div class="verif-body">'+kv([["Keputusan penetapan",d.keputusanPenetapan||"—"],["Catatan penetapan",d.catatanPenetapan||"—"],["Nomor SEP",sep.nomorSEP||"—"],["Grouping final",(reg.modeGrouping||"—")+" · kode utama "+(reg.kodeUtama||"—")],["Pengajuan manusia",d.konfirmasiPengajuan||"—"]])
  +(!h.lengkap?'<div class="bahaya-box" role="alert">⚠ Penetapan tahap 09 belum lengkap: '+esc(h.alasan.join(" "))+"</div>":"")
  +"</div>";}
 var HASIL_BPJS=["Disetujui","Pending","Dikoreksi"];
@@ -1139,14 +1141,14 @@ function auditTrailKlaim(dAudit){var reg=muatRegulasi(),h=hitungRegulasi(reg);
  var prev="RUANG-KLAIM-GENESIS";
  return peristiwa.map(function(x){var hash=sha256Hex(prev+"|"+x[0]+"|"+x[1]+"|"+x[2]);
   var entri={no:x[0],judul:x[1],detail:x[2],prev:prev,hash:hash};prev=hash;return entri;});}
-function htmlAuditTrail(dAudit){return '<h3 style="margin:16px 0 8px">Audit trail hash-chain tahap 01-10 (SHA-256)</h3>'
+function htmlAuditTrail(dAudit,tanpaJudul){return (tanpaJudul?"":'<h3 style="margin:16px 0 8px">Audit trail hash-chain tahap 01–10 (SHA-256)</h3>')
  +'<p class="mut">Ringkasan sepuluh tahap dirantai dengan hash: tiap entri mengikat hash entri sebelumnya, jadi mengubah isi entri mengubah hash sesudahnya. Entri tahap 07–10 dihitung dari kode dan keputusan yang tercatat di berkas ini; entri tahap 01–06 adalah ringkasan tahapnya. Ini rantai demo dari data lokal, bukan log server produksi dan bukan catatan waktu tiap perubahan.</p>'
  +auditTrailKlaim(dAudit).map(function(x){return statusRow("Tahap "+x.no+" · "+x.judul,x.detail+" Hash "+x.hash.slice(0,16)+"… · prev "+String(x.prev).slice(0,16)+"…","✓ Tercatat",false);}).join("");}
 function kartuAudit(){var d=muatAudit(),h=hitungAudit(d);
  function area(label,id,key,ph,rows,wajib){return '<div class="field"><label for="'+id+'">'+label+(wajib?' <span aria-hidden="true">*</span>':"")+'</label><textarea id="'+id+'" rows="'+(rows||3)+'" placeholder="'+esc(ph)+'" disabled>'+esc(d[key]||"")+"</textarea></div>";}
  function sel(label,id,key,opsi,wajib){return '<div class="field"><label for="'+id+'">'+label+(wajib?' <span aria-hidden="true">*</span>':"")+'</label><select id="'+id+'" disabled><option value="">— pilih —</option>'
   +opsi.map(function(o){return '<option value="'+esc(o)+'"'+(d[key]===o?" selected":"")+">"+esc(o)+"</option>";}).join("")+"</select></div>";}
- return '<h2>Audit log dan umpan balik</h2><p class="mut">Catat hasil verifikasi BPJS simulasi sebagai umpan balik dan periksa rantai audit tahap 01-10. Data terkunci — klik <b>Edit</b> untuk mengubah, <b>Simpan</b> untuk mengunci lagi.</p>'
+ return '<h2>Tugas petugas berwenang / tim klaim di tahap 10</h2><p class="mut">Langkah 1: catat umpan balik hasil verifikasi BPJS (simulasi). Langkah 2: putuskan peninjauan aturan/model. Sesudah itu periksa audit trail hash-chain tahap 01–10 di bawah. Data terkunci — klik <b>Edit</b> untuk mengubah, <b>Simpan</b> untuk mengunci lagi.</p>'
  +'<div class="notice warn"><b>Simulasi — belum tersambung BPJS.</b><br>Hasil verifikasi di halaman ini simulasi berlabel jelas, bukan keputusan BPJS sungguhan dan bukan VClaim/e-Klaim sungguhan. Demo lokal/sesi, jangan unggah data pasien asli teridentifikasi. AI demo bukan AI sungguhan; kamus ICD-IM resmi syarat Fase 0. Pending berarti diminta kelengkapan/konfirmasi, bukan uang hilang.</div>'
  +'<div class="verif-langkah"><span class="verif-num" aria-hidden="true">1</span><div class="verif-head"><h2>Umpan balik hasil verifikasi BPJS (simulasi)</h2><p class="mut">Disetujui, pending, atau dikoreksi. Alasan dan tindak lanjut wajib untuk pending/dikoreksi.</p></div></div>'
  +'<div class="verif-body">'
@@ -1162,10 +1164,11 @@ function kartuAudit(){var d=muatAudit(),h=hitungAudit(d);
  +'<span class="spacer"></span>'
  +'<button class="btn ghost" type="button" id="btn-edit-audit">✎ Edit</button><button class="btn" type="button" id="btn-simpan-audit" disabled>Simpan</button></div>'
  +'<div id="hasil-audit" role="status" aria-live="polite"></div>'
- +'<div id="audit-trail-box">'+htmlAuditTrail(d)+'</div></div>';}
+ +'</div><div class="verif-langkah"><span class="verif-num" aria-hidden="true">✓</span><div class="verif-head"><h2>Audit trail hash-chain tahap 01–10 (SHA-256)</h2><p class="mut">Catatan audit · hanya-baca. Periksa rantai hash sepuluh tahap sesudah langkah 1–2 tersimpan.</p></div></div>'
+ +'<div class="verif-body" id="audit-trail-box">'+htmlAuditTrail(d,true)+'</div>';}
 function ringkasanAudit(){var d=muatAudit(),h=hitungAudit(d);
- return '<div class="verif-langkah"><span class="verif-num" aria-hidden="true">✓</span><div class="verif-head"><h2>Audit log dan umpan balik (tahap 10)</h2><p class="mut">Hasil verifikasi BPJS simulasi, tindak lanjut, peninjauan aturan/model, status akhir, dan rantai audit, hanya-baca.</p></div></div>'
- +'<div class="verif-body">'+kv([["Hasil verifikasi BPJS simulasi",d.hasilBpjs||"—"],["Alasan hasil",d.alasanHasil||"—"],["Tindak lanjut",d.tindakLanjut||"—"],["Status tindak lanjut aturan/model",d.statusAturan||"—"],["Catatan peninjauan aturan/model",d.catatanAturan||"—"],["Status akhir berkas",h.statusAkhir]])
+ return '<div class="verif-langkah"><span class="verif-num" aria-hidden="true">✓</span><div class="verif-head"><h2>Audit log dan umpan balik (tahap 10)</h2><p class="mut">Ringkasan tahap sebelumnya · hanya-baca. Hasil verifikasi BPJS simulasi, tindak lanjut, peninjauan aturan/model, dan rantai audit.</p></div></div>'
+ +'<div class="verif-body">'+kv([["Hasil verifikasi BPJS simulasi",d.hasilBpjs||"—"],["Alasan hasil",d.alasanHasil||"—"],["Tindak lanjut",d.tindakLanjut||"—"],["Status tindak lanjut aturan/model",d.statusAturan||"—"],["Catatan peninjauan aturan/model",d.catatanAturan||"—"]])
  +(!h.lengkap?'<div class="bahaya-box" role="alert">⚠ Audit dan umpan balik tahap 10 belum lengkap: '+esc(h.alasan.join(" "))+"</div>":"")
  +htmlAuditTrail(d)+"</div>";}
 /* KONFIRMASI-PENETAPAN-AUDIT-LOGIKA-SELESAI */
@@ -1179,15 +1182,15 @@ function simpanDokumen(){try{var d={namaFile:docState.namaFile,teks:docState.tek
 function samarkan(v){var d=String(v||"").replace(/\D/g,"");return d.length>4?d.slice(0,4)+"\u2022\u2022\u2022\u2022"+d.slice(-2):"\u2022\u2022\u2022\u2022";}
 var AKUN=[
 {username:"administrasi",scope:["tahap1"],email:"administrasi@contoh.invalid",password:"demo123",nama:"Dewi Lestari",peran:"Petugas administrasi",tahap:"Tahap 01 · Verifikasi pasien",akses:"Memverifikasi identitas dan kepesertaan pasien, mencatat pasien baru, dan membuka berkas klaim."},
-{username:"klinis",scope:["tahap2"],email:"klinis@contoh.invalid",password:"demo123",nama:"Bimo Prasetyo",peran:"Petugas klinis",tahap:"Tahap 02 · Pencatatan gejala",akses:"Mencatat keluhan, riwayat singkat, dan hasil pemeriksaan awal pasien."},
-{username:"dokter",scope:["tahap3","tahap5","tanpa-lab"],email:"dokter@contoh.invalid",password:"demo123",nama:"dr. Rahma Aditya",peran:"Dokter pemeriksa",tahap:"Tahap 03 & 05 · Keputusan lab dan analisis dokter",akses:"Memutuskan kebutuhan pemeriksaan laboratorium dan menyusun analisis serta klasifikasi awal."},
+{username:"klinis",scope:["tahap2"],email:"klinis@contoh.invalid",password:"demo123",nama:"Bimo Prasetyo",peran:"Petugas klinis",tahap:"Tahap 02 · Pencatatan klinis awal",akses:"Mencatat keluhan, riwayat singkat, dan hasil pemeriksaan awal pasien."},
+{username:"dokter",scope:["tahap3","tahap5","tanpa-lab"],email:"dokter@contoh.invalid",password:"demo123",nama:"dr. Rahma Aditya",peran:"Dokter pemeriksa",tahap:"Tahap 03 & 05 · Keputusan pemeriksaan lab dan analisis dokter",akses:"Memutuskan kebutuhan pemeriksaan laboratorium dan menyusun analisis serta klasifikasi awal."},
 {username:"lab",scope:["tahap4"],email:"lab@contoh.invalid",password:"demo123",nama:"Andi Saputra",peran:"Petugas laboratorium",tahap:"Tahap 04 · Hasil laboratorium",akses:"Memasukkan dan melampirkan hasil laboratorium yang sudah disahkan."},
-{username:"verifikator",scope:["tahap6","tahap7","tahap8","tinjauan-manual"],email:"verifikator@contoh.invalid",password:"demo123",nama:"Rani Putri",peran:"Verifikator klaim",tahap:"Tahap 06, 07 & 08 · Ringkasan, pencocokan regulasi, konfirmasi manusia",akses:"Meninjau kelengkapan berkas, mencocokkan regulasi, dan mengonfirmasi hasil sebelum pasien diberi tahu. Catatan klinis dan hasil laboratorium dikelola petugas sesuai perannya."},
-{username:"berwenang",scope:["tahap9","tahap10","pengajuan-tercatat"],email:"berwenang@contoh.invalid",password:"demo123",nama:"Maya Kusuma",peran:"Petugas berwenang",tahap:"Tahap 09 & 10 · Penetapan, pengajuan, audit dan umpan balik",akses:"Menetapkan dan mengajukan klaim lewat e-Klaim (simulasi) oleh manusia, lalu mencatat audit log dan umpan balik hasil verifikasi BPJS simulasi."}];
+{username:"verifikator",scope:["tahap6","tahap7","tahap8","tinjauan-manual"],email:"verifikator@contoh.invalid",password:"demo123",nama:"Rani Putri",peran:"Verifikator klaim",tahap:"Tahap 06, 07 & 08 · Ringkasan klasifikasi, pencocokan regulasi BPJS, konfirmasi manusia",akses:"Meninjau kelengkapan berkas, mencocokkan regulasi, dan mengonfirmasi hasil sebelum pasien diberi tahu. Catatan klinis dan hasil laboratorium dikelola petugas sesuai perannya."},
+{username:"berwenang",scope:["tahap9","tahap10","pengajuan-tercatat"],email:"berwenang@contoh.invalid",password:"demo123",nama:"Maya Kusuma",peran:"Petugas berwenang",tahap:"Tahap 09 & 10 · Penetapan dan pengajuan klaim, audit log dan umpan balik",akses:"Menetapkan dan mengajukan klaim lewat e-Klaim (simulasi) oleh manusia, lalu mencatat audit log dan umpan balik hasil verifikasi BPJS simulasi."}];
 function akunAktif(){try{var u=sessionStorage.getItem("rk_akun");var a=AKUN.filter(function(x){return x.username===u;})[0];if(a)return a;}catch(e){}return AKUN[4];}
 function setAkun(a){try{sessionStorage.setItem("rk_akun",a.username);}catch(e){}}
 var PAGE_OWNER={tahap1:"Petugas administrasi",tahap2:"Petugas klinis",tahap3:"Dokter pemeriksa",tahap5:"Dokter pemeriksa","tanpa-lab":"Dokter pemeriksa",tahap4:"Petugas laboratorium",tahap6:"Verifikator klaim",tahap7:"Verifikator klaim","tinjauan-manual":"Verifikator klaim",tahap8:"Verifikator klaim",tahap9:"Petugas berwenang",tahap10:"Petugas berwenang","pengajuan-tercatat":"Petugas berwenang"};
-var PAGE_LABEL={tahap1:"01 Verifikasi pasien",tahap2:"02 Pencatatan gejala",tahap3:"03 Keputusan lab",tahap4:"04 Hasil laboratorium",tahap5:"05 Analisis dokter","tanpa-lab":"05 Analisis tanpa laboratorium",tahap6:"06 Ringkasan klasifikasi",tahap7:"07 Pencocokan regulasi","tinjauan-manual":"07 Tinjauan manual",tahap8:"08 Konfirmasi manusia",tahap9:"09 Penetapan dan pengajuan klaim",tahap10:"10 Audit log dan umpan balik","pengajuan-tercatat":"10 Pengajuan tercatat"};
+var PAGE_LABEL={tahap1:"01 Verifikasi pasien",tahap2:"02 Pencatatan klinis awal",tahap3:"03 Keputusan pemeriksaan lab",tahap4:"04 Hasil laboratorium",tahap5:"05 Analisis dokter","tanpa-lab":"05 Analisis dokter tanpa laboratorium",tahap6:"06 Ringkasan klasifikasi",tahap7:"07 Pencocokan regulasi BPJS","tinjauan-manual":"07 Tinjauan manual regulasi",tahap8:"08 Konfirmasi manusia",tahap9:"09 Penetapan dan pengajuan klaim",tahap10:"10 Audit log dan umpan balik","pengajuan-tercatat":"10 Pengajuan klaim tercatat"};
 function akunSesi(){try{var u=sessionStorage.getItem("rk_akun");return AKUN.filter(function(x){return x.username===u;})[0]||null;}catch(e){return null;}}
 function boleh(route){if(!PAGE_OWNER[route])return true;var a=akunSesi();return !!a&&a.scope.indexOf(route)>=0;}
 function tahapSaya(){var a=akunSesi();return a?a.scope.filter(function(r){return r.indexOf("tahap")===0;}):[];}
@@ -1234,8 +1237,8 @@ function historiSayaPanel(){
  var a=akunAktif(),d=muatAntrean();
  var milik=d.histori.filter(function(x){return x.petugas===a.nama+" ("+a.peran+")"||x.petugas.indexOf(a.nama+" (")===0;});
  var h='<section class="histori card" aria-label="Histori pekerjaan saya" style="margin-top:22px">'
-  +'<div class="eyebrow">HISTORI PEKERJAAN SAYA</div><h2>Histori pekerjaan saya</h2>'
-  +'<p class="mut small">Pekerjaan yang sudah Anda kerjakan dengan akun '+esc(a.nama)+' ('+esc(a.peran)+'). Setiap tahap yang Anda selesaikan dan serahkan tercatat di sini, di dashboard utama akun Anda.</p>';
+  +'<div class="eyebrow">SELESAI DIKERJAKAN</div><h2>Histori pekerjaan saya</h2>'
+  +'<p class="mut small">Tahap yang sudah Anda selesaikan dan serahkan dengan akun '+esc(a.nama)+' ('+esc(a.peran)+').</p>';
  if(!milik.length){
   return h+'<p class="mut" style="padding:4px 2px">Belum ada pekerjaan yang tercatat untuk akun ini. Selesaikan satu tahap, lalu historinya muncul di sini.</p></section>';
  }
@@ -1251,16 +1254,14 @@ STAGES.forEach(function(s){if(boleh(s.id)){h+='<a class="side-item'+(aktif===s.i
 return h+'</aside>';}
 function shell(aktif,crumb,isi){var a=akunAktif();return '<div class="shell">'+sidebar(aktif)+'<div class="main"><div class="topbar"><div class="crumb">Portal rumah sakit / <b>'+esc(crumb)+'</b></div><div class="topbar-kanan"><div class="akun"><b>'+esc(a.nama)+'</b><span>'+esc(a.peran)+'</span></div><button type="button" class="btn ghost btn-keluar" data-keluar title="Keluar dari portal dan bersihkan sesi">↩ Keluar</button></div></div><main class="content">'+isi+'</main></div></div>';}
 function stepper(i){var h='<nav class="stepper" aria-label="Tahap klaim">';STAGES.forEach(function(s,j){if(!boleh(s.id))return;h+='<button type="button" class="'+(j===i?"aktif":j<i?"selesai":"")+'" data-go="'+s.id+'"><b>'+s.num+'</b>'+esc(s.short)+'</button>';});return h+'</nav>';}
-function berkasPanel(role,note,idx){var baru=idx===0,aktif=berkasAktif(),nama=baru?(state.pasien||muatPasien().nama):aktif.pasien,t1=baru?null:dataTahap1Resume(),faskesPanel=(t1&&t1.pasien&&t1.pasien.namaFaskes)||"RS Tunas Sehat",tglPanel=(t1&&t1.pasien&&t1.pasien.tglKunjung)||"";return '<aside class="berkas-panel"><div class="eyebrow" style="color:var(--mint)">'+(baru?"BERKAS BARU · PENERIMAAN":"BERKAS PASIEN")+'</div><h3>'+esc(baru?nomorBerkasBaru():aktif.id)+'</h3><div>'+esc(nama||"Siap input pasien baru")+'</div><div class="small">'+(baru?"Kartu penerimaan berkas baru — isi data pasien, lalu serahkan ke petugas klinis.":esc(faskesPanel)+(tglPanel?" · "+esc(tglPanel):""))+'</div><p><span class="chip">'+(baru?"BERKAS BARU · SIAP INPUT":"DATA SIMULASI")+'</span></p><div class="pj"><div class="small">Penanggung jawab</div><div class="small">Peran pada tahap ini</div><b>'+esc(role)+'</b><p class="small">'+esc(note)+'</p></div></aside>';}
+function berkasPanel(role,note,idx){var baru=idx===0,aktif=berkasAktif(),nama=baru?(state.pasien||muatPasien().nama):aktif.pasien,t1=baru?null:dataTahap1Resume(),faskesPanel=(t1&&t1.pasien&&t1.pasien.namaFaskes)||"RS Tunas Sehat",tglPanel=(t1&&t1.pasien&&t1.pasien.tglKunjung)||"";return '<aside class="berkas-panel"><div class="eyebrow" style="color:var(--mint)">'+(baru?"BERKAS BARU · PENERIMAAN":"BERKAS PASIEN")+'</div><h3>'+esc(baru?nomorBerkasBaru():aktif.id)+'</h3><div>'+esc(nama||"Siap input pasien baru")+'</div><div class="small">'+(baru?"Isi data pasien baru di kartu sebelah, lalu serahkan ke petugas klinis tahap 02.":esc(faskesPanel)+(tglPanel?" · kunjungan "+esc(tglPanel):""))+'</div><p><span class="chip">'+(baru?"BERKAS BARU · SIAP INPUT":"DATA SIMULASI")+'</span></p><div class="pj"><div class="small">Penanggung jawab tahap ini</div><b>'+esc(role)+'</b><p class="small">'+esc(note)+'</p></div></aside>';}
 function ringkasanTahap1(){var _snap=muatBerkasTerkirim(),_v=muatPasien(),adaBaru=!!(_v&&_v.nama),v=_snap?_snap.pasien:(adaBaru?_v:PASIEN_CONTOH),k=_snap?_snap.kepesertaan:(adaBaru?muatKepesertaan():KEPESERTAAN_CONTOH),mode=(_snap&&_snap.modeDokumen)||(adaBaru&&docState&&docState.modeDokumen)||"lengkap";
  var modeLabel=mode==="umum"?"Tidak ada BPJS \u2014 pasien umum / mandiri":mode==="ktp"?"KTP saja (nomor kartu dicari dari NIK)":"KTP + kartu BPJS";
  var tunggakan=k.tunggakan+(Number(k.tunggakanBulan)>0?" ("+k.tunggakanBulan+" bulan)":"");
  var rujukan=k.statusRujukan+(k.nomorRujukan?" \u00b7 "+k.nomorRujukan:"")+(k.asalRujukan?" \u00b7 dari "+k.asalRujukan:"");
  var sep=k.statusSEP+(k.nomorSEP?" \u00b7 "+k.nomorSEP:"");
- return '<section class="ringkasan-tahap1" aria-label="Ringkasan data tahap 01"><div class="eyebrow">DARI TAHAP 01 \u00b7 VERIFIKASI PASIEN</div>'
- +'<h2>Ringkasan pasien &amp; kepesertaan</h2><p class="mut small">Data dari tahap 01, hanya untuk dibaca di tahap ini. Perubahan dilakukan petugas administrasi di tahap 01.</p>'
- +kv([["Pasien",v.nama||"-"],["Tanggal lahir",v.tglLahir||"-"],["Alamat",v.alamat||"-"],["NIK",samarkan(v.nik)],["Nomor kartu BPJS",mode==="umum"?"\u2014 (pasien umum)":(v.nomorKartu?samarkan(v.nomorKartu):"Dicari dari NIK")],["Dokumen yang dibawa",modeLabel],["Faskes",(v.faskesTingkat||"")+(v.namaFaskes?" \u00b7 "+v.namaFaskes:"")],["Tanggal kunjungan",v.tglKunjung||v.tglKunjungan||"-"],["Status kepesertaan",mode==="umum"?"Umum / non-BPJS":(k.statusKepesertaan||"-")],["Tunggakan",mode==="umum"?"\u2014":tunggakan],["Kelas rawat",k.kelasRawat||"-"],["Rujukan",mode==="umum"?"\u2014 (pasien umum)":rujukan],["SEP",mode==="umum"?"\u2014 (pasien umum)":sep],["Poli / unit tujuan",k.poliTujuan||"-"],["Keluhan awal",k.keluhanAwal||"-"]])
- +'</section>';}
+ return '<div class="verif-langkah"><span class="verif-num" aria-hidden="true">✓</span><div class="verif-head"><h2>Verifikasi pasien (tahap 01)</h2><p class="mut">Ringkasan tahap sebelumnya · hanya-baca. Identitas dan kepesertaan dari petugas administrasi; perubahan hanya di tahap 01. Nama pasien, faskes, dan tanggal kunjungan ada di panel berkas.</p></div></div>'
+ +'<div class="verif-body">'+kv([["Tanggal lahir",v.tglLahir||"-"],["Alamat",v.alamat||"-"],["NIK",samarkan(v.nik)],["Nomor kartu BPJS",mode==="umum"?"\u2014 (pasien umum)":(v.nomorKartu?samarkan(v.nomorKartu):"Dicari dari NIK")],["Dokumen yang dibawa",modeLabel],["Tingkat faskes",v.faskesTingkat||"-"],["Status kepesertaan",mode==="umum"?"Umum / non-BPJS":(k.statusKepesertaan||"-")],["Tunggakan",mode==="umum"?"\u2014":tunggakan],["Kelas rawat",k.kelasRawat||"-"],["Rujukan",mode==="umum"?"\u2014 (pasien umum)":rujukan],["SEP",mode==="umum"?"\u2014 (pasien umum)":sep],["Poli / unit tujuan",k.poliTujuan||"-"],["Keluhan awal",k.keluhanAwal||"-"]])+'</div>';}
 function tahapPage(idx,isi,aksi){var s=STAGES[idx];return shell(s.id,s.side,'<div class="eyebrow">'+(idx===0?"BERKAS BARU "+esc(nomorBerkasBaru())+" · SIAP INPUT":"BERKAS "+esc(berkasAktif().id))+' / TAHAP '+s.num+' DARI 10</div><h1>'+esc(s.title)+'</h1><p class="mut">'+esc(s.desc)+'</p>'+stepper(idx)+'<div class="tahap-grid"><section class="card">'+(idx>0?ringkasanTahap1():"")+isi+'</section>'+berkasPanel(s.role,s.note,idx)+'</div><div class="aksi-bawah">'+aksi+'</div>');}
 function kv(pairs){var h='<dl class="kv">';pairs.forEach(function(p){h+='<div><dt>'+esc(p[0])+'</dt><dd>'+esc(p[1])+'</dd></div>';});return h+'</dl>';}
 function field(label,val,ph,type){return '<div class="field"><label>'+esc(label)+'</label><input type="'+(type||"text")+'" value="'+esc(val||"")+'" placeholder="'+esc(ph||"")+'"></div>';}
@@ -1268,15 +1269,15 @@ function fieldId(label,id,val,ph){return '<div class="field"><label for="'+id+'"
 function statusRow(judul,desc,chip,warn){return '<div class="baris-status"><div><b>'+esc(judul)+'</b><p>'+esc(desc)+'</p></div><span class="chip'+(warn?" warn":"")+'">'+esc(chip)+'</span></div>';}
 var PAGES={};
 PAGES.landing=function(){
- var steps=[["01","Verifikasi pasien","Periksa identitas dan kepesertaan."],["02","Catat gejala","Masukkan keluhan dan riwayat singkat."],["03","Tentukan kebutuhan lab","Dokter memutuskan perlu atau tidak."],["04","Input hasil laboratorium","Unggah atau masukkan hasil bila diperlukan."],["05","Analisis dokter","Tinjau temuan dan catat klasifikasi awal."],["06","Susun ringkasan","Gabungkan gejala, hasil lab, dan saran."],["07","Cocokkan regulasi","Hasil Ditanggung, Bersyarat, atau Tidak ditanggung ditinjau koder/verifikator."],["08","Konfirmasi manusia","Hasil dikonfirmasi internal sebelum pasien diberi tahu."],["09","Tetapkan & ajukan klaim","Petugas berwenang menetapkan, manusia mengajukan (simulasi)."],["10","Audit & umpan balik","Rantai audit dan hasil verifikasi dicatat sebagai umpan balik."]];
+ var steps=[["01","Verifikasi pasien","Petugas administrasi memeriksa identitas dan kepesertaan."],["02","Pencatatan klinis awal","Petugas klinis mencatat keluhan, riwayat, dan tanda vital."],["03","Keputusan pemeriksaan lab","Dokter memutuskan perlu atau tidak perlu lab, dengan alasan."],["04","Hasil laboratorium","Petugas laboratorium mengisi hasil yang sudah disahkan."],["05","Analisis dokter","Dokter menulis analisis, diagnosis, terapi, dan tindakan."],["06","Ringkasan klasifikasi","Verifikator memeriksa kelengkapan bukti tahap 01–05."],["07","Pencocokan regulasi BPJS","Koder mengunci kode, verifikator memeriksa hasil pencocokan."],["08","Konfirmasi manusia","Hasil dikonfirmasi internal sebelum pasien diberi tahu."],["09","Penetapan dan pengajuan klaim","Petugas berwenang menetapkan, manusia mengajukan (simulasi)."],["10","Audit log dan umpan balik","Hasil verifikasi dan rantai audit tahap 01–10 dicatat."]];
  var h='<header class="topnav">'+logo(false)+'<nav><a href="#/landing" data-scroll="cara-kerja">Cara kerja</a><a href="#/landing" data-scroll="tanya-jawab">Tanya jawab</a><a href="#/landing" data-scroll="hubungi-kami">Hubungi kami</a></nav><div class="akses"><a class="btn ghost" href="#/daftar">Daftar akun</a><a class="btn" href="#/masuk">Masuk</a></div></header>'
- +'<section class="hero"><div><span class="chip">🛡 PORTAL VERIFIKASI KLAIM BPJS</span><h1>Kelola klaim BPJS di satu tempat.</h1><p class="lead">Portal bagi tim rumah sakit untuk mencatat data pasien, meninjau berkas, dan menyiapkan klaim BPJS.</p><div class="cta"><a class="btn" href="#/masuk">Masuk</a><button class="btn ghost" type="button" data-scroll="cara-kerja">Cara kerja</button></div><p class="mut">✓ Keputusan akhir tetap pada petugas berwenang.</p></div>'
+ +'<section class="hero"><div><span class="chip">🛡 PORTAL VERIFIKASI KLAIM BPJS</span><h1>Kelola klaim BPJS di satu tempat.</h1><p class="lead">Portal bagi tim rumah sakit untuk mencatat data pasien, meninjau berkas, dan menyiapkan klaim BPJS.</p><div class="cta"><a class="btn" href="#/masuk">Masuk</a><button class="btn ghost" type="button" data-scroll="cara-kerja">Cara kerja</button></div><p class="mut">✓ Tiap tahap dikerjakan peran yang berwenang, bukan otomatis.</p></div>'
  +'<div class="panel-berkas"><div class="eyebrow" style="color:var(--mint)">RUANG KERJA VERIFIKASI</div><div style="display:flex;justify-content:space-between;align-items:start;gap:12px"><h2>Berkas MG-0248</h2><span class="chip">SIMULASI</span></div>'
- +'<div class="row"><span>Identitas pasien</span><b>Terverifikasi</b></div><div class="row"><span>Catatan dokter</span><b>Lengkap</b></div><div class="row"><span>Hasil laboratorium</span><b>Tersedia</b></div><div class="row"><span>Pencocokan regulasi</span><b>Dalam tinjauan</b></div>'
+ +'<div class="row"><span>01 Verifikasi pasien</span><b>Terverifikasi</b></div><div class="row"><span>05 Analisis dokter</span><b>Lengkap</b></div><div class="row"><span>04 Hasil laboratorium</span><b>Tersedia</b></div><div class="row"><span>07 Pencocokan regulasi BPJS</span><b>Dalam tinjauan</b></div>'
  +'<div class="foot"><span>ALUR KLAIM TERPADU</span><span>MEDICAL GO</span></div></div></section>'
- +'<section class="manfaat"><div><div class="ico">☰</div><h3>Satu berkas pasien</h3><p>Riwayat kasus mudah ditelusuri</p></div><div><div class="ico">✦</div><h3>AI sebagai pendukung</h3><p>Temuan regulasi mudah ditinjau</p></div><div><div class="ico">🛡</div><h3>Verifikasi oleh petugas</h3><p>Penetapan kelas tidak otomatis</p></div></section>'
+ +'<section class="manfaat"><div><div class="ico">☰</div><h3>Satu berkas, satu estafet</h3><p>Satu berkas berjalan tahap 01–10, tiap tahap satu penanggung jawab.</p></div><div><div class="ico">✦</div><h3>AI hanya mengusulkan</h3><p>Usulan kode dan temuan regulasi selalu diperiksa manusia.</p></div><div><div class="ico">🛡</div><h3>Keputusan di tangan petugas</h3><p>Kode, kelas, dan pengajuan ditetapkan petugas berwenang.</p></div></section>'
  +'<section class="section" id="cara-kerja"><div class="eyebrow">ALUR KERJA</div><h2>Dari pasien hingga klaim.</h2><p class="mut">Sepuluh tahap yang membantu tim menyiapkan berkas klaim.</p><div class="grid4">';
- steps.forEach(function(s,i){h+='<button class="step-card" type="button" data-go="'+STAGES[i].id+'"><span class="ico">'+s[0]+'</span><span class="num">'+s[0]+'</span><h3>'+esc(s[1])+'</h3><p>'+esc(s[2])+'</p></button>';});
+ steps.forEach(function(s,i){h+='<button class="step-card" type="button" data-go="'+STAGES[i].id+'"><span class="num">'+s[0]+'</span><h3>'+esc(s[1])+'</h3><p>'+esc(s[2])+'</p></button>';});
  h+='</div></section><section class="section faq" id="tanya-jawab"><div><div class="eyebrow">FAQ</div><h2>Yang sering ditanyakan.</h2><p class="mut">Kenali cara kerja portal sebelum mendaftarkan fasilitas Anda.</p></div><div>'
  +'<div class="faq-item"><h3>Siapa yang dapat menggunakan Medical Go?</h3><p>Petugas rumah sakit, dokter, dan tim administrasi klaim sesuai hak akses masing-masing.</p></div>'
  +'<div class="faq-item"><h3>Apakah pemeriksaan laboratorium selalu wajib?</h3><p>Tidak. Dokter menentukan kebutuhannya dan mencatat alasan jika pemeriksaan dilewati.</p></div>'
@@ -1322,11 +1323,10 @@ PAGES.dashboard=function(){
   +'<div class="stat"><div class="ico">→</div><div><div class="n">'+diserahkan+'</div><div class="mut small">Diserahkan ke klinis</div></div></div></div>';
   return shell("dashboard","Dashboard",ha+historiSayaPanel());}
  var h2='<div class="head-row"><div><div class="eyebrow">RUANG KERJA '+esc(a.peran.toUpperCase())+'</div><h1>Dashboard klaim</h1><p class="mut">Antrean tugas Anda: '+esc(a.tahap)+'.</p></div></div>'
- +'<div class="prioritas"><div><div class="eyebrow" style="color:var(--mint)">ANTREAN SAYA</div><h2>'+(antrean.length?antrean.length+' berkas menunggu Anda':'Tidak ada berkas menunggu')+'</h2><p>'+(antrean.length?'Kerjakan berkas di antrean bawah, klik barisnya untuk masuk ke tahapnya. Sesudah diserahkan, berkas hilang dari antrean Anda dan muncul di antrean peran berikutnya.':'Antrean Anda kosong. Berkas baru muncul di sini sesudah diserahkan peran sebelumnya.')+'</p></div>'+(antrean.length?'<a class="btn mint" href="#/'+antrean[0].tahap+'">Buka berkas pertama →</a>':'')+'</div>'
- +'<div class="stats"><div class="stat"><div class="ico">▤</div><div><div class="n">'+antrean.length+'</div><div class="mut small">Menunggu saya</div></div></div>'
- +'<div class="stat"><div class="ico">✓</div><div><div class="n">'+selesai+'</div><div class="mut small">Selesai hari ini</div></div></div>'
+ +'<div class="prioritas"><div><div class="eyebrow" style="color:var(--mint)">ANTREAN SAYA</div><h2>'+(antrean.length?antrean.length+' berkas menunggu Anda':'Tidak ada berkas menunggu')+'</h2><p>'+(antrean.length?'Klik baris berkas di tabel bawah untuk masuk ke tahapnya. Sesudah diserahkan, berkas hilang dari antrean Anda dan muncul di antrean peran berikutnya.':'Antrean Anda kosong. Berkas baru muncul di sini sesudah diserahkan peran sebelumnya.')+'</p></div>'+(antrean.length?'<a class="btn mint" href="#/'+antrean[0].tahap+'">Buka berkas pertama →</a>':'')+'</div>'
+ +'<div class="stats"><div class="stat"><div class="ico">✓</div><div><div class="n">'+selesai+'</div><div class="mut small">Selesai hari ini</div></div></div>'
  +'<div class="stat"><div class="ico">→</div><div><div class="n">'+diserahkan+'</div><div class="mut small">Diserahkan</div></div></div></div>'
- +'<div class="table-card"><div class="thead"><h2>Antrean saya</h2><span class="chip">DATA SIMULASI</span></div>';
+ +'<div class="table-card"><div class="thead"><h2>Berkas yang menunggu Anda</h2><span class="chip">DATA SIMULASI</span></div>';
  if(antrean.length){
   h2+='<table><thead><tr><th>Berkas</th><th>Pasien</th><th>Tahap saat ini</th><th>Status</th></tr></thead><tbody>';
   antrean.forEach(function(b){var st=STAGES.filter(function(x){return x.id===b.tahap;})[0];
@@ -1340,10 +1340,9 @@ PAGES.dashboard=function(){
 PAGES.profil=function(){
  var a=akunAktif();
  var isi='<div class="eyebrow">PENGATURAN AKUN</div><h1>Profil rumah sakit</h1><p class="mut">Lihat informasi fasilitas, akun, dan cakupan akses Anda.</p>'
- +'<div class="prioritas"><div><div class="eyebrow" style="color:var(--mint)">Fasilitas contoh · MG-RS-0062</div><h2>RS Tunas Sehat</h2></div><span class="chip">AKUN DEMO</span></div>'
- +'<section class="card"><h2>Akun petugas</h2>'+kv([["Nama lengkap",a.nama],["Email akun",a.email],["Peran",a.peran],["Tahap alur",a.tahap],["Status akun","Aktif · simulasi"]])+'</section>'
- +'<section class="card" style="margin-top:16px"><h2>Informasi fasilitas</h2>'+kv([["Nama fasilitas","RS Tunas Sehat"],["Kode fasilitas","MG-RS-0062"],["Kontak admin","admin@contoh.invalid"],["Alamat fasilitas","Belum dicantumkan"]])
+ +'<section class="card"><h2>Akun petugas</h2>'+kv([["Nama lengkap",a.nama],["Email akun",a.email],["Peran",a.peran],["Status akun","Aktif · akun demo simulasi"]])
  +'<div class="notice"><b>Hak akses '+esc(a.peran.toLowerCase())+'</b><br>'+esc(a.akses)+'<br><b>Tahap yang terbuka untuk Anda:</b> '+a.scope.map(function(r){return esc(PAGE_LABEL[r]||r);}).join(", ")+'.</div></section>'
+ +'<section class="card" style="margin-top:16px"><h2>Informasi fasilitas</h2>'+kv([["Nama fasilitas","RS Tunas Sehat"],["Kode fasilitas","MG-RS-0062"],["Kontak admin","admin@contoh.invalid"],["Alamat fasilitas","Belum dicantumkan"]])+'</section>'
  +'<div class="aksi-bawah"><a class="btn ghost" href="#/dashboard">Kembali ke dashboard</a></div>';
  return shell("profil","Profil",isi);};
 PAGES.tahap1=function(){var v=muatPasien(),f=docState.fields||{},k=muatKepesertaan();
@@ -1351,11 +1350,12 @@ PAGES.tahap1=function(){var v=muatPasien(),f=docState.fields||{},k=muatKepeserta
  function txtKep(label,id,key,ph,span,wajib,extra){return '<div class="field'+(span?' span-2':'')+'"><label for="'+id+'"><span>'+label+(wajib?' <span class="req" aria-hidden="true">*</span>':'')+'</span></label><input id="'+id+'" type="text" value="'+esc(f[key]||k[key]||"")+'" placeholder="'+esc(ph)+'" autocomplete="off" '+(wajib?"required ":"")+(extra||"")+'>'+(key==="poliTujuan"?'<datalist id="daftar-poli"><option value="Poli Penyakit Dalam"></option><option value="Poli Umum"></option><option value="Poli Anak"></option><option value="Poli Kandungan"></option><option value="Poli Bedah"></option><option value="IGD"></option></datalist>':"")+'</div>';}
  function vf(label,id,val,ph,span,extra){return '<div class="field'+(span?' span-2':'')+'"><label for="'+id+'"><span>'+label+'</span></label><input id="'+id+'" type="text" value="'+esc(val||"")+'" placeholder="'+esc(ph||"")+'" autocomplete="off" '+(extra||"")+'></div>';}
  return tahapPage(0,
- '<div class="verif-langkah"><span class="verif-num" aria-hidden="true">1</span><div class="verif-head"><h2>Foto dokumen identitas</h2><p class="mut">Unggah KTP atau kartu BPJS. Tulisan terbaca otomatis, lalu dicocokkan dengan data di bawah. <b>Demo: jangan unggah dokumen pasien asli.</b></p></div></div>'
+ '<h2>Tugas petugas administrasi di tahap 01</h2><p class="mut">Langkah 1: unggah foto dokumen pasien. Langkah 2: periksa data pasien dari dokumen. Langkah 3: periksa kepesertaan dan kunjungan. Panel hasil verifikasi awal sesudah langkah 3 menentukan berkas layak diserahkan ke petugas klinis tahap 02.</p>'
+ +'<div class="verif-langkah"><span class="verif-num" aria-hidden="true">1</span><div class="verif-head"><h2>Foto dokumen identitas</h2><p class="mut">Unggah KTP atau kartu BPJS. Tulisan terbaca otomatis, lalu dicocokkan dengan data di bawah. <b>Demo: jangan unggah dokumen pasien asli.</b></p></div></div>'
  +'<div class="verif-body"><div class="field" style="margin-bottom:12px"><label for="dok-mode"><span>Dokumen yang dibawa pasien</span></label><select id="dok-mode"><option value="lengkap"'+(docState.modeDokumen==="ktp"||docState.modeDokumen==="umum"?"":" selected")+'>KTP + kartu BPJS</option><option value="ktp"'+(docState.modeDokumen==="ktp"?" selected":"")+'>KTP saja (punya BPJS, kartu tidak dibawa)</option><option value="umum"'+(docState.modeDokumen==="umum"?" selected":"")+'>Tidak ada BPJS — pasien umum / mandiri</option></select></div><div id="ktp-notice" class="notice" role="status" style="margin-bottom:12px"'+(docState.modeDokumen==="ktp"||docState.modeDokumen==="umum"?"":" hidden")+'>'+(docState.modeDokumen==="umum"?'Mode <b>pasien umum / mandiri</b>: tidak ada BPJS sama sekali, jadi <b>bukan klaim BPJS</b>. Nomor kartu, kepesertaan, rujukan, dan SEP BPJS tidak dipaksakan; berkas tetap lanjut dengan label <b>Umum / non-BPJS</b> dan biaya mandiri atau penjamin lain di luar alur klaim BPJS.':'Mode <b>KTP saja</b>: nomor kartu BPJS boleh kosong, dicari dari <b>NIK</b>; status kepesertaan juga dicek dari NIK. Demo ini <b>belum terhubung ke BPJS/VClaim</b> — hasil kepesertaan di sini simulasi dari isian petugas dan wajib dicek ke kanal resmi BPJS sebelum SEP diterbitkan.')+'</div><div class="doc-frame"><div class="doc-preview" id="dok-preview"></div>'
  +'<label class="upload-drop" for="dok-file"><span class="upload-ico" aria-hidden="true">⇪</span><span><b>Upload foto / PDF dokumen</b><small>JPG, PNG, atau PDF · maks 5 MB · foto dibaca di browser, tidak dikirim ke server</small></span><input id="dok-file" type="file" accept="image/*,application/pdf" aria-describedby="dok-status"></label>'
  +'<div id="dok-status" class="upload-status" role="status">'+(docState.namaFile?((docState.contoh?"Dokumen contoh terupload: ":"Dokumen: ")+esc(docState.namaFile)):"Belum ada dokumen diunggah.")+'</div></div></div>'
- +'<div class="verif-langkah"><span class="verif-num" aria-hidden="true">2</span><div class="verif-head"><h2>Data pasien &amp; terdeteksi</h2><p class="mut">Satu set data dari dokumen. Periksa tiap kolom, betulkan bila salah baca.</p></div></div>'
+ +'<div class="verif-langkah"><span class="verif-num" aria-hidden="true">2</span><div class="verif-head"><h2>Data pasien dari dokumen</h2><p class="mut">Satu set data hasil bacaan dokumen langkah 1. Periksa tiap kolom, betulkan bila salah baca.</p></div></div>'
  +'<div class="verif-body"><div class="data-grid">'
  +'<div class="field"><label for="dok-nomor-kartu"><span>Nomor kartu <span class="req" aria-hidden="true">*</span></span></label><span class="input-eye"><input id="dok-nomor-kartu" type="password" inputmode="numeric" value="'+esc(f.nomorKartu||f.bpjs||v.nomorKartu)+'" placeholder="Nomor kartu BPJS (mode KTP saja: boleh kosong, dicari dari NIK)" autocomplete="off"><button class="eye-btn" type="button" data-eye="dok-nomor-kartu" aria-pressed="false" aria-label="Lihat Nomor kartu" title="Lihat / sembunyikan Nomor kartu">👁</button></span><span class="cocok" id="cocok-nomorKartu" aria-live="polite"></span></div>'
  +'<div class="field"><label for="dok-nama"><span>Nama <span class="req" aria-hidden="true">*</span></span></label><input id="dok-nama" type="text" value="'+esc(f.nama||v.nama)+'" placeholder="Sesuai dokumen" autocomplete="off" required><span class="cocok" id="cocok-nama" aria-live="polite"></span></div>'
@@ -1384,7 +1384,7 @@ PAGES.tahap1=function(){var v=muatPasien(),f=docState.fields||{},k=muatKepeserta
  +'<span class="spacer"></span>'
  +'<button class="btn ghost" type="button" id="btn-edit-dok">✎ Edit</button><button class="btn" type="button" id="btn-simpan-dok" disabled>Simpan</button></div>'
  +'<div id="gerbang-status" class="gate" role="status"></div><div id="hasil-verifikasi" role="status" aria-live="polite"></div></div>',
- '<span></span><span class="kanan"><a class="btn" href="#/tahap2">Verifikasi &amp; lanjut →</a></span>');};
+ '<span></span><span class="kanan"><a class="btn" href="#/tahap2">Serahkan ke petugas klinis — tahap 02 →</a></span>');};
 PAGES.tahap2=function(){var d=muatKlinisAwal(),h0=hitungKlinisAwal(d);
  function badge(id,key){var vital=VITAL_KLINIS.some(function(v){return v[0]===key;});
   return vital?'<span class="vital-badge" id="badge-'+id+'" role="status"></span>':"";}
@@ -1394,7 +1394,7 @@ PAGES.tahap2=function(){var d=muatKlinisAwal(),h0=hitungKlinisAwal(d);
   return '<div class="field'+(span?' span-2':'')+'"><label for="'+id+'"><span>'+label+'</span></label><select id="'+id+'">'+o+'</select>'+badge(id,key)+'</div>';}
  var wajib=' <span class="req" aria-hidden="true">*</span>';
  return tahapPage(1,
- '<h2>Pencatatan klinis awal</h2><p class="mut">Diisi petugas klinis/perawat berdasarkan wawancara dan pemeriksaan awal. Tulis yang dilaporkan dan ditemukan; diagnosis akhir ditetapkan dokter. Data terkunci — klik <b>Edit</b> untuk mengubah, <b>Simpan</b> untuk mengunci lagi.</p>'
+ '<h2>Tugas petugas klinis di tahap 02</h2><p class="mut">Langkah 1–4: catat keluhan, riwayat singkat, tanda vital lengkap, dan kelompok umur/penilaian anak berdasarkan wawancara dan pemeriksaan awal. Tulis yang dilaporkan dan ditemukan; diagnosis akhir ditetapkan dokter. Data terkunci — klik <b>Edit</b> untuk mengubah, <b>Simpan</b> untuk mengunci lagi.</p>'
  +'<div class="verif-langkah"><span class="verif-num" aria-hidden="true">1</span><div class="verif-head"><h2>Keluhan / gejala</h2><p class="mut">Keluhan utama wajib diisi sebelum berkas diserahkan ke dokter.</p></div></div>'
  +'<div class="verif-body"><div class="data-grid">'
  +txt("Keluhan utama"+wajib,"klinis-keluhan-utama","keluhanUtama","Contoh: Demam dan mudah lelah",true,"required")
@@ -1429,7 +1429,7 @@ PAGES.tahap2=function(){var d=muatKlinisAwal(),h0=hitungKlinisAwal(d);
  +'<span class="spacer"></span>'
  +'<button class="btn ghost" type="button" id="btn-edit-klinis">✎ Edit</button><button class="btn" type="button" id="btn-simpan-klinis" disabled>Simpan</button></div>'
  +'<div id="hasil-klinis-awal" role="status" aria-live="polite"></div></div>',
- '<span></span><span class="kanan"><a class="btn" href="#/tahap3">Serahkan ke dokter →</a></span>');};
+ '<span></span><span class="kanan"><a class="btn" href="#/tahap3">Serahkan ke dokter pemeriksa — tahap 03 →</a></span>');};
 PAGES.tahap3=function(){var d=muatKeputusanLab();
  function area(label,id,key,ph,span,wajib){return '<div class="field'+(span?' span-2':'')+'"><label for="'+id+'"><span>'+label+(wajib?' <span class="req" aria-hidden="true">*</span>':'')+'</span></label><textarea id="'+id+'" placeholder="'+esc(ph)+'">'+esc(d[key]||"")+'</textarea></div>';}
  function txt(label,id,key,ph,span,wajib){return '<div class="field'+(span?' span-2':'')+'"><label for="'+id+'"><span>'+label+(wajib?' <span class="req" aria-hidden="true">*</span>':'')+'</span></label><input id="'+id+'" type="text" value="'+esc(d[key]||"")+'" placeholder="'+esc(ph)+'" autocomplete="off"></div>';}
@@ -1438,15 +1438,15 @@ PAGES.tahap3=function(){var d=muatKeputusanLab();
  var cek=PEMERIKSAAN_LAB.map(function(nama,i){var terpilih=(d.pemeriksaan||[]).indexOf(nama)>=0;
   return '<label class="lab-cek'+(terpilih?' terpilih':'')+'"><input type="checkbox" class="lab-cek-input" id="lab-cek-'+i+'" value="'+esc(nama)+'"'+(terpilih?' checked':'')+'><span>'+esc(nama)+'</span></label>';}).join("");
  return tahapPage(2,
- '<h2>Keputusan pemeriksaan lab</h2><p class="mut">Dokter menilai ringkasan klinis awal, menulis diagnosis kerja, lalu memutuskan perlu atau tidak perlu pemeriksaan lab — selalu dengan alasan agar dapat ditelusuri. Data terkunci — klik <b>Edit</b> untuk mengubah, <b>Simpan</b> untuk mengunci lagi.</p>'
+ '<h2>Tugas dokter pemeriksa di tahap 03</h2><p class="mut">Baca pencatatan klinis awal tahap 02 (✓), tulis penilaian dan diagnosis kerja (langkah 1), lalu putuskan perlu atau tidak perlu pemeriksaan lab — selalu dengan alasan agar dapat ditelusuri (langkah 2). Data terkunci — klik <b>Edit</b> untuk mengubah, <b>Simpan</b> untuk mengunci lagi.</p>'
  +ringkasanKlinisAwal()
- +'<div class="verif-langkah"><span class="verif-num" aria-hidden="true">2</span><div class="verif-head"><h2>Penilaian dokter</h2><p class="mut">Diagnosis kerja adalah dugaan awal dokter, bukan kode klaim dan bukan diagnosis akhir.</p></div></div>'
+ +'<div class="verif-langkah"><span class="verif-num" aria-hidden="true">1</span><div class="verif-head"><h2>Penilaian dan diagnosis kerja dokter</h2><p class="mut">Diagnosis kerja adalah dugaan awal dokter, bukan kode klaim dan bukan diagnosis akhir.</p></div></div>'
  +'<div class="verif-body"><div class="data-grid">'
  +area("Penilaian dokter","lab-penilaian","penilaianDokter","Tinjauan keluhan, riwayat, dan tanda vital",true,true)
  +txt("Diagnosis kerja / dugaan awal","lab-diagnosis-kerja","diagnosisKerja","Contoh: Demam akut — dugaan infeksi",true,true)
  +txt("Diagnosis banding (bila ada)","lab-diagnosis-banding","diagnosisBanding","Kemungkinan lain yang dipertimbangkan",true,false)
  +'</div></div>'
- +'<div class="verif-langkah"><span class="verif-num" aria-hidden="true">3</span><div class="verif-head"><h2>Keputusan</h2><p class="mut">Pilih satu jalur. Isian jalur yang dipilih wajib lengkap sebelum berkas bisa lanjut.</p></div></div>'
+ +'<div class="verif-langkah"><span class="verif-num" aria-hidden="true">2</span><div class="verif-head"><h2>Pilih jalur: perlu atau tanpa lab</h2><p class="mut">Pilih satu jalur. Isian jalur yang dipilih wajib lengkap sebelum berkas bisa lanjut.</p></div></div>'
  +'<div class="verif-body"><div class="data-grid">'
  +'<div class="field span-2"><label for="lab-keputusan"><span>Keputusan pemeriksaan lab <span class="req" aria-hidden="true">*</span></span></label><select id="lab-keputusan"><option value=""'+(d.keputusan?"":" selected")+'>— pilih —</option><option value="perlu"'+(d.keputusan==="perlu"?" selected":"")+'>Perlu pemeriksaan lab — serahkan ke petugas laboratorium (tahap 04)</option><option value="tidak"'+(d.keputusan==="tidak"?" selected":"")+'>Tidak perlu pemeriksaan lab — lanjut analisis dokter tanpa lab</option></select></div>'
  +'</div>'
@@ -1470,7 +1470,7 @@ PAGES.tahap3=function(){var d=muatKeputusanLab();
  +'<span class="spacer"></span>'
  +'<button class="btn ghost" type="button" id="btn-edit-lab">✎ Edit</button><button class="btn" type="button" id="btn-simpan-lab" disabled>Simpan</button></div>'
  +'<div id="hasil-keputusan-lab" role="status" aria-live="polite"></div></div>',
- '<a class="btn ghost" href="#/tahap2">Kembali</a><span class="kanan"><button class="btn" type="button" data-lab="perlu">Serahkan ke laboratorium →</button><button class="btn" type="button" data-lab="tidak">Lanjut analisis tanpa lab →</button></span>');};
+ '<a class="btn ghost" href="#/tahap2">← Tahap 02</a><span class="kanan"><button class="btn" type="button" data-lab="perlu">Serahkan ke petugas laboratorium — tahap 04 →</button><button class="btn" type="button" data-lab="tidak">Lanjut analisis dokter tanpa lab — tahap 05 →</button></span>');};
 PAGES.tahap4=function(){var d=muatHasilLab(),params=parameterOrder();
  function txt(label,id,key,ph,span,wajib){return '<div class="field'+(span?' span-2':'')+'"><label for="'+id+'"><span>'+label+(wajib?' <span class="req" aria-hidden="true">*</span>':'')+'</span></label><input id="'+id+'" type="text" value="'+esc(d[key]||"")+'" placeholder="'+esc(ph)+'" autocomplete="off"></div>';}
  function area(label,id,key,ph,span,wajib){return '<div class="field'+(span?' span-2':'')+'"><label for="'+id+'"><span>'+label+(wajib?' <span class="req" aria-hidden="true">*</span>':'')+'</span></label><textarea id="'+id+'" placeholder="'+esc(ph)+'">'+esc(d[key]||"")+'</textarea></div>';}
@@ -1479,14 +1479,14 @@ PAGES.tahap4=function(){var d=muatHasilLab(),params=parameterOrder();
   +'<td><input class="hasil-input" id="hasil-'+pr.kunci+'" data-hasil-kunci="'+pr.kunci+'" type="text" inputmode="'+(pr.teks?"text":"decimal")+'" value="'+esc(v)+'" aria-label="Hasil '+esc(pr.nama)+'" autocomplete="off"> '+esc(pr.satuan)+'</td>'
   +'<td>'+esc(rujukanLab(pr))+'</td><td><span class="flag-lab flag-'+f.flag+'" id="flag-'+pr.kunci+'">'+esc(f.label)+'</span></td></tr>';}).join("");
  return tahapPage(3,
- '<h2>Hasil laboratorium</h2><p class="mut">Isi hasil terstruktur sesuai order dokter tahap 03. Flag abnormal/kritis dihitung dari nilai rujukan. Data terkunci — klik <b>Edit</b> untuk mengubah, <b>Simpan</b> untuk mengunci lagi. Nilai rujukan di demo ini contoh — rujukan resmi mengikuti laboratorium fasilitas.</p>'
+ '<h2>Tugas petugas laboratorium di tahap 04</h2><p class="mut">Baca order dokter tahap 03 (✓), isi hasil terstruktur tiap parameter (langkah 1), lalu lengkapi bukti dan pengesahan hasil (langkah 2). Flag abnormal/kritis dihitung dari nilai rujukan. Data terkunci — klik <b>Edit</b> untuk mengubah, <b>Simpan</b> untuk mengunci lagi. Nilai rujukan di demo ini contoh — rujukan resmi mengikuti laboratorium fasilitas.</p>'
  +ringkasanKeputusanLab()
- +'<div class="verif-langkah"><span class="verif-num" aria-hidden="true">2</span><div class="verif-head"><h2>Hasil terstruktur</h2><p class="mut">Satu baris per parameter dari pemeriksaan yang diminta dokter. Semua parameter wajib terisi; angka boleh memakai koma desimal.</p></div></div>'
+ +'<div class="verif-langkah"><span class="verif-num" aria-hidden="true">1</span><div class="verif-head"><h2>Hasil laboratorium terstruktur</h2><p class="mut">Satu baris per parameter dari pemeriksaan yang diminta dokter. Semua parameter wajib terisi; angka boleh memakai koma desimal.</p></div></div>'
  +'<div class="verif-body">'
  +(params.length?'<div class="table-card" style="overflow-x:auto"><table><thead><tr><th>Parameter</th><th>Hasil</th><th>Nilai rujukan</th><th>Flag</th></tr></thead><tbody>'+baris+'</tbody></table></div>'
    :'<div class="notice warn"><b>Tidak ada order pemeriksaan.</b><br>Tahap 03 belum memilih jalur perlu lab, jadi tidak ada parameter hasil yang bisa diisi.</div>')
  +'</div>'
- +'<div class="verif-langkah"><span class="verif-num" aria-hidden="true">3</span><div class="verif-head"><h2>Bukti hasil</h2><p class="mut">Berkas hanya bisa lanjut ke dokter bila buktinya lengkap dan hasilnya sudah disahkan laboratorium.</p></div></div>'
+ +'<div class="verif-langkah"><span class="verif-num" aria-hidden="true">2</span><div class="verif-head"><h2>Bukti dan pengesahan hasil</h2><p class="mut">Berkas hanya bisa lanjut ke dokter bila buktinya lengkap dan hasilnya sudah disahkan laboratorium.</p></div></div>'
  +'<div class="verif-body"><div class="data-grid">'
  +txt("Nomor laporan laboratorium","hasil-nomor-laporan","nomorLaporan","Contoh: LAB-0248",false,true)
  +txt("Tanggal hasil","hasil-tanggal","tanggalHasil","Contoh: 18 Desember 2026",false,true)
@@ -1500,25 +1500,26 @@ PAGES.tahap4=function(){var d=muatHasilLab(),params=parameterOrder();
  +'<span class="spacer"></span>'
  +'<button class="btn ghost" type="button" id="btn-edit-hasil">✎ Edit</button><button class="btn" type="button" id="btn-simpan-hasil" disabled>Simpan</button></div>'
  +'<div id="hasil-hasil-lab" role="status" aria-live="polite"></div></div>',
- '<span></span><span class="kanan"><button class="btn" type="button" data-serah="tahap5" id="btn-serah-hasil">Serahkan hasil ke dokter →</button></span>');};
+ '<span></span><span class="kanan"><button class="btn" type="button" data-serah="tahap5" id="btn-serah-hasil">Serahkan hasil ke dokter pemeriksa — tahap 05 →</button></span>');};
 function kartuAnalisisDokter(jalurLab){var d=muatAnalisisDokter();
  function area(label,id,key,ph,rows){return '<div class="field"><label for="'+id+'">'+label+' <span aria-hidden="true">*</span></label><textarea id="'+id+'" rows="'+(rows||3)+'" placeholder="'+esc(ph)+'" disabled>'+esc(d[key]||"")+"</textarea></div>";}
  function txt(label,id,key,ph,wajib){return '<div class="field"><label for="'+id+'">'+label+(wajib?' <span aria-hidden="true">*</span>':"")+'</label><input id="'+id+'" type="text" value="'+esc(d[key]||"")+'" placeholder="'+esc(ph)+'" autocomplete="off" disabled></div>';}
- return ringkasanKlinisAwal()
+ return '<h2>Tugas dokter pemeriksa di tahap 05'+(jalurLab?"":" (jalur tanpa laboratorium)")+'</h2><p class="mut">'+(jalurLab?"Baca pencatatan klinis awal tahap 02 dan hasil laboratorium tahap 04 (✓)":"Baca pencatatan klinis awal tahap 02 dan keputusan tanpa lab tahap 03 (✓)")+', tulis analisis dan diagnosis (langkah 1), terapi dan tindakan (langkah 2), lalu pilih sikap atas usulan kode AI demo (langkah 3). Data terkunci — klik <b>Edit</b> untuk mengubah, <b>Simpan</b> untuk mengunci lagi.</p>'
+ +ringkasanKlinisAwal()
  +(jalurLab?ringkasanHasilLab():ringkasanKeputusanLab())
- +'<div class="verif-langkah"><span class="verif-num" aria-hidden="true">2</span><div class="verif-head"><h2>Analisis dan diagnosis dokter</h2><p class="mut">Dokter pemeriksa: dr. Rahma Aditya. Catatan dokter adalah sumber utama interpretasi klinis; AI demo di bawah hanya mengusulkan kode, tidak menegakkan diagnosis.</p></div></div>'
+ +'<div class="verif-langkah"><span class="verif-num" aria-hidden="true">1</span><div class="verif-head"><h2>Analisis dan diagnosis dokter pemeriksa</h2><p class="mut">Dokter pemeriksa: dr. Rahma Aditya. Catatan dokter adalah sumber utama interpretasi klinis; AI demo di bawah hanya mengusulkan kode, tidak menegakkan diagnosis.</p></div></div>'
  +'<div class="verif-body">'
  +area("Analisis dokter","analisis-dokter","analisisDokter","Tinjauan keluhan, tanda vital, dan hasil lab / alasan tanpa lab sebagai dasar diagnosis",4)
  +txt("Diagnosis utama","analisis-diag-utama","diagnosisUtama","Diagnosis utama yang ditegakkan dokter",true)
  +txt("Diagnosis sekunder","analisis-diag-sekunder","diagnosisSekunder","Diagnosis penyerta bila ada — tulis tidak ada bila memang tidak ada",false)
  +'</div>'
- +'<div class="verif-langkah"><span class="verif-num" aria-hidden="true">3</span><div class="verif-head"><h2>Terapi, tindakan, dan tindak lanjut</h2><p class="mut">Tulis terapi dan tindakan yang benar-benar diberikan/dilakukan. Bila tidak ada tindakan prosedural, tulis apa adanya.</p></div></div>'
+ +'<div class="verif-langkah"><span class="verif-num" aria-hidden="true">2</span><div class="verif-head"><h2>Terapi, tindakan, dan tindak lanjut</h2><p class="mut">Tulis terapi dan tindakan yang benar-benar diberikan/dilakukan. Bila tidak ada tindakan prosedural, tulis apa adanya.</p></div></div>'
  +'<div class="verif-body">'
  +area("Terapi","analisis-terapi","terapi","Obat dan terapi yang diberikan beserta alasannya",3)
  +txt("Tindakan","analisis-tindakan","tindakan","Tindakan prosedural bila ada — atau tidak ada tindakan prosedural",true)
  +area("Rencana tindak lanjut / saran dokter","analisis-tindak-lanjut","tindakLanjut","Kontrol, rujukan, dan tanda bahaya untuk segera kembali",3)
  +'</div>'
- +'<div class="verif-langkah"><span class="verif-num" aria-hidden="true">4</span><div class="verif-head"><h2>Usulan kode AI demo</h2><p class="mut">Usulan berubah mengikuti diagnosis dan tindakan di atas. Dokter memilih sikapnya; koder yang mengunci kode.</p></div></div>'
+ +'<div class="verif-langkah"><span class="verif-num" aria-hidden="true">3</span><div class="verif-head"><h2>Usulan kode AI demo dan sikap dokter</h2><p class="mut">Usulan berubah mengikuti diagnosis dan tindakan langkah 1–2. Dokter memilih sikapnya; koder yang mengunci kode di tahap 07.</p></div></div>'
  +'<div class="verif-body">'
  +'<div class="notice warn" id="usulan-kode-analisis" role="status">'+htmlUsulanKode(d)+"</div>"
  +'<div class="field" style="margin-top:12px"><label for="analisis-sikap">Sikap dokter atas usulan kode <span aria-hidden="true">*</span></label><select id="analisis-sikap" disabled><option value="">— pilih —</option>'
@@ -1530,42 +1531,43 @@ function kartuAnalisisDokter(jalurLab){var d=muatAnalisisDokter();
  +'<div id="hasil-analisis-dokter" role="status" aria-live="polite"></div></div>';}
 PAGES.tahap5=function(){return tahapPage(4,
  kartuAnalisisDokter(hitungKeputusanLab(muatKeputusanLab()).tidak?false:true),
- '<a class="btn ghost" href="#/tahap4">Kembali</a><span class="kanan"><button class="btn" type="button" data-serah="tahap6" id="btn-serah-analisis">Serahkan ke verifikator — ringkasan tahap 06 →</button></span>');};
+ '<a class="btn ghost" href="#/tahap4">← Tahap 04</a><span class="kanan"><button class="btn" type="button" data-serah="tahap6" id="btn-serah-analisis">Serahkan ke verifikator — ringkasan tahap 06 →</button></span>');};
 PAGES.tahap6=function(){return tahapPage(5,
  kartuResume(),
- '<a class="btn ghost" href="#/tahap5">Kembali</a><span class="kanan"><button class="btn" type="button" data-serah="tahap7" id="btn-serah-resume">Lanjut pencocokan regulasi tahap 07 →</button></span>');};
+ '<a class="btn ghost" href="#/tahap5">← Tahap 05</a><span class="kanan"><button class="btn" type="button" data-serah="tahap7" id="btn-serah-resume">Lanjut pencocokan regulasi tahap 07 →</button></span>');};
 PAGES.tahap7=function(){return tahapPage(6,
  kartuRegulasi(),
- '<a class="btn ghost" href="#/tahap6">Kembali</a><span class="kanan"><a class="btn ghost" href="#/tinjauan-manual">Tidak cocok / perlu verifikasi</a><button class="btn" type="button" data-serah="tahap8" id="btn-serah-regulasi">Lanjut konfirmasi manusia tahap 08 →</button></span>');};
+ '<a class="btn ghost" href="#/tahap6">← Tahap 06</a><span class="kanan"><a class="btn ghost" href="#/tinjauan-manual">Buka tinjauan manual — berkas tertahan</a><button class="btn" type="button" data-serah="tahap8" id="btn-serah-regulasi">Lanjut konfirmasi manusia tahap 08 →</button></span>');};
 PAGES.tahap8=function(){return tahapPage(7,ringkasanRegulasi()+kartuKonfirmasi(),
- '<a class="btn ghost" href="#/tahap7">Kembali</a><span class="kanan"><button class="btn" type="button" data-serah="tahap9" id="btn-serah-konfirmasi">Serahkan ke petugas berwenang — penetapan tahap 09 →</button></span>');};
+ '<a class="btn ghost" href="#/tahap7">← Tahap 07</a><span class="kanan"><button class="btn" type="button" data-serah="tahap9" id="btn-serah-konfirmasi">Serahkan ke petugas berwenang — penetapan tahap 09 →</button></span>');};
 PAGES.tahap9=function(){return tahapPage(8,ringkasanRegulasi()+ringkasanKonfirmasi()+kartuPenetapan(),
  '<a class="btn ghost" href="#/dashboard">Kembali ke dashboard</a><span class="kanan"><button class="btn" type="button" data-serah="tahap10" id="btn-serah-penetapan">Lanjut audit &amp; umpan balik tahap 10 →</button></span>');};
 PAGES.tahap10=function(){return tahapPage(9,ringkasanRegulasi()+ringkasanKonfirmasi()+ringkasanPenetapan()+kartuAudit(),
- '<a class="btn ghost" href="#/tahap9">Kembali</a><span class="kanan"><button class="btn" type="button" id="btn-ajukan">Catat audit &amp; umpan balik (simulasi)</button></span>');};
+ '<a class="btn ghost" href="#/tahap9">← Tahap 09</a><span class="kanan"><button class="btn" type="button" id="btn-ajukan">Catat audit &amp; umpan balik (simulasi)</button></span>');};
 PAGES["tanpa-lab"]=function(){var s=STAGES[4];
- return shell("tahap5","Analisis dokter",'<div class="eyebrow">BERKAS '+esc(berkasAktif().id)+' / TAHAP 05 DARI 10</div><h1>Analisis tanpa laboratorium</h1><p class="mut">Jalur tanpa lab: alasan dokter tahap 03 menggantikan lampiran hasil lab. Analisis, diagnosis, terapi, dan tindakan tetap wajib lengkap.</p>'+stepper(4)
+ return shell("tahap5","Analisis dokter",'<div class="eyebrow">BERKAS '+esc(berkasAktif().id)+' / TAHAP 05 DARI 10 · JALUR TANPA LAB</div><h1>Analisis dokter tanpa laboratorium</h1><p class="mut">Jalur tanpa lab: alasan dokter tahap 03 menggantikan lampiran hasil lab. Analisis, diagnosis, terapi, dan tindakan tetap wajib lengkap.</p>'+stepper(4)
  +'<div class="tahap-grid"><section class="card">'+ringkasanTahap1()+kartuAnalisisDokter(false)+'</section>'
  +berkasPanel("Dokter pemeriksa","Laboratorium yang dilewati bukan berarti data hilang.")+'</div>'
- +'<div class="aksi-bawah"><a class="btn ghost" href="#/tahap3">Kembali</a><span class="kanan"><button class="btn" type="button" data-serah="tahap6" id="btn-serah-analisis">Serahkan ke verifikator — ringkasan tahap 06 →</button></span></div>');};
+ +'<div class="aksi-bawah"><a class="btn ghost" href="#/tahap3">← Tahap 03</a><span class="kanan"><button class="btn" type="button" data-serah="tahap6" id="btn-serah-analisis">Serahkan ke verifikator — ringkasan tahap 06 →</button></span></div>');};
 PAGES["tinjauan-manual"]=function(){
  return shell("tahap7","Pencocokan regulasi",'<div class="eyebrow">BERKAS '+esc(berkasAktif().id)+' / TAHAP 07 DARI 10</div><h1>Tinjauan manual regulasi</h1><p class="mut">Tunda konfirmasi dan penetapan jika hasil pencocokan belum dapat dikonfirmasi.</p>'+stepper(6)
- +'<div class="tahap-grid"><section class="card">'+ringkasanTahap1()+'<h2>Berkas tertahan untuk tinjauan</h2><p class="mut">Konfirmasi ke pasien dan penetapan belum dapat dilakukan dari hasil pencocokan ini.</p>'
+ +'<div class="tahap-grid"><section class="card">'+ringkasanTahap1()+ringkasanRegulasi()
+ +'<h2>Tugas verifikator klaim — tinjauan manual tahap 07</h2><p class="mut">Berkas tertahan: konfirmasi ke pasien (tahap 08) dan penetapan (tahap 09) belum dapat dilakukan dari hasil pencocokan tahap 07 di atas. Periksa rujukan resmi, lalu catat tindak lanjutnya di bawah.</p>'
  +'<div class="notice warn"><b>Kecocokan belum terkonfirmasi</b><br>Rujukan setempat belum terverifikasi. Jangan sampaikan hasil ke pasien, jangan tetapkan, dan jangan mengajukan klaim.</div>'
  +statusRow("Rujukan kebijakan wilayah","Periksa sumber resmi, nomor aturan, dan tanggal berlakunya.","Belum diverifikasi",true)
- +'<div class="field"><label>Catatan tindak lanjut</label><textarea>Verifikator perlu mengecek rujukan resmi dan merekam hasil konfirmasi sebelum membuka konfirmasi manusia tahap 08.</textarea></div>'+'</section>'
+ +'<div class="field"><label>Catatan tindak lanjut verifikator klaim</label><textarea>Verifikator perlu mengecek rujukan resmi dan merekam hasil konfirmasi sebelum membuka konfirmasi manusia tahap 08.</textarea></div>'+'</section>'
  +berkasPanel("Verifikator klaim","Dokumentasikan selisih sebelum melanjutkan.")+'</div>'
- +'<div class="aksi-bawah"><a class="btn ghost" href="#/tahap7">Kembali ke hasil pencocokan</a></div>');};
+ +'<div class="aksi-bawah"><a class="btn ghost" href="#/tahap7">← Kembali ke pencocokan regulasi tahap 07</a></div>');};
 PAGES["pengajuan-tercatat"]=function(){
  var audit=hitungAudit(muatAudit());
  return shell("tahap10","Pengajuan tercatat",'<div class="eyebrow">BERKAS '+esc(berkasAktif().id)+' / TAHAP 10 DARI 10</div><h1>Pengajuan klaim tercatat</h1><p class="mut">Simulasi pengajuan, audit, dan umpan balik selesai. Tidak ada data yang dikirim ke BPJS.</p>'+stepper(9)
- +'<div class="tahap-grid"><section class="card">'+ringkasanTahap1()+'<h2>Ringkasan pengajuan simulasi</h2><p class="mut">Nomor referensi contoh: SIM-'+esc(berkasAktif().id)+'.</p>'
+ +'<div class="tahap-grid"><section class="card">'+ringkasanTahap1()+'<h2>Status akhir berkas</h2><p class="mut">Nomor referensi contoh: SIM-'+esc(berkasAktif().id)+'. Ringkasan tahap 07–10 di bawah hanya untuk dibaca.</p>'
  +'<p><span class="chip">PENGAJUAN TERCATAT</span> <span class="chip">'+esc(audit.statusAkhir)+'</span></p>'
  +ringkasanRegulasi()+ringkasanKonfirmasi()+ringkasanPenetapan()+ringkasanAudit()
  +'<div class="notice warn"><b>Status pengajuan resmi belum tersedia</b><br>Ini catatan simulasi demo lokal/sesi. Pengajuan dan hasil resmi tetap lewat kanal BPJS yang berlaku, diajukan manusia, dan dilacak di sana. Pending bukan uang hilang.</div>'
  +'<p class="small mut" id="simpan-status" role="status"></p>'+'</section>'
  +berkasPanel("Petugas berwenang / tim klaim","Hasil dan kelas pada simulasi bukan keputusan resmi BPJS.")+'</div>'
- +'<div class="aksi-bawah"><a class="btn ghost" href="#/tahap10">Kembali</a><span class="kanan"><a class="btn" href="#/dashboard">Kembali ke dashboard</a></span></div>');};
+ +'<div class="aksi-bawah"><span></span><span class="kanan"><a class="btn" href="#/dashboard">Kembali ke dashboard</a></span></div>');};
 /* ---------- Database demo + AI demo + kode manual ---------- */
 var pill=document.getElementById("db-status"),token=null;
 function setPill(t){/* Status database demo tidak ditampilkan di tampilan web. */}
@@ -2369,7 +2371,7 @@ function nilaiAuditSaatIni(){var d=muatAudit();
  return d;}
 function renderHasilAudit(){var box=document.getElementById("hasil-audit");if(!box)return;
  var d=nilaiAuditSaatIni(),h=hitungAudit(d);
- var trail=document.getElementById("audit-trail-box");if(trail)trail.innerHTML=htmlAuditTrail(d);
+ var trail=document.getElementById("audit-trail-box");if(trail)trail.innerHTML=htmlAuditTrail(d,true);
  var btn=document.getElementById("btn-ajukan");
  if(btn){var boleh=!auditEditing&&h.lengkap;btn.disabled=!boleh;
   btn.title=boleh?"Lengkap, catat audit dan umpan balik simulasi":auditEditing?"Terkunci: klik Simpan dulu untuk mengunci tahap 10":"Terkunci: tahap 10 belum lengkap — "+h.alasan.join(" ");}
