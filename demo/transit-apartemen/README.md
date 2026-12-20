@@ -328,3 +328,23 @@ Pengaturan lewat tombol roda gigi, keluar lewat tombol Keluar.
   pembukuan/anti-spam lama dipertahankan. Tindakan admin mencatat
   waktu DP masuk/datang/KTP/masuk/pulang untuk ringkasan uang
   hari ini; data lama memakai jam mulai sebagai perkiraan.
+
+## Anti berkedip saat scroll (20 Des 2026, 22.01)
+
+Arief melaporkan bagian bawah berkedip-kedip saat scroll ke bawah.
+Audit: tidak ada scroll handler/interval. Akar kedip di HP kelas
+bawah adalah gabungan (1) reveal section opacity+transform via
+IntersectionObserver (isi bawah memudar/bergerak tiap section masuk
+layar, dan transform mengacaukan elemen sticky di dalamnya),
+(2) `backdrop-filter` blur pada header sticky dan tab bawah admin
+yang memaksa repaint besar tiap frame scroll, dan (3) bayangan
+sangat besar pada sticky booking bar, galeri, dan band fasilitas.
+
+Perbaikan: reveal scroll dimatikan total (isi tampil diam sejak
+awal, observer dihapus), blur dimatikan di mobile dengan latar
+solid paper/card, bayangan mobile diperkecil, sticky booking bar
+dan tab bawah admin dipromosikan ke layer sendiri
+(`translateZ(0)` + `will-change: transform`) agar tetap diam saat
+bilah alamat browser muncul/hilang, dan efek hover angkat
+dimatikan pada perangkat sentuh. Tampilan akhir dan semua fitur
+tidak berubah; `prefers-reduced-motion` tetap dihormati.
