@@ -109,3 +109,31 @@ berikutnya foto contoh apartemen Unsplash (photo-1522708323590-d24dbb6b0267,
 photo-1595526114035-0d45ed16cfbf, photo-1620626011761-996317b8d101) berlabel
 jelas "Foto contoh (Unsplash), bukan CRS Room". Semua `loading=lazy`,
 `aspect-ratio:4/3`, alt text, fallback "Foto belum termuat" bila gagal.
+
+## Seni lukisan + Golden Ratio (20 Des 2026 malam)
+
+Atas permintaan Arief, demo CRS Room diubah jadi komposisi seni lukisan /
+katalog pameran, bukan website biasa, dengan golden ratio phi = 1,618 di
+keseluruhan halaman. Token warna Arunika Karya (paper/clay/olive/ink)
+tetap, fitur booking/admin dan kemudahan HP tidak diubah.
+
+Token golden ratio yang dipakai:
+- Skala tipografi modular phi: 10 / 16 / 26 / 42 / 68 / 110 px
+  (kicker 10, teks 16, lead/judul kecil 26, judul section 42,
+  judul besar 68, judul hero sampai 110).
+- Spacing Fibonacci: 8 / 13 / 21 / 34 / 55 / 89 px
+  (--s1..--s6; ritme section 89 desktop, 55 mobile).
+- Kolom 61,8% / 38,2%: hero foto dominan 61,8% vs teks 38,2%,
+  langkah, katalog kamar, form reservasi, dan galeri memakai
+  proporsi yang sama.
+- Foto aspect-ratio 1,618/1, object-fit cover: foto listing CRS Room
+  jadi lukisan hero besar berbingkai mat + caption katalog; galeri
+  asimetris satu karya dominan (karya-1, span 2 baris desktop,
+  selebar layar di HP) + foto pendamping, karya-3 digeser turun 21px
+  di desktop untuk ritme editorial.
+- Rasa galeri seni: whitespace lega, judul Georgia serif besar,
+  nomor karya/section "No. 01 ·" pada kicker, garis halus, bingkai
+  foto radius 2px + bayangan lembut, caption kecil huruf berjarak,
+  motion pelan senyap (mati di prefers-reduced-motion).
+- HP tetap: tanpa overflow horizontal, tombol besar zona jempol,
+  sticky booking, form ringkas; foto hero/galeri besar selebar layar.

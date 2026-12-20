@@ -396,6 +396,85 @@ button.mini.danger{border-color:var(--clay);color:var(--clay)}
  .viewswitch button{padding:10px 9px;font-size:13px}
  .theme-toggle button{padding:8px 8px}
 }
+
+/* ===== CRS Room sebagai seni lukisan — Golden Ratio phi 1.618 =====
+   Skala tipe modular phi: 10 / 16 / 26 / 42 / 68 / 110
+   Spacing Fibonacci: 8 / 13 / 21 / 34 / 55 / 89
+   Kolom 61.8% / 38.2%, foto aspect-ratio 1.618.
+   Token warna Arunika (paper/clay/olive/ink) tidak diubah. */
+:root{--phi:1.618;--s1:8px;--s2:13px;--s3:21px;--s4:34px;--s5:55px;--s6:89px;
+--t0:10px;--t1:16px;--t2:26px;--t3:42px;--t4:68px;--t5:110px;
+--kolom-besar:61.8%;--kolom-kecil:38.2%}
+body{line-height:1.618}
+main{counter-reset:karya}
+.sec{padding-top:var(--s6)}
+.sec .kicker{counter-increment:karya}
+.sec .kicker::before{content:"No. " counter(karya,decimal-leading-zero) "  ·  ";color:var(--olive)}
+h2{font-size:clamp(var(--t3),5vw,var(--t4));line-height:1.05;margin:var(--s2) 0 var(--s4)}
+h3{font-size:var(--t2);line-height:1.25}
+.kicker{font-size:var(--t0);margin:0 0 var(--s2)}
+.note{font-size:15px;line-height:1.618}
+/* Hero lukisan: foto dominan 61.8%, teks katalog 38.2% */
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s4);align-items:center;padding:var(--s5) 0}
+.hero-copy{padding:0;max-width:none;min-width:0}
+.hero h2{font-size:clamp(42px,7vw,110px);line-height:.98;margin:var(--s3) 0}
+.hero .lead{font-size:var(--t2);line-height:1.45;max-width:26em}
+.hero-figure{margin:0;min-width:0}
+.lukisan{border:1px solid var(--line);background:var(--card);padding:var(--s2);border-radius:2px;
+box-shadow:0 34px 55px rgba(29,26,22,.16)}
+.lukisan img{display:block;width:100%;height:auto;aspect-ratio:1.618/1;object-fit:cover}
+.lukisan figcaption{display:flex;justify-content:space-between;gap:var(--s3);flex-wrap:wrap;
+padding:var(--s2) var(--s1) var(--s1);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lukisan figcaption b{font-family:var(--serif);font-size:16px;letter-spacing:0;text-transform:none;color:var(--ink);font-weight:400;font-style:italic}
+@media(min-width:860px){
+ .hero{grid-template-columns:minmax(0,38.2fr) minmax(0,61.8fr);gap:var(--s5);padding:var(--s6) 0}
+ .hero-figure{transform:translateY(var(--s3))}
+ .steps{grid-template-columns:minmax(0,61.8fr) minmax(0,38.2fr);gap:var(--s3)}
+ .steps .step:nth-child(3){grid-column:2}
+ #bookingCard{grid-template-columns:minmax(0,38.2fr) minmax(0,61.8fr);column-gap:var(--s4)}
+ .grid{grid-template-columns:minmax(0,61.8fr) minmax(0,38.2fr);gap:var(--s3)}
+ .grid .card:nth-child(3){grid-column:1/-1}
+}
+/* Galeri pameran asimetris: satu karya dominan + pendamping phi */
+.galeri{display:grid;grid-template-columns:minmax(0,61.8fr) minmax(0,38.2fr);gap:var(--s3);align-items:start}
+.galeri figure{border:1px solid var(--line);border-radius:2px;background:var(--card);padding:var(--s2);
+box-shadow:0 21px 34px rgba(29,26,22,.12)}
+.galeri figure.karya-1{grid-row:span 2}
+.galeri figure.karya-3{transform:translateY(var(--s3))}
+.galeri img{aspect-ratio:1.618/1;object-fit:cover}
+.galeri figure.karya-1 img{aspect-ratio:1.618/1}
+.galeri figcaption{padding:var(--s2) var(--s1) var(--s1);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.galeri figcaption b{font-family:var(--serif);font-style:italic;font-size:18px;letter-spacing:0;text-transform:none;font-weight:400}
+.galeri .gal-fallback{aspect-ratio:1.618/1}
+.card,.step,.stat{border-radius:2px;padding:var(--s4)}
+.step b{font-size:var(--t4)}
+.chips{gap:var(--s2);margin:var(--s3) 0 var(--s1)}
+.hero-aksi{gap:var(--s2)}
+details{padding:var(--s3) 0}
+footer{margin-top:var(--s6);padding:var(--s5) 5vw}
+@media(max-width:760px){
+ .sec{padding-top:var(--s5)}
+ h2{font-size:var(--t3);margin-bottom:var(--s3)}
+ .hero{gap:var(--s4);padding:var(--s4) 0 var(--s5)}
+ .hero-copy{padding:0}
+ .hero h2{font-size:42px}
+ .hero .lead{font-size:18px;line-height:1.618}
+ .hero-figure{order:2}
+ .lukisan{padding:8px}
+ .lukisan img{aspect-ratio:1.618/1}
+ .galeri{grid-template-columns:minmax(0,61.8fr) minmax(0,38.2fr);gap:var(--s2)}
+ .galeri figure{padding:8px}
+ .galeri figure.karya-1{grid-column:1/-1;grid-row:auto}
+ .galeri figure.karya-1 img{aspect-ratio:1.618/1}
+ .galeri figure.karya-4{grid-column:1/-1}
+ .galeri figure.karya-4 img{aspect-ratio:1.618/1}
+ .galeri figure.karya-3{transform:none}
+ .galeri figcaption{font-size:10.5px;padding:8px 4px 4px}
+ .galeri figcaption b{font-size:15px}
+ .card,.step{padding:var(--s3)}
+ .step b{font-size:var(--t3)}
+}
+@media(prefers-reduced-motion:reduce){.hero-figure,.galeri figure.karya-3{transform:none}}
 </style>
 <script>(()=>{try{const t=localStorage.getItem('arief-theme');document.documentElement.dataset.theme=(t==='dark'||t==='light')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}})();</script>
 </head>
@@ -426,7 +505,9 @@ button.mini.danger{border-color:var(--clay);color:var(--clay)}
       <p class="hero-harga" id="heroHarga"></p>
       <div class="chips" id="heroKeunggulan"></div>
       <div class="hero-aksi"><button class="act" onclick="document.getElementById('bookingCard').scrollIntoView({behavior:'smooth'})">Pesan Sekarang</button><a class="btn" href="#kamar">Lihat Kamar</a></div>
-    </div></div>
+    </div>
+    <figure class="hero-figure lukisan"><img src="https://img.magicpin.com/lh3/lZ8KprQ4e8SYKJvbjjXPJYJhbYzUfPLno7Kr0FLRhpYqpg7s5licEsLP_XaRSyIpgezMydYvtYxwo22AgW5VBgGZRw" alt="Foto listing CRS Room Apartemen Margonda Residence 3 dari Google Maps" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'gal-fallback\'>Foto belum termuat</div>'"><figcaption><b>CRS Room, Margonda Residence 3</b><span>Foto listing Google Maps · DEMO contoh</span></figcaption></figure>
+    </div>
 
     <div class="sec"><p class="kicker">Cara pesan</p><h2 id="alur">Empat langkah</h2>
     <div class="steps">
@@ -831,7 +912,7 @@ function render(){
   $("fasilitasUmum").innerHTML=(cfg.fasilitasUmum||[]).map(x=>`<span class="chip">${esc(x)}</span>`).join("");
   const galeriFoto=(cfg.galeri||[]).filter(x=>x&&typeof x==="object"&&x.src);
   const galeriTampil=galeriFoto.length?galeriFoto:CONFIG.galeri;
-  $("galeri").innerHTML=galeriTampil.map(x=>`<figure><img src="${esc(x.src)}" alt="${esc(x.alt||x.label||"Foto galeri")}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'gal-fallback\'>Foto belum termuat</div>'"><figcaption><b>${esc(x.label||"")}</b>${esc(x.ket||"")}</figcaption></figure>`).join("");
+  $("galeri").innerHTML=galeriTampil.map((x,i)=>`<figure class="karya-${i+1}"><img src="${esc(x.src)}" alt="${esc(x.alt||x.label||"Foto galeri")}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'gal-fallback\'>Foto belum termuat</div>'"><figcaption><b>${esc(x.label||"")}</b>${esc(x.ket||"")}</figcaption></figure>`).join("");
   $("faqList").innerHTML=(cfg.faq||[]).map(([q,a])=>`<details><summary>${esc(q)}</summary><p class="note">${esc(a)}</p></details>`).join("");
   const now = Date.now();
   $("roomGrid").innerHTML = cfg.kamar.map(k=>{
