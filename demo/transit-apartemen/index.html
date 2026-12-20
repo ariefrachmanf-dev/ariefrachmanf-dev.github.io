@@ -487,6 +487,51 @@ footer{margin-top:var(--s6);padding:var(--s5) 5vw}
 .galeri figure.karya-8{grid-column:1/-1}
 .galeri figure.karya-8 img{aspect-ratio:2.618/1}
 @media(max-width:760px){.galeri figure.karya-8 img{aspect-ratio:1.618/1}}
+
+/* ===== Perapihan dari screenshot HP Arief 21.02 ===== */
+.logo-crs,.footer-logo{object-fit:contain;border:0;background:transparent;padding:0}
+.footer-in{align-items:flex-start}
+.footer-in>div{min-width:0}
+footer button{align-self:flex-start;width:auto;height:auto;min-height:44px;padding:10px 21px}
+.kontak-admin{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s3);padding-top:var(--s3);border-top:1px solid var(--line)}
+.kontak-admin .kontak-judul{width:100%;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.kontak-admin a{display:inline-flex;align-items:center;min-height:48px;padding:10px 16px;border:1px solid var(--olive);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:700;font-size:14.5px;background:var(--card)}
+.kontak-admin a:hover{border-color:var(--clay);color:var(--clay)}
+@media(max-width:1020px){
+ /* Kartu kamar sama rata selebar layar, form label di atas input */
+ #roomGrid{grid-template-columns:minmax(0,1fr);gap:var(--s3)}
+ #roomGrid .card{width:100%;padding:var(--s3)}
+ #roomGrid .card:nth-child(3){grid-column:auto}
+ .room-foto{aspect-ratio:1.618/1;margin-bottom:var(--s2)}
+ #bookingCard{display:block;padding:var(--s3)}
+ #bookingCard label{display:block;margin:var(--s3) 0 var(--s1)}
+ #bookingCard input,#bookingCard select,#bookingCard textarea{width:100%;margin:0}
+ #bookingCard .check{display:flex;margin-top:var(--s2)}
+ .footer-in{flex-direction:column;gap:var(--s3)}
+ footer button{width:auto;min-width:160px;min-height:48px}
+}
+@media(max-width:760px){
+ header{padding:8px 10px}
+ .header-in{flex-wrap:nowrap;gap:6px}
+ .brand{flex:0 1 auto;gap:6px;overflow:visible}
+ .logo-crs{width:32px;height:32px}
+ h1{font-size:11px;letter-spacing:.04em}
+ .demo{font-size:8.5px;padding:1px 5px;margin-left:5px}
+ .viewswitch{flex:0 0 auto;margin-left:auto;padding:2px;gap:2px}
+ .viewswitch button{min-height:40px;padding:8px 9px;font-size:12.5px}
+ .theme-toggle{flex:0 0 auto;padding:2px;gap:2px}
+ .theme-toggle button{width:34px;min-height:40px;padding:8px 0;font-size:14px;text-align:center}
+ .sec{padding-top:var(--s5)}
+ .card{padding:var(--s3)}
+ details{padding:var(--s1) 0}
+ .kontak-admin a{flex:1 1 100%;justify-content:center;min-height:52px}
+}
+@media(max-width:380px){
+ .logo-crs{width:30px;height:30px}
+ h1{font-size:10.5px}
+ .viewswitch button{padding:8px 7px;font-size:12px}
+ .theme-toggle button{width:31px}
+}
 </style>
 <script>(()=>{try{const t=localStorage.getItem('arief-theme');document.documentElement.dataset.theme=(t==='dark'||t==='light')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}})();</script>
 </head>
@@ -530,7 +575,7 @@ footer{margin-top:var(--s6);padding:var(--s5) 5vw}
     </div></div>
     <section id="ticketSection" class="hidden" aria-live="polite"></section>
     <div class="sec"><p class="kicker">Fasilitas</p><h2>Fasilitas</h2>
-    <div class="card"><div class="chips" id="fasilitasUmum"></div></div></div>
+    <div class="card"><div class="chips" id="fasilitasUmum"></div><div class="kontak-admin" id="kontakAdmin"></div></div></div>
 
     <div class="sec"><p class="kicker">Galeri</p><h2>Galeri</h2>
     <div class="galeri" id="galeri"></div>
@@ -603,8 +648,9 @@ const CONFIG = {
   namaUsaha: "CRS Room",
   kota: "Depok",
   tagline: "Istirahat transit, tanpa ribet.",
-  keunggulan: ["Check-in 24 jam","Kamar bersih","Harga transparan"],
-  fasilitasUmum: ["Akses 24 jam","Belakang D'Mall","Kolam renang","Keamanan 24 jam","Access card","Laundry","ATM center"], // fasilitas gedung Margonda Residence 3 (listing publik)
+  keunggulan: ["Check-in 24 jam","Nyaman & bersih","Harga transparan"],
+  fasilitasUmum: ["Full furnished","FREE WiFi","FREE kopi, gula & teh","TV Android Netflix & YouTube","Handuk & sabun mandi","Peralatan makan","Air mineral","Kulkas & kompor","Akses 24 jam","Belakang D'Mall","Kolam renang","Keamanan 24 jam","Access card","Laundry","ATM center"], // poster CRS Fasilitas (6 Mar 2025) + fasilitas gedung Margonda Residence 3 (listing publik)
+  kontakAdmin: [{label:"Adm 1",wa:"6281282759493",tampil:"0812-8275-9493"},{label:"Adm 2",wa:"6285719494023",tampil:"0857-1949-4023"}], // kontak poster CRS; Adm 2 sama dengan WA publik Google Maps
   lokasi: "Margonda Residence 3, Jl. Margonda Raya Kav. 88, Kemiri Muka, Beji, Depok 16423 — belakang D'Mall. Rating listing 5,0 dari 9 ulasan online.", // alamat publik listing crs room_id di Google Maps
   galeri: [
     {label:"Kamar biru", ket:"Foto CRS Room · DEMO contoh", alt:"Kamar CRS Room bed biru lukisan kuda putih lampu lantai", src:"img/kamar-biru.svg"},
@@ -660,7 +706,9 @@ if((cfg.tagline||"").length>40) cfg.tagline=CONFIG.tagline;
 if((cfg.lokasi||"").length>60||!(cfg.lokasi||"").includes("Kav. 88")) cfg.lokasi=CONFIG.lokasi;
 if(cfg.waPengelola==="6281254581345") cfg.waPengelola=CONFIG.waPengelola;
 if(cfg.titikTemu&&cfg.titikTemu.mapsUrl&&cfg.titikTemu.mapsUrl.includes("query=Margonda+Depok")) cfg.titikTemu=CONFIG.titikTemu;
-if((cfg.fasilitasUmum||[]).includes("Air mineral")) cfg.fasilitasUmum=CONFIG.fasilitasUmum;
+if(!(cfg.fasilitasUmum||[]).includes("Full furnished")) cfg.fasilitasUmum=CONFIG.fasilitasUmum;
+if(!Array.isArray(cfg.kontakAdmin)||!cfg.kontakAdmin.length) cfg.kontakAdmin=CONFIG.kontakAdmin;
+if((cfg.keunggulan||[]).includes("Kamar bersih")) cfg.keunggulan=CONFIG.keunggulan;
 if((cfg.keunggulan||[]).length>3) cfg.keunggulan=CONFIG.keunggulan;
 if((cfg.faq||[]).some(([,a])=>(a||"").length>110)) cfg.faq=CONFIG.faq;
 if((cfg.aturan||"").length>220) cfg.aturan=CONFIG.aturan;
@@ -924,6 +972,7 @@ function render(){
   $("heroLokasi").textContent = cfg.lokasi||cfg.kota;
   $("heroKeunggulan").innerHTML=(cfg.keunggulan||[]).slice(0,3).map(x=>`<span class="chip">${esc(x)}</span>`).join("");
   $("fasilitasUmum").innerHTML=(cfg.fasilitasUmum||[]).map(x=>`<span class="chip">${esc(x)}</span>`).join("");
+  $("kontakAdmin").innerHTML=`<span class="kontak-judul">Kontak pengelola</span>`+(cfg.kontakAdmin||[]).map(k=>`<a href="https://wa.me/${esc(k.wa)}" target="_blank" rel="noopener">${esc(k.label)} · ${esc(k.tampil)}</a>`).join("");
   const galeriFoto=(cfg.galeri||[]).filter(x=>x&&typeof x==="object"&&x.src);
   const galeriTampil=galeriFoto.length?galeriFoto:CONFIG.galeri;
   $("galeri").innerHTML=galeriTampil.map((x,i)=>`<figure class="karya-${i+1}"><img src="${esc(x.src)}" alt="${esc(x.alt||x.label||"Foto galeri")}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'gal-fallback\'>Foto belum termuat</div>'"><figcaption><b>${esc(x.label||"")}</b>${esc(x.ket||"")}</figcaption></figure>`).join("");

@@ -160,3 +160,8 @@ teks UTF-8 (JPEG biner ditolak), jadi foto yang dipush ke repo adalah
 bungkus SVG teks `img/*.svg` berisi data URI JPEG yang sama
 (lebar maks 1200px, kualitas 76); file `img/*.jpg` sumber tetap ada
 di folder proyek lokal. Di browser foto tampil normal sebagai gambar.
+
+## Perapihan 20 Des 2026 (screenshot HP)
+- Logo CRS dipotong tepat lingkaran putihnya dari foto logo (512x512, sudut transparan), tampil bulat penuh di header/footer/favicon.
+- Header mobile satu baris muat 360px; kartu kamar sama rata selebar layar; form reservasi label di atas input; footer bertumpuk tombol Admin ukuran normal.
+- Fasilitas dari poster CRS Fasilitas (6 Maret 2025): full furnished, FREE WiFi, FREE kopi gula & teh, TV Android Netflix & YouTube, handuk & sabun, peralatan makan, air mineral, kulkas & kompor; kontak Adm 1 0812-8275-9493 dan Adm 2 0857-1949-4023.
