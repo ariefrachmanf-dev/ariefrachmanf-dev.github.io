@@ -1407,6 +1407,27 @@ html[data-theme="dark"] .editor-cek-blokir{color:#ffb4a2}
 .visual-tombol-wa{display:inline-flex;align-items:center;justify-content:center;min-height:56px;
  padding:14px 24px;border-radius:6px;background:var(--primary-bg);color:var(--primary-ink);
  font-weight:900;text-decoration:none}
+
+/* ===== Galeri foto utuh (screenshot Arief 20 Des 23.34) =====
+   Akar masalah: foto sumber potret 3:4 dipaksa bingkai lanskap
+   1.618:1 object-fit:cover sehingga atas-bawah terpotong banyak,
+   ditambah grid asimetris 61.8/38.2 + figure height:100% dan
+   caption margin-top:auto membuat ruang kosong besar di bawah foto
+   kolom sempit. Perbaikan: grid seragam, bingkai potret 3:4 sesuai
+   foto asli (hampir tanpa potong), tinggi figure mengikuti isi. */
+.galeri{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2);align-items:start}
+.galeri figure{display:block;height:auto;padding:8px;transform:none}
+.galeri figure.karya-1,.galeri figure.karya-3,.galeri figure.karya-4,
+.galeri figure.karya-8{grid-column:auto;grid-row:auto;transform:none}
+.galeri img,.galeri figure.karya-1 img,.galeri figure.karya-4 img,
+.galeri figure.karya-8 img{display:block;width:100%;height:auto;
+ aspect-ratio:3/4;object-fit:cover;object-position:center}
+.galeri .gal-fallback{aspect-ratio:3/4}
+.galeri figcaption{margin-top:0;padding:8px 4px 4px}
+@media(min-width:760px){
+ .galeri{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s3)}
+ .galeri figure{padding:var(--s2)}
+}
 </style>
 <script>(()=>{try{const t=localStorage.getItem('arief-theme');document.documentElement.dataset.theme=(t==='dark'||t==='light')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}})();</script>
 </head>
