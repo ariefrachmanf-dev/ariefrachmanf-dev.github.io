@@ -1511,6 +1511,10 @@ html[data-theme="dark"] footer{background:linear-gradient(160deg,#141b12,#22301d
 .bagian-form input,.bagian-form textarea,.bagian-form select{width:100%;min-height:52px;padding:12px 14px;border:1.5px solid var(--input-line);border-radius:14px;background:var(--input-bg);color:var(--ink);font:inherit;font-size:16px;box-sizing:border-box}
 .bagian-item{border:1.5px solid var(--line);border-radius:18px;padding:14px;margin:12px 0;background:var(--card)}
 .bagian-item-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bagian-galeri-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+@media(min-width:980px){.bagian-galeri-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.bagian-galeri-grid .bagian-item{margin:0}
+.bagian-galeri-grid .bagian-foto{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px}
 .badge-wajib{background:#dcead2;color:#24451c;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:900}
 .bagian-aksi{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
 .bagian-foto{max-width:220px;border-radius:14px;display:block;margin:8px 0}
@@ -1996,11 +2000,11 @@ function kinerjaKaryawan(bookings, cfg, now){
   }).filter(a=>a.kode||a.pesanan>0);
 }
 const TINGKAT_AKUN={
-  karyawan:{nama:"Karyawan",ikon:"🧑‍💼",jobdesk:"Operasional tamu, kamar, dan konten harian",
-    tabs:[["hari","Hari Ini","hari"],["pesanan","Pesanan","pesanan"],["kamar","Kamar","kamar"],["konten","Konten","konten"]]},
+  karyawan:{nama:"Karyawan",ikon:"🧑‍💼",jobdesk:"Operasional tamu dan kamar",
+    tabs:[["hari","Hari Ini","hari"],["pesanan","Pesanan","pesanan"],["kamar","Kamar","kamar"]]},
   owner:{nama:"Owner",ikon:"👑",jobdesk:"Kinerja karyawan, pembukuan, bonus, dan hasil tamu",
     tabs:[["ringkasan","Ringkasan","hari"],["kinerja","Kinerja","tamu"],["pembukuan","Pembukuan","uang"],["laporan","Laporan","pesanan"],["akunKaryawan","Karyawan","tamu"]]},
-  pengurus:{nama:"Pengurus Web",ikon:"🎨",jobdesk:"Logo, tulisan, dan tampilan web tamu",
+  pengurus:{nama:"Pengurus Web",ikon:"🎨",jobdesk:"Logo, fasilitas, galeri, tulisan, dan tampilan web tamu",
     tabs:[["editWeb","Edit Web","edit"],["akunOwner","Akun Owner","tamu"]]}
 };
 function tabBolehTingkat(tingkat,tab){
@@ -2269,7 +2273,7 @@ function sudahSimpanKodeCadangan(){
 }
 function keluarAdmin(){
   adminMasuk=false; tingkatMasuk=null; akunMasukId=null; lewatPemulihan=false; kodeCadanganBaru="";
-  templateBookingId=null; adminFormKamar=null; adminFormFasilitas=false; adminFormGaleri=false; draftFotoGaleri=""; adminNotice="";
+  templateBookingId=null; adminFormKamar=null; adminNotice="";
   draftLogoWeb=""; draftHeroWeb=""; editorDraft=null; editorPilihan=null; editorDraftAwal=false; editorBersih=false; editorScroll=0;
   editorUndo=[]; editorRedo=[]; editorLog=[]; editorPeriksa=false;
   document.body.classList.remove("admin-mode");
@@ -2732,8 +2736,6 @@ function submitBooking(){
 const STATUS_LABEL={menunggu:"Menunggu DP",dp:"DP Sudah Masuk",checkin:"Tamu di Kamar",checkout:"Selesai",batal:"Dibatalkan",kedaluwarsa:"Waktu Tunggu Habis",hangus:"Tamu Tidak Datang"};
 let adminTab="hari", adminFilter="hari", adminCari="", adminNotice="";
 let pendingAdminAction=null, templateJenis="", adminFormKamar=null;
-let adminFormFasilitas=false, adminFormGaleri=false;
-let draftKelompokFasilitas="kamar", draftIkonFasilitas="umum", draftFotoGaleri="";
 let draftFotoKamar="", draftFotoDiubah=false;
 let draftLogoWeb="", draftHeroWeb="";
 
@@ -3195,203 +3197,6 @@ async function salinLaporan(btn){ if(!wajibTingkat("owner")) return;
     adminNotice="Laporan belum bisa disalin. Tekan “Unduh Laporan” saja ya.";
   }
   renderAdmin();
-}
-
-const PILIHAN_IKON_FASILITAS=[
- ["umum","Umum"],["furnished","Kamar"],["wifi","Wi-Fi"],["kopi","Kopi"],
- ["tv","TV"],["handuk","Handuk"],["makan","Makan"],["air","Air"],
- ["kulkas","Kulkas"],["akses","24 Jam"],["mall","Mall"],["kolam","Kolam"],
- ["aman","Aman"],["kartu","Kartu"],["laundry","Laundry"],["atm","ATM"]
-];
-function panelKontenHTML(){
-  const fasilitas=normalisasiFasilitas(cfg.fasilitasUmum||[]);
-  const grupFasilitas=(kelompok,judul)=>{
-    const items=fasilitas.map((x,i)=>({...x,index:i})).filter(x=>x.kelompok===kelompok);
-    return `<div class="admin-facility-group">${judul}</div>
-      ${items.length?items.map(x=>`<div class="admin-facility-row">
-        <span class="fas-ikon">${ikonFas(x.nama,x.ikon)}</span>
-        <div><div class="admin-facility-name">${esc(x.nama)}</div>
-        <div class="admin-facility-group-label">${judul}</div></div>
-        <button type="button" class="admin-delete-icon" aria-label="Hapus fasilitas ${esc(x.nama)}"
-          onclick="mintaKonfirmasiAdmin('hapus-fasilitas','${x.index}')">${ikonAdmin("hapus")}</button>
-      </div>`).join(""):'<p class="note">Belum ada fasilitas di kelompok ini.</p>'}`;
-  };
-  const formFasilitas=adminFormFasilitas?`<div class="admin-inline-form">
-      <h5>Tambah Fasilitas</h5>
-      <p class="note">Tulis nama fasilitas, pilih tempatnya, lalu pilih ikon.</p>
-      <div id="adminFormFasilitasError"></div>
-      <label for="fasNama">Nama fasilitas *</label>
-      <input id="fasNama" placeholder="Contoh: Netflix, Parkir motor, Dapur bersama" autocomplete="off">
-      <label>Tempat fasilitas</label>
-      <div class="admin-segment" role="group" aria-label="Kelompok fasilitas">
-        <button type="button" aria-pressed="${draftKelompokFasilitas==="kamar"}" onclick="pilihKelompokFasilitas('kamar')">Di Kamar</button>
-        <button type="button" aria-pressed="${draftKelompokFasilitas==="gedung"}" onclick="pilihKelompokFasilitas('gedung')">Di Gedung</button>
-      </div>
-      <label>Pilih ikon</label>
-      <div class="admin-icon-picker" role="group" aria-label="Pilih ikon fasilitas">
-        ${PILIHAN_IKON_FASILITAS.map(([ikon,label])=>`<button type="button" class="admin-icon-choice"
-          aria-pressed="${draftIkonFasilitas===ikon}" onclick="pilihIkonFasilitas('${ikon}')">${ikonFas("",ikon)}${label}</button>`).join("")}
-      </div>
-      <div class="admin-secondary">
-        <button type="button" class="admin-btn" onclick="tutupFormFasilitas()">Batal</button>
-        <button type="button" class="admin-btn utama" onclick="simpanFasilitas()">${ikonAdmin("cek")}Simpan Fasilitas</button>
-      </div>
-    </div>`
-    :`<button type="button" class="admin-add-content" onclick="bukaFormFasilitas()"><span aria-hidden="true">+</span>Tambah Fasilitas</button>`;
-  const galeri=Array.isArray(cfg.galeri)?cfg.galeri.filter(x=>x&&x.src):[];
-  const formGaleri=adminFormGaleri?`<div class="admin-inline-form">
-      <h5>Tambah Foto Galeri</h5>
-      <p class="note">Pilih foto dari HP, tulis caption singkat, lalu simpan.</p>
-      <div id="adminFormGaleriError"></div>
-      <div class="admin-photo-preview admin-gallery-preview" id="pratinjauFotoGaleri">${pratinjauFotoGaleriHTML()}</div>
-      <div class="admin-photo-actions">
-        <label class="admin-btn utama admin-file-btn">${ikonAdmin("kamera")}${draftFotoGaleri?"Ganti Foto":"Pilih Foto dari HP"}
-          <input type="file" accept="image/*" onchange="pilihFotoGaleri(this)">
-        </label>
-        <button type="button" class="admin-btn" onclick="hapusDraftFotoGaleri()" ${draftFotoGaleri?"":"disabled"}>Hapus Foto</button>
-      </div>
-      <label for="galCaption">Caption foto *</label>
-      <input id="galCaption" placeholder="Contoh: Kamar biru, Studio oranye, Kolam renang" autocomplete="off">
-      <label for="galKet">Keterangan kecil</label>
-      <input id="galKet" value="Foto CRS Room · DEMO contoh" autocomplete="off">
-      <div class="admin-photo-note"><strong>DEMO:</strong> foto dikecilkan dan disimpan di HP/perangkat ini saja. Belum otomatis tampil di HP admin lain.</div>
-      <div class="admin-secondary">
-        <button type="button" class="admin-btn" onclick="tutupFormGaleri()">Batal</button>
-        <button type="button" class="admin-btn utama" onclick="simpanFotoGaleri()">${ikonAdmin("cek")}Simpan Foto</button>
-      </div>
-    </div>`:"";
-  return `<div class="admin-panel-head"><div><h3>Konten</h3>
-      <p>Atur fasilitas dan foto yang dilihat tamu.</p></div></div>
-    <div class="admin-content-grid">
-      <section class="admin-section-card" aria-labelledby="judulAdminFasilitas">
-        <h4 id="judulAdminFasilitas">Fasilitas</h4>
-        <p class="note">Tambah atau hapus fasilitas. Perubahan langsung tampil untuk tamu.</p>
-        <div class="admin-facility-list">
-          ${grupFasilitas("kamar","Di kamar")}
-          ${grupFasilitas("gedung","Di gedung")}
-        </div>
-        ${formFasilitas}
-      </section>
-      <section class="admin-section-card" aria-labelledby="judulAdminGaleri">
-        <h4 id="judulAdminGaleri">Galeri</h4>
-        <p class="note">Grid foto seperti Instagram. Tekan tong sampah untuk menghapus foto.</p>
-        <div class="admin-gallery-grid">
-          <button type="button" class="admin-gallery-add" onclick="bukaFormGaleri()">
-            <span aria-hidden="true">+</span>Tambah Foto</button>
-          ${galeri.map((x,i)=>`<div class="admin-gallery-item">
-            <img src="${esc(x.src)}" alt="${esc(x.alt||x.label||"Foto galeri CRS Room")}" loading="lazy" decoding="async">
-            <div class="admin-gallery-caption">${esc(x.label||"Foto CRS Room")}</div>
-            <button type="button" class="admin-gallery-delete" aria-label="Hapus foto ${esc(x.label||"galeri")}"
-              onclick="mintaKonfirmasiAdmin('hapus-galeri','${i}')">${ikonAdmin("hapus")}</button>
-          </div>`).join("")}
-        </div>
-        ${galeri.length?"":'<p class="note">Belum ada foto galeri. Tekan Tambah Foto untuk mulai.</p>'}
-        ${formGaleri}
-      </section>
-    </div>`;
-}
-function bukaFormFasilitas(){
-  adminFormFasilitas=true; adminFormGaleri=false;
-  draftKelompokFasilitas="kamar"; draftIkonFasilitas="umum";
-  renderAdmin();
-  const input=$("fasNama"); if(input) input.focus();
-}
-function tutupFormFasilitas(){ adminFormFasilitas=false; renderAdmin(); }
-function pilihKelompokFasilitas(kelompok){
-  draftKelompokFasilitas=kelompok;
-  document.querySelectorAll(".admin-segment button").forEach((btn,i)=>
-    btn.setAttribute("aria-pressed",String((i===0&&kelompok==="kamar")||(i===1&&kelompok==="gedung"))));
-}
-function pilihIkonFasilitas(ikon){
-  draftIkonFasilitas=ikon;
-  document.querySelectorAll(".admin-icon-choice").forEach((btn,i)=>
-    btn.setAttribute("aria-pressed",String(PILIHAN_IKON_FASILITAS[i]&&PILIHAN_IKON_FASILITAS[i][0]===ikon)));
-}
-function simpanFasilitas(){
-  if(!wajibTingkat("karyawan")) return;
-  const nama=$("fasNama").value.trim();
-  const semua=normalisasiFasilitas(cfg.fasilitasUmum||[]);
-  const errorEl=$("adminFormFasilitasError");
-  if(nama.length<2){
-    errorEl.innerHTML='<div class="admin-form-error"><strong>Nama fasilitas belum diisi.</strong>Tulis dulu nama fasilitasnya ya.</div>';
-    $("fasNama").focus(); return;
-  }
-  if(semua.some(x=>x.nama.toLowerCase()===nama.toLowerCase())){
-    errorEl.innerHTML='<div class="admin-form-error"><strong>Fasilitas ini sudah ada.</strong>Tidak perlu ditambah lagi.</div>';
-    $("fasNama").focus(); return;
-  }
-  const lama=structuredClone(cfg.fasilitasUmum||[]);
-  cfg.fasilitasUmum=[...semua,{nama,kelompok:draftKelompokFasilitas,ikon:draftIkonFasilitas}];
-  if(!simpanCfgAman()){
-    cfg.fasilitasUmum=lama;
-    errorEl.innerHTML='<div class="admin-form-error"><strong>Memori perangkat penuh.</strong>Fasilitas belum bisa disimpan.</div>';
-    return;
-  }
-  adminFormFasilitas=false;
-  adminNotice=`Berhasil! Fasilitas “${nama}” sudah tampil untuk tamu.`;
-  render();
-}
-function pratinjauFotoGaleriHTML(){
-  return draftFotoGaleri
-    ? `<img src="${esc(draftFotoGaleri)}" alt="Pratinjau foto galeri">`
-    : `<div class="admin-photo-empty"><span><b>📷</b>Belum ada foto<br><small>Tekan “Pilih Foto dari HP” di bawah.</small></span></div>`;
-}
-function bukaFormGaleri(){
-  adminFormGaleri=true; adminFormFasilitas=false; draftFotoGaleri="";
-  renderAdmin();
-  const form=document.querySelector(".admin-inline-form");
-  if(form) form.scrollIntoView({behavior:"smooth",block:"center"});
-}
-function tutupFormGaleri(){ adminFormGaleri=false; draftFotoGaleri=""; renderAdmin(); }
-function perbaruiPratinjauGaleri(){
-  const el=$("pratinjauFotoGaleri"); if(el) el.innerHTML=pratinjauFotoGaleriHTML();
-  const hapus=document.querySelector(".admin-inline-form .admin-photo-actions .admin-btn:not(.admin-file-btn)");
-  if(hapus) hapus.disabled=!draftFotoGaleri;
-}
-function hapusDraftFotoGaleri(){ draftFotoGaleri=""; perbaruiPratinjauGaleri(); }
-async function pilihFotoGaleri(input){
-  const file=input.files&&input.files[0]; if(!file) return;
-  const errorEl=$("adminFormGaleriError");
-  if(!file.type.startsWith("image/")){
-    if(errorEl) errorEl.innerHTML='<div class="admin-form-error"><strong>File ini bukan foto.</strong>Pilih foto dari galeri HP ya.</div>';
-    input.value=""; return;
-  }
-  if(file.size>15*1024*1024){
-    if(errorEl) errorEl.innerHTML='<div class="admin-form-error"><strong>Foto terlalu besar.</strong>Pilih foto lain yang lebih kecil ya.</div>';
-    input.value=""; return;
-  }
-  try{
-    if(errorEl) errorEl.innerHTML='<div class="ok">Sebentar, foto sedang disiapkan…</div>';
-    draftFotoGaleri=await kompresFotoKamar(file);
-    if(errorEl) errorEl.innerHTML="";
-    perbaruiPratinjauGaleri();
-  }catch(e){
-    if(errorEl) errorEl.innerHTML='<div class="admin-form-error"><strong>Foto belum bisa dibuka.</strong>Coba pilih foto lain ya.</div>';
-  }finally{ input.value=""; }
-}
-function simpanFotoGaleri(){
-  if(!wajibTingkat("karyawan")) return;
-  const caption=$("galCaption").value.trim(), ket=$("galKet").value.trim()||"Foto CRS Room · DEMO contoh";
-  const errorEl=$("adminFormGaleriError");
-  if(!draftFotoGaleri){
-    errorEl.innerHTML='<div class="admin-form-error"><strong>Foto belum dipilih.</strong>Tekan “Pilih Foto dari HP” dulu ya.</div>';
-    return;
-  }
-  if(caption.length<2){
-    errorEl.innerHTML='<div class="admin-form-error"><strong>Caption belum diisi.</strong>Tulis nama fotonya, contoh “Kamar biru”.</div>';
-    $("galCaption").focus(); return;
-  }
-  const lama=structuredClone(cfg.galeri||[]);
-  cfg.galeri=[...(Array.isArray(cfg.galeri)?cfg.galeri:[]),
-    {label:caption,ket,alt:`${caption} CRS Room Margonda Residence 3 Depok`,src:draftFotoGaleri}];
-  if(!simpanCfgAman()){
-    cfg.galeri=lama;
-    errorEl.innerHTML='<div class="admin-form-error"><strong>Memori perangkat penuh.</strong>Foto belum bisa disimpan. Coba foto lain atau hapus foto lama.</div>';
-    return;
-  }
-  adminFormGaleri=false; draftFotoGaleri="";
-  adminNotice=`Berhasil! Foto “${caption}” sudah tampil di galeri tamu.`;
-  render();
 }
 
 async function salinTautanAdmin(kode,btn){
@@ -5249,12 +5054,13 @@ function formBagianHTML(){
       +`<div class="bagian-aksi"><button type="button" class="admin-btn" onclick="bagianTambah('kontak')">+ Tambah WhatsApp Admin</button></div>`;
   }
   if(b==="no3") return inpBagian("Judul bagian","no3.judul",d.no3.judul)
+    +`<p class="note">Grid foto seperti Instagram. Ubah caption di bawah foto, hapus lewat tombol Hapus. Tamu baru melihat sesudah Terbitkan.</p><div class="bagian-galeri-grid">`
     +d.no3.galeri.map((x,i)=>itemBagian(x.label||"Foto "+(i+1),"galeri",i,
       fotoBagian("Foto","no3.galeri."+i+".src",x.src)
       +inpBagian("Caption","no3.galeri."+i+".label",x.label)
       +inpBagian("Keterangan kecil","no3.galeri."+i+".ket",x.ket)
       +inpBagian("Teks alt untuk Google","no3.galeri."+i+".alt",x.alt))).join("")
-    +`<div class="bagian-aksi"><button type="button" class="admin-btn" onclick="bagianTambah('galeri')">+ Tambah Foto Galeri</button></div>`;
+    +`</div><div class="bagian-aksi"><button type="button" class="admin-btn" onclick="bagianTambah('galeri')">+ Tambah Foto Galeri</button></div>`;
   if(b==="no4") return inpBagian("Judul bagian","no4.judul",d.no4.judul)
     +`<p class="note">Hapus kamar yang masih ada booking aktif bisa membingungkan tamu. Cek dulu sebelum menghapus.</p>`
     +d.no4.kamar.map((x,i)=>itemBagian(x.nama,"kamar",i,
@@ -5331,7 +5137,7 @@ function renderAdmin(){
     class="admin-panel" ${adminTab===id?"":"hidden"}>${isi}</section>`;
   const isiPanel={
     hari:()=>panelHariHTML(now), pesanan:()=>panelPesananHTML(),
-    kamar:()=>panelKamarHTML(now), konten:()=>panelKontenHTML(),
+    kamar:()=>panelKamarHTML(now),
     ringkasan:()=>panelRingkasanOwnerHTML(now), kinerja:()=>panelKinerjaHTML(now),
     pembukuan:()=>panelPembukuanHTML(now), laporan:()=>panelLaporanHTML(now),
     editWeb:()=>panelEditWebHTML(),
@@ -5380,7 +5186,6 @@ function gantiTabAdmin(tab){
   }
   adminTab=tab;
   if(tab!=="kamar") adminFormKamar=null;
-  if(tab!=="konten"){ adminFormFasilitas=false; adminFormGaleri=false; draftFotoGaleri=""; }
   renderAdmin();
   window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -5419,8 +5224,6 @@ function detailKonfirmasi(type,id){
     "batal":{judul:"Batalkan pesanan ini?",teks:`Pesanan ${nama} untuk ${kamar} akan dibatalkan dan kamar bisa ditawarkan lagi.`,ya:"Ya, Batalkan",ikon:"hapus",bahaya:true},
     "tidak-datang":{judul:"Tamu tidak datang?",teks:`${nama} akan ditandai tidak datang dan DP-nya hangus.`,ya:"Ya, Tidak Datang",ikon:"tamu",bahaya:true},
     "hapus-kamar":{judul:"Hapus kamar ini?",teks:`${(kamarById(id)||{}).nama||"Kamar ini"} akan hilang dari katalog tamu. Pesanan lama tetap tercatat.`,ya:"Ya, Hapus Kamar",ikon:"hapus",bahaya:true},
-    "hapus-fasilitas":{judul:"Hapus fasilitas ini?",teks:`Fasilitas “${(normalisasiFasilitas(cfg.fasilitasUmum||[])[Number(id)]||{}).nama||"ini"}” akan hilang dari halaman tamu.`,ya:"Ya, Hapus Fasilitas",ikon:"hapus",bahaya:true},
-    "hapus-galeri":{judul:"Hapus foto ini?",teks:`Foto “${((cfg.galeri||[])[Number(id)]||{}).label||"galeri"}” akan hilang dari galeri tamu.`,ya:"Ya, Hapus Foto",ikon:"hapus",bahaya:true},
     "reset-demo":{judul:"Hapus data contoh?",teks:"Semua pesanan dan pengaturan contoh di perangkat ini akan mulai ulang.",ya:"Ya, Hapus Data Contoh",ikon:"hapus",bahaya:true},
     "reset-tampilan":{judul:"Kembalikan tampilan awal?",teks:"Logo, foto utama, warna, tulisan, dan urutan bagian web tamu kembali seperti semula.",ya:"Ya, Kembalikan",ikon:"hapus",bahaya:true},
     "hapus-elemen-visual":{judul:"Hapus elemen ini?",teks:"Elemen yang dipilih akan hilang dari pratinjau. Tamu baru melihatnya sesudah kamu menekan Terapkan Perubahan.",ya:"Ya, Hapus Elemen",ikon:"hapus",bahaya:true},
@@ -5527,24 +5330,6 @@ function jalankanKonfirmasiAdmin(){
     if(!simpanCfgAman()){ cfg.kamar=kamarLama; adminNotice="Kamar belum bisa dihapus. Memori perangkat bermasalah."; }
     else adminNotice=`Berhasil! ${kamar.nama} sudah dihapus.`;
     adminFormKamar=null; render(); return;
-  }
-  if(type==="hapus-fasilitas"){
-    const semua=normalisasiFasilitas(cfg.fasilitasUmum||[]), idx=Number(id), item=semua[idx];
-    if(!item) return;
-    const lama=structuredClone(cfg.fasilitasUmum||[]);
-    cfg.fasilitasUmum=semua.filter((_,i)=>i!==idx);
-    if(!simpanCfgAman()){ cfg.fasilitasUmum=lama; adminNotice="Fasilitas belum bisa dihapus. Memori perangkat bermasalah."; }
-    else adminNotice=`Berhasil! Fasilitas “${item.nama}” sudah dihapus.`;
-    render(); return;
-  }
-  if(type==="hapus-galeri"){
-    const idx=Number(id), item=(cfg.galeri||[])[idx];
-    if(!item) return;
-    const lama=structuredClone(cfg.galeri||[]);
-    cfg.galeri=(cfg.galeri||[]).filter((_,i)=>i!==idx);
-    if(!simpanCfgAman()){ cfg.galeri=lama; adminNotice="Foto belum bisa dihapus. Memori perangkat bermasalah."; }
-    else adminNotice=`Berhasil! Foto “${item.label||"galeri"}” sudah dihapus.`;
-    render(); return;
   }
   if(!b) return;
   if(type==="dp"){ b.status="dp"; b.dpMasukAt=now; adminNotice=`Berhasil! DP ${b.nama} sudah dicatat.`; }
