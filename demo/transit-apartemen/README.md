@@ -257,3 +257,17 @@ grid golden ratio 1,618fr/1fr/1,618fr. Palet poster hijau tua/krem/
 peach, kontras AA (krem/hijau tua 10,4:1, peach/hijau tua 8,17:1).
 Ejaan Raynaldi di seluruh halaman (screenshot lama masih ejaan lama dari
 salinan publik lama).
+
+## Checkbox form + galeri mobile rapih (20 Des 2026 malam)
+
+Checkbox persetujuan reservasi diperbaiki: akar masalahnya aturan
+input form width:100% ikut meregangkan kotak centang sehingga teks
+terdorong jauh ke kanan. Sekarang kotak centang terkunci 26px di kiri,
+teks di samping kanan satu baris flex align-start gap Fibonacci,
+target sentuh min 56px. Form mobile label di atas input, jarak
+Fibonacci, ringkasan harga rata kanan, tombol Kirim via WhatsApp
+hijau logo selebar penuh. Galeri mobile: foto pertama selebar layar
+sebagai pembuka, sisanya grid 2 kolom sama rata aspect phi sama,
+caption sejajar bawah, gap Fibonacci, tanpa celah kosong (karya-4/8
+tidak lagi span di mobile); layar ≤360px 1 kolom. Desktop asimetris
+golden ratio tetap dengan figure stretch sejajar.

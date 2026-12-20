@@ -760,6 +760,52 @@ footer .footer-bawah button:hover,footer .footer-bawah button:focus-visible{
  footer{padding:var(--s5) 34px var(--s4)}
  .footer-grid{grid-template-columns:minmax(0,1.618fr) minmax(0,1fr) minmax(0,1.618fr);gap:var(--s5)}
 }
+
+/* ===== Form checkbox + galeri rapih (screenshot Arief) ===== */
+/* Akar checkbox berantakan: aturan input form width:100% ikut
+   meregangkan kotak centang sehingga teks terdorong jauh ke kanan.
+   Kotak centang dikunci 26px di kiri, teks di sampingnya. */
+#bookingCard label.check{display:flex;align-items:flex-start;justify-content:flex-start;
+ gap:var(--s2);margin:var(--s2) 0 0;padding:var(--s3);min-height:56px;cursor:pointer;
+ border:1px solid var(--line);border-radius:6px;background:var(--input-bg);
+ font-size:15px;font-weight:400;line-height:1.55;text-align:left}
+#bookingCard label.check input[type="checkbox"]{flex:0 0 auto;width:26px;height:26px;
+ min-width:26px;min-height:26px;margin:1px 0 0;padding:0;transform:none;
+ accent-color:var(--hijau-logo,#456236);cursor:pointer}
+#bookingCard label.check span{flex:1 1 auto;min-width:0;overflow-wrap:break-word}
+/* Form keseluruhan: jarak Fibonacci, ringkasan rata, tombol hijau penuh */
+#bookingCard #summary{margin-top:var(--s3)!important}
+#bookingCard .row{display:flex;justify-content:space-between;align-items:flex-start;
+ gap:var(--s3);padding:var(--s1) 0}
+#bookingCard .row b{text-align:right;overflow-wrap:anywhere}
+#bookingCard button.act{width:100%;min-height:56px;margin-top:var(--s3);
+ background:var(--primary-bg);color:var(--primary-ink);font-weight:800}
+@media(max-width:1020px){
+ #bookingCard label{display:block;margin:var(--s3) 0 var(--s1)}
+ #bookingCard label.check{margin-top:var(--s2)}
+}
+/* Galeri mobile sama rata: pembuka selebar layar, sisanya 2 kolom rata,
+   aspect phi sama, caption sejajar, tanpa celah kosong */
+@media(max-width:1020px){
+ .galeri{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2);align-items:stretch}
+ .galeri figure{display:flex;flex-direction:column;height:100%;padding:8px;transform:none}
+ .galeri figure.karya-1{grid-column:1/-1;grid-row:auto}
+ .galeri figure.karya-3,.galeri figure.karya-4,.galeri figure.karya-8{grid-column:auto;grid-row:auto;transform:none}
+ .galeri img,.galeri figure.karya-1 img,.galeri figure.karya-4 img,
+ .galeri figure.karya-8 img{width:100%;aspect-ratio:1.618/1;object-fit:cover}
+ .galeri .gal-fallback{aspect-ratio:1.618/1}
+ .galeri figcaption{margin-top:auto;padding:8px 4px 4px}
+}
+@media(max-width:360px){
+ .galeri{grid-template-columns:minmax(0,1fr)}
+ .galeri figure.karya-1{grid-column:auto}
+}
+/* Desktop asimetris golden tetap, tapi sejajar tanpa celah aneh */
+@media(min-width:1021px){
+ .galeri{align-items:stretch}
+ .galeri figure{display:flex;flex-direction:column;height:100%}
+ .galeri figcaption{margin-top:auto}
+}
 </style>
 <script>(()=>{try{const t=localStorage.getItem('arief-theme');document.documentElement.dataset.theme=(t==='dark'||t==='light')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}})();</script>
 </head>
