@@ -6,6 +6,11 @@ paper hangat #f6f1e8, ink #1d1a16, clay #a84a24, olive #5c6650, garis #ddd2c2,
 kartu #fffaf2, Georgia serif editorial, kicker berjarak, section lega, header blur paper,
 tombol radius 6px, footer blok ink, plus mode gelap hangat Arunika (terang/gelap).
 Data contoh fiktif, bukan usaha atau klien nyata.
+Pola UI/UX diambil dari riset lodging/booking pemenang penghargaan
+(Awwwards, CSS Design Awards, Webby, FWA, Baymard): booking satu klik dari
+layar pertama, sticky booking bar mobile, harga transparan sejak hero,
+katalog kamar terbanding + filter, alur berlangkah, motion tenang,
+aksesibilitas. Laporan lengkap: RISET-UIUX-CRS-ROOM.md di folder proyek.
 
 ## Tampilan pengguna
 
