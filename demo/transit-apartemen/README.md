@@ -29,7 +29,7 @@ aksesibilitas. Laporan lengkap: RISET-UIUX-CRS-ROOM.md di folder proyek.
   tidak datang sehingga DP hangus.
 - Pembukuan 30 hari: pemasukan kamar, DP diterima, pelunasan, DP hangus,
   sewa bulanan ke pemilik unit, bonus admin, untung bersih demo.
-- Bonus per admin melalui kode/link `?ref=ADM01` dan seterusnya; dihitung dari tamu check-in.
+- Bonus karyawan diatur Owner di tab Kinerja/Pengaturan: jumlah per tamu check-in, per karyawan per bulan, dan hari raya (nama, tanggal, nominal), termasuk jumlah khusus per karyawan. Bonus per tamu melalui kode/link `?ref=ADM01`; hari raya masuk hitungan 30 hari bila tanggalnya sudah lewat dalam 30 hari terakhir.
 - Daftar tamu, CSV, laporan harian, template WhatsApp termasuk info grup admin.
 - Pengaturan usaha, titik temu, toleransi DP hangus, bonus, unit, harga, dan admin.
 

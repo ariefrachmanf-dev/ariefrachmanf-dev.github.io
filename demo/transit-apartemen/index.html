@@ -1743,7 +1743,10 @@ const CONFIG = {
   ],
   paketJam: [3,6,12,24],
   toleransiDatangMenit: 60,
-  bonusPerTamuCheckin: 20000,
+  bonusPerTamuCheckin: 20000,            // bonus per tamu yang benar-benar masuk kamar
+  bonusPerBulan: 0,                      // bonus tetap per karyawan per bulan (diatur Owner)
+  bonusHariRaya: {nama:"Hari Raya", tanggal:"", nominal:0}, // per karyawan, diatur Owner
+  bonusKhususKaryawan: {},               // jumlah khusus per karyawan {kode:{perTamu,perBulan,hariRaya}}, kosong=ikut umum
   titikTemu: { nama:"Margonda Residence 3 (area D'Mall) — titik temu dikonfirmasi admin", patokan:"Tunggu di titik yang dikonfirmasi admin via WhatsApp. Jangan masuk lobi sendiri; admin menjemput dari titik ini.", mapsUrl:"https://www.google.com/maps/search/?api=1&query=-6.386772%2C106.826133" },
   admins: [
     {kode:"ADM01", nama:"Adm 1 (contoh DEMO)", wa:"6281282759493"},
@@ -1778,6 +1781,9 @@ cfg.akun.forEach(a=>{ if(a.tingkat==="pengurus"){ a.tingkat="owner";
 delete cfg.pins; // PIN tidak disimpan mentah; akun menyimpan hash sederhana (DEMO)
 if(!cfg.pemulihanOwner&&cfg.pemulihanPengurus) cfg.pemulihanOwner=cfg.pemulihanPengurus;
 delete cfg.pemulihanPengurus;
+if(typeof cfg.bonusPerBulan!=="number") cfg.bonusPerBulan=0;
+if(!cfg.bonusHariRaya||typeof cfg.bonusHariRaya!=="object") cfg.bonusHariRaya={nama:"Hari Raya",tanggal:"",nominal:0};
+if(!cfg.bonusKhususKaryawan||typeof cfg.bonusKhususKaryawan!=="object") cfg.bonusKhususKaryawan={};
 if(!cfg.pemulihanOwner||typeof cfg.pemulihanOwner!=="object"||!cfg.pemulihanOwner.hash) cfg.pemulihanOwner=null;
 function pinValidAwal(pin){ return /^[A-Za-z0-9]{4,12}$/.test(String(pin??"").trim()); }
 if(!cfg.tampilan||typeof cfg.tampilan!=="object") cfg.tampilan=structuredClone(CONFIG.tampilan);
@@ -1971,6 +1977,28 @@ function tandaiDpHangus(bookings, now, toleransiMenit){
   bookings.forEach(b=>{ if(b.status==="dp" && now > b.mulai + (toleransiMenit??60)*60e3){ b.status="hangus"; b.temuStatus="tidak-datang"; berubah++; } });
   return berubah;
 }
+function aturanBonus(cfg){
+  const hr=(cfg&&cfg.bonusHariRaya)||{};
+  return {perTamu:Math.max(0,Number(cfg&&cfg.bonusPerTamuCheckin)||0),
+    perBulan:Math.max(0,Number(cfg&&cfg.bonusPerBulan)||0),
+    hariRayaNama:String(hr.nama||"Hari Raya"),
+    hariRayaTanggal:String(hr.tanggal||""),
+    hariRayaNominal:Math.max(0,Number(hr.nominal)||0)};
+}
+function aturanBonusKaryawan(cfg,kode){
+  const umum=aturanBonus(cfg), khusus=((cfg&&cfg.bonusKhususKaryawan)||{})[kode]||{};
+  const ambil=(k,def)=> (khusus[k]===undefined||khusus[k]===null||khusus[k]==="")?def:Math.max(0,Number(khusus[k])||0);
+  return {perTamu:ambil("perTamu",umum.perTamu),perBulan:ambil("perBulan",umum.perBulan),
+    hariRayaNominal:ambil("hariRaya",umum.hariRayaNominal),
+    hariRayaNama:umum.hariRayaNama,hariRayaTanggal:umum.hariRayaTanggal,
+    khusus:Object.keys(khusus).length>0};
+}
+function bonusHariRayaTerhitung(cfg,now,kode){
+  const a=kode?aturanBonusKaryawan(cfg,kode):aturanBonus(cfg);
+  if(!a.hariRayaNominal||!a.hariRayaTanggal) return 0;
+  const t=new Date(a.hariRayaTanggal+"T00:00:00").getTime();
+  return (isFinite(t)&&t>=now-30*24*3600e3&&t<=now)?a.hariRayaNominal:0;
+}
 function hitungPembukuan(bookings, cfg, now){
   const bulanIni=bookings.filter(b=>b.mulai>=now-30*24*3600e3);
   const masuk=bulanIni.filter(b=>["checkin","checkout"].includes(b.status));
@@ -1980,8 +2008,11 @@ function hitungPembukuan(bookings, cfg, now){
   const pelunasan=masuk.reduce((a,b)=>a+(b.harga-b.dp),0);
   const nilaiDpHangus=dpHangus.reduce((a,b)=>a+b.dp,0);
   const sewaBulanan=(cfg.kamar||[]).reduce((a,k)=>a+(k.sewaBulanan||0),0);
-  const bonus=(cfg.admins||[]).reduce((a,adm)=>a+masuk.filter(b=>b.adminKode===adm.kode).length*(cfg.bonusPerTamuCheckin||0),0);
-  return {pemasukanKamar,dpDiterima,pelunasan,nilaiDpHangus,sewaBulanan,bonus,untungBersih:pemasukanKamar+nilaiDpHangus-sewaBulanan-bonus,jumlahCheckin:masuk.length,jumlahHangus:dpHangus.length};
+  const bonusPerTamu=(cfg.admins||[]).reduce((a,adm)=>a+masuk.filter(b=>b.adminKode===adm.kode).length*aturanBonusKaryawan(cfg,adm.kode).perTamu,0);
+  const bonusBulanan=(cfg.admins||[]).reduce((a,adm)=>a+aturanBonusKaryawan(cfg,adm.kode).perBulan,0);
+  const bonusHariRaya=(cfg.admins||[]).reduce((a,adm)=>a+bonusHariRayaTerhitung(cfg,now,adm.kode),0);
+  const bonus=bonusPerTamu+bonusBulanan+bonusHariRaya;
+  return {pemasukanKamar,dpDiterima,pelunasan,nilaiDpHangus,sewaBulanan,bonus,bonusPerTamu,bonusBulanan,bonusHariRaya,untungBersih:pemasukanKamar+nilaiDpHangus-sewaBulanan-bonus,jumlahCheckin:masuk.length,jumlahHangus:dpHangus.length};
 }
 function kinerjaKaryawan(bookings, cfg, now){
   const awal30=now-30*24*3600e3;
@@ -1998,7 +2029,11 @@ function kinerjaKaryawan(bookings, cfg, now){
       pesananHariIni:hariIni.length,
       pendapatan:masuk.reduce((a,b)=>a+Number(b.harga||0),0),
       dpDiterima:milik.filter(b=>["dp","checkin","checkout","hangus"].includes(b.status)).reduce((a,b)=>a+Number(b.dp||0),0),
-      bonus:masuk.length*(cfg.bonusPerTamuCheckin||0),
+      bonusPerTamu:adm.kode?masuk.length*aturanBonusKaryawan(cfg,adm.kode).perTamu:0,
+      bonusPerBulan:adm.kode?aturanBonusKaryawan(cfg,adm.kode).perBulan:0,
+      bonusHariRaya:adm.kode?bonusHariRayaTerhitung(cfg,now,adm.kode):0,
+      aturanBonus:adm.kode?aturanBonusKaryawan(cfg,adm.kode):null,
+      bonus:adm.kode?masuk.length*aturanBonusKaryawan(cfg,adm.kode).perTamu+aturanBonusKaryawan(cfg,adm.kode).perBulan+bonusHariRayaTerhitung(cfg,now,adm.kode):0,
       tidakDatang:milik.filter(b=>b.status==="hangus").length,
       batal:milik.filter(b=>["batal","kedaluwarsa"].includes(b.status)).length,
       persenMasuk:milik.length?Math.round(masuk.length/milik.length*100):0,
@@ -2018,7 +2053,7 @@ function hitungBonusAdmin(bookings, cfg, now){
   return (cfg.admins||[]).map(adm=>{
     const milik=bookings.filter(b=>b.adminKode===adm.kode && b.mulai>=now-30*24*3600e3);
     const checkin=milik.filter(b=>["checkin","checkout"].includes(b.status)).length;
-    return {...adm,booking:milik.length,checkin,bonus:checkin*(cfg.bonusPerTamuCheckin||0),link:"?ref="+adm.kode};
+    return {...adm,booking:milik.length,checkin,bonusPerTamu:checkin*aturanBonusKaryawan(cfg,adm.kode).perTamu,bonusPerBulan:aturanBonusKaryawan(cfg,adm.kode).perBulan,bonusHariRaya:bonusHariRayaTerhitung(cfg,now,adm.kode),bonus:checkin*aturanBonusKaryawan(cfg,adm.kode).perTamu+aturanBonusKaryawan(cfg,adm.kode).perBulan+bonusHariRayaTerhitung(cfg,now,adm.kode),link:"?ref="+adm.kode};
   });
 }
 
@@ -3316,7 +3351,11 @@ function panelPengaturanHTML(){
     <div class="admin-form-grid duo">
       <div><label for="cDp">DP dari harga kamar (%)</label><input id="cDp" type="number" min="0" max="100" inputmode="numeric"></div>
       <div><label for="cDeposit">Deposit tamu (Rp)</label><input id="cDeposit" type="number" min="0" inputmode="numeric"></div>
-      <div><label for="cBonus">Bonus admin per tamu masuk (Rp)</label><input id="cBonus" type="number" min="0" inputmode="numeric"></div>
+      <div><label for="cBonus">Bonus per tamu masuk (Rp)</label><input id="cBonus" type="number" min="0" inputmode="numeric"></div>
+      <div><label for="cBonusBulan">Bonus per karyawan per bulan (Rp)</label><input id="cBonusBulan" type="number" min="0" inputmode="numeric"></div>
+      <div><label for="cBonusHariRaya">Bonus hari raya per karyawan (Rp)</label><input id="cBonusHariRaya" type="number" min="0" inputmode="numeric"></div>
+      <div><label for="cNamaHariRaya">Nama hari raya</label><input id="cNamaHariRaya" placeholder="Contoh: Idul Fitri"></div>
+      <div><label for="cTanggalHariRaya">Tanggal hari raya</label><input id="cTanggalHariRaya" type="date"></div>
       <div><label for="cToleransi">Batas terlambat datang (menit)</label><input id="cToleransi" type="number" min="0" max="240" inputmode="numeric"></div>
     </div>
     <label for="cTitikNama">Tempat ketemu tamu</label><input id="cTitikNama">
@@ -3398,8 +3437,22 @@ function panelRingkasanOwnerHTML(now){
 function panelKinerjaHTML(now){
   const daftar=kinerjaKaryawan(bookings,cfg,now);
   const maks=Math.max(1,...daftar.map(a=>a.tamuMasuk));
+  const aturan=aturanBonus(cfg), hrTerhitung=bonusHariRayaTerhitung(cfg,now);
   return `<div class="admin-panel-head"><div><h3>Kinerja Karyawan</h3>
       <p>30 hari terakhir, dihitung dari pesanan tercatat per admin pengantar. Nama karyawan contoh DEMO.</p></div></div>
+    <section class="admin-section-card"><h4>Atur Bonus Karyawan</h4>
+      <p class="note">Owner bisa mengubah jumlah tiga jenis bonus untuk semua karyawan. Isi 0 kalau tidak dipakai. Jumlah khusus per karyawan bisa diubah di kartu karyawan di bawah. Bonus hari raya masuk hitungan 30 hari bila tanggalnya sudah lewat dalam 30 hari terakhir; sebelum itu tampil sebagai rencana.</p>
+      <div class="admin-form-grid duo">
+        <div><label for="bPerTamu">Bonus per tamu masuk (Rp)</label><input id="bPerTamu" type="number" min="0" inputmode="numeric" value="${aturan.perTamu}"></div>
+        <div><label for="bPerBulan">Bonus per karyawan per bulan (Rp)</label><input id="bPerBulan" type="number" min="0" inputmode="numeric" value="${aturan.perBulan}"></div>
+        <div><label for="bHariRayaNominal">Bonus hari raya per karyawan (Rp)</label><input id="bHariRayaNominal" type="number" min="0" inputmode="numeric" value="${aturan.hariRayaNominal}"></div>
+        <div><label for="bHariRayaNama">Nama hari raya</label><input id="bHariRayaNama" value="${esc(aturan.hariRayaNama)}" placeholder="Contoh: Idul Fitri"></div>
+        <div><label for="bHariRayaTanggal">Tanggal hari raya</label><input id="bHariRayaTanggal" type="date" value="${esc(aturan.hariRayaTanggal)}"></div>
+      </div>
+      <div id="bonusMsg"></div>
+      <button type="button" class="admin-btn utama" style="margin-top:14px" onclick="simpanBonusKaryawan()">${ikonAdmin("cek")}Simpan Bonus</button>
+      <p class="note">Sekarang: ${rp(aturan.perTamu)} per tamu masuk · ${rp(aturan.perBulan)} per karyawan per bulan · ${rp(aturan.hariRayaNominal)} hari raya ${esc(aturan.hariRayaNama)}${aturan.hariRayaTanggal?" ("+esc(aturan.hariRayaTanggal)+")":""}${hrTerhitung?" — sudah masuk hitungan.":" — belum masuk hitungan 30 hari."}</p>
+    </section>
     <div class="owner-grid">${daftar.map(a=>`<article class="owner-card">
       <div class="admin-bonus-head"><span class="admin-guest-avatar" aria-hidden="true">${esc(String(a.nama||"?").trim().charAt(0).toUpperCase())}</span>
       <div><h4>${esc(a.nama)}</h4><div class="admin-guest-sub">${a.kode?`Kode ${esc(a.kode)} · tautan khusus ${esc(a.link)}`:"Tamu datang langsung"}</div></div></div>
@@ -3410,13 +3463,55 @@ function panelKinerjaHTML(now){
         <div><small>Hari ini: pesanan / masuk</small><b>${a.pesananHariIni} / ${a.tamuHariIni}</b></div>
         <div><small>Hasil tamu (pendapatan)</small><b>${rp(a.pendapatan)}</b></div>
         <div><small>DP diterima</small><b>${rp(a.dpDiterima)}</b></div>
-        <div><small>Bonus karyawan</small><b>${rp(a.bonus)}</b></div>
+        <div><small>Bonus per tamu</small><b>${rp(a.bonusPerTamu||0)}</b></div>
+        <div><small>Bonus per bulan</small><b>${rp(a.bonusPerBulan||0)}</b></div>
+        <div><small>Bonus hari raya</small><b>${rp(a.bonusHariRaya||0)}</b></div>
+        <div><small>Total bonus karyawan</small><b>${rp(a.bonus)}</b></div>
         <div><small>Tidak datang</small><b>${a.tidakDatang}</b></div>
         <div><small>Batal / waktu habis</small><b>${a.batal}</b></div>
       </div>
-      ${a.kode?`<button type="button" class="admin-btn" style="margin-top:14px" onclick="salinTautanAdmin('${esc(a.kode)}',this)">${ikonAdmin("salin")}Salin Tautan Khusus</button>`:""}
+      ${a.kode?`<details class="admin-advanced" style="margin-top:14px"><summary>Edit jumlah bonus ${esc(a.nama)}${a.aturanBonus&&a.aturanBonus.khusus?" (khusus)":""}</summary>
+        <p class="note">Kosongkan kolom untuk ikut jumlah umum. Isi angka untuk jumlah khusus karyawan ini saja.</p>
+        <label for="bkPerTamu-${esc(a.kode)}">Per tamu masuk (Rp)</label>
+        <input id="bkPerTamu-${esc(a.kode)}" type="number" min="0" inputmode="numeric" placeholder="Umum ${aturan.perTamu}" value="${(cfg.bonusKhususKaryawan[a.kode]||{}).perTamu??""}">
+        <label for="bkPerBulan-${esc(a.kode)}">Per bulan (Rp)</label>
+        <input id="bkPerBulan-${esc(a.kode)}" type="number" min="0" inputmode="numeric" placeholder="Umum ${aturan.perBulan}" value="${(cfg.bonusKhususKaryawan[a.kode]||{}).perBulan??""}">
+        <label for="bkHariRaya-${esc(a.kode)}">Hari raya (Rp)</label>
+        <input id="bkHariRaya-${esc(a.kode)}" type="number" min="0" inputmode="numeric" placeholder="Umum ${aturan.hariRayaNominal}" value="${(cfg.bonusKhususKaryawan[a.kode]||{}).hariRaya??""}">
+        <div class="admin-photo-actions" style="margin-top:12px">
+          <button type="button" class="admin-btn utama" onclick="simpanBonusKhusus('${esc(a.kode)}')">${ikonAdmin("cek")}Simpan Jumlah</button>
+          <button type="button" class="admin-btn" onclick="hapusBonusKhusus('${esc(a.kode)}')">Pakai Jumlah Umum</button>
+        </div></details>
+      <button type="button" class="admin-btn" style="margin-top:14px" onclick="salinTautanAdmin('${esc(a.kode)}',this)">${ikonAdmin("salin")}Salin Tautan Khusus</button>`:""}
     </article>`).join("")}</div>
-    <p class="note">Bonus dihitung ${rp(cfg.bonusPerTamuCheckin||0)} per tamu yang benar-benar masuk kamar, bukan pesanan palsu. Angka dari data demo di perangkat ini, tidak dikarang di luar pesanan tercatat.</p>`;
+    <p class="note">Bonus per tamu hanya dari tamu yang benar-benar masuk kamar, bukan pesanan palsu. Bonus per bulan dan hari raya berlaku per karyawan terdaftar. Angka dari data demo di perangkat ini.</p>`;
+}
+function simpanBonusKaryawan(){
+  if(!wajibTingkat("owner")) return;
+  cfg.bonusPerTamuCheckin=Math.max(0,Number($("bPerTamu").value)||0);
+  cfg.bonusPerBulan=Math.max(0,Number($("bPerBulan").value)||0);
+  cfg.bonusHariRaya={nama:$("bHariRayaNama").value.trim()||"Hari Raya",
+    tanggal:$("bHariRayaTanggal").value||"",
+    nominal:Math.max(0,Number($("bHariRayaNominal").value)||0)};
+  save(); adminNotice="Berhasil! Bonus karyawan sudah disimpan."; renderAdmin();
+}
+function simpanBonusKhusus(kode){
+  if(!wajibTingkat("owner")) return;
+  const ambil=id=>{ const v=$(id).value.trim(); return v===""?undefined:Math.max(0,Number(v)||0); };
+  const khusus={};
+  const pt=ambil("bkPerTamu-"+kode), pb=ambil("bkPerBulan-"+kode), hr=ambil("bkHariRaya-"+kode);
+  if(pt!==undefined) khusus.perTamu=pt;
+  if(pb!==undefined) khusus.perBulan=pb;
+  if(hr!==undefined) khusus.hariRaya=hr;
+  if(!cfg.bonusKhususKaryawan) cfg.bonusKhususKaryawan={};
+  if(Object.keys(khusus).length) cfg.bonusKhususKaryawan[kode]=khusus;
+  else delete cfg.bonusKhususKaryawan[kode];
+  save(); adminNotice="Berhasil! Jumlah bonus karyawan sudah disimpan."; renderAdmin();
+}
+function hapusBonusKhusus(kode){
+  if(!wajibTingkat("owner")) return;
+  if(cfg.bonusKhususKaryawan) delete cfg.bonusKhususKaryawan[kode];
+  save(); adminNotice="Berhasil! Karyawan ini kembali memakai jumlah bonus umum."; renderAdmin();
 }
 function panelPembukuanHTML(now){
   const hari=ringkasanHariIni(now), p=hitungPembukuan(bookings,cfg,now);
@@ -3432,7 +3527,7 @@ function panelPembukuanHTML(now){
       <div class="admin-money-grid">
         ${kartu("Uang dari kamar",p.pemasukanKamar)}${kartu("DP yang masuk",p.dpDiterima)}
         ${kartu("Sisa dibayar tamu",p.pelunasan)}${kartu("DP tamu tidak datang",p.nilaiDpHangus)}
-        ${kartu("Sewa kamar ke pemilik",p.sewaBulanan)}${kartu("Bonus semua karyawan",p.bonus)}
+        ${kartu("Sewa kamar ke pemilik",p.sewaBulanan)}${kartu("Bonus per tamu",p.bonusPerTamu)}${kartu("Bonus per bulan",p.bonusBulanan)}${kartu("Bonus hari raya",p.bonusHariRaya)}${kartu("Total bonus semua karyawan",p.bonus)}
         ${kartu("Sisa uang (demo)",p.untungBersih)}
         <div class="admin-money-card"><small>Tamu masuk / tidak datang</small><b>${p.jumlahCheckin} / ${p.jumlahHangus}</b></div>
       </div>
@@ -3443,10 +3538,10 @@ function panelLaporanHTML(now){
   return `<div class="admin-panel-head"><div><h3>Laporan</h3>
       <p>Hasil tamu tiap karyawan dan daftar tamu untuk diunduh.</p></div></div>
     <section class="admin-section-card"><h4>Bonus & hasil tamu tiap karyawan (30 hari)</h4>
-      <div class="scrollx"><table><thead><tr><th>Karyawan</th><th>Pesanan</th><th>Tamu masuk</th><th>Pendapatan</th><th>Bonus</th></tr></thead>
+      <div class="scrollx"><table><thead><tr><th>Karyawan</th><th>Pesanan</th><th>Tamu masuk</th><th>Pendapatan</th><th>Bonus per tamu</th><th>Bonus per bulan</th><th>Bonus hari raya</th><th>Total bonus</th></tr></thead>
       <tbody>${daftar.map(a=>`<tr><td data-label="Karyawan"><b>${esc(a.nama)}</b></td>
         <td data-label="Pesanan">${a.pesanan}</td><td data-label="Tamu masuk">${a.tamuMasuk}</td>
-        <td data-label="Pendapatan">${rp(a.pendapatan)}</td><td data-label="Bonus">${rp(a.bonus)}</td></tr>`).join("")}</tbody></table></div>
+        <td data-label="Pendapatan">${rp(a.pendapatan)}</td><td data-label="Bonus per tamu">${rp(a.bonusPerTamu||0)}</td><td data-label="Bonus per bulan">${rp(a.bonusPerBulan||0)}</td><td data-label="Bonus hari raya">${rp(a.bonusHariRaya||0)}</td><td data-label="Total bonus">${rp(a.bonus)}</td></tr>`).join("")}</tbody></table></div>
     </section>
     <section class="admin-section-card"><h4>Daftar tamu & unduh laporan</h4>
       <p class="note">Semua pesanan otomatis tercatat di sini.</p>
@@ -5438,7 +5533,7 @@ async function salin(btn){ try{ await navigator.clipboard.writeText(btn.dataset.
 function renderConfigForm(){
   $("cName").value=cfg.namaUsaha; $("cWa").value=cfg.waPengelola;
   $("cDp").value=cfg.dpPersen; $("cDeposit").value=cfg.deposit; $("cRules").value=cfg.aturan;
-  $("cToleransi").value=cfg.toleransiDatangMenit??60; $("cBonus").value=cfg.bonusPerTamuCheckin??0;
+  $("cToleransi").value=cfg.toleransiDatangMenit??60; $("cBonus").value=cfg.bonusPerTamuCheckin??0; $("cBonusBulan").value=cfg.bonusPerBulan??0; $("cBonusHariRaya").value=(cfg.bonusHariRaya||{}).nominal??0; $("cNamaHariRaya").value=(cfg.bonusHariRaya||{}).nama||"Hari Raya"; $("cTanggalHariRaya").value=(cfg.bonusHariRaya||{}).tanggal||"";
   $("cTitikNama").value=(cfg.titikTemu||{}).nama||""; $("cTitikPatokan").value=(cfg.titikTemu||{}).patokan||""; $("cTitikMaps").value=(cfg.titikTemu||{}).mapsUrl||"";
   $("cHold").value=cfg.holdMenit??30; $("cMaksWa").value=cfg.maksBookingAktifPerWa??2;
   $("cJeda").value=cfg.jedaSubmitDetik??60; $("cMinIsi").value=cfg.minIsiFormDetik??8;
@@ -5458,6 +5553,8 @@ function saveConfig(){ if(!wajibTingkat("owner")) return;
       minIsiFormDetik:Math.max(0,Number($("cMinIsi").value)||0),
       toleransiDatangMenit:Math.max(0,Number($("cToleransi").value)||0),
       bonusPerTamuCheckin:Math.max(0,Number($("cBonus").value)||0),
+      bonusPerBulan:Math.max(0,Number($("cBonusBulan").value)||0),
+      bonusHariRaya:{nama:$("cNamaHariRaya").value.trim()||"Hari Raya",tanggal:$("cTanggalHariRaya").value||"",nominal:Math.max(0,Number($("cBonusHariRaya").value)||0)},
       titikTemu:{nama:$("cTitikNama").value.trim(),patokan:$("cTitikPatokan").value.trim(),mapsUrl:$("cTitikMaps").value.trim()},
       kamar:parsed.kamar,paketJam:parsed.paketJam||[3,6,12,24],admins:parsed.admins||cfg.admins};
     save(); adminNotice="Berhasil! Pengaturan usaha sudah disimpan."; render();
