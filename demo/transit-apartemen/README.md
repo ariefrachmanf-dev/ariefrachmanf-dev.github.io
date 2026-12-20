@@ -57,3 +57,15 @@ booking (DP lunas, ketemu/antar, KTP ke satpam, check-in/out, tidak
 datang/DP hangus, batal, template WA) jadi tombol besar bertumpuk, dan
 tabel daftar tamu/bonus berubah menjadi kartu baris berlabel di HP.
 Dialog PIN admin tampil sebagai lembar bawah yang mudah dijangkau jempol.
+
+## Tentang CRS Room
+
+CRS diambil dari nama tiga bersaudara: Cynthia, Renaldi, dan Satria.
+Usaha ini peninggalan ayah mereka, diteruskan untuk usaha mereka bertiga.
+Cerita singkat ini tampil di bagian "Tentang CRS Room" dan footer
+(Cynthia · Renaldi · Satria), tanpa detail karangan lain.
+
+Teks tampilan tamu disederhanakan (header satu baris: CRS ROOM + badge
+DEMO + tombol Tamu/Admin + toggle terang/gelap ringkas; hero judul pendek,
+harga satu baris, maksimal 3 chip; section, form, dan FAQ ringkas).
+PIN demo hanya disebut kecil di dialog admin.
