@@ -1432,64 +1432,63 @@ html[data-theme="dark"] .editor-cek-blokir{color:#ffb4a2}
  .galeri figure{padding:var(--s2)}
 }
 
-/* ===== Pastel ambience + font logo CRS (20 Des 23.38) =====
-   Logo CRS = huruf C serif elegan kontras tinggi, terminal bola.
-   Padanan bebas terdekat: Playfair Display (judul/brand/harga),
-   Quicksand lembut untuk isi agar tetap mudah dibaca. */
-:root{--ink:#3d3830;--paper:#fdf6ec;--clay:#5f7d52;--olive:#7d9b72;--line:#ecdcc8;
---card:#fffaf3;--muted:#7a6a5c;--dawn:#dcebd2;--input-bg:#fffdf8;--input-line:#e3cdb2;
---header-bg:rgba(253,246,236,.82);--header-line:rgba(95,125,82,.16);
---primary-bg:#5f7d52;--primary-ink:#fff;--inkbtn-bg:#5f7d52;--inkbtn-ink:#fff;
---footer-bg:#42563a;--footer-ink:#f7ead9;--soft:#f6e3d3;--gallery-bg:#f9ecdc;
+/* ===== Identitas Instagram @crsroom_id (20 Des 23.42) =====
+   Sampel logo profil: hijau lumut #446135 di atas putih/krem,
+   huruf C serif elegan + garis ombak. Feed: staycation romantis,
+   homey, promo ramah. Token itu dibawa ke web: hijau logo jadi
+   aksen utama, krem hangat jadi latar, sage+pasir jadi pastelnya.
+   Lilac/blush generik versi sebelumnya dibuang. */
+:root{--ink:#33302a;--paper:#f8f4ec;--clay:#446135;--olive:#5d7a4e;--line:#e2d8c6;
+--card:#fffdf8;--muted:#74685a;--dawn:#e3ead9;--input-bg:#fffefa;--input-line:#d8cbb4;
+--header-bg:rgba(248,244,236,.88);--header-line:rgba(68,97,53,.18);
+--primary-bg:#446135;--primary-ink:#fff;--inkbtn-bg:#446135;--inkbtn-ink:#fff;
+--footer-bg:#33482a;--footer-ink:#f3ecdd;--soft:#eee5d4;--gallery-bg:#f1eadd;
 --serif:"Playfair Display",Georgia,serif;--sans:"Quicksand",system-ui,sans-serif;
---pastel-sage:#dcebd2;--pastel-blush:#f9ddd2;--pastel-peach:#fbe8c8;--pastel-lilac:#e8ddf2}
-html[data-theme="dark"]{--ink:#f3ead9;--paper:#23201d;--clay:#b7d3a8;--olive:#c9dfbc;--line:#4a4238;
---card:#2c2823;--muted:#cbb9a3;--input-bg:#23201d;--input-line:#5a4d3e;
---header-bg:rgba(35,32,29,.85);--primary-bg:#b7d3a8;--primary-ink:#24331d;
---inkbtn-bg:#b7d3a8;--inkbtn-ink:#24331d;--footer-bg:#1c2419;--soft:#3d352b;--gallery-bg:#2c2823}
+--pastel-sage:#e3ead9;--pastel-blush:#f3e7d7;--pastel-peach:#efe0c4;--pastel-lilac:#e8e4d8}
+html[data-theme="dark"]{--ink:#f1eadc;--paper:#1e241c;--clay:#b9d2a6;--olive:#c7dcb6;--line:#3d4a38;
+--card:#273024;--muted:#c9bda6;--input-bg:#1e241c;--input-line:#4a5a44;
+--header-bg:rgba(30,36,28,.88);--primary-bg:#b9d2a6;--primary-ink:#22301d;
+--inkbtn-bg:#b9d2a6;--inkbtn-ink:#22301d;--footer-bg:#141b12;--soft:#2f3a2b;--gallery-bg:#273024}
 body{background:
- radial-gradient(720px 460px at 92% -6%,rgba(249,221,210,.75),transparent 62%),
- radial-gradient(680px 520px at -8% 22%,rgba(220,235,210,.8),transparent 60%),
- radial-gradient(760px 560px at 108% 58%,rgba(232,221,242,.55),transparent 62%),
- radial-gradient(640px 480px at 0% 88%,rgba(251,232,200,.7),transparent 60%),
+ radial-gradient(720px 460px at 92% -6%,rgba(227,234,217,.9),transparent 62%),
+ radial-gradient(680px 520px at -8% 22%,rgba(243,231,215,.85),transparent 60%),
+ radial-gradient(760px 560px at 108% 58%,rgba(239,224,196,.6),transparent 62%),
  var(--paper);background-attachment:fixed}
 html[data-theme="dark"] body{background:
- radial-gradient(720px 460px at 92% -6%,rgba(122,84,74,.35),transparent 62%),
- radial-gradient(680px 520px at -8% 22%,rgba(84,110,72,.38),transparent 60%),
- radial-gradient(760px 560px at 108% 58%,rgba(96,82,122,.32),transparent 62%),var(--paper);background-attachment:fixed}
-h1,.footer-brand{font-family:var(--serif);letter-spacing:.18em;font-weight:700}
+ radial-gradient(720px 460px at 92% -6%,rgba(68,97,53,.4),transparent 62%),
+ radial-gradient(680px 520px at -8% 22%,rgba(116,88,66,.3),transparent 60%),var(--paper);background-attachment:fixed}
+h1,.footer-brand{font-family:var(--serif);letter-spacing:.18em;font-weight:700;color:var(--clay)}
 h2,h3,.price,.step b,.occ .num,.stat .num,.cerita-aksara b,.fas-judul,
 .galeri figcaption b,.lukisan figcaption b{font-family:var(--serif)}
 h2{font-weight:600;letter-spacing:-.01em}
-.hero h2{font-weight:600}
-.hero{background:radial-gradient(640px 400px at 88% 0%,rgba(249,221,210,.65),transparent 62%),
- radial-gradient(560px 380px at 2% 100%,rgba(220,235,210,.7),transparent 60%);border-bottom:1px solid var(--line)}
+.kicker{color:var(--clay)}
+.logo-crs{border:2px solid var(--clay);border-radius:50%;background:#fff;padding:2px}
+.hero{background:radial-gradient(640px 400px at 88% 0%,rgba(227,234,217,.9),transparent 62%),
+ radial-gradient(560px 380px at 2% 100%,rgba(243,231,215,.8),transparent 60%);border-bottom:1px solid var(--line)}
 .card,.step,.stat,.lukisan,.galeri figure,.fas-item,.kontak-kartu{border-radius:22px;
- box-shadow:0 18px 38px rgba(122,106,92,.12)}
-.lukisan,.galeri figure{padding:10px;background:rgba(255,250,243,.92)}
-html[data-theme="dark"] .lukisan,html[data-theme="dark"] .galeri figure{background:rgba(44,40,35,.94)}
+ box-shadow:0 18px 38px rgba(68,97,53,.13)}
+.lukisan,.galeri figure{padding:10px;background:rgba(255,253,248,.94)}
+html[data-theme="dark"] .lukisan,html[data-theme="dark"] .galeri figure{background:rgba(39,48,36,.94)}
 .lukisan img,.galeri img,.room-foto{border-radius:16px}
 button.act,a.btn,.cerita-aksi a.act,.sticky-book button{border-radius:999px;font-family:var(--sans)}
 button.mini,input,select,textarea,pre{border-radius:14px}
-.chip{background:rgba(255,250,243,.85)}
-.fasilitas-card{background:linear-gradient(140deg,#e7f0dc,#f9e4d8 58%,#efe4f4);
- border-color:#e6d5bd;color:#3d3830;box-shadow:0 24px 48px rgba(122,106,92,.16)}
-html[data-theme="dark"] .fasilitas-card{background:linear-gradient(140deg,#31402c,#453a34 58%,#3a3348);color:#f3ead9;border-color:#4a4238}
-.fasilitas-card .fas-judul{color:var(--ink)}
-.fasilitas-card .fas-judul::after{border-top-color:rgba(95,125,82,.3)}
-.fasilitas-card .fas-judul small{color:var(--clay)}
-.fasilitas-card .fas-item{background:rgba(255,253,248,.72);border-color:rgba(95,125,82,.22);color:var(--ink)}
-html[data-theme="dark"] .fasilitas-card .fas-item{background:rgba(35,32,29,.55);color:var(--ink)}
-.fasilitas-card .fas-ikon{background:var(--pastel-sage);border-color:rgba(95,125,82,.3);color:#42563a}
-.fasilitas-card .hubungi{border-top-color:rgba(95,125,82,.28)}
-.fasilitas-card .kontak-kartu{background:rgba(255,253,248,.78);border-color:rgba(95,125,82,.25);color:var(--ink)}
-html[data-theme="dark"] .fasilitas-card .kontak-kartu{background:rgba(35,32,29,.55);color:var(--ink)}
-.fasilitas-card .kontak-kartu small{color:var(--muted)}
-.fasilitas-card .kontak-kartu .kontak-panah{color:var(--clay)}
-.fasilitas-card .kontak-kartu.utama{background:var(--primary-bg);border-color:var(--primary-bg);color:var(--primary-ink)}
-.fasilitas-card .kontak-kartu.utama small{color:var(--primary-ink)}
-footer{background:linear-gradient(160deg,#42563a,#5a6e4e)}
-html[data-theme="dark"] footer{background:linear-gradient(160deg,#1c2419,#2a3524)}
+.chip{background:rgba(255,253,248,.88);border-color:rgba(68,97,53,.25)}
+.fasilitas-card{background:linear-gradient(145deg,#3c5732,#446135 55%,#526f43);
+ border-color:#33482a;color:#f3ecdd;box-shadow:0 24px 48px rgba(51,72,42,.28)}
+html[data-theme="dark"] .fasilitas-card{background:linear-gradient(145deg,#24331d,#2f4427 55%,#3a5230);color:#f1eadc;border-color:#3d4a38}
+.fasilitas-card .fas-judul{color:#f3ecdd}
+.fasilitas-card .fas-judul::after{border-top-color:rgba(243,236,221,.35)}
+.fasilitas-card .fas-judul small{color:#e8ddc4}
+.fasilitas-card .fas-item{background:rgba(255,253,248,.1);border-color:rgba(243,236,221,.28);color:#f3ecdd}
+.fasilitas-card .fas-ikon{background:rgba(243,236,221,.16);border-color:rgba(243,236,221,.4);color:#efe0c4}
+.fasilitas-card .hubungi{border-top-color:rgba(243,236,221,.3)}
+.fasilitas-card .kontak-kartu{background:rgba(255,253,248,.1);border-color:rgba(243,236,221,.3);color:#f3ecdd}
+.fasilitas-card .kontak-kartu small{color:#e8ddc4}
+.fasilitas-card .kontak-kartu .kontak-panah{color:#efe0c4}
+.fasilitas-card .kontak-kartu.utama{background:#f3ecdd;border-color:#f3ecdd;color:#33482a}
+.fasilitas-card .kontak-kartu.utama small{color:#526f43}
+footer{background:linear-gradient(160deg,#33482a,#446135)}
+html[data-theme="dark"] footer{background:linear-gradient(160deg,#141b12,#22301d)}
 </style>
 <script>(()=>{try{const t=localStorage.getItem('arief-theme');document.documentElement.dataset.theme=(t==='dark'||t==='light')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}})();</script>
 </head>
