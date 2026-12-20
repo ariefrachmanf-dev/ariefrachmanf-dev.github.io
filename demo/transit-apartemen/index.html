@@ -1173,6 +1173,50 @@ html[data-theme="dark"] .admin-notice .admin-notice-ikon{color:#14200f}
 }
 
 
+
+/* ===== 3 tingkatan akun: jobdesk terpisah (20 Des 2026) ===== */
+#viewGuest{display:flex;flex-direction:column}
+#viewGuest>.hero{order:0}#ticketSection{order:1}
+.login-tingkat{display:grid;gap:10px;margin:14px 0}
+.login-pilihan{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-height:72px;
+ padding:14px 16px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.login-pilihan b{display:block;font-size:17px}
+.login-pilihan span{color:var(--muted);font-size:14px;line-height:1.45}
+.login-pilihan .login-ikon{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;flex:0 0 auto;
+ background:var(--soft);color:var(--clay);font-size:22px}
+.login-pilihan[aria-pressed="true"]{border-color:var(--primary-bg);background:var(--adm-green-bg,#e3ecd9)}
+.role-badge{display:inline-block;background:var(--primary-bg);color:var(--primary-ink);border-radius:999px;
+ padding:3px 11px;font-size:12.5px;font-weight:850;vertical-align:2px;margin-left:8px}
+.owner-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:900px){.owner-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.owner-card{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:20px;min-width:0}
+.owner-card h4{font-size:20px;margin:0 0 4px}
+.owner-angka{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.owner-angka div{background:var(--soft);border-radius:14px;padding:12px}
+.owner-angka small{display:block;color:var(--muted);font-weight:750}
+.owner-angka b{display:block;font-size:19px;overflow-wrap:anywhere}
+.owner-bar{height:12px;border-radius:999px;background:var(--soft);overflow:hidden;margin-top:14px}
+.owner-bar i{display:block;height:100%;background:var(--primary-bg);border-radius:999px}
+.web-preview{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--paper)}
+.web-preview img.foto{width:100%;aspect-ratio:1.618/1;object-fit:cover;display:block}
+.web-preview-isi{padding:22px}
+.web-preview-isi h4{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.08;margin:8px 0}
+.web-preview-logo{width:64px;height:64px;border-radius:50%;object-fit:contain;background:#fff;border:1px solid var(--line)}
+.palet-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.palet-pilihan{min-height:84px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);
+ font:inherit;font-weight:850;cursor:pointer;padding:14px;text-align:left}
+.palet-pilihan[aria-pressed="true"]{border-color:var(--primary-bg);box-shadow:0 0 0 3px rgba(69,98,54,.22)}
+.palet-swatch{display:flex;gap:6px;margin-bottom:10px}
+.palet-swatch i{width:34px;height:34px;border-radius:50%;border:1px solid var(--line)}
+.section-row{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--input-bg);
+ border-radius:15px;padding:11px 12px;margin-top:10px;min-width:0}
+.section-row b{flex:1;min-width:0}
+.section-row button{min-width:52px;min-height:52px;border-radius:13px;border:1.5px solid var(--line);
+ background:var(--card);color:var(--ink);font:inherit;font-weight:900;cursor:pointer}
+.section-row button[aria-pressed="true"]{background:var(--primary-bg);color:var(--primary-ink);border-color:var(--primary-bg)}
+.web-logo-preview{width:150px;height:150px;border-radius:50%;object-fit:contain;background:#fff;
+ border:1px solid var(--line);display:block;margin:14px auto}
+
 /* ===== Anti berkedip saat scroll (laporan Arief 20 Des 22.01) =====
    Akar kedip di HP kelas bawah: (1) reveal section opacity+transform
    via IntersectionObserver membuat isi bawah memudar/bergerak tiap
@@ -1234,18 +1278,18 @@ html[data-theme="dark"] .admin-notice .admin-notice-ikon{color:#14200f}
   <!-- ============ SISI TAMU ============ -->
   <section id="viewGuest">
     <div class="hero"><div class="hero-copy">
-      <p class="kicker">Staycation homey · Margonda Residence 3, Depok</p>
+      <p class="kicker" id="heroKicker">Staycation homey · Margonda Residence 3, Depok</p>
       <h2 id="heroTagline">—</h2>
       <p class="lead" id="heroLokasi"></p>
       <p class="hero-harga" id="heroHarga"></p>
       <div class="chips" id="heroKeunggulan"></div>
       <div class="hero-aksi"><button class="act" onclick="document.getElementById('bookingCard').scrollIntoView({behavior:'smooth'})">Pesan Sekarang</button><a class="btn" href="#kamar">Lihat Kamar</a></div>
-      <p class="hero-note">Untuk istirahat, staycation, atau waktu berdua yang tenang. Pesan lewat WhatsApp, total tampil sebelum kirim.</p>
+      <p class="hero-note" id="heroNote">Untuk istirahat, staycation, atau waktu berdua yang tenang. Pesan lewat WhatsApp, total tampil sebelum kirim.</p>
     </div>
-    <figure class="hero-figure lukisan"><img src="img/kamar-biru.svg" alt="Kamar staycation homey CRS Room Margonda Residence 3 Depok, bed biru dan lukisan kuda putih" fetchpriority="high" decoding="async" onerror="this.outerHTML='<div class=\'gal-fallback\'>Foto belum termuat</div>'"><figcaption><b>Hangat seperti rumah, di Margonda Residence 3</b><span>Foto CRS Room · DEMO contoh</span></figcaption></figure>
+    <figure class="hero-figure lukisan"><img id="heroFoto" src="img/kamar-biru.svg" alt="Kamar staycation homey CRS Room Margonda Residence 3 Depok, bed biru dan lukisan kuda putih" fetchpriority="high" decoding="async" onerror="this.outerHTML='<div class=\'gal-fallback\'>Foto belum termuat</div>'"><figcaption><b id="heroCaption">Hangat seperti rumah, di Margonda Residence 3</b><span>Foto CRS Room · DEMO contoh</span></figcaption></figure>
     </div>
 
-    <div class="sec"><p class="kicker">Cara pesan</p><h2 id="alur">Empat langkah</h2>
+    <div class="sec" data-sec="cara"><p class="kicker">Cara pesan</p><h2 id="alur">Empat langkah</h2>
     <div class="steps">
       <div class="step"><b>1</b><div><strong>Booking, lalu DP.</strong><br><span class="note">Lewat batas datang, DP hangus.</span></div></div>
       <div class="step"><b>2</b><div><strong>Dapat tiket digital.</strong><br><span class="note">Kode booking, titik temu, dan tombol Maps.</span></div></div>
@@ -1253,16 +1297,16 @@ html[data-theme="dark"] .admin-notice .admin-notice-ikon{color:#14200f}
       <div class="step"><b>4</b><div><strong>Lunasi, KTP ke satpam, masuk kamar.</strong><br><span class="note">Foto KTP tidak diunggah ke website.</span></div></div>
     </div></div>
     <section id="ticketSection" class="hidden" aria-live="polite"></section>
-    <div class="sec"><p class="kicker">Fasilitas</p><h2 id="fasilitas">Fasilitas, seperti di rumah</h2>
+    <div class="sec" data-sec="fasilitas"><p class="kicker">Fasilitas</p><h2 id="fasilitas">Fasilitas, seperti di rumah</h2>
     <div class="card fasilitas-card"><div id="fasilitasUmum"></div>
     <div class="hubungi"><h3 class="fas-judul">Ikuti &amp; hubungi kami<small>Fast respon</small></h3>
     <div class="kontak-grid" id="kontakGrid" aria-label="Pintasan Instagram, Facebook, dan WhatsApp CRS Room"></div></div></div></div>
 
-    <div class="sec"><p class="kicker">Galeri</p><h2>Galeri kamar, apa adanya</h2>
+    <div class="sec" data-sec="galeri"><p class="kicker">Galeri</p><h2 id="judulGaleri">Galeri kamar, apa adanya</h2>
     <div class="galeri" id="galeri"></div>
     <p class="note">Semua foto di galeri ini foto CRS Room (DEMO contoh). Lihat ulasan asli di <a href="https://share.google/LnOdYE7AelOC11ROo" target="_blank" rel="noopener">Google Maps</a>.</p></div>
 
-    <div class="sec"><p class="kicker">Kamar</p><h2 id="kamar">Pilih kamar</h2>
+    <div class="sec" data-sec="kamar"><p class="kicker">Kamar</p><h2 id="kamar">Pilih kamar</h2>
     <div class="filterbar" role="group" aria-label="Saring kamar">
       <button type="button" data-filter="semua" aria-pressed="true">Semua</button>
       <button type="button" data-filter="kosong" aria-pressed="false">Kosong</button>
@@ -1270,7 +1314,7 @@ html[data-theme="dark"] .admin-notice .admin-notice-ikon{color:#14200f}
     </div>
     <div class="grid" id="roomGrid" aria-live="polite"></div></div>
 
-    <div class="sec"><p class="kicker">Reservasi</p><h2 id="reservasi">Reservasi lewat WhatsApp</h2>
+    <div class="sec" data-sec="reservasi"><p class="kicker">Reservasi</p><h2 id="reservasi">Reservasi lewat WhatsApp</h2>
     <div class="card" id="bookingCard">
       <p class="langkah-booking"><span><b>1</b>Kamar</span><span><b>2</b>Data</span><span><b>3</b>WhatsApp</span></p>
       <label for="fRoom">Kamar</label><select id="fRoom"></select>
@@ -1296,19 +1340,19 @@ html[data-theme="dark"] .admin-notice .admin-notice-ikon{color:#14200f}
       <button class="act" id="btnBook" onclick="submitBooking()">Kirim via WhatsApp</button>
     </div></div>
 
-    <div class="sec"><p class="kicker">Aturan</p><h2 id="aturan">Aturan</h2>
+    <div class="sec" data-sec="aturan"><p class="kicker">Aturan</p><h2 id="aturan">Aturan</h2>
     <div class="card"><p class="note" id="rulesText2" style="margin:0"></p></div></div>
 
-    <div class="sec"><p class="kicker">Cerita kami</p><h2 id="tentang">Tentang CRS Room</h2>
+    <div class="sec" data-sec="tentang"><p class="kicker">Cerita kami</p><h2 id="tentang">Tentang CRS Room</h2>
     <div class="card cerita-card">
       <div class="cerita-aksara" aria-label="Arti nama CRS Room"><div><b>C</b><span>Cynthia</span></div><div><b>R</b><span>Raynaldi</span></div><div><b>S</b><span>Satria</span></div></div>
-      <p>Tiga huruf, satu warisan. CRS Room bermula dari seorang ayah yang menitipkan ilmu dan namanya kepada tiga anaknya, lalu diteruskan bersama sebagai usaha keluarga.</p>
-      <p>Karena itu, ruangnya dibuat seperti rumah yang menunggu kepulangan: hangat, lembut, dan homey. Ada sayang yang tak selalu pandai berkata-kata; ia hadir lewat hal-hal kecil — kamar yang rapi, foto yang apa adanya, kopi dan teh yang disiapkan, sambutan yang tenang.</p>
-      <p class="cerita-penutup">Singgahlah sebentar. Pulanglah dengan hati yang lebih ringan.</p>
+      <p id="cerita1">Tiga huruf, satu warisan. CRS Room bermula dari seorang ayah yang menitipkan ilmu dan namanya kepada tiga anaknya, lalu diteruskan bersama sebagai usaha keluarga.</p>
+      <p id="cerita2">Karena itu, ruangnya dibuat seperti rumah yang menunggu kepulangan: hangat, lembut, dan homey. Ada sayang yang tak selalu pandai berkata-kata; ia hadir lewat hal-hal kecil — kamar yang rapi, foto yang apa adanya, kopi dan teh yang disiapkan, sambutan yang tenang.</p>
+      <p class="cerita-penutup" id="ceritaPenutup">Singgahlah sebentar. Pulanglah dengan hati yang lebih ringan.</p>
       <div class="cerita-aksi"><a class="act" href="#kamar">Lihat Kamar</a><a class="btn" href="https://wa.me/6285719494023" target="_blank" rel="noopener">Tanya via WhatsApp</a></div>
     </div></div>
 
-    <div class="sec"><p class="kicker">FAQ</p><h2 id="faq">Pertanyaan tamu</h2>
+    <div class="sec" data-sec="faq"><p class="kicker">FAQ</p><h2 id="faq">Pertanyaan tamu</h2>
     <div id="faqList"></div></div>
   </section>
 
@@ -1319,8 +1363,8 @@ html[data-theme="dark"] .admin-notice .admin-notice-ikon{color:#14200f}
  <div class="footer-grid">
   <div class="footer-kolom footer-kolom-brand">
    <img class="footer-logo" src="img/logo-crs.svg" alt="Logo CRS Room" width="55" height="55" loading="lazy">
-   <div class="footer-brand">CRS Room by Primovia</div>
-   <p>Cynthia · Raynaldi · Satria — hangat seperti rumah, di Margonda Residence 3, Depok.</p>
+   <div class="footer-brand" id="footerBrand">CRS Room by Primovia</div>
+   <p id="footerDesc">Cynthia · Raynaldi · Satria — hangat seperti rumah, di Margonda Residence 3, Depok.</p>
   </div>
   <nav class="footer-kolom" aria-label="Tautan cepat">
    <h3 class="footer-judul">Tautan cepat</h3>
@@ -1382,7 +1426,26 @@ const CONFIG = {
     ["Tamu tambahan?","Hanya sampai kapasitas kamar, wajib lapor admin."]
   ],
   waPengelola: "6285719494023",          // nomor publik listing crs room_id Apartemen Margonda Residence 3 depok (Google Maps)
-  adminPin: "1234",                      // PIN pemilik untuk membuka dashboard admin — WAJIB diganti saat pemasangan
+  pins: {karyawan:"1111", owner:"2222", pengurus:"3333"}, // PIN contoh DEMO per tingkat — WAJIB diganti owner di versi berbayar/backend
+  tampilan: {                            // diubah Pengurus Web saja (tersimpan di perangkat, DEMO)
+    logo:"", heroFoto:"", palet:"hijau",
+    teks:{
+      heroKicker:"Staycation homey · Margonda Residence 3, Depok",
+      heroNote:"Untuk istirahat, staycation, atau waktu berdua yang tenang. Pesan lewat WhatsApp, total tampil sebelum kirim.",
+      heroCaption:"Hangat seperti rumah, di Margonda Residence 3",
+      judulCara:"Empat langkah", judulFasilitas:"Fasilitas, seperti di rumah",
+      judulGaleri:"Galeri kamar, apa adanya", judulKamar:"Pilih kamar",
+      judulReservasi:"Reservasi lewat WhatsApp", judulAturan:"Aturan",
+      judulTentang:"Tentang CRS Room", judulFaq:"Pertanyaan tamu",
+      cerita1:"Tiga huruf, satu warisan. CRS Room bermula dari seorang ayah yang menitipkan ilmu dan namanya kepada tiga anaknya, lalu diteruskan bersama sebagai usaha keluarga.",
+      cerita2:"Karena itu, ruangnya dibuat seperti rumah yang menunggu kepulangan: hangat, lembut, dan homey. Ada sayang yang tak selalu pandai berkata-kata; ia hadir lewat hal-hal kecil — kamar yang rapi, foto yang apa adanya, kopi dan teh yang disiapkan, sambutan yang tenang.",
+      ceritaPenutup:"Singgahlah sebentar. Pulanglah dengan hati yang lebih ringan.",
+      footerBrand:"CRS Room by Primovia",
+      footerDesc:"Cynthia · Raynaldi · Satria — hangat seperti rumah, di Margonda Residence 3, Depok."
+    },
+    tampil:{cara:true,fasilitas:true,galeri:true,kamar:true,reservasi:true,aturan:true,tentang:true,faq:true},
+    urutan:["cara","fasilitas","galeri","kamar","reservasi","aturan","tentang","faq"]
+  },
   dpPersen: 50,                          // DP dari harga paket
   holdMenit: 30,                         // kamar hanya di-hold sementara selama ini; lewat tanpa DP lunas = batal otomatis
   maksBookingAktifPerWa: 2,              // batas booking aktif per nomor WA di perangkat ini (anti-spam)
@@ -1403,9 +1466,8 @@ const CONFIG = {
   bonusPerTamuCheckin: 20000,
   titikTemu: { nama:"Margonda Residence 3 (area D'Mall) — titik temu dikonfirmasi admin", patokan:"Tunggu di titik yang dikonfirmasi admin via WhatsApp. Jangan masuk lobi sendiri; admin menjemput dari titik ini.", mapsUrl:"https://www.google.com/maps/search/?api=1&query=-6.386772%2C106.826133" },
   admins: [
-    {kode:"ADM01", nama:"Admin Rani (contoh)", wa:"6281200000001"},
-    {kode:"ADM02", nama:"Admin Bimo (contoh)", wa:"6281200000002"},
-    {kode:"ADM03", nama:"Admin Sari (contoh)", wa:"6281200000003"}
+    {kode:"ADM01", nama:"Adm 1 (contoh DEMO)", wa:"6281282759493"},
+    {kode:"ADM02", nama:"Adm 2 (contoh DEMO)", wa:"6285719494023"}
   ]
 };
 /* ======================= akhir konfigurasi ======================= */
@@ -1424,6 +1486,15 @@ if((cfg.keunggulan||[]).includes("Kamar bersih")||(cfg.keunggulan||[]).includes(
 if((cfg.keunggulan||[]).length>3) cfg.keunggulan=CONFIG.keunggulan;
 if((cfg.faq||[]).some(([,a])=>(a||"").length>110)) cfg.faq=CONFIG.faq;
 if((cfg.aturan||"").length>220) cfg.aturan=CONFIG.aturan;
+if(!cfg.pins||typeof cfg.pins!=="object") cfg.pins=structuredClone(CONFIG.pins);
+["karyawan","owner","pengurus"].forEach(t=>{ if(!pinValidAwal(cfg.pins[t])) cfg.pins[t]=CONFIG.pins[t]; });
+function pinValidAwal(pin){ return /^[A-Za-z0-9]{4,12}$/.test(String(pin??"").trim()); }
+if(!cfg.tampilan||typeof cfg.tampilan!=="object") cfg.tampilan=structuredClone(CONFIG.tampilan);
+cfg.tampilan={...structuredClone(CONFIG.tampilan),...cfg.tampilan,
+  teks:{...CONFIG.tampilan.teks,...(cfg.tampilan.teks||{})},
+  tampil:{...CONFIG.tampilan.tampil,...(cfg.tampilan.tampil||{})}};
+if(!Array.isArray(cfg.tampilan.urutan)||cfg.tampilan.urutan.length!==8) cfg.tampilan.urutan=[...CONFIG.tampilan.urutan];
+if(Array.isArray(cfg.admins)&&cfg.admins.length&&cfg.admins.every(a=>/contoh/i.test(a.nama||""))&&cfg.admins.some(a=>/Rani|Bimo|Sari/.test(a.nama||""))) cfg.admins=structuredClone(CONFIG.admins);
 if(!Array.isArray(cfg.galeri)||cfg.galeri.some(x=>!x||typeof x!=="object"||/^https?:/.test(x.src||"")||!(x.alt||"").includes("Margonda")&&!(x.alt||"").includes("Depok"))) cfg.galeri=CONFIG.galeri; // galeri lama (listing/Unsplash) diganti foto CRS Room
 (cfg.kamar||[]).forEach(k=>{const d=CONFIG.kamar.find(x=>x.id===k.id); if(d&&!k.foto) k.foto=d.foto});
 (cfg.kamar||[]).forEach(k=>{const d=CONFIG.kamar.find(x=>x.id===k.id); if(d&&Object.values(k.harga||{}).some(v=>v<100000)) k.harga=structuredClone(d.harga)}); // katalog lama mulai <100rb -> Start 100K poster
@@ -1438,7 +1509,7 @@ function seedDemo(){
     mk("DMO-002","B205",now+2*h,12,"dp","ADM02",290000,145000,"Tamu Contoh B (fiktif)"),
     mk("DMO-003","A101",now-3*d,12,"checkout","ADM01",200000,100000,"Tamu Contoh C (fiktif)"),
     mk("DMO-004","A101",now-5*d,6,"checkout","ADM01",140000,70000,"Tamu Contoh D (fiktif)"),
-    mk("DMO-005","B205",now-2*d,3,"hangus","ADM03",130000,65000,"Tamu Contoh E tidak datang (fiktif)"),
+    mk("DMO-005","B205",now-2*d,3,"hangus","ADM02",130000,65000,"Tamu Contoh E tidak datang (fiktif)"),
     mk("DMO-006","A102",now-8*d,24,"checkout","ADM02",270000,135000,"Tamu Contoh F (fiktif)")
   ];
 }
@@ -1619,6 +1690,39 @@ function hitungPembukuan(bookings, cfg, now){
   const bonus=(cfg.admins||[]).reduce((a,adm)=>a+masuk.filter(b=>b.adminKode===adm.kode).length*(cfg.bonusPerTamuCheckin||0),0);
   return {pemasukanKamar,dpDiterima,pelunasan,nilaiDpHangus,sewaBulanan,bonus,untungBersih:pemasukanKamar+nilaiDpHangus-sewaBulanan-bonus,jumlahCheckin:masuk.length,jumlahHangus:dpHangus.length};
 }
+function kinerjaKaryawan(bookings, cfg, now){
+  const awal30=now-30*24*3600e3;
+  const daftar=[...(cfg.admins||[]).map(a=>({kode:a.kode,nama:a.nama})),
+    {kode:"",nama:"Langsung / tanpa admin"}];
+  return daftar.map(adm=>{
+    const milik=bookings.filter(b=>(b.adminKode||"")===adm.kode && b.mulai>=awal30);
+    const masuk=milik.filter(b=>["checkin","checkout"].includes(b.status));
+    const hariIni=milik.filter(b=>b.mulai>=awalHari(now)&&b.mulai<awalHari(now)+24*3600e3);
+    return {...adm,
+      pesanan:milik.length,
+      tamuMasuk:masuk.length,
+      tamuHariIni:hariIni.filter(b=>["checkin","checkout"].includes(b.status)).length,
+      pesananHariIni:hariIni.length,
+      pendapatan:masuk.reduce((a,b)=>a+Number(b.harga||0),0),
+      dpDiterima:milik.filter(b=>["dp","checkin","checkout","hangus"].includes(b.status)).reduce((a,b)=>a+Number(b.dp||0),0),
+      bonus:masuk.length*(cfg.bonusPerTamuCheckin||0),
+      tidakDatang:milik.filter(b=>b.status==="hangus").length,
+      batal:milik.filter(b=>["batal","kedaluwarsa"].includes(b.status)).length,
+      persenMasuk:milik.length?Math.round(masuk.length/milik.length*100):0,
+      link:adm.kode?"?ref="+adm.kode:""};
+  }).filter(a=>a.kode||a.pesanan>0);
+}
+const TINGKAT_AKUN={
+  karyawan:{nama:"Karyawan",ikon:"🧑‍💼",jobdesk:"Operasional tamu, kamar, dan konten harian",
+    tabs:[["hari","Hari Ini","hari"],["pesanan","Pesanan","pesanan"],["kamar","Kamar","kamar"],["konten","Konten","konten"]]},
+  owner:{nama:"Owner",ikon:"👑",jobdesk:"Kinerja karyawan, pembukuan, bonus, dan hasil tamu",
+    tabs:[["ringkasan","Ringkasan","hari"],["kinerja","Kinerja","tamu"],["pembukuan","Pembukuan","uang"],["laporan","Laporan","pesanan"]]},
+  pengurus:{nama:"Pengurus Web",ikon:"🎨",jobdesk:"Logo, tulisan, dan tampilan web tamu",
+    tabs:[["logo","Logo & Foto","kamera"],["tulisan","Tulisan","edit"],["tampilan","Tampilan","konten"],["pratinjau","Pratinjau","cek"]]}
+};
+function tabBolehTingkat(tingkat,tab){
+  const t=TINGKAT_AKUN[tingkat]; return !!t&&t.tabs.some(([id])=>id===tab);
+}
 function hitungBonusAdmin(bookings, cfg, now){
   return (cfg.admins||[]).map(adm=>{
     const milik=bookings.filter(b=>b.adminKode===adm.kode && b.mulai>=now-30*24*3600e3);
@@ -1639,35 +1743,59 @@ let templateBookingId = null;
    daftar tamu, template, dan pengaturan dirender HANYA setelah PIN benar,
    dan dihapus lagi dari DOM saat keluar. Sesi hanya di memori: refresh
    halaman kembali ke tampilan pelanggan. */
-let adminMasuk=false;
-function pinTersimpan(){ return cfg.adminPin || CONFIG.adminPin; }
+let adminMasuk=false, tingkatMasuk=null, tingkatPilihan="karyawan";
+function pinTingkat(tingkat){ return (cfg.pins&&cfg.pins[tingkat])||CONFIG.pins[tingkat]; }
+function pinTersimpan(){ return pinTingkat(tingkatMasuk||"owner"); }
+function bolehTab(tab){ return adminMasuk&&tabBolehTingkat(tingkatMasuk,tab); }
+function wajibTingkat(tingkat){
+  if(adminMasuk&&tingkatMasuk===tingkat) return true;
+  if(adminMasuk){ adminNotice="Menu itu bukan jobdesk tingkat akun ini."; renderAdmin(); }
+  return false;
+}
 function bukaLoginAdmin(){
   tutupLoginAdmin();
   const o=document.createElement("div"); o.className="overlay"; o.id="loginAdmin";
-  o.innerHTML=`<div class="card admin-confirm-card"><h3>Masuk Admin</h3>
-    <p>Khusus pengelola CRS Room.</p>
-    <label for="pinInput">Masukkan PIN Admin</label>
+  const pilihan=Object.entries(TINGKAT_AKUN).map(([id,t])=>{
+    const pin=pinTingkat(id), contoh=pin===CONFIG.pins[id];
+    return `<button type="button" class="login-pilihan" data-tingkat="${id}" aria-pressed="${tingkatPilihan===id}" onclick="pilihTingkat('${id}')">
+      <span class="login-ikon" aria-hidden="true">${t.ikon}</span>
+      <span><b>${t.nama}</b><span>${t.jobdesk}</span><br>
+      <span>${contoh?`PIN contoh DEMO: <strong>${pin}</strong>`:"PIN sudah diganti owner"}</span></span></button>`;
+  }).join("");
+  o.innerHTML=`<div class="card admin-confirm-card" style="max-width:520px;max-height:92vh;overflow:auto"><h3>Masuk Admin</h3>
+    <p>Pilih tingkat akun sesuai jobdesk, lalu masukkan PIN-nya.</p>
+    <div class="login-tingkat" role="group" aria-label="Pilih tingkat akun">${pilihan}</div>
+    <label for="pinInput" id="labelPin">PIN Karyawan</label>
     <input id="pinInput" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN">
-    <p class="note">PIN contoh DEMO: <strong>1234</strong></p>
+    <p class="note">DEMO: PIN contoh wajib diganti owner di versi berbayar/backend. Akun sungguhan multi-perangkat menyusul backend; data demo tersimpan di perangkat ini.</p>
     <div id="pinMsg"></div>
-    <div class="admin-confirm-actions"><button type="button" class="admin-btn" onclick="tutupLoginAdmin()">Batal</button><button type="button" class="admin-btn utama" onclick="masukAdmin()">Masuk Admin</button></div></div>`;
+    <div class="admin-confirm-actions"><button type="button" class="admin-btn" onclick="tutupLoginAdmin()">Batal</button><button type="button" class="admin-btn utama" onclick="masukAdmin()">Masuk</button></div></div>`;
   document.body.appendChild(o);
+  pilihTingkat(tingkatPilihan);
   $("pinInput").focus();
   $("pinInput").addEventListener("keydown",e=>{ if(e.key==="Enter") masukAdmin(); });
 }
+function pilihTingkat(tingkat){
+  tingkatPilihan=tingkat;
+  document.querySelectorAll(".login-pilihan").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.tingkat===tingkat)));
+  const label=$("labelPin"); if(label) label.textContent="PIN "+TINGKAT_AKUN[tingkat].nama;
+  const msg=$("pinMsg"); if(msg) msg.innerHTML="";
+}
 function tutupLoginAdmin(){ const o=$("loginAdmin"); if(o) o.remove(); }
 function masukAdmin(){
-  if(!cekPin($("pinInput").value, pinTersimpan())){
-    $("pinMsg").innerHTML='<div class="err">PIN salah. Coba lagi.</div>'; return;
+  if(!cekPin($("pinInput").value, pinTingkat(tingkatPilihan))){
+    $("pinMsg").innerHTML='<div class="err">PIN salah untuk tingkat ini. Coba lagi.</div>'; return;
   }
-  adminMasuk=true; tutupLoginAdmin();
+  adminMasuk=true; tingkatMasuk=tingkatPilihan; tutupLoginAdmin();
+  adminTab=TINGKAT_AKUN[tingkatMasuk].tabs[0][0];
   document.body.classList.add("admin-mode");
   $("viewGuest").classList.add("hidden");
   $("viewAdmin").classList.remove("hidden");
   render(); window.scrollTo(0,0);
 }
 function keluarAdmin(){
-  adminMasuk=false; templateBookingId=null; adminFormKamar=null; adminFormFasilitas=false; adminFormGaleri=false; draftFotoGaleri=""; adminNotice="";
+  adminMasuk=false; tingkatMasuk=null; templateBookingId=null; adminFormKamar=null; adminFormFasilitas=false; adminFormGaleri=false; draftFotoGaleri=""; adminNotice="";
+  draftLogoWeb=""; draftHeroWeb="";
   document.body.classList.remove("admin-mode");
   tutupKonfirmasiAdmin(); tutupPesanWA();
   $("viewAdmin").innerHTML="";           // hapus seluruh elemen admin dari DOM
@@ -1737,8 +1865,43 @@ function renderKontakGrid(kontak){
    +`<a class="kontak-kartu" href="https://www.facebook.com/search/top?q=Crs%20Room%20Margonda%20Residence%203%20Depok" target="_blank" rel="noopener" aria-label="Facebook Crs Room"><span class="kontak-panah" aria-hidden="true">↗</span><span class="fas-ikon">${IKON_SOSMED.facebook}</span><b>Facebook</b><small>Crs Room</small></a>`+wa;
 }
 
+const PALET_WEB={
+  hijau:{nama:"Hijau Logo",aksen:"#456236",tua:"#25371f",gelap:"#a8c69a"},
+  cokelat:{nama:"Cokelat Tanah",aksen:"#755842",tua:"#3d2c20",gelap:"#d3ab8a"},
+  olive:{nama:"Olive Tenang",aksen:"#5c7350",tua:"#2e3d28",gelap:"#b5d1a6"},
+  peach:{nama:"Peach Hangat",aksen:"#96682f",tua:"#4a3421",gelap:"#e3c493"}
+};
+function logoSrc(){ return (cfg.tampilan&&cfg.tampilan.logo)||"img/logo-crs.svg"; }
+function terapkanTampilan(){
+  const t=cfg.tampilan||CONFIG.tampilan, teks=t.teks||{};
+  document.querySelectorAll(".logo-crs,.footer-logo").forEach(img=>{ img.src=logoSrc(); });
+  const fav=document.querySelector('link[rel="icon"]'); if(fav&&t.logo) fav.href=t.logo;
+  const hero=$("heroFoto"); if(hero&&t.heroFoto) hero.src=t.heroFoto;
+  const set=(id,val)=>{ const el=$(id); if(el&&val) el.textContent=val; };
+  set("heroKicker",teks.heroKicker); set("heroNote",teks.heroNote); set("heroCaption",teks.heroCaption);
+  set("alur",teks.judulCara); set("fasilitas",teks.judulFasilitas); set("judulGaleri",teks.judulGaleri);
+  set("kamar",teks.judulKamar); set("reservasi",teks.judulReservasi); set("aturan",teks.judulAturan);
+  set("tentang",teks.judulTentang); set("faq",teks.judulFaq);
+  set("cerita1",teks.cerita1); set("cerita2",teks.cerita2); set("ceritaPenutup",teks.ceritaPenutup);
+  set("footerBrand",teks.footerBrand); set("footerDesc",teks.footerDesc);
+  const palet=PALET_WEB[t.palet]||PALET_WEB.hijau;
+  const gelap=document.documentElement.dataset.theme==="dark";
+  const root=document.documentElement.style;
+  root.setProperty("--clay",gelap?palet.gelap:palet.aksen);
+  root.setProperty("--primary-bg",gelap?palet.gelap:palet.aksen);
+  root.setProperty("--hijau-logo",gelap?palet.gelap:palet.aksen);
+  root.setProperty("--hijau-tua",palet.tua);
+  root.setProperty("--footer-bg",palet.tua);
+  const urutan=Array.isArray(t.urutan)?t.urutan:CONFIG.tampilan.urutan;
+  document.querySelectorAll("#viewGuest [data-sec]").forEach(el=>{
+    const id=el.dataset.sec, idx=urutan.indexOf(id);
+    el.style.order=String(10+(idx<0?99:idx));
+    el.style.display=(t.tampil&&t.tampil[id]===false)?"none":"";
+  });
+}
 function render(){
   bersihkanHold();
+  terapkanTampilan();
   $("bizName").textContent = cfg.namaUsaha;
   $("rulesText2").textContent = cfg.aturan;
   $("heroTagline").textContent = cfg.tagline||cfg.namaUsaha;
@@ -1892,6 +2055,7 @@ let pendingAdminAction=null, templateJenis="", adminFormKamar=null;
 let adminFormFasilitas=false, adminFormGaleri=false;
 let draftKelompokFasilitas="kamar", draftIkonFasilitas="umum", draftFotoGaleri="";
 let draftFotoKamar="", draftFotoDiubah=false;
+let draftLogoWeb="", draftHeroWeb="";
 
 const IKON_ADMIN={
  hari:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/>',
@@ -2208,7 +2372,7 @@ function formKamarHTML(){
   </div>`;
 }
 function bukaFormKamar(id){
-  if(!adminMasuk) return;
+  if(!wajibTingkat("karyawan")) return;
   adminFormKamar=id; adminTab="kamar";
   draftFotoKamar=id==="baru"?"":(kamarById(id)?.foto||"");
   draftFotoDiubah=false; adminNotice="";
@@ -2286,7 +2450,7 @@ function simpanCfgAman(){
   catch(e){ return false; }
 }
 function simpanKamar(){
-  if(!adminMasuk||adminFormKamar===null) return;
+  if(!wajibTingkat("karyawan")||adminFormKamar===null) return;
   const baru=adminFormKamar==="baru";
   const lama=baru?null:kamarById(adminFormKamar);
   const nama=$("rkNama").value.trim(), tipe=$("rkTipe").value.trim(), lantai=$("rkLantai").value.trim();
@@ -2336,14 +2500,14 @@ function renderGuestList(){
       <td data-label="Keadaan">${pillStatus(meta)}${b.risikoLabel==="Perlu verifikasi ketat"?'<br><small><strong>Periksa tamu lebih teliti</strong></small>':""}</td></tr>`;}).join("")
   }</tbody></table>`;
 }
-function unduhLaporan(){ if(!adminMasuk) return;
+function unduhLaporan(){ if(!wajibTingkat("owner")) return;
   const blob=new Blob(["\ufeff"+buatCSV(bookings,cfg)],{type:"text/csv;charset=utf-8"});
   const a=document.createElement("a"); a.href=URL.createObjectURL(blob);
   a.download="laporan-tamu-crs-room.csv"; a.click(); URL.revokeObjectURL(a.href);
   adminNotice="Berhasil! Laporan tamu sudah diunduh."; renderAdmin();
 }
 function unduhCSV(){ unduhLaporan(); }
-async function salinLaporan(btn){ if(!adminMasuk) return;
+async function salinLaporan(btn){ if(!wajibTingkat("owner")) return;
   try{
     await navigator.clipboard.writeText(laporanHarian(bookings,cfg,fmtWaktu,rp));
     adminNotice="Berhasil! Laporan sudah disalin. Tinggal tempel di WhatsApp.";
@@ -2464,7 +2628,7 @@ function pilihIkonFasilitas(ikon){
     btn.setAttribute("aria-pressed",String(PILIHAN_IKON_FASILITAS[i]&&PILIHAN_IKON_FASILITAS[i][0]===ikon)));
 }
 function simpanFasilitas(){
-  if(!adminMasuk) return;
+  if(!wajibTingkat("karyawan")) return;
   const nama=$("fasNama").value.trim();
   const semua=normalisasiFasilitas(cfg.fasilitasUmum||[]);
   const errorEl=$("adminFormFasilitasError");
@@ -2526,7 +2690,7 @@ async function pilihFotoGaleri(input){
   }finally{ input.value=""; }
 }
 function simpanFotoGaleri(){
-  if(!adminMasuk) return;
+  if(!wajibTingkat("karyawan")) return;
   const caption=$("galCaption").value.trim(), ket=$("galKet").value.trim()||"Foto CRS Room · DEMO contoh";
   const errorEl=$("adminFormGaleriError");
   if(!draftFotoGaleri){
@@ -2550,44 +2714,6 @@ function simpanFotoGaleri(){
   render();
 }
 
-function panelUangHTML(now){
-  const hari=ringkasanHariIni(now), p=hitungPembukuan(bookings,cfg,now);
-  const kartu=(label,val)=>`<div class="admin-money-card"><small>${label}</small><b>${rp(val)}</b></div>`;
-  const bonus=hitungBonusAdmin(bookings,cfg,now).map(a=>`<div class="admin-bonus">
-      <div class="admin-bonus-head"><span class="admin-guest-avatar" aria-hidden="true">${esc(String(a.nama||"?").trim().charAt(0).toUpperCase())}</span>
-      <div><strong>${esc(a.nama)}</strong><div class="admin-guest-sub">${a.booking} pesanan · ${a.checkin} tamu masuk kamar</div></div></div>
-      <div class="admin-bonus-num">${rp(a.bonus)}</div>
-      <div class="admin-guest-sub">Bonus admin 30 hari terakhir</div>
-      <button type="button" class="admin-btn" onclick="salinTautanAdmin('${esc(a.kode)}',this)">${ikonAdmin("salin")}Salin Tautan Khusus</button>
-    </div>`).join("");
-  return `<div class="admin-panel-head"><div><h3>Uang</h3><p>Lihat uang masuk dan bonus admin.</p></div></div>
-    <section class="admin-section-card"><h4>Uang masuk hari ini</h4>
-      <div class="admin-summary-num">${rp(hari.uang)}</div>
-      <p class="note">Dari DP dan sisa pembayaran tamu hari ini. Deposit tidak dihitung karena dikembalikan ke tamu.</p>
-    </section>
-    <section class="admin-section-card"><h4>Ringkasan 30 hari terakhir</h4>
-      <p class="note">Angka contoh DEMO dari data di perangkat ini.</p>
-      <div class="admin-money-grid">
-        ${kartu("Uang dari kamar",p.pemasukanKamar)}${kartu("DP yang masuk",p.dpDiterima)}
-        ${kartu("Sisa dibayar tamu",p.pelunasan)}${kartu("DP tamu tidak datang",p.nilaiDpHangus)}
-        ${kartu("Sewa kamar ke pemilik",p.sewaBulanan)}${kartu("Bonus admin",p.bonus)}
-        ${kartu("Sisa uang (demo)",p.untungBersih)}
-        <div class="admin-money-card"><small>Tamu masuk / tidak datang</small><b>${p.jumlahCheckin} / ${p.jumlahHangus}</b></div>
-      </div>
-    </section>
-    <section class="admin-section-card"><h4>Bonus admin</h4>
-      <p class="note">Bonus dihitung dari tamu yang benar-benar masuk kamar, bukan pesanan palsu.</p>
-      <div class="admin-bonus-grid">${bonus}</div>
-    </section>
-    <section class="admin-section-card"><h4>Daftar tamu & laporan</h4>
-      <p class="note">Semua pesanan otomatis tercatat di sini.</p>
-      <div class="admin-report-actions">
-        <button type="button" class="admin-btn utama" onclick="unduhLaporan()">${ikonAdmin("unduh")}Unduh Laporan</button>
-        <button type="button" class="admin-btn" onclick="salinLaporan(this)">${ikonAdmin("salin")}Salin Laporan</button>
-      </div>
-      <div class="scrollx" id="guestList"></div>
-    </section>`;
-}
 async function salinTautanAdmin(kode,btn){
   const tautan=location.origin+location.pathname+"?ref="+encodeURIComponent(kode);
   try{ await navigator.clipboard.writeText(tautan); btn.innerHTML=`${ikonAdmin("cek")}Tautan Tersalin`; }
@@ -2599,7 +2725,10 @@ function panelPengaturanHTML(){
   <section class="admin-section-card admin-settings">
     <label for="cName">Nama usaha</label><input id="cName">
     <label for="cWa">Nomor WhatsApp pengelola</label><input id="cWa" inputmode="tel" placeholder="Contoh: 6285719494023">
-    <label for="cPin">PIN admin</label><input id="cPin" autocomplete="new-password" placeholder="4 sampai 12 huruf/angka">
+    <label for="cPinKaryawan">PIN Karyawan</label><input id="cPinKaryawan" autocomplete="new-password" placeholder="4 sampai 12 huruf/angka">
+    <label for="cPinOwner">PIN Owner</label><input id="cPinOwner" autocomplete="new-password" placeholder="4 sampai 12 huruf/angka">
+    <label for="cPinPengurus">PIN Pengurus Web</label><input id="cPinPengurus" autocomplete="new-password" placeholder="4 sampai 12 huruf/angka">
+    <p class="note">PIN contoh DEMO karyawan 1111, owner 2222, pengurus 3333. Ganti ketiganya dan buat berbeda satu sama lain.</p>
     <div class="admin-form-grid duo">
       <div><label for="cDp">DP dari harga kamar (%)</label><input id="cDp" type="number" min="0" max="100" inputmode="numeric"></div>
       <div><label for="cDeposit">Deposit tamu (Rp)</label><input id="cDeposit" type="number" min="0" inputmode="numeric"></div>
@@ -2661,51 +2790,343 @@ function panelPesananHTML(){
     <p class="note" id="adminFeedInfo" aria-live="polite"></p>
     <div class="admin-feed" id="adminFeedPesanan"></div>`;
 }
+
+/* ---------- Owner: kinerja, pembukuan, bonus, hasil tamu ---------- */
+function panelRingkasanOwnerHTML(now){
+  const hari=ringkasanHariIni(now), p=hitungPembukuan(bookings,cfg,now);
+  const r=ringkasanOkupansi(bookings,cfg,now), perlu=perluDitangani(now).length;
+  const kartu=(label,val,note)=>`<div class="admin-summary-card"><div class="admin-summary-num">${val}</div>
+    <div class="admin-summary-label">${label}</div><div class="admin-summary-note">${note}</div></div>`;
+  return `<div class="admin-panel-head"><div><h3>Ringkasan Owner</h3>
+      <p>Operasional ringkas saja. Tamu ditangani karyawan.</p></div></div>
+    <div class="admin-summary">
+      ${kartu("Uang masuk hari ini",rp(hari.uang),"DP + sisa pembayaran, tanpa deposit")}
+      ${kartu("Tamu datang hari ini",hari.datang,"termasuk menunggu DP")}
+      ${kartu("Kamar kosong",hari.kosong,`dari ${hari.total} kamar · terisi ${r.terisi}, menunggu DP ${r.hold}`)}
+      ${kartu("Perlu ditangani karyawan",perlu,"pesanan aktif hari ini")}
+      ${kartu("Uang dari kamar 30 hari",rp(p.pemasukanKamar),`${p.jumlahCheckin} tamu masuk kamar`)}
+      ${kartu("Sisa uang 30 hari (demo)",rp(p.untungBersih),"setelah sewa kamar & bonus admin")}
+    </div>
+    <section class="admin-section-card"><h4>Jobdesk Owner</h4>
+      <p class="note">Lihat kinerja tiap karyawan, hitung semua pembukuan, bonus, dan hasil tamu dari tiap karyawan di tab Kinerja, Pembukuan, dan Laporan. Mengubah logo/tulisan/tampilan web adalah jobdesk Pengurus Web.</p>
+    </section>`;
+}
+function panelKinerjaHTML(now){
+  const daftar=kinerjaKaryawan(bookings,cfg,now);
+  const maks=Math.max(1,...daftar.map(a=>a.tamuMasuk));
+  return `<div class="admin-panel-head"><div><h3>Kinerja Karyawan</h3>
+      <p>30 hari terakhir, dihitung dari pesanan tercatat per admin pengantar. Nama karyawan contoh DEMO.</p></div></div>
+    <div class="owner-grid">${daftar.map(a=>`<article class="owner-card">
+      <div class="admin-bonus-head"><span class="admin-guest-avatar" aria-hidden="true">${esc(String(a.nama||"?").trim().charAt(0).toUpperCase())}</span>
+      <div><h4>${esc(a.nama)}</h4><div class="admin-guest-sub">${a.kode?`Kode ${esc(a.kode)} · tautan khusus ${esc(a.link)}`:"Tamu datang langsung"}</div></div></div>
+      <div class="owner-bar" aria-hidden="true"><i style="width:${Math.round(a.tamuMasuk/maks*100)}%"></i></div>
+      <div class="owner-angka">
+        <div><small>Pesanan masuk</small><b>${a.pesanan}</b></div>
+        <div><small>Tamu masuk kamar</small><b>${a.tamuMasuk} (${a.persenMasuk}%)</b></div>
+        <div><small>Hari ini: pesanan / masuk</small><b>${a.pesananHariIni} / ${a.tamuHariIni}</b></div>
+        <div><small>Hasil tamu (pendapatan)</small><b>${rp(a.pendapatan)}</b></div>
+        <div><small>DP diterima</small><b>${rp(a.dpDiterima)}</b></div>
+        <div><small>Bonus karyawan</small><b>${rp(a.bonus)}</b></div>
+        <div><small>Tidak datang</small><b>${a.tidakDatang}</b></div>
+        <div><small>Batal / waktu habis</small><b>${a.batal}</b></div>
+      </div>
+      ${a.kode?`<button type="button" class="admin-btn" style="margin-top:14px" onclick="salinTautanAdmin('${esc(a.kode)}',this)">${ikonAdmin("salin")}Salin Tautan Khusus</button>`:""}
+    </article>`).join("")}</div>
+    <p class="note">Bonus dihitung ${rp(cfg.bonusPerTamuCheckin||0)} per tamu yang benar-benar masuk kamar, bukan pesanan palsu. Angka dari data demo di perangkat ini, tidak dikarang di luar pesanan tercatat.</p>`;
+}
+function panelPembukuanHTML(now){
+  const hari=ringkasanHariIni(now), p=hitungPembukuan(bookings,cfg,now);
+  const kartu=(label,val)=>`<div class="admin-money-card"><small>${label}</small><b>${rp(val)}</b></div>`;
+  return `<div class="admin-panel-head"><div><h3>Pembukuan</h3>
+      <p>Semua uang usaha, dihitung otomatis dari pesanan tercatat.</p></div></div>
+    <section class="admin-section-card"><h4>Uang masuk hari ini</h4>
+      <div class="admin-summary-num">${rp(hari.uang)}</div>
+      <p class="note">Dari DP dan sisa pembayaran tamu hari ini. Deposit tidak dihitung karena dikembalikan ke tamu.</p>
+    </section>
+    <section class="admin-section-card"><h4>Ringkasan 30 hari terakhir</h4>
+      <p class="note">Angka contoh DEMO dari data di perangkat ini.</p>
+      <div class="admin-money-grid">
+        ${kartu("Uang dari kamar",p.pemasukanKamar)}${kartu("DP yang masuk",p.dpDiterima)}
+        ${kartu("Sisa dibayar tamu",p.pelunasan)}${kartu("DP tamu tidak datang",p.nilaiDpHangus)}
+        ${kartu("Sewa kamar ke pemilik",p.sewaBulanan)}${kartu("Bonus semua karyawan",p.bonus)}
+        ${kartu("Sisa uang (demo)",p.untungBersih)}
+        <div class="admin-money-card"><small>Tamu masuk / tidak datang</small><b>${p.jumlahCheckin} / ${p.jumlahHangus}</b></div>
+      </div>
+    </section>`;
+}
+function panelLaporanHTML(now){
+  const daftar=kinerjaKaryawan(bookings,cfg,now);
+  return `<div class="admin-panel-head"><div><h3>Laporan</h3>
+      <p>Hasil tamu tiap karyawan dan daftar tamu untuk diunduh.</p></div></div>
+    <section class="admin-section-card"><h4>Bonus & hasil tamu tiap karyawan (30 hari)</h4>
+      <div class="scrollx"><table><thead><tr><th>Karyawan</th><th>Pesanan</th><th>Tamu masuk</th><th>Pendapatan</th><th>Bonus</th></tr></thead>
+      <tbody>${daftar.map(a=>`<tr><td data-label="Karyawan"><b>${esc(a.nama)}</b></td>
+        <td data-label="Pesanan">${a.pesanan}</td><td data-label="Tamu masuk">${a.tamuMasuk}</td>
+        <td data-label="Pendapatan">${rp(a.pendapatan)}</td><td data-label="Bonus">${rp(a.bonus)}</td></tr>`).join("")}</tbody></table></div>
+    </section>
+    <section class="admin-section-card"><h4>Daftar tamu & unduh laporan</h4>
+      <p class="note">Semua pesanan otomatis tercatat di sini.</p>
+      <div class="admin-report-actions">
+        <button type="button" class="admin-btn utama" onclick="unduhLaporan()">${ikonAdmin("unduh")}Unduh Laporan</button>
+        <button type="button" class="admin-btn" onclick="salinLaporan(this)">${ikonAdmin("salin")}Salin Laporan</button>
+      </div>
+      <div class="scrollx" id="guestList"></div>
+    </section>`;
+}
+
+/* ---------- Pengurus Web: logo, tulisan, tampilan ---------- */
+function simpanTampilan(berhasil){
+  if(!wajibTingkat("pengurus")) return false;
+  if(!simpanCfgAman()){
+    adminNotice="Belum bisa disimpan. Memori perangkat penuh, coba foto lebih kecil.";
+    render(); return false;
+  }
+  adminNotice=berhasil; render(); return true;
+}
+function panelLogoWebHTML(){
+  const logo=draftLogoWeb||logoSrc(), hero=draftHeroWeb||cfg.tampilan.heroFoto||"img/kamar-biru.svg";
+  return `<div class="admin-panel-head"><div><h3>Logo & Foto Utama</h3>
+      <p>Ganti logo dan foto besar di halaman tamu. Pratinjau langsung terlihat di bawah.</p></div></div>
+    <section class="admin-form-card"><h4>Logo CRS Room</h4>
+      <img class="web-logo-preview" id="pratinjauLogoWeb" src="${esc(logo)}" alt="Pratinjau logo">
+      <div class="admin-photo-actions">
+        <label class="admin-btn utama admin-file-btn">${ikonAdmin("kamera")}Pilih Logo Baru
+          <input type="file" accept="image/*" onchange="pilihFotoWeb(this,'logo')"></label>
+        <button type="button" class="admin-btn" onclick="simpanFotoWeb('logo')">${ikonAdmin("cek")}Simpan Logo</button>
+      </div>
+      <p class="note">Logo tampil di atas halaman, bawah halaman, dan ikon tab browser.</p>
+    </section>
+    <section class="admin-form-card"><h4>Foto utama halaman tamu</h4>
+      <div class="admin-photo-preview"><img id="pratinjauHeroWeb" src="${esc(hero)}" alt="Pratinjau foto utama"></div>
+      <div class="admin-photo-actions">
+        <label class="admin-btn utama admin-file-btn">${ikonAdmin("kamera")}Pilih Foto Utama
+          <input type="file" accept="image/*" onchange="pilihFotoWeb(this,'hero')"></label>
+        <button type="button" class="admin-btn" onclick="simpanFotoWeb('hero')">${ikonAdmin("cek")}Simpan Foto Utama</button>
+      </div>
+      <p class="note">DEMO: logo dan foto disimpan di perangkat ini saja. Penyimpanan bersama menyusul backend.</p>
+    </section>`;
+}
+async function pilihFotoWeb(input,jenis){
+  if(!wajibTingkat("pengurus")) return;
+  const file=input.files&&input.files[0]; if(!file) return;
+  if(!file.type.startsWith("image/")){ adminNotice="File ini bukan gambar. Pilih foto/logo dari galeri ya."; renderAdmin(); return; }
+  try{
+    const hasil=await kompresFotoKamar(file);
+    if(jenis==="logo"){ draftLogoWeb=hasil; const el=$("pratinjauLogoWeb"); if(el) el.src=hasil; }
+    else { draftHeroWeb=hasil; const el=$("pratinjauHeroWeb"); if(el) el.src=hasil; }
+    adminNotice="Pratinjau sudah berubah. Tekan tombol Simpan supaya tampil untuk tamu.";
+    const n=$("adminNotice"); if(n) n.innerHTML=`<span class="admin-notice-ikon">${ikonAdmin("cek")}</span><span>${esc(adminNotice)}</span>`;
+  }catch(e){ adminNotice="Gambar belum bisa dibuka. Coba gambar lain ya."; renderAdmin(); }
+  finally{ input.value=""; }
+}
+function simpanFotoWeb(jenis){
+  if(!wajibTingkat("pengurus")) return;
+  if(jenis==="logo"){
+    if(!draftLogoWeb){ adminNotice="Pilih logo baru dulu, lalu tekan Simpan Logo."; renderAdmin(); return; }
+    cfg.tampilan.logo=draftLogoWeb; draftLogoWeb="";
+    simpanTampilan("Berhasil! Logo baru sudah tampil untuk tamu.");
+  }else{
+    if(!draftHeroWeb){ adminNotice="Pilih foto utama dulu, lalu tekan Simpan Foto Utama."; renderAdmin(); return; }
+    cfg.tampilan.heroFoto=draftHeroWeb; draftHeroWeb="";
+    simpanTampilan("Berhasil! Foto utama baru sudah tampil untuk tamu.");
+  }
+}
+function panelTulisanHTML(){
+  const t=cfg.tampilan.teks, unggul=[...(cfg.keunggulan||[]),"","",""].slice(0,3);
+  const field=(id,label,val,area)=>`<label for="${id}">${label}</label>${area
+    ?`<textarea id="${id}" rows="3" oninput="pratinjauTulisan()">${esc(val||"")}</textarea>`
+    :`<input id="${id}" value="${esc(val||"")}" oninput="pratinjauTulisan()">`}`;
+  return `<div class="admin-panel-head"><div><h3>Tulisan Web Tamu</h3>
+      <p>Ubah kata-kata di halaman tamu. Kotak pratinjau di bawah berubah langsung.</p></div></div>
+    <section class="admin-form-card"><h4>Bagian atas halaman</h4>
+      ${field("twKicker","Tulisan kecil di atas judul",t.heroKicker)}
+      ${field("twJudul","Judul besar",cfg.tagline)}
+      ${field("twLead","Kalimat pembuka",cfg.lokasi,true)}
+      ${field("twUnggul1","Keunggulan 1",unggul[0])}
+      ${field("twUnggul2","Keunggulan 2",unggul[1])}
+      ${field("twUnggul3","Keunggulan 3",unggul[2])}
+      ${field("twNote","Catatan di bawah tombol pesan",t.heroNote,true)}
+      ${field("twCaption","Tulisan di bawah foto utama",t.heroCaption)}
+    </section>
+    <section class="admin-form-card"><h4>Judul tiap bagian</h4>
+      ${field("twJudulCara","Judul cara pesan",t.judulCara)}
+      ${field("twJudulFasilitas","Judul fasilitas",t.judulFasilitas)}
+      ${field("twJudulGaleri","Judul galeri",t.judulGaleri)}
+      ${field("twJudulKamar","Judul kamar",t.judulKamar)}
+      ${field("twJudulReservasi","Judul reservasi",t.judulReservasi)}
+      ${field("twJudulAturan","Judul aturan",t.judulAturan)}
+      ${field("twJudulTentang","Judul cerita kami",t.judulTentang)}
+      ${field("twJudulFaq","Judul pertanyaan tamu",t.judulFaq)}
+    </section>
+    <section class="admin-form-card"><h4>Cerita kami & bawah halaman</h4>
+      ${field("twCerita1","Cerita paragraf 1",t.cerita1,true)}
+      ${field("twCerita2","Cerita paragraf 2",t.cerita2,true)}
+      ${field("twCeritaPenutup","Kalimat penutup cerita",t.ceritaPenutup)}
+      ${field("twFooterBrand","Nama di bawah halaman",t.footerBrand)}
+      ${field("twFooterDesc","Keterangan di bawah halaman",t.footerDesc,true)}
+    </section>
+    <section class="admin-form-card"><h4>Pratinjau langsung</h4>
+      <div class="web-preview"><div class="web-preview-isi">
+        <img class="web-preview-logo" src="${esc(logoSrc())}" alt="Logo">
+        <p class="kicker" id="pvKicker">${esc(t.heroKicker)}</p>
+        <h4 id="pvJudul">${esc(cfg.tagline)}</h4>
+        <p id="pvLead">${esc(cfg.lokasi)}</p>
+        <div class="chips" id="pvUnggul">${unggul.filter(Boolean).map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div>
+      </div></div>
+    </section>
+    <button type="button" class="admin-btn utama admin-save-room" onclick="simpanTulisan()">${ikonAdmin("cek")}Simpan Tulisan</button>`;
+}
+function pratinjauTulisan(){
+  const v=id=>{ const el=$(id); return el?el.value:""; };
+  if($("pvKicker")) $("pvKicker").textContent=v("twKicker");
+  if($("pvJudul")) $("pvJudul").textContent=v("twJudul");
+  if($("pvLead")) $("pvLead").textContent=v("twLead");
+  if($("pvUnggul")) $("pvUnggul").innerHTML=[v("twUnggul1"),v("twUnggul2"),v("twUnggul3")]
+    .filter(x=>x.trim()).map(x=>`<span class="chip">${esc(x)}</span>`).join("");
+}
+function simpanTulisan(){
+  if(!wajibTingkat("pengurus")) return;
+  const v=id=>{ const el=$(id); return el?el.value.trim():""; };
+  if(!v("twJudul")||!v("twLead")){
+    adminNotice="Judul besar dan kalimat pembuka jangan kosong ya."; renderAdmin(); return;
+  }
+  cfg.tagline=v("twJudul"); cfg.lokasi=v("twLead");
+  cfg.keunggulan=[v("twUnggul1"),v("twUnggul2"),v("twUnggul3")].filter(Boolean);
+  Object.assign(cfg.tampilan.teks,{
+    heroKicker:v("twKicker"),heroNote:v("twNote"),heroCaption:v("twCaption"),
+    judulCara:v("twJudulCara"),judulFasilitas:v("twJudulFasilitas"),judulGaleri:v("twJudulGaleri"),
+    judulKamar:v("twJudulKamar"),judulReservasi:v("twJudulReservasi"),judulAturan:v("twJudulAturan"),
+    judulTentang:v("twJudulTentang"),judulFaq:v("twJudulFaq"),
+    cerita1:v("twCerita1"),cerita2:v("twCerita2"),ceritaPenutup:v("twCeritaPenutup"),
+    footerBrand:v("twFooterBrand"),footerDesc:v("twFooterDesc")});
+  simpanTampilan("Berhasil! Tulisan web tamu sudah diperbarui.");
+}
+const NAMA_SECTION={cara:"Cara pesan",fasilitas:"Fasilitas",galeri:"Galeri",kamar:"Kamar",
+  reservasi:"Reservasi",aturan:"Aturan",tentang:"Cerita kami",faq:"Pertanyaan tamu"};
+function panelTampilanHTML(){
+  const t=cfg.tampilan;
+  return `<div class="admin-panel-head"><div><h3>Tampilan Web Tamu</h3>
+      <p>Pilih warna, lalu atur bagian mana yang tampil dan urutannya.</p></div></div>
+    <section class="admin-form-card"><h4>Warna utama tombol</h4>
+      <div class="palet-grid">${Object.entries(PALET_WEB).map(([id,p])=>`
+        <button type="button" class="palet-pilihan" aria-pressed="${t.palet===id}" onclick="pilihPalet('${id}')">
+          <span class="palet-swatch"><i style="background:${p.aksen}"></i><i style="background:${p.tua}"></i><i style="background:#f6efe1"></i></span>
+          ${p.nama}${t.palet===id?" ✓ dipakai":""}</button>`).join("")}
+      </div>
+    </section>
+    <section class="admin-form-card"><h4>Urutan & tampil / sembunyi bagian</h4>
+      <p class="note">Tekan ↑ ↓ untuk memindah urutan. Tekan Tampil/Sembunyi untuk menyalakan atau mematikan bagian di web tamu.</p>
+      ${t.urutan.map((id,i)=>`<div class="section-row"><b>${i+1}. ${NAMA_SECTION[id]||id}</b>
+        <button type="button" aria-label="Naikkan ${NAMA_SECTION[id]||id}" onclick="pindahSection('${id}',-1)" ${i===0?"disabled":""}>↑</button>
+        <button type="button" aria-label="Turunkan ${NAMA_SECTION[id]||id}" onclick="pindahSection('${id}',1)" ${i===t.urutan.length-1?"disabled":""}>↓</button>
+        <button type="button" aria-pressed="${t.tampil[id]!==false}" onclick="toggleSection('${id}')">${t.tampil[id]!==false?"Tampil":"Sembunyi"}</button>
+      </div>`).join("")}
+    </section>
+    <section class="admin-form-card"><h4>Kembali ke tampilan awal</h4>
+      <p class="note">Logo, foto utama, warna, tulisan, dan urutan bagian kembali seperti semula. Data kamar dan pesanan tidak berubah.</p>
+      <button type="button" class="admin-btn bahaya" onclick="mintaKonfirmasiAdmin('reset-tampilan','')">${ikonAdmin("hapus")}Kembalikan Tampilan Awal</button>
+    </section>`;
+}
+function pilihPalet(id){
+  if(!wajibTingkat("pengurus")) return;
+  cfg.tampilan.palet=id;
+  simpanTampilan(`Berhasil! Warna ${PALET_WEB[id].nama} sudah dipakai.`);
+}
+function pindahSection(id,arah){
+  if(!wajibTingkat("pengurus")) return;
+  const u=cfg.tampilan.urutan, i=u.indexOf(id), j=i+arah;
+  if(i<0||j<0||j>=u.length) return;
+  [u[i],u[j]]=[u[j],u[i]];
+  simpanTampilan(`Berhasil! Urutan ${NAMA_SECTION[id]} sudah dipindah.`);
+}
+function toggleSection(id){
+  if(!wajibTingkat("pengurus")) return;
+  cfg.tampilan.tampil[id]=cfg.tampilan.tampil[id]===false?true:false;
+  simpanTampilan(cfg.tampilan.tampil[id]
+    ?`Berhasil! Bagian ${NAMA_SECTION[id]} sekarang tampil.`
+    :`Berhasil! Bagian ${NAMA_SECTION[id]} sekarang disembunyikan.`);
+}
+function panelPratinjauHTML(){
+  const t=cfg.tampilan;
+  return `<div class="admin-panel-head"><div><h3>Pratinjau Web Tamu</h3>
+      <p>Beginilah tampilan yang dilihat tamu sekarang.</p></div></div>
+    <div class="web-preview">
+      <img class="foto" src="${esc(t.heroFoto||"img/kamar-biru.svg")}" alt="Foto utama web tamu">
+      <div class="web-preview-isi">
+        <img class="web-preview-logo" src="${esc(logoSrc())}" alt="Logo CRS Room">
+        <p class="kicker">${esc(t.teks.heroKicker)}</p>
+        <h4>${esc(cfg.tagline)}</h4>
+        <p>${esc(cfg.lokasi)}</p>
+        <div class="chips">${(cfg.keunggulan||[]).map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div>
+        <p class="note"><strong>Bagian yang tampil berurutan:</strong>
+          ${t.urutan.filter(id=>t.tampil[id]!==false).map(id=>NAMA_SECTION[id]).join(" → ")||"tidak ada"}</p>
+        <p class="note"><strong>Warna:</strong> ${(PALET_WEB[t.palet]||PALET_WEB.hijau).nama} · <strong>DEMO:</strong> perubahan tersimpan di perangkat ini.</p>
+      </div>
+    </div>
+    <button type="button" class="admin-btn utama" style="margin-top:16px" onclick="keluarAdmin()">${ikonAdmin("cek")}Lihat Web Tamu Asli</button>`;
+}
+
 function renderAdmin(){
-  if(!adminMasuk){ $("viewAdmin").innerHTML=""; return; }
+  if(!adminMasuk||!tingkatMasuk){ $("viewAdmin").innerHTML=""; return; }
   document.body.classList.add("admin-mode");
+  const tingkat=TINGKAT_AKUN[tingkatMasuk];
+  if(adminTab!=="pengaturan"&&!tabBolehTingkat(tingkatMasuk,adminTab))
+    adminTab=tingkat.tabs[0][0];
+  if(adminTab==="pengaturan"&&tingkatMasuk!=="owner")
+    adminTab=tingkat.tabs[0][0];
   const now=Date.now(), perlu=perluDitangani(now).length;
   const tab=(id,label,ikon,badge="")=>`<button type="button" role="tab" id="tab-admin-${id}"
     aria-selected="${adminTab===id}" aria-controls="panel-admin-${id}" tabindex="${adminTab===id?0:-1}"
     class="admin-tab" onclick="gantiTabAdmin('${id}')">${ikonAdmin(ikon)}<span>${label}</span>${badge}</button>`;
   const panel=(id,isi)=>`<section role="tabpanel" id="panel-admin-${id}" aria-labelledby="tab-admin-${id}"
     class="admin-panel" ${adminTab===id?"":"hidden"}>${isi}</section>`;
+  const isiPanel={
+    hari:()=>panelHariHTML(now), pesanan:()=>panelPesananHTML(),
+    kamar:()=>panelKamarHTML(now), konten:()=>panelKontenHTML(),
+    ringkasan:()=>panelRingkasanOwnerHTML(now), kinerja:()=>panelKinerjaHTML(now),
+    pembukuan:()=>panelPembukuanHTML(now), laporan:()=>panelLaporanHTML(now),
+    logo:()=>panelLogoWebHTML(), tulisan:()=>panelTulisanHTML(),
+    tampilan:()=>panelTampilanHTML(), pratinjau:()=>panelPratinjauHTML()
+  };
+  const bantuan={
+    karyawan:"Di kartu tamu, tombol hijau adalah langkah berikutnya. Sebelum berubah, akan ada pertanyaan “Ya / Batal”.",
+    owner:"Lihat kinerja karyawan, pembukuan, bonus, dan hasil tamu. Operasional tamu ditangani karyawan.",
+    pengurus:"Ubah logo, tulisan, dan tampilan web tamu. Lihat hasilnya di tab Pratinjau."
+  }[tingkatMasuk];
   $("viewAdmin").innerHTML=`<div class="admin-shell">
     <div class="admin-top">
-      <img class="admin-avatar" src="img/logo-crs.svg" alt="Logo CRS Room">
-      <div><h2>Halo, Admin 👋</h2><p>CRS Room · Margonda Residence 3 · <strong>DEMO</strong></p></div>
+      <img class="admin-avatar" src="${esc(logoSrc())}" alt="Logo CRS Room">
+      <div><h2>Halo, ${tingkat.nama} 👋<span class="role-badge">${tingkat.nama}</span></h2>
+      <p>${tingkat.jobdesk} · CRS Room · <strong>DEMO</strong></p></div>
       <div class="admin-top-aksi">
-        <button type="button" class="admin-icon-btn" onclick="gantiTabAdmin('pengaturan')" aria-label="Pengaturan">${ikonAdmin("pengaturan")}<span class="admin-btn-label">Pengaturan</span></button>
+        ${tingkatMasuk==="owner"?`<button type="button" class="admin-icon-btn" onclick="gantiTabAdmin('pengaturan')" aria-label="Pengaturan usaha">${ikonAdmin("pengaturan")}<span class="admin-btn-label">Pengaturan</span></button>`:""}
         <button type="button" class="admin-icon-btn" onclick="keluarAdmin()" aria-label="Keluar admin">${ikonAdmin("keluar")}<span class="admin-btn-label">Keluar</span></button>
       </div>
     </div>
     <div class="admin-help"><span class="admin-help-ikon">${ikonAdmin("bantuan")}</span>
-      <div><strong>Bingung? Ikuti tombol hijau.</strong>
-      <span>Di kartu tamu, tombol hijau adalah langkah berikutnya. Sebelum berubah, akan ada pertanyaan “Ya / Batal”.</span></div>
+      <div><strong>Jobdesk ${tingkat.nama}: ${tingkat.jobdesk}.</strong>
+      <span>${bantuan}</span></div>
     </div>
     ${adminNotice?`<div class="admin-notice" role="status" aria-live="polite" tabindex="-1" id="adminNotice">
       <span class="admin-notice-ikon">${ikonAdmin("cek")}</span><span>${esc(adminNotice)}</span>
       <button type="button" aria-label="Tutup pesan berhasil" onclick="adminNotice='';renderAdmin()">×</button></div>`:""}
-    <nav class="admin-tabs" role="tablist" aria-label="Menu admin">
-      ${tab("hari","Hari Ini","hari")}
-      ${tab("pesanan","Pesanan","pesanan",perlu?`<span class="admin-tab-badge" aria-label="${perlu} perlu ditangani">${perlu}</span>`:"")}
-      ${tab("kamar","Kamar","kamar")}
-      ${tab("uang","Uang","uang")}
-      ${tab("konten","Konten","konten")}
+    <nav class="admin-tabs" role="tablist" aria-label="Menu ${tingkat.nama}" style="grid-template-columns:repeat(${tingkat.tabs.length},minmax(0,1fr))">
+      ${tingkat.tabs.map(([id,label,ikon])=>tab(id,label,ikon,
+        id==="pesanan"&&perlu?`<span class="admin-tab-badge" aria-label="${perlu} perlu ditangani">${perlu}</span>`:"")).join("")}
     </nav>
-    ${panel("hari",panelHariHTML(now))}
-    ${panel("pesanan",panelPesananHTML())}
-    ${panel("kamar",panelKamarHTML(now))}
-    ${panel("uang",panelUangHTML(now))}
-    ${panel("konten",panelKontenHTML())}
-    ${adminTab==="pengaturan"?`<section class="admin-panel" aria-label="Pengaturan">${panelPengaturanHTML()}</section>`:""}
+    ${tingkat.tabs.map(([id])=>panel(id,isiPanel[id]())).join("")}
+    ${adminTab==="pengaturan"&&tingkatMasuk==="owner"?`<section class="admin-panel" aria-label="Pengaturan usaha">${panelPengaturanHTML()}</section>`:""}
   </div>`;
-  renderFeedHariIni();
-  renderFeedPesanan();
-  renderGuestList();
-  if(adminTab==="pengaturan") renderConfigForm();
+  if(tingkatMasuk==="karyawan"){ renderFeedHariIni(); renderFeedPesanan(); }
+  if(tingkatMasuk==="owner") renderGuestList();
+  if(adminTab==="pengaturan"&&tingkatMasuk==="owner") renderConfigForm();
 }
 function gantiTabAdmin(tab){
+  if(tab==="pengaturan"){
+    if(tingkatMasuk!=="owner"){ adminNotice="Pengaturan usaha hanya untuk Owner."; renderAdmin(); return; }
+  }else if(!tabBolehTingkat(tingkatMasuk,tab)){
+    adminNotice="Menu itu bukan jobdesk tingkat akun ini."; renderAdmin(); return;
+  }
   adminTab=tab;
   if(tab!=="kamar") adminFormKamar=null;
   if(tab!=="konten"){ adminFormFasilitas=false; adminFormGaleri=false; draftFotoGaleri=""; }
@@ -2749,12 +3170,18 @@ function detailKonfirmasi(type,id){
     "hapus-kamar":{judul:"Hapus kamar ini?",teks:`${(kamarById(id)||{}).nama||"Kamar ini"} akan hilang dari katalog tamu. Pesanan lama tetap tercatat.`,ya:"Ya, Hapus Kamar",ikon:"hapus",bahaya:true},
     "hapus-fasilitas":{judul:"Hapus fasilitas ini?",teks:`Fasilitas “${(normalisasiFasilitas(cfg.fasilitasUmum||[])[Number(id)]||{}).nama||"ini"}” akan hilang dari halaman tamu.`,ya:"Ya, Hapus Fasilitas",ikon:"hapus",bahaya:true},
     "hapus-galeri":{judul:"Hapus foto ini?",teks:`Foto “${((cfg.galeri||[])[Number(id)]||{}).label||"galeri"}” akan hilang dari galeri tamu.`,ya:"Ya, Hapus Foto",ikon:"hapus",bahaya:true},
-    "reset-demo":{judul:"Hapus data contoh?",teks:"Semua pesanan dan pengaturan contoh di perangkat ini akan mulai ulang.",ya:"Ya, Hapus Data Contoh",ikon:"hapus",bahaya:true}
+    "reset-demo":{judul:"Hapus data contoh?",teks:"Semua pesanan dan pengaturan contoh di perangkat ini akan mulai ulang.",ya:"Ya, Hapus Data Contoh",ikon:"hapus",bahaya:true},
+    "reset-tampilan":{judul:"Kembalikan tampilan awal?",teks:"Logo, foto utama, warna, tulisan, dan urutan bagian web tamu kembali seperti semula.",ya:"Ya, Kembalikan",ikon:"hapus",bahaya:true}
   };
   return map[type];
 }
 function mintaKonfirmasiAdmin(type,id){
   if(!adminMasuk) return;
+  const tingkatUntuk={"reset-demo":"owner","reset-tampilan":"pengurus"};
+  const wajib=tingkatUntuk[type]||"karyawan";
+  if(tingkatMasuk!==wajib){
+    adminNotice="Tindakan itu bukan jobdesk tingkat akun ini."; renderAdmin(); return;
+  }
   if(type==="hapus-kamar"){
     const aktif=bookings.some(b=>b.kamarId===id&&["menunggu","dp","checkin"].includes(b.status));
     if(aktif){
@@ -2800,6 +3227,14 @@ function jalankanKonfirmasiAdmin(){
   const o=$("konfirmasiAdmin"); if(o) o.remove();
   const b=bookings.find(x=>x.id===id), now=Date.now();
   if(type==="reset-demo"){ resetAll(); return; }
+  if(type==="reset-tampilan"){
+    if(tingkatMasuk!=="pengurus") return;
+    cfg.tampilan=structuredClone(CONFIG.tampilan);
+    cfg.tagline=CONFIG.tagline; cfg.lokasi=CONFIG.lokasi; cfg.keunggulan=[...CONFIG.keunggulan];
+    draftLogoWeb=""; draftHeroWeb="";
+    simpanTampilan("Berhasil! Tampilan web tamu sudah kembali seperti awal.");
+    return;
+  }
   if(type==="hapus-kamar"){
     const kamar=kamarById(id); if(!kamar) return;
     const kamarLama=structuredClone(cfg.kamar);
@@ -2847,7 +3282,7 @@ function setStatus(id,st){ if(!adminMasuk) return; const b=bookings.find(x=>x.id
 function perpanjangHoldAdmin(id){ if(!adminMasuk) return; const b=bookings.find(x=>x.id===id);
   if(perpanjangHold(b,Date.now(),cfg.holdMenit,cfg.holdMenit)){ save(); render(); } }
 function simpanKodeKamar(id,konteks="pesanan"){
-  if(!adminMasuk) return;
+  if(!wajibTingkat("karyawan")) return;
   const b=bookings.find(x=>x.id===id), input=$("kode-"+konteks+"-"+id);
   if(!b||!input) return;
   b.kodeAkses=input.value.trim(); save();
@@ -2868,7 +3303,7 @@ function templatesFor(b){
   };
 }
 function bukaPesanWA(id){
-  if(!adminMasuk) return;
+  if(!wajibTingkat("karyawan")) return;
   templateBookingId=id;
   const b=bookings.find(x=>x.id===id); if(!b) return;
   const pilihan=Object.keys(templatesFor(b));
@@ -2916,7 +3351,8 @@ async function salin(btn){ try{ await navigator.clipboard.writeText(btn.dataset.
 
 /* ---------- konfigurasi ---------- */
 function renderConfigForm(){
-  $("cName").value=cfg.namaUsaha; $("cWa").value=cfg.waPengelola; $("cPin").value=pinTersimpan();
+  $("cName").value=cfg.namaUsaha; $("cWa").value=cfg.waPengelola;
+  $("cPinKaryawan").value=pinTingkat("karyawan"); $("cPinOwner").value=pinTingkat("owner"); $("cPinPengurus").value=pinTingkat("pengurus");
   $("cDp").value=cfg.dpPersen; $("cDeposit").value=cfg.deposit; $("cRules").value=cfg.aturan;
   $("cToleransi").value=cfg.toleransiDatangMenit??60; $("cBonus").value=cfg.bonusPerTamuCheckin??0;
   $("cTitikNama").value=(cfg.titikTemu||{}).nama||""; $("cTitikPatokan").value=(cfg.titikTemu||{}).patokan||""; $("cTitikMaps").value=(cfg.titikTemu||{}).mapsUrl||"";
@@ -2925,12 +3361,14 @@ function renderConfigForm(){
   if(document.activeElement!==$("cJson"))
     $("cJson").value=JSON.stringify({kamar:cfg.kamar,paketJam:cfg.paketJam,admins:cfg.admins},null,2);
 }
-function saveConfig(){ if(!adminMasuk) return;
+function saveConfig(){ if(!wajibTingkat("owner")) return;
   try{
     const parsed=JSON.parse($("cJson").value);
     if(!Array.isArray(parsed.kamar)||!parsed.kamar.length) throw new Error("daftar kamar kosong");
-    if(!pinValid($("cPin").value)) throw new Error("PIN admin harus 4–12 huruf/angka");
-    cfg={...cfg,adminPin:$("cPin").value.trim(),namaUsaha:$("cName").value.trim()||cfg.namaUsaha,
+    const pinsBaru={karyawan:$("cPinKaryawan").value.trim(),owner:$("cPinOwner").value.trim(),pengurus:$("cPinPengurus").value.trim()};
+    if(!Object.values(pinsBaru).every(pinValid)) throw new Error("PIN tiap tingkat harus 4–12 huruf/angka");
+    if(new Set(Object.values(pinsBaru)).size!==3) throw new Error("PIN tiap tingkat harus berbeda");
+    cfg={...cfg,pins:pinsBaru,namaUsaha:$("cName").value.trim()||cfg.namaUsaha,
       waPengelola:$("cWa").value.replace(/\D/g,""),dpPersen:Number($("cDp").value),
       deposit:Number($("cDeposit").value),aturan:$("cRules").value,
       holdMenit:Math.max(5,Number($("cHold").value)||30),
@@ -2941,13 +3379,16 @@ function saveConfig(){ if(!adminMasuk) return;
       bonusPerTamuCheckin:Math.max(0,Number($("cBonus").value)||0),
       titikTemu:{nama:$("cTitikNama").value.trim(),patokan:$("cTitikPatokan").value.trim(),mapsUrl:$("cTitikMaps").value.trim()},
       kamar:parsed.kamar,paketJam:parsed.paketJam||[3,6,12,24],admins:parsed.admins||cfg.admins};
-    save(); adminNotice="Berhasil! Pengaturan sudah disimpan."; render();
+    save(); adminNotice="Berhasil! Pengaturan usaha dan PIN tiap tingkat sudah disimpan."; render();
   }catch(e){ $("cfgMsg").innerHTML='<div class="err">Pengaturan belum bisa disimpan. Periksa PIN dan data kamar, atau minta bantuan pemilik.</div>'; }
 }
-function resetAll(){ if(!adminMasuk) return; localStorage.removeItem(LS_CFG); localStorage.removeItem(LS_BOOK); localStorage.removeItem("primovia_transit_last_submit"); localStorage.removeItem(LS_TICKET); lastSubmitAt=0; formMulaiAt=Date.now();
-  cfg=structuredClone(CONFIG); bookings=seedDemo(); templateBookingId=null; adminTab="hari"; adminFormKamar=null; adminNotice="Berhasil! Data contoh sudah mulai ulang."; save(); render(); }
+function resetAll(){ if(!wajibTingkat("owner")) return; localStorage.removeItem(LS_CFG); localStorage.removeItem(LS_BOOK); localStorage.removeItem("primovia_transit_last_submit"); localStorage.removeItem(LS_TICKET); lastSubmitAt=0; formMulaiAt=Date.now();
+  cfg=structuredClone(CONFIG); bookings=seedDemo(); templateBookingId=null; adminTab="ringkasan"; adminFormKamar=null; adminNotice="Berhasil! Data contoh sudah mulai ulang."; save(); render(); }
 
 render();
+document.addEventListener("click",e=>{
+  if(e.target.closest("#themeLight,#themeDark")) setTimeout(terapkanTampilan,0);
+});
 if(new URLSearchParams(location.search).get("admin")==="1") bukaLoginAdmin();
 </script>
 <script>(()=>{const L=document.getElementById('themeLight'),D=document.getElementById('themeDark');function sync(){const d=document.documentElement.dataset.theme==='dark';L.setAttribute('aria-pressed',String(!d));D.setAttribute('aria-pressed',String(d))}function set(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('arief-theme',t)}catch(e){}sync()}L.onclick=()=>set('light');D.onclick=()=>set('dark');sync()})();</script>

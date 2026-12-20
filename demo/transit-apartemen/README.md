@@ -348,3 +348,38 @@ dan tab bawah admin dipromosikan ke layer sendiri
 bilah alamat browser muncul/hilang, dan efek hover angkat
 dimatikan pada perangkat sentuh. Tampilan akhir dan semua fitur
 tidak berubah; `prefers-reduced-motion` tetap dihormati.
+
+## 3 tingkatan akun, jobdesk terpisah (20 Des 2026, 22.05)
+
+Login Admin memilih tingkat akun dulu; nama tingkat + jobdesk singkat
+dinyatakan di layar login dan header dashboard. Menu/tab tiap tingkat
+hanya jobdesknya, tidak tumpang tindih, dan tindakan di luar jobdesk
+ditolak di UI.
+
+- **Tingkat 1 — Karyawan** (PIN contoh DEMO `1111`): operasional tamu,
+  kamar, dan konten harian. Tab Hari Ini (termasuk uang masuk hari ini
+  sebatas operasional), Pesanan, Kamar (tambah/edit/hapus + foto +
+  deskripsi), Konten (fasilitas + galeri). Tidak bisa melihat total
+  pembukuan owner, bonus semua karyawan, atau mengubah tampilan web.
+- **Tingkat 2 — Owner** (PIN contoh DEMO `2222`): kinerja karyawan,
+  pembukuan, bonus, dan hasil tamu, plus operasional ringkas.
+  Tab Ringkasan, Kinerja (pesanan, tamu masuk, pendapatan, DP, bonus,
+  tidak datang, batal per karyawan 30 hari + hari ini), Pembukuan
+  (semua uang 30 hari), Laporan (bonus & hasil tamu tiap karyawan,
+  daftar tamu, unduh/salin laporan). Pengaturan usaha + PIN ketiga
+  tingkat hanya di Owner. Tidak mengedit tampilan web.
+  Karyawan contoh berlabel DEMO: Adm 1 dan Adm 2; angka dihitung dari
+  pesanan tercatat per admin pengantar di `localStorage`, tidak
+  dikarang di luar data demo.
+- **Tingkat 3 — Pengurus Web** (PIN contoh DEMO `3333`): logo, tulisan,
+  dan tampilan web tamu, plus pratinjau. Tab Logo & Foto (unggah logo
+  baru + foto utama dengan pratinjau), Tulisan (judul hero, lead,
+  keunggulan, heading section, cerita kami, footer; pratinjau langsung),
+  Tampilan (4 pilihan palet warna sederhana, tampil/sembunyi + urutan
+  section naik/turun, tombol kembali ke tampilan awal), Pratinjau.
+  Bahasa sederhana, tombol besar, simpan di perangkat ini (DEMO).
+
+PIN contoh wajib diganti owner (ketiganya berbeda) di versi
+berbayar/backend. Batas jujur DEMO: hak akses ditegakkan di UI dan
+data tersimpan di `localStorage` perangkat ini; akun sungguhan
+multi-perangkat menyusul backend.
