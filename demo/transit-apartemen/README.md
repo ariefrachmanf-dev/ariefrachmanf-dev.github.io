@@ -1,6 +1,9 @@
-# Transit Apartemen — Demo Produk Primovia
+# CRS Room — Demo Transit Apartemen by Primovia
 
-Demo dua tampilan untuk broker/pengelola transit apartemen resmi di Depok.
+CRS Room adalah nama demo dua tampilan untuk broker/pengelola transit apartemen resmi di Depok.
+Tampilan dirapikan mengikuti bahasa desain company profile Arunika Karya (demo Primovia):
+serif editorial, kicker berjarak, spacing lega, kartu radius kecil, header blur,
+dengan identitas Primovia dark navy + teal-mint.
 Data contoh fiktif, bukan usaha atau klien nyata.
 
 ## Tampilan pengguna
