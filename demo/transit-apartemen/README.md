@@ -60,10 +60,10 @@ Dialog PIN admin tampil sebagai lembar bawah yang mudah dijangkau jempol.
 
 ## Tentang CRS Room
 
-CRS diambil dari nama tiga bersaudara: Cynthia, Renaldi, dan Satria.
+CRS diambil dari nama tiga bersaudara: Cynthia, Raynaldi, dan Satria.
 Usaha ini peninggalan ayah mereka, diteruskan untuk usaha mereka bertiga.
 Cerita singkat ini tampil di bagian "Tentang CRS Room" dan footer
-(Cynthia · Renaldi · Satria), tanpa detail karangan lain.
+(Cynthia · Raynaldi · Satria), tanpa detail karangan lain.
 
 Teks tampilan tamu disederhanakan (header satu baris: CRS ROOM + badge
 DEMO + tombol Tamu/Admin + toggle terang/gelap ringkas; hero judul pendek,
@@ -222,3 +222,23 @@ di folder proyek lokal. Di browser foto tampil normal sebagai gambar.
   mulai Rp100.000 (A102 100rb, A101 110rb, B205 140rb per 3 jam; harga
   lama tersimpan <100rb dimigrasi), hero menampilkan ★★★★★ 5,0 ·
   Mulai Rp100.000 · DEMO contoh. Harga tetap contoh fiktif berlabel DEMO.
+
+## Storytelling, marketing & SEO (20 Des 2026 malam)
+
+Konsep Arief dibungkus halus seperti produk, tidak ditulis mentah:
+warisan ayah untuk Cynthia (C), Raynaldi (R), Satria (S) diterjemahkan
+jadi rasa hangat rumah/keluarga/pasangan — hero "Pulang sebentar, ke
+hangatnya rumah", keunggulan "Hangat seperti rumah / Real picture,
+nyaman & bersih / Mulai Rp100.000", bagian Tentang dengan aksara
+C-R-S dan penutup puitis singkat, CTA halus Lihat Kamar / Tanya via
+WhatsApp. Tanpa klaim/testimoni palsu, label DEMO tetap, kalimat
+konsep mentah tidak ditampilkan apa adanya.
+
+SEO teknis: title/description/keywords wajar (staycation Depok,
+transit apartemen Margonda, Margonda Residence 3, belakang D'Mall),
+canonical, robots, Open Graph + Twitter card gambar absolut, JSON-LD
+LodgingBusiness (alamat Kav. 88 Kemiri Muka Beji Depok 16423, geo
+listing, telepon Adm 2, priceRange Rp100.000+, rating 5,0 dari 9
+ulasan, fasilitas, sameAs Instagram @crsroom_id, hasMap share.google),
+heading hierarchy rapi, alt foto deskriptif natural. Tanpa keyword
+stuffing. Ejaan nama mengikuti Arief terbaru: Raynaldi.
