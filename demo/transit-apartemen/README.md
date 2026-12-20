@@ -41,3 +41,19 @@ aksesibilitas. Laporan lengkap: RISET-UIUX-CRS-ROOM.md di folder proyek.
 - Harga Primovia tidak diubah: Pilot Otomatisasi Rp500.000/14 hari,
   Website Starter mulai Rp1.500.000, Website + Otomatisasi Rp5.900.000 + Rp750.000/bulan.
 - Hanya untuk pengelola resmi/berizin yang mencatat identitas tamu dan mematuhi aturan gedung.
+
+## Operasi dari HP (mobile-first)
+
+Kebanyakan tamu/admin membuka dari HP, jadi tampilan 360–430px dibuat
+mobile-first tanpa mengubah token Arunika Karya dan logika fitur:
+target sentuh minimal 48–58px, tombol utama besar selebar layar di zona
+jempol, sticky booking bar bawah dengan padding bawah agar tidak menutupi
+konten, form satu kolom label di atas field, font input 16px (iOS tidak
+zoom otomatis), paket jam sebagai chip besar yang tersinkron dengan pilihan
+paket, katalog kamar kartu vertikal dengan harga/status/tombol Pilih jelas,
+penanda langkah 1-2-3 booking melekat di atas form, header ringkas,
+navigasi tampilan selebar layar, tanpa scroll horizontal. Di admin, aksi
+booking (DP lunas, ketemu/antar, KTP ke satpam, check-in/out, tidak
+datang/DP hangus, batal, template WA) jadi tombol besar bertumpuk, dan
+tabel daftar tamu/bonus berubah menjadi kartu baris berlabel di HP.
+Dialog PIN admin tampil sebagai lembar bawah yang mudah dijangkau jempol.
