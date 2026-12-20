@@ -430,7 +430,7 @@ button.mini.danger{border-color:var(--clay);color:var(--clay)}
 
     <div class="sec"><p class="kicker">Galeri</p><h2>Galeri</h2>
     <div class="galeri" id="galeri"></div>
-    <p class="note">Foto asli menyusul.</p></div>
+    <p class="note">Foto asli CRS Room belum kami tampilkan (hak pakai belum jelas). Lihat foto &amp; ulasan di <a href="https://www.google.com/maps/search/?api=1&amp;query=crs+room_id+Apartemen+Margonda+Residence+3+depok" target="_blank" rel="noopener">Google Maps</a>.</p></div>
 
     <div class="sec"><p class="kicker">Kamar</p><h2 id="kamar">Pilih kamar</h2>
     <div class="filterbar" role="group" aria-label="Saring kamar">
@@ -500,8 +500,8 @@ const CONFIG = {
   kota: "Depok",
   tagline: "Istirahat transit, tanpa ribet.",
   keunggulan: ["Check-in 24 jam","Kamar bersih","Harga transparan"],
-  fasilitasUmum: ["Wi-Fi","AC & air panas","Parkir","Air mineral","Admin via WA"],
-  lokasi: "Margonda, Beji, Depok — dekat kampus & stasiun.",
+  fasilitasUmum: ["Terhubung D'Mall","Kolam renang","Keamanan 24 jam","Access card","Laundry","ATM center"], // fasilitas gedung Margonda Residence 3 (listing publik)
+  lokasi: "Margonda Residence 3, Jl. Margonda Raya Kav. 88, Beji, Depok — di area D'Mall.", // alamat publik listing crs room_id di Google Maps
   galeri: ["Studio","Deluxe","Kamar mandi","Parkir"],
   faq: [
     ["Cara pesan?","Pilih kamar & jam, isi data, kirim ke WhatsApp. Kamar terkunci setelah DP masuk."],
@@ -510,7 +510,7 @@ const CONFIG = {
     ["Telat check-out?","Kena biaya paket berikutnya. Kabari admin bila mau perpanjang."],
     ["Tamu tambahan?","Hanya sampai kapasitas kamar, wajib lapor admin."]
   ],
-  waPengelola: "6281254581345",          // nomor WA pengelola, format 628…
+  waPengelola: "6285719494023",          // nomor publik listing crs room_id Apartemen Margonda Residence 3 depok (Google Maps)
   adminPin: "1234",                      // PIN pemilik untuk membuka dashboard admin — WAJIB diganti saat pemasangan
   dpPersen: 50,                          // DP dari harga paket
   holdMenit: 30,                         // kamar hanya di-hold sementara selama ini; lewat tanpa DP lunas = batal otomatis
@@ -530,7 +530,7 @@ const CONFIG = {
   paketJam: [3,6,12,24],
   toleransiDatangMenit: 60,
   bonusPerTamuCheckin: 20000,
-  titikTemu: { nama:"Pos satpam / titik temu utama (contoh demo)", patokan:"Tunggu di pos satpam atau minimarket terdekat dari gerbang. Jangan masuk lobi sendiri; admin menjemput dari titik ini.", mapsUrl:"https://www.google.com/maps/search/?api=1&query=Margonda+Depok" },
+  titikTemu: { nama:"Margonda Residence 3 (area D'Mall) — titik temu dikonfirmasi admin", patokan:"Tunggu di titik yang dikonfirmasi admin via WhatsApp. Jangan masuk lobi sendiri; admin menjemput dari titik ini.", mapsUrl:"https://www.google.com/maps/search/?api=1&query=-6.386772%2C106.826133" },
   admins: [
     {kode:"ADM01", nama:"Admin Rani (contoh)", wa:"6281200000001"},
     {kode:"ADM02", nama:"Admin Bimo (contoh)", wa:"6281200000002"},
@@ -544,7 +544,10 @@ let cfg = {...structuredClone(CONFIG), ...(load(LS_CFG)||{})};
 if(cfg.namaUsaha==="Transit Sejahtera (Contoh Demo)") cfg.namaUsaha=CONFIG.namaUsaha; // nama demo diganti jadi CRS Room
 // Migrasi teks lama yang tersimpan di perangkat ke versi ringkas (pengaturan lain tidak disentuh)
 if((cfg.tagline||"").length>40) cfg.tagline=CONFIG.tagline;
-if((cfg.lokasi||"").length>60) cfg.lokasi=CONFIG.lokasi;
+if((cfg.lokasi||"").length>60||!(cfg.lokasi||"").includes("Kav. 88")) cfg.lokasi=CONFIG.lokasi;
+if(cfg.waPengelola==="6281254581345") cfg.waPengelola=CONFIG.waPengelola;
+if(cfg.titikTemu&&cfg.titikTemu.mapsUrl&&cfg.titikTemu.mapsUrl.includes("query=Margonda+Depok")) cfg.titikTemu=CONFIG.titikTemu;
+if((cfg.fasilitasUmum||[]).includes("Air mineral")) cfg.fasilitasUmum=CONFIG.fasilitasUmum;
 if((cfg.keunggulan||[]).length>3) cfg.keunggulan=CONFIG.keunggulan;
 if((cfg.faq||[]).some(([,a])=>(a||"").length>110)) cfg.faq=CONFIG.faq;
 if((cfg.aturan||"").length>220) cfg.aturan=CONFIG.aturan;
