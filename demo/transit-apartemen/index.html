@@ -824,25 +824,34 @@ html[data-theme="dark"] #viewAdmin{--adm-green:#9ccc8f;--adm-green-bg:#263d24;--
  --adm-red-bg:#5c2721;--adm-red-ink:#ffd9d4;--adm-gray-bg:#3a332d;--adm-gray-ink:#ddd2c2;
  --adm-peach-bg:#57401f;--adm-peach-ink:#f6dfb2}
 .admin-shell{max-width:1040px;margin:0 auto}
-.admin-top{display:flex;align-items:center;gap:14px;margin:8px 0 20px}
-.admin-avatar{width:58px;height:58px;border-radius:50%;object-fit:contain;background:#fff;
- border:2px solid var(--peach);padding:3px;flex:0 0 auto}
-.admin-top h2{font-family:var(--sans);font-size:clamp(28px,4vw,42px);font-weight:850;
- line-height:1.08;margin:0;max-width:none;letter-spacing:-.02em}
-.admin-top p{margin:4px 0 0;color:var(--muted);font-size:15px}
-.admin-top-aksi{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-.admin-icon-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;
- padding:12px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);
- color:var(--ink);font:inherit;font-weight:800;cursor:pointer}
-.admin-icon-btn:hover{border-color:var(--clay);color:var(--clay)}
-.admin-icon-btn svg,.admin-tab svg,.admin-btn svg,.admin-status svg,.admin-summary-ikon svg{width:22px;height:22px;flex:0 0 auto}
-.admin-help{display:flex;gap:14px;align-items:flex-start;background:var(--hijau-tua);color:#f6efe1;
- border-radius:18px;padding:18px 20px;margin:0 0 18px;box-shadow:0 16px 34px rgba(37,55,31,.18)}
-.admin-help strong{display:block;font-size:18px;line-height:1.35}
-.admin-help span{color:var(--krem);line-height:1.55}
-.admin-help-ikon{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;
- background:rgba(219,206,172,.18);color:var(--peach);flex:0 0 auto}
-.admin-help-ikon svg{width:25px;height:25px}
+.admin-top{display:flex;align-items:center;gap:16px;margin:4px 0 14px;padding:18px 20px;
+ background:var(--card);border:1px solid var(--line);border-radius:22px;
+ box-shadow:0 10px 28px rgba(37,55,31,.07)}
+.admin-avatar{width:60px;height:60px;border-radius:50%;object-fit:contain;background:#fff;
+ border:1.5px solid var(--peach);padding:3px;flex:0 0 auto;
+ box-shadow:0 0 0 4px var(--soft)}
+.admin-top-identitas{flex:1;min-width:0}
+.admin-top h2{font-family:var(--sans);font-size:clamp(23px,3.2vw,32px);font-weight:850;
+ line-height:1.15;margin:0;max-width:none;letter-spacing:-.02em;overflow-wrap:anywhere}
+.admin-top p{display:flex;align-items:center;flex-wrap:wrap;gap:6px 9px;
+ margin:7px 0 0;color:var(--muted);font-size:14px;line-height:1.45}
+.admin-top-aksi{margin-left:auto;display:flex;gap:8px;flex-wrap:nowrap;justify-content:flex-end;flex:0 0 auto}
+.admin-icon-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;
+ padding:9px 15px;border:1px solid var(--line);border-radius:999px;background:transparent;
+ color:var(--ink);font:inherit;font-size:14px;font-weight:800;cursor:pointer;white-space:nowrap;
+ transition:border-color .15s ease,color .15s ease,background .15s ease}
+.admin-icon-btn:hover{border-color:var(--clay);color:var(--clay);background:var(--soft)}
+.admin-icon-btn svg{width:18px;height:18px}
+.admin-tab svg,.admin-btn svg,.admin-status svg,.admin-summary-ikon svg{width:22px;height:22px;flex:0 0 auto}
+.admin-icon-btn svg{flex:0 0 auto}
+.admin-help{display:flex;gap:13px;align-items:center;background:var(--adm-green-bg);
+ color:var(--adm-green-ink);border:1px solid var(--line);
+ border-radius:18px;padding:14px 18px;margin:0 0 14px}
+.admin-help strong{display:block;font-size:15.5px;line-height:1.35;margin-bottom:2px}
+.admin-help span{color:inherit;opacity:.88;font-size:14.5px;line-height:1.55}
+.admin-help-ikon{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;
+ background:var(--primary-bg);color:var(--primary-ink);flex:0 0 auto}
+.admin-help-ikon svg{width:21px;height:21px}
 .admin-notice{display:flex;align-items:center;gap:14px;background:var(--adm-green-bg);
  color:var(--adm-green-ink);border:2px solid var(--adm-green);border-radius:16px;
  padding:16px 18px;margin:0 0 18px;font-size:17px;font-weight:800;line-height:1.45}
@@ -852,14 +861,15 @@ html[data-theme="dark"] .admin-notice .admin-notice-ikon{color:#14200f}
 .admin-notice button{margin-left:auto;width:48px;height:48px;border:0;border-radius:50%;
  background:transparent;color:inherit;font-size:26px;cursor:pointer;flex:0 0 auto}
 .admin-tabs{position:sticky;top:84px;z-index:18;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
- gap:8px;padding:8px;margin:0 0 24px;background:var(--header-bg);border:1px solid var(--line);
- border-radius:20px;backdrop-filter:blur(14px) saturate(1.15);-webkit-backdrop-filter:blur(14px) saturate(1.15);
- box-shadow:0 14px 34px rgba(29,26,22,.12)}
-.admin-tab{position:relative;display:flex;align-items:center;justify-content:center;gap:9px;
- min-height:58px;padding:11px 10px;border:0;border-radius:14px;background:transparent;
- color:var(--muted);font:inherit;font-size:16px;font-weight:850;cursor:pointer}
+ gap:6px;padding:6px;margin:0 0 24px;background:var(--card);border:1px solid var(--line);
+ border-radius:18px;box-shadow:0 10px 28px rgba(29,26,22,.08)}
+.admin-tab{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;
+ min-height:50px;padding:10px;border:0;border-radius:13px;background:transparent;
+ color:var(--muted);font:inherit;font-size:15px;font-weight:850;cursor:pointer;
+ transition:background .15s ease,color .15s ease}
 .admin-tab:hover{color:var(--ink);background:var(--soft)}
-.admin-tab[aria-selected="true"]{background:var(--primary-bg);color:var(--primary-ink)}
+.admin-tab[aria-selected="true"]{background:var(--primary-bg);color:var(--primary-ink);
+ box-shadow:0 6px 16px rgba(64,96,48,.25)}
 .admin-tab-badge{position:absolute;top:5px;right:8px;min-width:24px;height:24px;padding:0 6px;
  display:grid;place-items:center;border-radius:999px;background:#c62828;color:#fff;
  font-size:12px;font-weight:900;line-height:1;border:2px solid var(--card)}
@@ -1024,12 +1034,14 @@ html[data-theme="dark"] .admin-notice .admin-notice-ikon{color:#14200f}
 @media(min-width:680px){.admin-confirm-actions,.admin-sheet-actions{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}}
 @media(max-width:760px){
  #viewAdmin{padding:18px 0 112px}
- .admin-top{align-items:flex-start}
- .admin-avatar{width:50px;height:50px}
- .admin-top h2{font-size:29px}
- .admin-top-aksi{flex-direction:column}
- .admin-icon-btn{min-height:50px;padding:11px 13px}
+ .admin-top{align-items:center;gap:12px;padding:14px 16px;border-radius:19px}
+ .admin-avatar{width:48px;height:48px;box-shadow:0 0 0 3px var(--soft)}
+ .admin-top h2{font-size:22px}
+ .admin-top p{font-size:13px;margin-top:5px}
+ .admin-top-aksi{flex-direction:row;gap:6px}
+ .admin-icon-btn{width:44px;min-height:44px;padding:0}
  .admin-icon-btn .admin-btn-label{display:none}
+ .admin-help{align-items:flex-start;padding:13px 15px}
  .admin-tabs{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));
   top:auto;z-index:28;border-radius:20px;padding:7px;gap:4px;
   box-shadow:0 18px 42px rgba(29,26,22,.24)}
@@ -1188,8 +1200,8 @@ html[data-theme="dark"] .admin-notice .admin-notice-ikon{color:#14200f}
 .login-pilihan .login-ikon{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;flex:0 0 auto;
  background:var(--soft);color:var(--clay);font-size:22px}
 .login-pilihan[aria-pressed="true"]{border-color:var(--primary-bg);background:var(--adm-green-bg,#e3ecd9)}
-.role-badge{display:inline-block;background:var(--primary-bg);color:var(--primary-ink);border-radius:999px;
- padding:3px 11px;font-size:12.5px;font-weight:850;vertical-align:2px;margin-left:8px}
+.role-badge{display:inline-flex;align-items:center;background:var(--primary-bg);color:var(--primary-ink);
+ border-radius:999px;padding:3px 11px;font-size:12px;font-weight:850;letter-spacing:.01em;white-space:nowrap}
 .owner-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 @media(min-width:900px){.owner-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .owner-card{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:20px;min-width:0}
@@ -5328,13 +5340,13 @@ function renderAdmin(){
   const bantuan={
     karyawan:"Di kartu tamu, tombol hijau adalah langkah berikutnya. Sebelum berubah, akan ada pertanyaan “Ya / Batal”.",
     owner:"Lihat kinerja karyawan, pembukuan, bonus, hasil tamu, dan kelola akun Karyawan di tab Karyawan.",
-    pengurus:"Satu pintu di tab Edit Web: pilih bagian Logo, Hero, No 1-8, atau Footer, isi formnya, simpan draft, preview, lalu terbitkan. Kelola akun Owner di tab Akun Owner."
+    pengurus:"Pilih bagian Logo, Hero, No 1–8, atau Footer, isi formnya, simpan draft, preview, lalu terbitkan. Akun Owner dikelola di tab Akun Owner."
   }[tingkatMasuk];
   $("viewAdmin").innerHTML=`<div class="admin-shell">
     <div class="admin-top">
       <img class="admin-avatar" src="${esc(logoSrc())}" alt="Logo CRS Room">
-      <div><h2>Halo, ${esc((akunMasuk()||{}).nama||tingkat.nama)} 👋<span class="role-badge">${tingkat.nama}</span></h2>
-      <p>${tingkat.jobdesk} · CRS Room · <strong>DEMO</strong></p></div>
+      <div class="admin-top-identitas"><h2>Halo, ${esc((akunMasuk()||{}).nama||tingkat.nama)}</h2>
+      <p><span class="role-badge">${tingkat.nama}</span><span>${tingkat.jobdesk} · CRS Room · <strong>DEMO</strong></span></p></div>
       <div class="admin-top-aksi">
         ${tingkatMasuk==="owner"?`<button type="button" class="admin-icon-btn" onclick="gantiTabAdmin('pengaturan')" aria-label="Pengaturan usaha">${ikonAdmin("pengaturan")}<span class="admin-btn-label">Pengaturan</span></button>`:""}
         <button type="button" class="admin-icon-btn" onclick="bukaGantiPin(false)" aria-label="Ganti PIN saya">${ikonAdmin("cek")}<span class="admin-btn-label">PIN Saya</span></button>
@@ -5342,7 +5354,7 @@ function renderAdmin(){
       </div>
     </div>
     <div class="admin-help"><span class="admin-help-ikon">${ikonAdmin("bantuan")}</span>
-      <div><strong>Jobdesk ${tingkat.nama}: ${tingkat.jobdesk}.</strong>
+      <div><strong>Jobdesk ${tingkat.nama}</strong>
       <span>${bantuan}</span></div>
     </div>
     ${adminNotice?`<div class="admin-notice" role="status" aria-live="polite" tabindex="-1" id="adminNotice">
