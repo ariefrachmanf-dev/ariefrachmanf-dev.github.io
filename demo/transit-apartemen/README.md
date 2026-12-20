@@ -383,3 +383,34 @@ PIN contoh wajib diganti owner (ketiganya berbeda) di versi
 berbayar/backend. Batas jujur DEMO: hak akses ditegakkan di UI dan
 data tersimpan di `localStorage` perangkat ini; akun sungguhan
 multi-perangkat menyusul backend.
+
+## Akun per orang + pemulihan tertinggi (20 Des 2026, 22.14)
+
+Sistem akun sekarang **per orang**, bukan PIN bersama per tingkat.
+PIN disimpan sebagai **hash sederhana + salt di perangkat demo**
+(bukan PIN mentah); akun sungguhan multi-perangkat menyusul backend.
+
+- **Login:** pilih tingkat → pilih nama → masukkan PIN sendiri.
+  Akun awal DEMO: Karyawan Adm 1/Adm 2 PIN awal `1111`; Owner
+  Cynthia/Raynaldi/Satria PIN awal `2222`; Pengurus Web PIN awal
+  `3333`. Semua **wajib ganti PIN saat login pertama** sebelum masuk
+  dashboard. Tombol **PIN Saya** di header untuk ganti PIN sendiri.
+- **Buat akun tangga:** Pengurus Web → tab **Akun Owner** → buat akun
+  Owner (nama + HP + PIN sementara). Owner → tab **Karyawan** → buat
+  akun Karyawan (nama + HP + PIN sementara; otomatis dapat kode bonus
+  admin). PIN sementara wajib diganti pemiliknya saat login pertama.
+- **Lupa PIN:** Owner reset Karyawan (tab Karyawan → Reset PIN);
+  Pengurus Web reset Owner (tab Akun Owner → Reset PIN). Sesudah
+  reset, orangnya wajib ganti PIN lagi.
+- **Nonaktifkan:** Owner menonaktifkan Karyawan (tidak bisa login,
+  data pesanan/bonus lama tetap tersimpan); Pengurus Web dapat
+  menonaktifkan Owner. Akun bisa diaktifkan lagi.
+- **Pengurus Web lupa PIN (tertinggi):** saat setup/login pertama
+  Pengurus Web sesudah ganti PIN, sistem membuat **kode cadangan
+  sekali pakai** `CRS-XXXX-XXXX-XXXX` yang **hanya ditampilkan
+  sekali** untuk dicetak/ditulis dan disimpan **amplop tertutup**
+  di tempat aman owner bertiga. Login pemulihan memakai kode itu,
+  kode langsung hangus, lalu wajib ganti PIN + membuat kode cadangan
+  baru untuk amplop baru. Jangan foto/simpan kode di HP/chat.
+- Hak akses ditegakkan di UI sesuai jobdesk; batas jujur DEMO tetap:
+  data akun di `localStorage` perangkat ini, backend menyusul.
