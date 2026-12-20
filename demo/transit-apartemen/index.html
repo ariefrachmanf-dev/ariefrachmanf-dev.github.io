@@ -1491,6 +1491,19 @@ footer{background:linear-gradient(160deg,#33482a,#446135)}
 html[data-theme="dark"] footer{background:linear-gradient(160deg,#141b12,#22301d)}
 </style>
 <script>(()=>{try{const t=localStorage.getItem('arief-theme');document.documentElement.dataset.theme=(t==='dark'||t==='light')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}})();</script>
+<style>
+.bagian-nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.bagian-nav button{min-height:48px;padding:10px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:800;cursor:pointer}
+.bagian-nav button[aria-pressed="true"]{background:var(--clay);color:#fff;border-color:var(--clay)}
+.bagian-form label{display:block;font-weight:800;margin:14px 0 6px}
+.bagian-form input,.bagian-form textarea,.bagian-form select{width:100%;min-height:52px;padding:12px 14px;border:1.5px solid var(--input-line);border-radius:14px;background:var(--input-bg);color:var(--ink);font:inherit;font-size:16px;box-sizing:border-box}
+.bagian-item{border:1.5px solid var(--line);border-radius:18px;padding:14px;margin:12px 0;background:var(--card)}
+.bagian-item-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.badge-wajib{background:#dcead2;color:#24451c;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:900}
+.bagian-aksi{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.bagian-foto{max-width:220px;border-radius:14px;display:block;margin:8px 0}
+.bagian-preview{width:100%;height:760px;border:1.5px solid var(--line);border-radius:18px;background:#fff}
+</style>
 </head>
 <body>
 <a class="skip" href="#konten">Lewati ke isi</a>
@@ -1530,7 +1543,7 @@ html[data-theme="dark"] footer{background:linear-gradient(160deg,#141b12,#22301d
     </div>
 
     <div class="sec" data-sec="cara"><p class="kicker">Cara pesan</p><h2 id="alur">Empat langkah</h2>
-    <div class="steps">
+    <div class="steps" id="langkahCara">
       <div class="step"><b>1</b><div><strong>Booking, lalu DP.</strong><br><span class="note">Lewat batas datang, DP hangus.</span></div></div>
       <div class="step"><b>2</b><div><strong>Dapat tiket digital.</strong><br><span class="note">Kode booking, titik temu, dan tombol Maps.</span></div></div>
       <div class="step"><b>3</b><div><strong>Klik “Saya sudah sampai”.</strong><br><span class="note">Admin menjemput di titik temu.</span></div></div>
@@ -1576,7 +1589,7 @@ html[data-theme="dark"] footer{background:linear-gradient(160deg,#141b12,#22301d
       <div class="hp" aria-hidden="true"><label>Jangan diisi</label><input id="fWebsite" tabindex="-1" autocomplete="off"></div>
       <div id="summary" style="margin-top:14px" aria-live="polite"></div>
       <div id="guestMsg" aria-live="polite"></div>
-      <p class="note">Kamar terkunci setelah DP masuk. Lewat hold, booking batal &amp; DP hangus.</p>
+      <p class="note" id="catatanReservasi">Kamar terkunci setelah DP masuk. Lewat hold, booking batal &amp; DP hangus.</p>
       <button class="act" id="btnBook" onclick="submitBooking()">Kirim via WhatsApp</button>
     </div></div>
 
@@ -1585,7 +1598,7 @@ html[data-theme="dark"] footer{background:linear-gradient(160deg,#141b12,#22301d
 
     <div class="sec" data-sec="tentang"><p class="kicker">Cerita kami</p><h2 id="tentang">Tentang CRS Room</h2>
     <div class="card cerita-card">
-      <div class="cerita-aksara" aria-label="Arti nama CRS Room"><div><b>C</b><span>Cynthia</span></div><div><b>R</b><span>Raynaldi</span></div><div><b>S</b><span>Satria</span></div></div>
+      <div class="cerita-aksara" id="aksaraCerita" aria-label="Arti nama CRS Room"><div><b>C</b><span>Cynthia</span></div><div><b>R</b><span>Raynaldi</span></div><div><b>S</b><span>Satria</span></div></div>
       <p id="cerita1">Tiga huruf, satu warisan. CRS Room bermula dari seorang ayah yang menitipkan ilmu dan namanya kepada tiga anaknya, lalu diteruskan bersama sebagai usaha keluarga.</p>
       <p id="cerita2">Karena itu, ruangnya dibuat seperti rumah yang menunggu kepulangan: hangat, lembut, dan homey. Ada sayang yang tak selalu pandai berkata-kata; ia hadir lewat hal-hal kecil — kamar yang rapi, foto yang apa adanya, kopi dan teh yang disiapkan, sambutan yang tenang.</p>
       <p class="cerita-penutup" id="ceritaPenutup">Singgahlah sebentar. Pulanglah dengan hati yang lebih ringan.</p>
@@ -1694,6 +1707,14 @@ const CONFIG = {
   jedaSubmitDetik: 60,                   // jeda minimum antar pengiriman form di perangkat ini
   minIsiFormDetik: 8,                    // form terisi lebih cepat dari ini dianggap bot
   deposit: 100000,                       // Rp, dikembalikan saat check-out bila kamar utuh
+  langkahCara: [
+    {judul:"Booking, lalu DP.",isi:"Lewat batas datang, DP hangus."},
+    {judul:"Dapat tiket digital.",isi:"Kode booking, titik temu, dan tombol Maps."},
+    {judul:"Klik \u201cSaya sudah sampai\u201d.",isi:"Admin menjemput di titik temu."},
+    {judul:"Lunasi, KTP ke satpam, masuk kamar.",isi:"Foto KTP tidak diunggah ke website."}
+  ],
+  aksaraCerita: [{huruf:"C",nama:"Cynthia"},{huruf:"R",nama:"Raynaldi"},{huruf:"S",nama:"Satria"}],
+  catatanReservasi: "Kamar terkunci setelah DP masuk. Lewat hold, booking batal & DP hangus.",
   aturan: "Bawa KTP fisik asli, serahkan ke satpam. Tamu maks sesuai kapasitas. Dilarang melanggar hukum & aturan gedung. Check-out tepat waktu. Deposit kembali bila kamar utuh.",
   kamar: [
     { id:"A101", foto:"img/studio-oranye.svg", nama:"Kamar A101 — Studio", tipe:"Studio", lantai:"1", deskripsi:"Studio hangat untuk istirahat berdua, lengkap dengan dapur mini dan meja kerja.", fasilitas:"AC, TV, Wi-Fi, kamar mandi dalam, air panas", maksTamu:2,
@@ -1723,6 +1744,9 @@ if(!(cfg.lokasi||"").includes("homey")) cfg.lokasi=CONFIG.lokasi;
 if(cfg.waPengelola==="6281254581345") cfg.waPengelola=CONFIG.waPengelola;
 if(cfg.titikTemu&&cfg.titikTemu.mapsUrl&&cfg.titikTemu.mapsUrl.includes("query=Margonda+Depok")) cfg.titikTemu=CONFIG.titikTemu;
 if(!Array.isArray(cfg.fasilitasUmum)) cfg.fasilitasUmum=CONFIG.fasilitasUmum;
+if(!Array.isArray(cfg.langkahCara)||!cfg.langkahCara.length) cfg.langkahCara=structuredClone(CONFIG.langkahCara);
+if(!Array.isArray(cfg.aksaraCerita)||!cfg.aksaraCerita.length) cfg.aksaraCerita=structuredClone(CONFIG.aksaraCerita);
+if(!cfg.catatanReservasi) cfg.catatanReservasi=CONFIG.catatanReservasi;
 if(!Array.isArray(cfg.kontakAdmin)||!cfg.kontakAdmin.length) cfg.kontakAdmin=CONFIG.kontakAdmin;
 if((cfg.keunggulan||[]).includes("Kamar bersih")||(cfg.keunggulan||[]).includes("Harga transparan")) cfg.keunggulan=CONFIG.keunggulan;
 if((cfg.keunggulan||[]).length>3) cfg.keunggulan=CONFIG.keunggulan;
@@ -2537,6 +2561,7 @@ function terapkanEditVisual(root,tampilan){
   });
 }
 
+let lewatiRenderAdmin=false;
 function render(){
   bersihkanHold();
   terapkanTampilan();
@@ -2582,8 +2607,11 @@ function render(){
   terapkanEditVisual(document,cfg.tampilan);
   $("btnViewGuest").classList.toggle("on",!adminMasuk);
   $("btnViewAdmin").classList.toggle("on",adminMasuk);
+  const lc=$("langkahCara"); if(lc) lc.innerHTML=(cfg.langkahCara||[]).map((x,i)=>`<div class="step"><b>${i+1}</b><div><strong>${esc(x.judul)}</strong><br><span class="note">${esc(x.isi)}</span></div></div>`).join("");
+  const ak=$("aksaraCerita"); if(ak) ak.innerHTML=(cfg.aksaraCerita||[]).map(x=>`<div><b>${esc(x.huruf)}</b><span>${esc(x.nama)}</span></div>`).join("");
+  const cr=$("catatanReservasi"); if(cr) cr.textContent=cfg.catatanReservasi||"";
   renderTicket();
-  renderSummary(); if(adminMasuk) renderAdmin();
+  renderSummary(); if(adminMasuk&&!lewatiRenderAdmin) renderAdmin();
 }
 
 function renderPkgChips(){
@@ -4963,6 +4991,318 @@ function editorBatal(){
   renderUlangEditor();
 }
 
+/* ---------- Pengurus Web: form per bagian Logo/Hero/No1-8/Footer ----------
+   Ganti editor ketuk pratinjau. Isi form -> Simpan Draft -> Preview -> Terbitkan.
+   Draft tersimpan di perangkat ini (DEMO); tamu baru melihat sesudah Terbitkan. */
+const LS_BAGIAN_DRAFT="primovia_transit_bagian_draft_v1";
+const FAS_WAJIB=["full furnished","free wifi","tv android netflix & youtube","handuk & sabun mandi","kulkas & kompor","akses 24 jam","keamanan 24 jam","belakang d'mall"];
+let bagianAktif="logo", bagianDraft=null, bagianPreviewHTML="";
+const BAGIAN_WEB=[["logo","Logo"],["hero","Hero"],["no1","No 1 · Cara Pesan"],["no2","No 2 · Fasilitas"],
+ ["no3","No 3 · Galeri"],["no4","No 4 · Kamar"],["no5","No 5 · Reservasi"],["no6","No 6 · Aturan"],
+ ["no7","No 7 · Tentang"],["no8","No 8 · FAQ"],["footer","Footer"]];
+function snapshotBagianDariCfg(){
+  const t=cfg.tampilan, teks=t.teks||{};
+  return {
+    logo:{gambar:t.logo||"",namaUsaha:cfg.namaUsaha||""},
+    hero:{kicker:teks.heroKicker||"",tagline:cfg.tagline||"",lokasi:cfg.lokasi||"",
+      keunggulan:structuredClone(cfg.keunggulan||[]),note:teks.heroNote||"",
+      caption:teks.heroCaption||"",foto:t.heroFoto||""},
+    no1:{judul:teks.judulCara||"",langkah:structuredClone(cfg.langkahCara||[])},
+    no2:{judul:teks.judulFasilitas||"",
+      fasilitas:normalisasiFasilitas(cfg.fasilitasUmum||[]).map(x=>({...x,wajib:FAS_WAJIB.includes(x.nama.toLowerCase())})),
+      kontak:structuredClone(cfg.kontakAdmin||[])},
+    no3:{judul:teks.judulGaleri||"",galeri:structuredClone(cfg.galeri||[])},
+    no4:{judul:teks.judulKamar||"",kamar:structuredClone(cfg.kamar||[])},
+    no5:{judul:teks.judulReservasi||"",catatan:cfg.catatanReservasi||""},
+    no6:{judul:teks.judulAturan||"",aturan:cfg.aturan||""},
+    no7:{judul:teks.judulTentang||"",aksara:structuredClone(cfg.aksaraCerita||[]),
+      cerita1:teks.cerita1||"",cerita2:teks.cerita2||"",penutup:teks.ceritaPenutup||""},
+    no8:{judul:teks.judulFaq||"",faq:(cfg.faq||[]).map(([q,a])=>({q,a}))},
+    footer:{brand:teks.footerBrand||"",desc:teks.footerDesc||"",
+      seoJudul:(t.seo||{}).judul||"",seoDeskripsi:(t.seo||{}).deskripsi||""}
+  };
+}
+function pastikanBagianDraft(){
+  if(!bagianDraft){
+    const d=load(LS_BAGIAN_DRAFT);
+    bagianDraft=(d&&d.logo&&d.hero&&d.footer)?d:snapshotBagianDariCfg();
+  }
+  return bagianDraft;
+}
+function simpanBagianDraft(tampilPesan){
+  pastikanBagianDraft();
+  try{ localStorage.setItem(LS_BAGIAN_DRAFT,JSON.stringify(bagianDraft)); }
+  catch(e){ adminNotice="Draft belum bisa tersimpan. Memori perangkat penuh, coba foto lebih kecil."; renderAdmin(); return false; }
+  const el=$("statusBagianDraft");
+  if(el) el.textContent="Draft tersimpan "+new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})+" di perangkat ini. Tamu belum melihatnya.";
+  if(tampilPesan){ adminNotice="Draft tersimpan. Preview dulu, baru Terbitkan bila sudah pas."; renderAdmin(); }
+  return true;
+}
+function bagianKotor(){
+  return JSON.stringify(pastikanBagianDraft())!==JSON.stringify(snapshotBagianDariCfg());
+}
+function setPathBagian(obj,path,val){
+  const seg=path.split("."); let o=obj;
+  for(let i=0;i<seg.length-1;i++) o=o[isNaN(seg[i])?seg[i]:Number(seg[i])];
+  const last=seg[seg.length-1]; o[isNaN(last)?last:Number(last)]=val;
+}
+function bagianUbah(path,val,angka){
+  if(!wajibTingkat("pengurus")) return;
+  setPathBagian(pastikanBagianDraft(),path,angka?Number(val)||0:val);
+  bagianPreviewHTML=""; simpanBagianDraft(false);
+}
+function bagianPilih(id){ if(!wajibTingkat("pengurus")) return; bagianAktif=id; renderAdmin(); }
+const DAFTAR_BAGIAN={keunggulan:()=>({}),langkah:()=>({judul:"Langkah baru",isi:""}),
+ fasilitas:()=>({nama:"Fasilitas baru",kelompok:"kamar",ikon:"",wajib:false}),
+ kontak:()=>({label:"Adm baru",wa:"",tampil:""}),
+ galeri:()=>({label:"Foto baru",ket:"Foto CRS Room · DEMO contoh",alt:"Foto CRS Room Margonda Residence 3 Depok",src:""}),
+ kamar:()=>({id:"K"+Date.now().toString(36).toUpperCase(),foto:"",nama:"Kamar baru — Studio",tipe:"Studio",lantai:"1",
+   deskripsi:"",fasilitas:"AC, TV, Wi-Fi, kamar mandi dalam",maksTamu:2,sewaBulanan:1800000,
+   harga:{"3":110000,"6":160000,"12":220000,"24":330000}}),
+ aksara:()=>({huruf:"X",nama:"Nama"}),faq:()=>({q:"Pertanyaan baru?",a:""})};
+const INDUK_DAFTAR={keunggulan:"hero.keunggulan",langkah:"no1.langkah",fasilitas:"no2.fasilitas",
+ kontak:"no2.kontak",galeri:"no3.galeri",kamar:"no4.kamar",aksara:"no7.aksara",faq:"no8.faq"};
+function daftarBagian(jenis){
+  const seg=INDUK_DAFTAR[jenis].split("."); let o=pastikanBagianDraft();
+  seg.forEach(k=>o=o[k]); return o;
+}
+function bagianTambah(jenis){
+  if(!wajibTingkat("pengurus")) return;
+  const d=daftarBagian(jenis);
+  d.push(jenis==="keunggulan"?"Keunggulan baru":DAFTAR_BAGIAN[jenis]());
+  bagianPreviewHTML=""; simpanBagianDraft(false); renderAdmin();
+}
+function bagianHapus(jenis,idx){
+  if(!wajibTingkat("pengurus")) return;
+  const d=daftarBagian(jenis), item=d[idx];
+  if(jenis==="fasilitas"&&item&&item.wajib){
+    adminNotice="Fasilitas wajib tidak bisa dihapus: "+item.nama+". Ini yang paling dicari tamu."; renderAdmin(); return;
+  }
+  d.splice(idx,1); bagianPreviewHTML=""; simpanBagianDraft(false); renderAdmin();
+}
+async function bagianFoto(input,path){
+  if(!wajibTingkat("pengurus")) return;
+  const file=input.files&&input.files[0]; input.value="";
+  if(!file) return;
+  if(!file.type.startsWith("image/")){ adminNotice="File ini bukan foto. Pilih foto dari galeri ya."; renderAdmin(); return; }
+  try{
+    const hasil=await kompresFotoKamar(file);
+    setPathBagian(pastikanBagianDraft(),path,hasil);
+    bagianPreviewHTML=""; simpanBagianDraft(false);
+    adminNotice="Foto masuk draft. Preview dulu, baru Terbitkan.";
+  }catch(e){ adminNotice="Foto belum bisa dibuka. Coba foto lain ya."; }
+  renderAdmin();
+}
+function terapkanSnapshotBagian(snap){
+  const t=cfg.tampilan; t.teks=t.teks||{}; t.seo=t.seo||{};
+  t.logo=snap.logo.gambar||""; cfg.namaUsaha=snap.logo.namaUsaha;
+  t.teks.heroKicker=snap.hero.kicker; cfg.tagline=snap.hero.tagline; cfg.lokasi=snap.hero.lokasi;
+  cfg.keunggulan=snap.hero.keunggulan.filter(Boolean).slice(0,3);
+  t.teks.heroNote=snap.hero.note; t.teks.heroCaption=snap.hero.caption; t.heroFoto=snap.hero.foto||"";
+  t.teks.judulCara=snap.no1.judul; cfg.langkahCara=structuredClone(snap.no1.langkah);
+  t.teks.judulFasilitas=snap.no2.judul;
+  cfg.fasilitasUmum=snap.no2.fasilitas.map(x=>({nama:x.nama,kelompok:x.kelompok,ikon:x.ikon||""}));
+  cfg.kontakAdmin=structuredClone(snap.no2.kontak);
+  t.teks.judulGaleri=snap.no3.judul; cfg.galeri=structuredClone(snap.no3.galeri);
+  t.teks.judulKamar=snap.no4.judul; cfg.kamar=structuredClone(snap.no4.kamar);
+  t.teks.judulReservasi=snap.no5.judul; cfg.catatanReservasi=snap.no5.catatan;
+  t.teks.judulAturan=snap.no6.judul; cfg.aturan=snap.no6.aturan;
+  t.teks.judulTentang=snap.no7.judul; cfg.aksaraCerita=structuredClone(snap.no7.aksara);
+  t.teks.cerita1=snap.no7.cerita1; t.teks.cerita2=snap.no7.cerita2; t.teks.ceritaPenutup=snap.no7.penutup;
+  t.teks.judulFaq=snap.no8.judul; cfg.faq=snap.no8.faq.map(x=>[x.q,x.a]);
+  t.teks.footerBrand=snap.footer.brand; t.teks.footerDesc=snap.footer.desc;
+  t.seo.judul=snap.footer.seoJudul; t.seo.deskripsi=snap.footer.seoDeskripsi;
+}
+function bagianPreview(){
+  if(!wajibTingkat("pengurus")) return;
+  simpanBagianDraft(false);
+  const cfgLama=structuredClone(cfg);
+  terapkanSnapshotBagian(structuredClone(pastikanBagianDraft()));
+  lewatiRenderAdmin=true; render();
+  const gaya=[...document.querySelectorAll("style")].map(x=>x.textContent).join("\n");
+  const klon=el=>el?bersihkanKlonEditor(el.cloneNode(true)).outerHTML:"";
+  bagianPreviewHTML="<!DOCTYPE html><html lang=\"id\" data-theme=\""+esc(document.documentElement.dataset.theme||"light")+
+    "\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>"+gaya+
+    "\nheader{position:static!important}.sticky-book{display:none!important}</style></head><body>"+
+    klon(document.querySelector("header"))+"<main>"+klon($("viewGuest"))+"</main>"+
+    klon(document.querySelector("footer"))+"</body></html>";
+  Object.keys(cfg).forEach(k=>delete cfg[k]); Object.assign(cfg,cfgLama);
+  render(); lewatiRenderAdmin=false;
+  adminNotice="Ini preview draft. Tamu belum melihatnya sampai kamu menekan Terbitkan.";
+  renderAdmin();
+  const wrap=$("bagianPreviewWrap"); if(wrap) wrap.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function tampilkanPreviewBagian(){
+  const wrap=$("bagianPreviewWrap"); if(!wrap||!bagianPreviewHTML) return;
+  wrap.innerHTML="";
+  const frame=document.createElement("iframe");
+  frame.className="bagian-preview"; frame.title="Preview draft web tamu CRS Room";
+  frame.srcdoc=bagianPreviewHTML; wrap.appendChild(frame);
+}
+function validasiBagian(snap){
+  const salah=[];
+  if(!snap.logo.namaUsaha.trim()) salah.push("Nama usaha kosong.");
+  if(!snap.hero.tagline.trim()) salah.push("Judul besar Hero kosong.");
+  if(!snap.no2.fasilitas.some(x=>x.wajib)) salah.push("Fasilitas wajib hilang semua.");
+  snap.no2.kontak.forEach(k=>{ if(!validWAIndonesia(k.wa||"")) salah.push("Nomor WhatsApp "+(k.label||"admin")+" belum valid."); });
+  snap.no3.galeri.forEach((g,i)=>{ if(!g.src) salah.push("Foto galeri ke-"+(i+1)+" belum dipilih."); if(!g.label.trim()) salah.push("Caption galeri ke-"+(i+1)+" kosong."); });
+  if(!snap.no4.kamar.length) salah.push("Minimal satu kamar.");
+  snap.no4.kamar.forEach(k=>{ if(!k.nama.trim()) salah.push("Ada kamar tanpa nama.");
+    ["3","6","12","24"].forEach(j=>{ if(!(Number(k.harga[j])>0)) salah.push("Harga "+j+" jam "+k.nama+" harus di atas 0."); }); });
+  snap.no8.faq.forEach((f,i)=>{ if(!f.q.trim()||!f.a.trim()) salah.push("FAQ ke-"+(i+1)+" belum lengkap."); });
+  if(!snap.footer.seoJudul.trim()) salah.push("Judul di Google kosong.");
+  return salah;
+}
+function bagianTerbitkan(){
+  if(!wajibTingkat("pengurus")) return;
+  simpanBagianDraft(false);
+  const snap=structuredClone(pastikanBagianDraft());
+  const salah=validasiBagian(snap);
+  if(salah.length){ adminNotice="Belum bisa terbit: "+salah.join(" "); renderAdmin(); return; }
+  const cfgLama=structuredClone(cfg);
+  terapkanSnapshotBagian(snap);
+  cfg.tampilan.terbitPada=Date.now();
+  if(!simpanCfgAman()){
+    Object.keys(cfg).forEach(k=>delete cfg[k]); Object.assign(cfg,cfgLama);
+    adminNotice="Belum bisa terbit. Memori perangkat penuh, coba foto lebih kecil."; renderAdmin(); return;
+  }
+  localStorage.removeItem(LS_BAGIAN_DRAFT);
+  bagianDraft=snapshotBagianDariCfg(); bagianPreviewHTML="";
+  adminNotice="Berhasil terbit! Tamu sekarang melihat versi baru (DEMO perangkat ini).";
+  render();
+}
+function bagianBuangDraft(){
+  if(!wajibTingkat("pengurus")) return;
+  localStorage.removeItem(LS_BAGIAN_DRAFT);
+  bagianDraft=snapshotBagianDariCfg(); bagianPreviewHTML="";
+  adminNotice="Draft dibuang. Web tamu tidak berubah."; renderAdmin();
+}
+function inpBagian(label,path,val,area){
+  const id="bg-"+path.replace(/[^a-zA-Z0-9]/g,"-");
+  return `<label for="${id}">${label}</label>`+(area
+    ?`<textarea id="${id}" rows="3" oninput="bagianUbah('${path}',this.value)">${esc(val||"")}</textarea>`
+    :`<input id="${id}" value="${esc(val||"")}" oninput="bagianUbah('${path}',this.value)">`);
+}
+function inpAngkaBagian(label,path,val){
+  const id="bg-"+path.replace(/[^a-zA-Z0-9]/g,"-");
+  return `<label for="${id}">${label}</label><input id="${id}" type="number" min="0" inputmode="numeric" value="${esc(val||0)}" oninput="bagianUbah('${path}',this.value,true)">`;
+}
+function fotoBagian(label,path,src){
+  return `<label>${label}</label>${src?`<img class="bagian-foto" src="${esc(src)}" alt="Foto draft ${esc(label)}">`:'<p class="note">Belum ada foto.</p>'}
+   <label class="admin-btn" style="display:inline-flex;cursor:pointer">Pilih Foto<input type="file" accept="image/*" class="hp" onchange="bagianFoto(this,'${path}')"></label>`;
+}
+function itemBagian(judul,jenis,idx,isi,bisaHapus){
+  return `<div class="bagian-item"><div class="bagian-item-head"><b>${esc(judul)}</b>
+   ${bisaHapus===false?'<span class="badge-wajib">Wajib</span>'
+     :`<button type="button" class="admin-btn bahaya" onclick="bagianHapus('${jenis}',${idx})">Hapus</button>`}
+   </div>${isi}</div>`;
+}
+function formBagianHTML(){
+  const d=pastikanBagianDraft(), b=bagianAktif;
+  if(b==="logo") return fotoBagian("Logo CRS Room","logo.gambar",d.logo.gambar)
+    +inpBagian("Nama usaha di header","logo.namaUsaha",d.logo.namaUsaha);
+  if(b==="hero") return inpBagian("Tulisan kecil di atas judul","hero.kicker",d.hero.kicker)
+    +inpBagian("Judul besar","hero.tagline",d.hero.tagline)
+    +inpBagian("Keterangan lokasi","hero.lokasi",d.hero.lokasi,true)
+    +d.hero.keunggulan.map((x,i)=>itemBagian("Keunggulan "+(i+1),"keunggulan",i,
+        inpBagian("Tulisan keunggulan","hero.keunggulan."+i,x))).join("")
+    +`<div class="bagian-aksi"><button type="button" class="admin-btn" onclick="bagianTambah('keunggulan')">+ Tambah Keunggulan</button></div>
+      <p class="note">Tamu melihat maksimal 3 keunggulan pertama.</p>`
+    +inpBagian("Catatan di bawah tombol","hero.note",d.hero.note,true)
+    +fotoBagian("Foto utama Hero","hero.foto",d.hero.foto||"img/kamar-biru.svg")
+    +inpBagian("Caption foto utama","hero.caption",d.hero.caption);
+  if(b==="no1") return inpBagian("Judul bagian","no1.judul",d.no1.judul)
+    +d.no1.langkah.map((x,i)=>itemBagian("Langkah "+(i+1),"langkah",i,
+      inpBagian("Judul langkah","no1.langkah."+i+".judul",x.judul)
+      +inpBagian("Keterangan","no1.langkah."+i+".isi",x.isi))).join("")
+    +`<div class="bagian-aksi"><button type="button" class="admin-btn" onclick="bagianTambah('langkah')">+ Tambah Langkah</button></div>`;
+  if(b==="no2"){
+    const grup=(nama,kel)=>`<h4>${nama}</h4>`+d.no2.fasilitas.map((x,i)=>x.kelompok!==kel?""
+      :itemBagian(x.nama,"fasilitas",i,
+        inpBagian("Nama fasilitas","no2.fasilitas."+i+".nama",x.nama)
+        +`<label>Kelompok</label><select onchange="bagianUbah('no2.fasilitas.${i}.kelompok',this.value);renderAdmin()">
+          <option value="kamar" ${x.kelompok==="kamar"?"selected":""}>Di kamar</option>
+          <option value="gedung" ${x.kelompok==="gedung"?"selected":""}>Di gedung</option></select>`,
+        !x.wajib)).join("");
+    return inpBagian("Judul bagian","no2.judul",d.no2.judul)
+      +`<p class="note">Fasilitas bertanda <span class="badge-wajib">Wajib</span> adalah yang esensial buat tamu, tidak bisa dihapus.</p>`
+      +grup("Di kamar","kamar")+grup("Di gedung","gedung")
+      +`<div class="bagian-aksi"><button type="button" class="admin-btn" onclick="bagianTambah('fasilitas')">+ Tambah Fasilitas</button></div>
+        <h4>Ikuti &amp; hubungi kami</h4>
+        <p class="note">Instagram @crsroom_id dan Facebook Crs Room tetap. WhatsApp admin utama tampil paling menonjol.</p>`
+      +d.no2.kontak.map((x,i)=>itemBagian("WhatsApp "+x.label,"kontak",i,
+        inpBagian("Label admin","no2.kontak."+i+".label",x.label)
+        +inpBagian("Nomor WA format 62","no2.kontak."+i+".wa",x.wa)
+        +inpBagian("Nomor tampil","no2.kontak."+i+".tampil",x.tampil))).join("")
+      +`<div class="bagian-aksi"><button type="button" class="admin-btn" onclick="bagianTambah('kontak')">+ Tambah WhatsApp Admin</button></div>`;
+  }
+  if(b==="no3") return inpBagian("Judul bagian","no3.judul",d.no3.judul)
+    +d.no3.galeri.map((x,i)=>itemBagian(x.label||"Foto "+(i+1),"galeri",i,
+      fotoBagian("Foto","no3.galeri."+i+".src",x.src)
+      +inpBagian("Caption","no3.galeri."+i+".label",x.label)
+      +inpBagian("Keterangan kecil","no3.galeri."+i+".ket",x.ket)
+      +inpBagian("Teks alt untuk Google","no3.galeri."+i+".alt",x.alt))).join("")
+    +`<div class="bagian-aksi"><button type="button" class="admin-btn" onclick="bagianTambah('galeri')">+ Tambah Foto Galeri</button></div>`;
+  if(b==="no4") return inpBagian("Judul bagian","no4.judul",d.no4.judul)
+    +`<p class="note">Hapus kamar yang masih ada booking aktif bisa membingungkan tamu. Cek dulu sebelum menghapus.</p>`
+    +d.no4.kamar.map((x,i)=>itemBagian(x.nama,"kamar",i,
+      fotoBagian("Foto kamar","no4.kamar."+i+".foto",x.foto)
+      +inpBagian("Nama kamar","no4.kamar."+i+".nama",x.nama)
+      +inpBagian("Tipe","no4.kamar."+i+".tipe",x.tipe)
+      +inpBagian("Lantai","no4.kamar."+i+".lantai",x.lantai)
+      +inpAngkaBagian("Maks tamu","no4.kamar."+i+".maksTamu",x.maksTamu)
+      +inpBagian("Fasilitas kamar","no4.kamar."+i+".fasilitas",x.fasilitas)
+      +inpBagian("Deskripsi","no4.kamar."+i+".deskripsi",x.deskripsi,true)
+      +["3","6","12","24"].map(j=>inpAngkaBagian("Harga "+j+" jam (Rp)","no4.kamar."+i+".harga."+j,x.harga[j])).join("")
+      )).join("")
+    +`<div class="bagian-aksi"><button type="button" class="admin-btn" onclick="bagianTambah('kamar')">+ Tambah Kamar</button></div>`;
+  if(b==="no5") return inpBagian("Judul bagian","no5.judul",d.no5.judul)
+    +inpBagian("Catatan di bawah form","no5.catatan",d.no5.catatan,true)
+    +`<p class="note">Isi form reservasi dikunci supaya booking tidak rusak. Yang bisa diubah di sini judul dan catatannya saja.</p>`;
+  if(b==="no6") return inpBagian("Judul bagian","no6.judul",d.no6.judul)
+    +inpBagian("Isi aturan","no6.aturan",d.no6.aturan,true);
+  if(b==="no7") return inpBagian("Judul bagian","no7.judul",d.no7.judul)
+    +d.no7.aksara.map((x,i)=>itemBagian("Huruf "+x.huruf,"aksara",i,
+      inpBagian("Huruf","no7.aksara."+i+".huruf",x.huruf)
+      +inpBagian("Nama","no7.aksara."+i+".nama",x.nama))).join("")
+    +`<div class="bagian-aksi"><button type="button" class="admin-btn" onclick="bagianTambah('aksara')">+ Tambah Huruf</button></div>`
+    +inpBagian("Cerita paragraf 1","no7.cerita1",d.no7.cerita1,true)
+    +inpBagian("Cerita paragraf 2","no7.cerita2",d.no7.cerita2,true)
+    +inpBagian("Kalimat penutup","no7.penutup",d.no7.penutup);
+  if(b==="no8") return inpBagian("Judul bagian","no8.judul",d.no8.judul)
+    +d.no8.faq.map((x,i)=>itemBagian("Pertanyaan "+(i+1),"faq",i,
+      inpBagian("Pertanyaan","no8.faq."+i+".q",x.q)
+      +inpBagian("Jawaban","no8.faq."+i+".a",x.a,true))).join("")
+    +`<div class="bagian-aksi"><button type="button" class="admin-btn" onclick="bagianTambah('faq')">+ Tambah Pertanyaan</button></div>`;
+  return inpBagian("Nama brand footer","footer.brand",d.footer.brand)
+    +inpBagian("Keterangan footer","footer.desc",d.footer.desc,true)
+    +inpBagian("Judul di Google","footer.seoJudul",d.footer.seoJudul)
+    +inpBagian("Keterangan di Google","footer.seoDeskripsi",d.footer.seoDeskripsi,true);
+}
+function panelEditWebHTML(){
+  pastikanBagianDraft();
+  const nama=(BAGIAN_WEB.find(x=>x[0]===bagianAktif)||[])[1]||"Logo";
+  return `<div class="admin-panel-head"><div><h3>Edit Web per Bagian</h3>
+    <p>Pilih bagian, isi formnya seperti input data biasa. Simpan draft, preview, baru terbitkan.</p></div></div>
+   <section class="editor-status-atas" aria-live="polite"><div>
+    <b>${bagianKotor()?"Ada draft belum diterbitkan":"Web tayang = draft sekarang"}</b><br>
+    <span id="statusBagianDraft">Draft tersimpan otomatis di perangkat ini. Tamu belum melihat perubahan draft.</span><br>
+    <small>DEMO: draft dan hasil terbit tersimpan di perangkat ini saja.</small></div></section>
+   <nav class="bagian-nav" aria-label="Pilih bagian web">
+    ${BAGIAN_WEB.map(([id,label])=>`<button type="button" aria-pressed="${bagianAktif===id}" onclick="bagianPilih('${id}')">${label}</button>`).join("")}
+   </nav>
+   <section class="admin-form-card bagian-form" aria-label="Form ${esc(nama)}">
+    <h4>${esc(nama)}</h4>${formBagianHTML()}
+   </section>
+   <div class="bagian-aksi">
+    <button type="button" class="admin-btn" onclick="simpanBagianDraft(true)">Simpan Draft</button>
+    <button type="button" class="admin-btn" onclick="bagianPreview()">Preview</button>
+    <button type="button" class="admin-btn utama" onclick="bagianTerbitkan()">${ikonAdmin("cek")}Terbitkan ke Web Tamu</button>
+    <button type="button" class="admin-btn" onclick="bagianBuangDraft()">Buang Draft</button>
+   </div>
+   <div id="bagianPreviewWrap" aria-live="polite"></div>`;
+}
+
 function renderAdmin(){
   if(!adminMasuk||!tingkatMasuk){ $("viewAdmin").innerHTML=""; return; }
   document.body.classList.add("admin-mode");
@@ -4988,7 +5328,7 @@ function renderAdmin(){
   const bantuan={
     karyawan:"Di kartu tamu, tombol hijau adalah langkah berikutnya. Sebelum berubah, akan ada pertanyaan “Ya / Batal”.",
     owner:"Lihat kinerja karyawan, pembukuan, bonus, hasil tamu, dan kelola akun Karyawan di tab Karyawan.",
-    pengurus:"Satu pintu di tab Edit Web: pilih kartu tugas, ketuk di pratinjau asli, draft tersimpan otomatis, periksa perubahan, lalu terbitkan. Kelola akun Owner di tab Akun Owner."
+    pengurus:"Satu pintu di tab Edit Web: pilih bagian Logo, Hero, No 1-8, atau Footer, isi formnya, simpan draft, preview, lalu terbitkan. Kelola akun Owner di tab Akun Owner."
   }[tingkatMasuk];
   $("viewAdmin").innerHTML=`<div class="admin-shell">
     <div class="admin-top">
@@ -5015,7 +5355,7 @@ function renderAdmin(){
     ${tingkat.tabs.map(([id])=>panel(id,isiPanel[id]())).join("")}
     ${adminTab==="pengaturan"&&tingkatMasuk==="owner"?`<section class="admin-panel" aria-label="Pengaturan usaha">${panelPengaturanHTML()}</section>`:""}
   </div>`;
-  if(tingkatMasuk==="pengurus"&&adminTab==="editWeb") renderEditorVisualCanvas();
+  if(tingkatMasuk==="pengurus"&&adminTab==="editWeb"&&bagianPreviewHTML) tampilkanPreviewBagian();
   if(tingkatMasuk==="karyawan"){ renderFeedHariIni(); renderFeedPesanan(); }
   if(tingkatMasuk==="owner") renderGuestList();
   if(adminTab==="pengaturan"&&tingkatMasuk==="owner") renderConfigForm();
