@@ -467,3 +467,24 @@ pencarian dan tautan samakan manual Google Maps/Instagram/Facebook
 (tidak diklaim tersinkron otomatis). Kerangka terkunci palet poster/
 golden ratio, form reservasi dikunci, hak akses hanya Pengurus Web,
 anti-kedip, label DEMO data perangkat.
+
+## Owner gabungan: Pengurus Web jadi Owner (21 Des 2026)
+
+Keputusan Arief: dashboard Owner dipindah ke Pengurus Web dan Pengurus
+Web dijadikan Owner, jadi sekarang hanya ada **2 tingkat akun**:
+
+- **Owner**: Ringkasan, Kinerja, Pembukuan, Laporan, **Edit Web**
+  (Logo, Hero, No 1–8, Footer; fasilitas No 2 dan galeri No 3 di sini),
+  dan tab **Akun** (akun Karyawan + akun Owner lain), plus Pengaturan
+  usaha. Semua guard editor web sekarang memeriksa tingkat Owner.
+- **Karyawan**: Hari Ini, Pesanan, Kamar (operasional tamu saja).
+
+Migrasi data perangkat: akun tingkat `pengurus` lama otomatis menjadi
+`owner` dengan PIN yang sama (nama contoh berubah jadi "Owner (contoh
+DEMO)"), dan kode cadangan lama (`pemulihanPengurus`) dipindah ke
+`pemulihanOwner` tetap sekali pakai, terikat akun pembuatnya. Akun
+Owner tidak bisa menonaktifkan/mereset dirinya sendiri dari tab Akun,
+dan Owner aktif terakhir tidak bisa dinonaktifkan. Instalasi baru tidak
+lagi membuat akun Pengurus Web/PIN 3333; Cynthia/Raynaldi/Satria adalah
+Owner dengan PIN awal DEMO 2222. Draft/terbit Edit Web dan akun masih
+DEMO per perangkat, backend bersama menyusul.

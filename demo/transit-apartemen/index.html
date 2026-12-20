@@ -1181,7 +1181,8 @@ html[data-theme="dark"] .admin-notice .admin-notice-ikon{color:#14200f}
  background:var(--primary-bg);color:var(--primary-ink);font-size:30px;line-height:1}
 .admin-gallery-preview{aspect-ratio:1/1;max-height:460px}
 @media(max-width:760px){
- .admin-tab{font-size:11.5px}
+ .admin-tab{font-size:10.5px}
+ .admin-tab span{line-height:1.05;text-align:center;overflow-wrap:anywhere}
  .admin-icon-picker{grid-template-columns:repeat(4,minmax(0,1fr))}
  .admin-gallery-grid{gap:4px}
  .admin-gallery-caption{font-size:11.5px}
@@ -1189,7 +1190,7 @@ html[data-theme="dark"] .admin-notice .admin-notice-ikon{color:#14200f}
 
 
 
-/* ===== 3 tingkatan akun: jobdesk terpisah (20 Des 2026) ===== */
+/* ===== 2 tingkatan akun: Owner gabungan + Karyawan (21 Des 2026) ===== */
 #viewGuest{display:flex;flex-direction:column}
 #viewGuest>.hero{order:0}#ticketSection{order:1}
 .login-tingkat{display:grid;gap:10px;margin:14px 0}
@@ -1264,7 +1265,7 @@ html[data-theme="dark"] .admin-notice .admin-notice-ikon{color:#14200f}
  .fasilitas-card .fas-item:hover,.fasilitas-card .kontak-kartu:hover,
  .fasilitas-card .kontak-kartu:active{transform:none;box-shadow:none}
 }
-/* ===== Akun per orang 3 tingkat (20 Des 2026) ===== */
+/* ===== Akun per orang 2 tingkat (21 Des 2026) ===== */
 .akun-row{display:flex;gap:12px;align-items:center;border:1px solid var(--line);background:var(--input-bg);
  border-radius:16px;padding:14px;margin-top:10px;min-width:0}
 .akun-row .akun-utama{flex:1;min-width:0}.akun-row b{display:block;font-size:17px;overflow-wrap:anywhere}
@@ -1277,7 +1278,7 @@ html[data-theme="dark"] .admin-notice .admin-notice-ikon{color:#14200f}
  border:2px dashed var(--primary-bg);border-radius:16px;padding:18px 10px;margin:16px 0;background:var(--input-bg);overflow-wrap:anywhere}
 @media(max-width:640px){.akun-row{align-items:stretch;flex-direction:column}.akun-aksi{grid-template-columns:1fr 1fr}}
 
-/* ===== Editor visual Pengurus Web: pratinjau asli, kerangka terkunci ===== */
+/* ===== Editor visual Owner: pratinjau asli, kerangka terkunci ===== */
 .editor-toolbar{border:1px solid var(--line);background:var(--card);border-radius:18px;
  padding:16px;margin:0 0 14px}
 .editor-toolbar h4{font-size:19px;margin:14px 0 8px}
@@ -1328,7 +1329,7 @@ html[data-theme="dark"] .admin-notice .admin-notice-ikon{color:#14200f}
 .visual-fasilitas h3{margin:0 0 5px}
 .visual-fasilitas p{margin:0;color:var(--muted);line-height:1.618}
 
-/* ===== Editor Pengurus Web hasil riset: kartu tugas, bilah bawah, draft aman ===== */
+/* ===== Editor Owner hasil riset: kartu tugas, bilah bawah, draft aman ===== */
 .editor-status-atas{display:grid;gap:10px;border:1.5px solid var(--hijau-logo,#456236);
  background:var(--adm-green-bg,#dcead2);color:var(--adm-green-ink,#24451c);border-radius:16px;padding:16px;margin:0 0 14px;line-height:1.55}
 .editor-status-atas b{font-size:17px}
@@ -1695,8 +1696,8 @@ const CONFIG = {
     ["Tamu tambahan?","Hanya sampai kapasitas kamar, wajib lapor admin."]
   ],
   waPengelola: "6285719494023",          // nomor publik listing crs room_id Apartemen Margonda Residence 3 depok (Google Maps)
-  pins: {karyawan:"1111", owner:"2222", pengurus:"3333"}, // PIN contoh DEMO per tingkat — WAJIB diganti owner di versi berbayar/backend
-  tampilan: {                            // diubah Pengurus Web saja (tersimpan di perangkat, DEMO)
+  pins: {karyawan:"1111", owner:"2222"}, // PIN contoh DEMO per tingkat — WAJIB diganti owner di versi berbayar/backend
+  tampilan: {                            // diubah Owner saja lewat Edit Web (tersimpan di perangkat, DEMO)
     logo:"", heroFoto:"", palet:"hijau",
     teks:{
       heroKicker:"Staycation homey · Margonda Residence 3, Depok",
@@ -1715,7 +1716,7 @@ const CONFIG = {
     tampil:{cara:true,fasilitas:true,galeri:true,kamar:true,reservasi:true,aturan:true,tentang:true,faq:true},
     urutan:["cara","fasilitas","galeri","kamar","reservasi","aturan","tentang","faq"],
     seo:{judul:"CRS Room Margonda Residence 3 Depok — Staycation Homey Mulai Rp100 Ribu",deskripsi:"CRS Room di Margonda Residence 3, belakang D'Mall Depok. Staycation dan transit homey, full furnished, WiFi, TV Android Netflix, mulai Rp100.000. Demo Primovia."},
-    editVisual:{teks:{},gambar:{},gambarMeta:{},sembunyi:[],tambahan:[]} // editor visual Pengurus Web (DEMO, perangkat ini)
+    editVisual:{teks:{},gambar:{},gambarMeta:{},sembunyi:[],tambahan:[]} // editor visual Owner (DEMO, perangkat ini)
   },
   dpPersen: 50,                          // DP dari harga paket
   holdMenit: 30,                         // kamar hanya di-hold sementara selama ini; lewat tanpa DP lunas = batal otomatis
@@ -1769,10 +1770,15 @@ if((cfg.keunggulan||[]).length>3) cfg.keunggulan=CONFIG.keunggulan;
 if((cfg.faq||[]).some(([,a])=>(a||"").length>110)) cfg.faq=CONFIG.faq;
 if((cfg.aturan||"").length>220) cfg.aturan=CONFIG.aturan;
 if(!cfg.pins||typeof cfg.pins!=="object") cfg.pins=structuredClone(CONFIG.pins);
-["karyawan","owner","pengurus"].forEach(t=>{ if(!pinValidAwal(cfg.pins[t])) cfg.pins[t]=CONFIG.pins[t]; });
+["karyawan","owner"].forEach(t=>{ if(!pinValidAwal(cfg.pins[t])) cfg.pins[t]=CONFIG.pins[t]; });
 if(!Array.isArray(cfg.akun)||!cfg.akun.length) cfg.akun=akunAwalDemo(cfg.pins,cfg.admins);
+// Gabung peran 21 Des 2026: akun Pengurus Web lama otomatis jadi Owner, PIN tetap sama.
+cfg.akun.forEach(a=>{ if(a.tingkat==="pengurus"){ a.tingkat="owner";
+  if(a.nama==="Pengurus Web (contoh DEMO)") a.nama="Owner (contoh DEMO)"; } });
 delete cfg.pins; // PIN tidak disimpan mentah; akun menyimpan hash sederhana (DEMO)
-if(!cfg.pemulihanPengurus||typeof cfg.pemulihanPengurus!=="object"||!cfg.pemulihanPengurus.hash) cfg.pemulihanPengurus=null;
+if(!cfg.pemulihanOwner&&cfg.pemulihanPengurus) cfg.pemulihanOwner=cfg.pemulihanPengurus;
+delete cfg.pemulihanPengurus;
+if(!cfg.pemulihanOwner||typeof cfg.pemulihanOwner!=="object"||!cfg.pemulihanOwner.hash) cfg.pemulihanOwner=null;
 function pinValidAwal(pin){ return /^[A-Za-z0-9]{4,12}$/.test(String(pin??"").trim()); }
 if(!cfg.tampilan||typeof cfg.tampilan!=="object") cfg.tampilan=structuredClone(CONFIG.tampilan);
 cfg.tampilan={...structuredClone(CONFIG.tampilan),...cfg.tampilan,
@@ -2002,10 +2008,8 @@ function kinerjaKaryawan(bookings, cfg, now){
 const TINGKAT_AKUN={
   karyawan:{nama:"Karyawan",ikon:"🧑‍💼",jobdesk:"Operasional tamu dan kamar",
     tabs:[["hari","Hari Ini","hari"],["pesanan","Pesanan","pesanan"],["kamar","Kamar","kamar"]]},
-  owner:{nama:"Owner",ikon:"👑",jobdesk:"Kinerja karyawan, pembukuan, bonus, dan hasil tamu",
-    tabs:[["ringkasan","Ringkasan","hari"],["kinerja","Kinerja","tamu"],["pembukuan","Pembukuan","uang"],["laporan","Laporan","pesanan"],["akunKaryawan","Karyawan","tamu"]]},
-  pengurus:{nama:"Pengurus Web",ikon:"🎨",jobdesk:"Logo, fasilitas, galeri, tulisan, dan tampilan web tamu",
-    tabs:[["editWeb","Edit Web","edit"],["akunOwner","Akun Owner","tamu"]]}
+  owner:{nama:"Owner",ikon:"👑",jobdesk:"Kinerja, pembukuan, bonus, laporan, Edit Web, dan akun",
+    tabs:[["ringkasan","Ringkasan","hari"],["kinerja","Kinerja","tamu"],["pembukuan","Pembukuan","uang"],["laporan","Laporan","pesanan"],["editWeb","Edit Web","edit"],["akunKaryawan","Akun","tamu"]]}
 };
 function tabBolehTingkat(tingkat,tab){
   const t=TINGKAT_AKUN[tingkat]; return !!t&&t.tabs.some(([id])=>id===tab);
@@ -2061,9 +2065,8 @@ function resetPinAkunData(akun,pinSementara,saltBaru){
   akun.wajibGantiPin=true; akun.aktif=true; return true;
 }
 function akunAwalDemo(pins,admins){
-  const p=pins||{karyawan:"1111",owner:"2222",pengurus:"3333"};
+  const p=pins||{karyawan:"1111",owner:"2222"};
   const daftar=[
-    buatAkunBaru({nama:"Pengurus Web (contoh DEMO)",hp:"",tingkat:"pengurus",pin:p.pengurus},"demo-pengurus","akun-pengurus"),
     buatAkunBaru({nama:"Cynthia (Owner)",hp:"",tingkat:"owner",pin:p.owner},"demo-owner-cynthia","akun-owner-cynthia"),
     buatAkunBaru({nama:"Raynaldi (Owner)",hp:"",tingkat:"owner",pin:p.owner},"demo-owner-raynaldi","akun-owner-raynaldi"),
     buatAkunBaru({nama:"Satria (Owner)",hp:"",tingkat:"owner",pin:p.owner},"demo-owner-satria","akun-owner-satria")
@@ -2127,7 +2130,7 @@ function bukaLoginAdmin(){
     return `<button type="button" class="login-pilihan" data-tingkat="${id}" aria-pressed="${tingkatPilihan===id}" onclick="pilihTingkat('${id}')">
       <span class="login-ikon" aria-hidden="true">${t.ikon}</span>
       <span><b>${t.nama}</b><span>${t.jobdesk}</span><br>
-      <span>${masihSementara?`PIN awal DEMO: <strong>${CONFIG.pins[id]}</strong> — wajib diganti saat login pertama`:"PIN sudah diganti masing-masing"}</span></span></button>`;
+      <span>${masihSementara?`PIN awal DEMO: <strong>${CONFIG.pins[id]}</strong>${id==="owner"?" (akun Pengurus Web lama tetap PIN lamanya)":""} — wajib diganti saat login pertama`:"PIN sudah diganti masing-masing"}</span></span></button>`;
   }).join("");
   o.innerHTML=`<div class="card admin-confirm-card" style="max-width:560px;max-height:92vh;overflow:auto"><h3>Masuk Admin</h3>
     <p>1. Pilih tingkat. 2. Pilih nama kamu. 3. Masukkan PIN kamu sendiri.</p>
@@ -2136,11 +2139,11 @@ function bukaLoginAdmin(){
     <select id="akunPilihan">${opsiAkunHTML(tingkatPilihan)}</select>
     <label for="pinInput" id="labelPin">PIN Karyawan</label>
     <input id="pinInput" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN kamu">
-    <p class="note"><strong>Lupa PIN?</strong> Karyawan minta Owner reset. Owner minta Pengurus Web reset.
-      Pengurus Web pakai kode cadangan amplop tertutup di bawah.</p>
-    <button type="button" class="admin-btn" onclick="tampilPemulihanPengurus()">Pengurus Web lupa PIN? Pakai Kode Cadangan</button>
+    <p class="note"><strong>Lupa PIN?</strong> Karyawan minta Owner reset.
+      Owner pakai kode cadangan amplop tertutup di bawah, atau minta Owner lain reset.</p>
+    <button type="button" class="admin-btn" onclick="tampilPemulihanOwner()">Owner lupa PIN? Pakai Kode Cadangan</button>
     <div id="pemulihanBox" hidden>
-      <label for="kodeCadanganInput">Kode cadangan Pengurus Web</label>
+      <label for="kodeCadanganInput">Kode cadangan Owner</label>
       <input id="kodeCadanganInput" autocomplete="one-time-code" placeholder="CRS-XXXX-XXXX-XXXX" style="text-transform:uppercase">
       <p class="note">Kode ini hanya bisa dipakai <strong>satu kali</strong>. Sesudah masuk, kamu wajib ganti PIN dan membuat kode cadangan baru untuk amplop tertutup.</p>
       <button type="button" class="admin-btn utama" onclick="masukPakaiKodeCadangan()">Masuk Pakai Kode Cadangan</button>
@@ -2160,7 +2163,7 @@ function pilihTingkat(tingkat){
   const sel=$("akunPilihan"); if(sel) sel.innerHTML=opsiAkunHTML(tingkat);
   const msg=$("pinMsg"); if(msg) msg.innerHTML="";
 }
-function tampilPemulihanPengurus(){
+function tampilPemulihanOwner(){
   const box=$("pemulihanBox"); if(!box) return;
   box.hidden=!box.hidden;
   if(!box.hidden){ const i=$("kodeCadanganInput"); if(i) i.focus(); }
@@ -2175,22 +2178,32 @@ function masukAdmin(){
   lewatPemulihan=false; selesaikanMasuk(akun);
 }
 function masukPakaiKodeCadangan(){
-  const akun=akunTingkat("pengurus").find(a=>a.aktif!==false);
+  const idPilihan=$("akunPilihan")?$("akunPilihan").value:"";
+  const akun=tingkatPilihan==="owner"
+    ? (cfg.akun||[]).find(a=>a.id===idPilihan&&a.tingkat==="owner"&&a.aktif!==false)
+    : null;
   const kode=$("kodeCadanganInput")?$("kodeCadanganInput").value:"";
-  if(!cfg.pemulihanPengurus){
-    $("pinMsg").innerHTML='<div class="err">Kode cadangan belum dibuat. Pengurus Web login dulu dengan PIN awal DEMO, ganti PIN, lalu kode cadangan dibuat untuk amplop tertutup.</div>'; return;
+  if(!cfg.pemulihanOwner){
+    $("pinMsg").innerHTML='<div class="err">Kode cadangan belum dibuat. Owner login dulu dengan PIN awal DEMO, ganti PIN, lalu kode cadangan dibuat untuk amplop tertutup.</div>'; return;
   }
-  if(!akun||!kodePemulihanCocok(cfg.pemulihanPengurus,kode)){
+  if(!akun){
+    $("pinMsg").innerHTML='<div class="err">Pilih tingkat Owner dan nama kamu dulu, baru masukkan kode cadangan.</div>'; return;
+  }
+  const pemilikKode=cfg.pemulihanOwner.akunId||"akun-pengurus"; // kode lama milik akun Pengurus Web yang kini jadi Owner
+  if(akun.id!==pemilikKode&&akunTingkat("owner").some(a=>a.id===pemilikKode&&a.aktif!==false)){
+    $("pinMsg").innerHTML='<div class="err">Kode cadangan ini untuk akun Owner lain. Pilih nama yang membuat kode itu, atau minta Owner lain reset PIN kamu.</div>'; return;
+  }
+  if(!kodePemulihanCocok(cfg.pemulihanOwner,kode)){
     $("pinMsg").innerHTML='<div class="err">Kode cadangan salah. Periksa tulisan di amplop tertutup.</div>'; return;
   }
-  cfg.pemulihanPengurus=null; // sekali pakai: langsung hangus
+  cfg.pemulihanOwner=null; // sekali pakai: langsung hangus
   akun.wajibGantiPin=true; save();
   lewatPemulihan=true; selesaikanMasuk(akun);
 }
 function selesaikanMasuk(akun){
   akunMasukId=akun.id; tingkatMasuk=akun.tingkat; tutupLoginAdmin();
   if(akun.wajibGantiPin){ bukaGantiPin(true); return; }
-  if(tingkatMasuk==="pengurus"&&!cfg.pemulihanPengurus){ buatKodeCadanganBaru(); return; }
+  if(tingkatMasuk==="owner"&&!cfg.pemulihanOwner){ buatKodeCadanganBaru(); return; }
   masukDashboard();
 }
 function masukDashboard(){
@@ -2234,7 +2247,7 @@ function simpanPinBaru(wajib){
   if(baru!==baru2){ msg.innerHTML='<div class="err">Ulangi PIN baru belum sama.</div>'; return; }
   if(pinAkunCocok(akun,baru)){ msg.innerHTML='<div class="err">PIN baru jangan sama dengan PIN sementara / PIN lama.</div>'; return; }
   gantiPinAkun(akun,baru); save(); tutupGantiPin();
-  if(tingkatMasuk==="pengurus"&&(lewatPemulihan||!cfg.pemulihanPengurus)){
+  if(tingkatMasuk==="owner"&&(lewatPemulihan||!cfg.pemulihanOwner)){
     lewatPemulihan=false; buatKodeCadanganBaru(); return;
   }
   adminNotice="Berhasil! PIN kamu sudah diganti. Jangan dibagi ya.";
@@ -2243,13 +2256,13 @@ function simpanPinBaru(wajib){
 function buatKodeCadanganBaru(){
   kodeCadanganBaru=buatKodePemulihanAcak();
   const salt=buatSaltDemo();
-  cfg.pemulihanPengurus={salt,hash:hashPinDemo(normalisasiKodePemulihan(kodeCadanganBaru),salt),dibuat:Date.now()};
+  cfg.pemulihanOwner={salt,hash:hashPinDemo(normalisasiKodePemulihan(kodeCadanganBaru),salt),akunId:akunMasukId,dibuat:Date.now()};
   save();
   tutupKodeCadangan();
   const o=document.createElement("div"); o.className="overlay"; o.id="kodeCadanganBox";
   o.innerHTML=`<div class="card admin-confirm-card" style="max-width:560px;max-height:92vh;overflow:auto" role="dialog" aria-modal="true" aria-labelledby="judulKodeCadangan">
-    <h3 id="judulKodeCadangan">Kode Cadangan Pengurus Web</h3>
-    <p>Kode ini <strong>hanya ditampilkan sekali</strong> dan hanya bisa dipakai <strong>satu kali</strong> kalau Pengurus Web lupa PIN.
+    <h3 id="judulKodeCadangan">Kode Cadangan Owner</h3>
+    <p>Kode ini <strong>hanya ditampilkan sekali</strong> dan hanya bisa dipakai <strong>satu kali</strong> kalau Owner lupa PIN.
     Cetak atau tulis tangan, masukkan amplop tertutup, simpan di tempat aman yang hanya owner bertiga tahu.
     Jangan difoto, jangan disimpan di HP/chat.</p>
     <span class="kode-cadangan" id="isiKodeCadangan">${esc(kodeCadanganBaru)}</span>
@@ -2385,7 +2398,7 @@ function terapkanTampilan(){
   });
 }
 
-/* ---------- Editor visual Pengurus Web (kerangka terkunci) ----------
+/* ---------- Editor visual Owner (kerangka terkunci) ----------
    Tulisan/gambar/elemen tambahan disimpan sebagai lapisan editVisual di
    cfg.tampilan (perangkat ini, DEMO). Admin hanya bisa mengubah isi di
    dalam kerangka yang ada: palet, tipografi, spacing, dan urutan section
@@ -3208,15 +3221,16 @@ async function salinTautanAdmin(kode,btn){
 /* ---------- kelola akun tangga ---------- */
 function panelAkunHTML(target){
   const judul=target==="karyawan"?"Akun Karyawan":"Akun Owner";
-  const siapa=target==="karyawan"?"Owner membuatkan akun Karyawan":"Pengurus Web membuatkan akun Owner";
+  const siapa=target==="karyawan"?"Owner membuatkan akun Karyawan":"Owner membuatkan akun Owner lain";
   const daftar=akunTingkat(target);
   const baris=daftar.length?daftar.map(a=>`<div class="akun-row">
       <div class="akun-utama"><b>${esc(a.nama)}</b>
       <small>${a.hp?"HP "+esc(a.hp):"HP belum diisi"}${a.adminKode?" · kode bonus "+esc(a.adminKode):""}</small><br>
       <span class="akun-status ${a.aktif===false?"mati":a.wajibGantiPin?"sementara":""}">${a.aktif===false?"Tidak aktif":a.wajibGantiPin?"PIN sementara — wajib ganti saat login":"Aktif"}</span></div>
-      <div class="akun-aksi">
-        <button type="button" class="admin-btn" onclick="bukaResetPin('${esc(a.id)}')">Reset PIN</button>
-        <button type="button" class="admin-btn ${a.aktif===false?"utama":"bahaya"}" onclick="mintaKonfirmasiAdmin('${a.aktif===false?"aktifkan-akun":"nonaktifkan-akun"}','${esc(a.id)}')">${a.aktif===false?"Aktifkan":"Nonaktifkan"}</button>
+      <div class="akun-aksi">${a.id===akunMasukId
+        ? '<span class="note">Akun kamu sendiri. Ganti PIN lewat tombol PIN Saya.</span>'
+        : `<button type="button" class="admin-btn" onclick="bukaResetPin('${esc(a.id)}')">Reset PIN</button>
+        <button type="button" class="admin-btn ${a.aktif===false?"utama":"bahaya"}" onclick="mintaKonfirmasiAdmin('${a.aktif===false?"aktifkan-akun":"nonaktifkan-akun"}','${esc(a.id)}')">${a.aktif===false?"Aktifkan":"Nonaktifkan"}</button>`}
       </div></div>`).join("")
     :'<p class="note">Belum ada akun. Buat akun pertama di bawah ini.</p>';
   return `<div class="admin-panel-head"><div><h3>${judul}</h3>
@@ -3225,22 +3239,24 @@ function panelAkunHTML(target){
       <p class="note">Lupa PIN? Tekan <strong>Reset PIN</strong>, beri PIN sementara baru. Data pesanan dan bonus lama tetap tersimpan walau akun dinonaktifkan.</p>
     </section>
     <section class="admin-section-card" style="margin-top:16px"><h4>+ Buat Akun ${target==="karyawan"?"Karyawan":"Owner"} Baru</h4>
-      <div id="akunFormMsg"></div>
-      <label for="akunNama">Nama lengkap *</label>
-      <input id="akunNama" placeholder="Contoh: ${target==="karyawan"?"Rani Admin Jaga":"Cynthia"}" autocomplete="off">
-      <label for="akunHp">Nomor HP / WhatsApp *</label>
-      <input id="akunHp" inputmode="tel" placeholder="Contoh: 081234567890" autocomplete="off">
-      <label for="akunPinSementara">PIN sementara *</label>
-      <input id="akunPinSementara" inputmode="numeric" placeholder="4–12 huruf/angka, beri tahu orangnya langsung" autocomplete="off">
+      <div id="akunFormMsg-${target}"></div>
+      <label for="akunNama-${target}">Nama lengkap *</label>
+      <input id="akunNama-${target}" placeholder="Contoh: ${target==="karyawan"?"Rani Admin Jaga":"Cynthia"}" autocomplete="off">
+      <label for="akunHp-${target}">Nomor HP / WhatsApp *</label>
+      <input id="akunHp-${target}" inputmode="tel" placeholder="Contoh: 081234567890" autocomplete="off">
+      <label for="akunPinSementara-${target}">PIN sementara *</label>
+      <input id="akunPinSementara-${target}" inputmode="numeric" placeholder="4–12 huruf/angka, beri tahu orangnya langsung" autocomplete="off">
       <p class="note">PIN sementara hanya untuk login pertama. Sesudah itu orangnya wajib ganti PIN sendiri, kamu tidak tahu PIN barunya.</p>
       <button type="button" class="admin-btn utama" onclick="buatAkunDariForm('${target}')">${ikonAdmin("cek")}Buat Akun</button>
     </section>`;
 }
+function panelAkunGabunganHTML(){
+  return panelAkunHTML("karyawan")+panelAkunHTML("owner");
+}
 function buatAkunDariForm(target){
-  const wajib=target==="karyawan"?"owner":"pengurus";
-  if(!wajibTingkat(wajib)) return;
-  const nama=$("akunNama").value.trim(), hp=$("akunHp").value.replace(/\D/g,""),
-    pin=$("akunPinSementara").value.trim(), msg=$("akunFormMsg");
+  if(!wajibTingkat("owner")) return;
+  const nama=$("akunNama-"+target).value.trim(), hp=$("akunHp-"+target).value.replace(/\D/g,""),
+    pin=$("akunPinSementara-"+target).value.trim(), msg=$("akunFormMsg-"+target);
   const salah=[];
   if(nama.length<2) salah.push("Nama belum diisi.");
   if(hp.length<9||hp.length>15) salah.push("Nomor HP harus 9–15 angka.");
@@ -3264,8 +3280,7 @@ function buatAkunDariForm(target){
 }
 function bukaResetPin(id){
   const a=(cfg.akun||[]).find(x=>x.id===id); if(!a) return;
-  const wajib=a.tingkat==="karyawan"?"owner":a.tingkat==="owner"?"pengurus":null;
-  if(!wajib||!wajibTingkat(wajib)) return;
+  if(a.id===akunMasukId||!wajibTingkat("owner")) return;
   tutupResetPin();
   const o=document.createElement("div"); o.className="overlay"; o.id="resetPinBox";
   o.innerHTML=`<div class="card admin-confirm-card" style="max-width:520px" role="dialog" aria-modal="true" aria-labelledby="judulResetPin">
@@ -3284,8 +3299,7 @@ function bukaResetPin(id){
 function tutupResetPin(){ const o=$("resetPinBox"); if(o) o.remove(); }
 function simpanResetPin(id){
   const a=(cfg.akun||[]).find(x=>x.id===id); if(!a) return;
-  const wajib=a.tingkat==="karyawan"?"owner":a.tingkat==="owner"?"pengurus":null;
-  if(!wajib||!wajibTingkat(wajib)) return;
+  if(a.id===akunMasukId||!wajibTingkat("owner")) return;
   const pin=$("pinSementaraBaru").value.trim();
   if(!pinValid(pin)){ $("resetPinMsg").innerHTML='<div class="err">PIN sementara harus 4–12 huruf/angka.</div>'; return; }
   resetPinAkunData(a,pin); save(); tutupResetPin();
@@ -3298,7 +3312,7 @@ function panelPengaturanHTML(){
   <section class="admin-section-card admin-settings">
     <label for="cName">Nama usaha</label><input id="cName">
     <label for="cWa">Nomor WhatsApp pengelola</label><input id="cWa" inputmode="tel" placeholder="Contoh: 6285719494023">
-    <p class="note">Akun dan PIN dikelola per orang: Owner membuat/mereset akun Karyawan di tab <strong>Karyawan</strong>; Pengurus Web membuat/mereset akun Owner. PIN tidak disimpan mentah.</p>
+    <p class="note">Akun dan PIN dikelola per orang: Owner membuat/mereset akun Karyawan dan Owner lain di tab <strong>Akun</strong>. PIN tidak disimpan mentah.</p>
     <div class="admin-form-grid duo">
       <div><label for="cDp">DP dari harga kamar (%)</label><input id="cDp" type="number" min="0" max="100" inputmode="numeric"></div>
       <div><label for="cDeposit">Deposit tamu (Rp)</label><input id="cDeposit" type="number" min="0" inputmode="numeric"></div>
@@ -3378,7 +3392,7 @@ function panelRingkasanOwnerHTML(now){
       ${kartu("Sisa uang 30 hari (demo)",rp(p.untungBersih),"setelah sewa kamar & bonus admin")}
     </div>
     <section class="admin-section-card"><h4>Jobdesk Owner</h4>
-      <p class="note">Lihat kinerja tiap karyawan, hitung semua pembukuan, bonus, dan hasil tamu dari tiap karyawan di tab Kinerja, Pembukuan, dan Laporan. Mengubah logo/tulisan/tampilan web adalah jobdesk Pengurus Web.</p>
+      <p class="note">Lihat kinerja tiap karyawan, hitung semua pembukuan, bonus, dan hasil tamu dari tiap karyawan di tab Kinerja, Pembukuan, dan Laporan. Logo, fasilitas, galeri, tulisan, dan tampilan web tamu diubah di tab Edit Web.</p>
     </section>`;
 }
 function panelKinerjaHTML(now){
@@ -3444,9 +3458,9 @@ function panelLaporanHTML(now){
     </section>`;
 }
 
-/* ---------- Pengurus Web: logo, tulisan, tampilan ---------- */
+/* ---------- Owner: logo, tulisan, tampilan ---------- */
 function simpanTampilan(berhasil){
-  if(!wajibTingkat("pengurus")) return false;
+  if(!wajibTingkat("owner")) return false;
   if(!simpanCfgAman()){
     adminNotice="Belum bisa disimpan. Memori perangkat penuh, coba foto lebih kecil.";
     render(); return false;
@@ -3477,7 +3491,7 @@ function panelLogoWebHTML(){
     </section>`;
 }
 async function pilihFotoWeb(input,jenis){
-  if(!wajibTingkat("pengurus")) return;
+  if(!wajibTingkat("owner")) return;
   const file=input.files&&input.files[0]; if(!file) return;
   if(!file.type.startsWith("image/")){ adminNotice="File ini bukan gambar. Pilih foto/logo dari galeri ya."; renderAdmin(); return; }
   try{
@@ -3490,7 +3504,7 @@ async function pilihFotoWeb(input,jenis){
   finally{ input.value=""; }
 }
 function simpanFotoWeb(jenis){
-  if(!wajibTingkat("pengurus")) return;
+  if(!wajibTingkat("owner")) return;
   if(jenis==="logo"){
     if(!draftLogoWeb){ adminNotice="Pilih logo baru dulu, lalu tekan Simpan Logo."; renderAdmin(); return; }
     cfg.tampilan.logo=draftLogoWeb; draftLogoWeb="";
@@ -3555,7 +3569,7 @@ function pratinjauTulisan(){
     .filter(x=>x.trim()).map(x=>`<span class="chip">${esc(x)}</span>`).join("");
 }
 function simpanTulisan(){
-  if(!wajibTingkat("pengurus")) return;
+  if(!wajibTingkat("owner")) return;
   const v=id=>{ const el=$(id); return el?el.value.trim():""; };
   if(!v("twJudul")||!v("twLead")){
     adminNotice="Judul besar dan kalimat pembuka jangan kosong ya."; renderAdmin(); return;
@@ -3598,19 +3612,19 @@ function panelTampilanHTML(){
     </section>`;
 }
 function pilihPalet(id){
-  if(!wajibTingkat("pengurus")) return;
+  if(!wajibTingkat("owner")) return;
   cfg.tampilan.palet=id;
   simpanTampilan(`Berhasil! Warna ${PALET_WEB[id].nama} sudah dipakai.`);
 }
 function pindahSection(id,arah){
-  if(!wajibTingkat("pengurus")) return;
+  if(!wajibTingkat("owner")) return;
   const u=cfg.tampilan.urutan, i=u.indexOf(id), j=i+arah;
   if(i<0||j<0||j>=u.length) return;
   [u[i],u[j]]=[u[j],u[i]];
   simpanTampilan(`Berhasil! Urutan ${NAMA_SECTION[id]} sudah dipindah.`);
 }
 function toggleSection(id){
-  if(!wajibTingkat("pengurus")) return;
+  if(!wajibTingkat("owner")) return;
   cfg.tampilan.tampil[id]=cfg.tampilan.tampil[id]===false?true:false;
   simpanTampilan(cfg.tampilan.tampil[id]
     ?`Berhasil! Bagian ${NAMA_SECTION[id]} sekarang tampil.`
@@ -3637,7 +3651,7 @@ function panelPratinjauHTML(){
 }
 
 
-/* ---------- Pengurus Web: Edit Web langsung di pratinjau asli ---------- */
+/* ---------- Owner: Edit Web langsung di pratinjau asli ---------- */
 let editorDraft=null, editorBersih=false, editorPerangkat="hp";
 let editorPilihan=null, editorTarget="hero", editorDraftAwal=false, editorScroll=0;
 function pastikanEditorDraft(){
@@ -3713,7 +3727,7 @@ function selesaiUbahEditor(label){
   perbaruiToolbarEditor();
 }
 function editorUrungkan(){
-  if(!wajibTingkat("pengurus")||!editorUndo.length) return;
+  if(!wajibTingkat("owner")||!editorUndo.length) return;
   editorRedo.push({draft:structuredClone(editorDraft),log:structuredClone(editorLog),awal:editorDraftAwal});
   const sblm=editorUndo.pop();
   editorDraft=sblm.draft; editorLog=sblm.log||[]; editorDraftAwal=!!sblm.awal;
@@ -3722,7 +3736,7 @@ function editorUrungkan(){
   renderUlangEditor();
 }
 function editorUlangi(){
-  if(!wajibTingkat("pengurus")||!editorRedo.length) return;
+  if(!wajibTingkat("owner")||!editorRedo.length) return;
   editorUndo.push({draft:structuredClone(editorDraft),log:structuredClone(editorLog),awal:editorDraftAwal});
   const berikut=editorRedo.pop();
   editorDraft=berikut.draft; editorLog=berikut.log||[]; editorDraftAwal=!!berikut.awal;
@@ -3806,7 +3820,7 @@ function daftarVersiEditor(){
 function simpanVersiEditor(snapshot,label){
   let versi=daftarVersiEditor();
   versi.unshift({id:"v"+Date.now().toString(36),waktu:Date.now(),
-    oleh:(akunMasuk()||{}).nama||"Pengurus Web",label:label||"Versi sebelumnya",
+    oleh:(akunMasuk()||{}).nama||"Owner",label:label||"Versi sebelumnya",
     tampilan:structuredClone(snapshot)});
   versi=versi.slice(0,10);
   while(versi.length){
@@ -3816,7 +3830,7 @@ function simpanVersiEditor(snapshot,label){
   return false;
 }
 function editorKembalikanVersi(id){
-  if(!wajibTingkat("pengurus")) return;
+  if(!wajibTingkat("owner")) return;
   const v=daftarVersiEditor().find(x=>x.id===id);
   if(!v||!v.tampilan) return;
   catatSebelumEditor();
@@ -3844,14 +3858,14 @@ function cekJadwalTerbitEditor(){
 }
 
 function editorSetTugas(tugas){
-  if(!wajibTingkat("pengurus")) return;
+  if(!wajibTingkat("owner")) return;
   editorTugas=tugas; editorPilihGaleri=false;
   renderUlangEditor();
   const tujuan={foto:"hero",promo:"hero",tulisan:"hero",galeri:"galeri",logo:"hero",seo:null}[tugas];
   if(tujuan) setTimeout(()=>editorLompatKe(tujuan),350);
 }
 function editorLompatKe(section){
-  if(!wajibTingkat("pengurus")) return;
+  if(!wajibTingkat("owner")) return;
   editorTarget=section;
   const frame=$("editorFrame");
   const doc=frame&&frame.contentDocument;
@@ -3867,7 +3881,7 @@ function editorLompatKe(section){
   perbaruiToolbarEditor();
 }
 function editorPilihFotoUtamaDariGaleri(src,label){
-  if(!wajibTingkat("pengurus")) return;
+  if(!wajibTingkat("owner")) return;
   catatSebelumEditor();
   pastikanEditorDraft().heroFoto=src;
   selesaiUbahEditor("Foto utama diganti dari galeri: "+label);
@@ -3875,7 +3889,7 @@ function editorPilihFotoUtamaDariGaleri(src,label){
   renderUlangEditor();
 }
 async function editorUnggahFotoUtama(input){
-  if(!wajibTingkat("pengurus")) return;
+  if(!wajibTingkat("owner")) return;
   const file=input.files&&input.files[0]; input.value="";
   if(!file) return;
   if(!file.type.startsWith("image/")){ adminNotice="File ini bukan foto. Pilih foto dari galeri ya."; renderUlangEditor(); return; }
@@ -3889,7 +3903,7 @@ async function editorUnggahFotoUtama(input){
   renderUlangEditor();
 }
 async function editorUnggahLogo(input){
-  if(!wajibTingkat("pengurus")) return;
+  if(!wajibTingkat("owner")) return;
   const file=input.files&&input.files[0]; input.value="";
   if(!file) return;
   if(!file.type.startsWith("image/")){ adminNotice="File ini bukan gambar logo. Pilih gambar dari galeri ya."; renderUlangEditor(); return; }
@@ -3903,14 +3917,14 @@ async function editorUnggahLogo(input){
   renderUlangEditor();
 }
 function editorPilihPaletDraft(id){
-  if(!wajibTingkat("pengurus")||!PALET_WEB[id]) return;
+  if(!wajibTingkat("owner")||!PALET_WEB[id]) return;
   catatSebelumEditor();
   pastikanEditorDraft().palet=id;
   selesaiUbahEditor("Warna utama diganti: "+PALET_WEB[id].nama);
   renderUlangEditor();
 }
 function editorBuatPromo(template){
-  if(!wajibTingkat("pengurus")) return;
+  if(!wajibTingkat("owner")) return;
   const judulEl=$("promoJudul"), isiEl=$("promoIsi");
   const mulaiEl=$("promoMulai"), selesaiEl=$("promoSelesai"), fotoEl=$("promoFoto");
   const templat={
@@ -3936,7 +3950,7 @@ function editorBuatPromo(template){
   setTimeout(()=>editorLompatKe("hero"),350);
 }
 function editorSimpanCaptionAlt(){
-  if(!wajibTingkat("pengurus")||!editorPilihan||editorPilihan.jenis!=="gambar") return;
+  if(!wajibTingkat("owner")||!editorPilihan||editorPilihan.jenis!=="gambar") return;
   const caption=($("editorCaptionFoto")||{}).value||"";
   const alt=($("editorAltFoto")||{}).value||"";
   catatSebelumEditor();
@@ -3953,7 +3967,7 @@ function editorSimpanCaptionAlt(){
   renderUlangEditor();
 }
 function editorPilihDariGaleri(src,label){
-  if(!wajibTingkat("pengurus")) return;
+  if(!wajibTingkat("owner")) return;
   if(editorTugas==="foto"&&!editorPilihan){ editorPilihFotoUtamaDariGaleri(src,label); return; }
   if(!editorPilihan||editorPilihan.jenis!=="gambar"){
     adminNotice="Ketuk dulu foto di pratinjau yang mau diganti, lalu pilih dari galeri.";
@@ -3977,7 +3991,7 @@ function editorPilihDariGaleri(src,label){
 let editorSeoSebelum=null;
 function editorSeoFokus(){ editorSeoSebelum=structuredClone(pastikanEditorDraft()); }
 function editorSeoUbah(){
-  if(!wajibTingkat("pengurus")) return;
+  if(!wajibTingkat("owner")) return;
   const draft=pastikanEditorDraft();
   const judul=($("seoJudul")||{}).value||"", deskripsi=($("seoDeskripsi")||{}).value||"";
   const gj=$("seoPreviewJudul"), gd=$("seoPreviewDeskripsi");
@@ -3990,7 +4004,7 @@ function editorSeoUbah(){
   autosaveEditor();
 }
 function editorSeoSimpan(){
-  if(!wajibTingkat("pengurus")) return;
+  if(!wajibTingkat("owner")) return;
   if(editorSeoSebelum&&JSON.stringify(editorSeoSebelum.seo)!==JSON.stringify(pastikanEditorDraft().seo)){
     editorUndo.push({draft:editorSeoSebelum,log:structuredClone(editorLog),awal:editorDraftAwal});
     if(editorUndo.length>30) editorUndo.shift();
@@ -4001,7 +4015,7 @@ function editorSeoSimpan(){
   }
 }
 function editorTampilkanLagi(key){
-  if(!wajibTingkat("pengurus")) return;
+  if(!wajibTingkat("owner")) return;
   catatSebelumEditor();
   const draft=pastikanEditorDraft(), ev=normalisasiEditVisual(draft);
   if(key.startsWith("section:")){
@@ -4018,12 +4032,12 @@ function editorTampilkanLagi(key){
   renderUlangEditor();
 }
 function editorBukaPeriksa(){
-  if(!wajibTingkat("pengurus")) return;
+  if(!wajibTingkat("owner")) return;
   editorPeriksa=true; renderUlangEditor();
   setTimeout(()=>{ const el=$("editorPeriksaPanel"); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); },60);
 }
 function editorJadwalkan(){
-  if(!wajibTingkat("pengurus")) return;
+  if(!wajibTingkat("owner")) return;
   const el=$("editorJadwalWaktu");
   const waktu=el&&el.value?new Date(el.value).getTime():0;
   if(!waktu||waktu<=Date.now()){
@@ -4039,7 +4053,7 @@ function editorJadwalkan(){
   try{
     localStorage.setItem(LS_EDITOR_JADWAL,JSON.stringify(
       {waktu,draft:structuredClone(editorDraft),log:structuredClone(editorLog),
-       oleh:(akunMasuk()||{}).nama||"Pengurus Web"}));
+       oleh:(akunMasuk()||{}).nama||"Owner"}));
   }catch(e){
     adminNotice="Jadwal belum bisa disimpan. Memori perangkat penuh, coba foto lebih kecil.";
     renderUlangEditor(); return;
@@ -4048,7 +4062,7 @@ function editorJadwalkan(){
   renderUlangEditor();
 }
 function editorBatalJadwal(){
-  if(!wajibTingkat("pengurus")) return;
+  if(!wajibTingkat("owner")) return;
   localStorage.removeItem(LS_EDITOR_JADWAL);
   adminNotice="Jadwal terbit dibatalkan. Draft tetap tersimpan.";
   renderUlangEditor();
@@ -4244,7 +4258,7 @@ function panelEditWebHTML(){
       <div><b>${editorKotor()?"Ada draft belum diterbitkan":"Web tayang = draft sekarang"}</b><br>
       <span id="editorStatus">${esc(statusDraftEditor())}</span><br>
       <small>${cfg.tampilan.terbitPada?"Terakhir diterbitkan "+esc(fmtWaktu(cfg.tampilan.terbitPada))+" · ":""}DEMO: draft & versi tersimpan di perangkat ini saja.</small>
-      ${jadwal?`<br><small><strong>Terjadwal terbit:</strong> ${esc(fmtWaktu(jadwal.waktu))} oleh ${esc(jadwal.oleh||"Pengurus Web")} (perangkat ini).</small>`:""}</div>
+      ${jadwal?`<br><small><strong>Terjadwal terbit:</strong> ${esc(fmtWaktu(jadwal.waktu))} oleh ${esc(jadwal.oleh||"Owner")} (perangkat ini).</small>`:""}</div>
       <div class="editor-status-aksi">
         <button type="button" class="admin-btn" onclick="editorUrungkan()" ${editorUndo.length?"":"disabled"}>↩ Urungkan</button>
         <button type="button" class="admin-btn" onclick="editorUlangi()" ${editorRedo.length?"":"disabled"}>↪ Ulangi</button>
@@ -4332,7 +4346,7 @@ function panelEditWebHTML(){
     <details class="editor-lanjutan"><summary>Riwayat versi lama (kalau mau kembali)</summary>
       ${versi.length?`<div class="editor-versi">${versi.map((v,i)=>`<div class="editor-versi-item">
         <div><b>${i===0?"Versi sebelum terakhir terbit":"Versi lama"}</b><br>
-        <small>${esc(fmtWaktu(v.waktu))} · oleh ${esc(v.oleh||"Pengurus Web")} · ${esc(v.label||"")}</small></div>
+        <small>${esc(fmtWaktu(v.waktu))} · oleh ${esc(v.oleh||"Owner")} · ${esc(v.label||"")}</small></div>
         <button type="button" class="admin-btn" onclick="editorKembalikanVersi('${esc(v.id)}')">Kembalikan ke Draft</button>
       </div>`).join("")}</div>`
       :'<p class="note">Belum ada versi lama. Sesudah pertama kali menerbitkan, versi sebelumnya tersimpan di sini.</p>'}
@@ -4350,7 +4364,7 @@ function panelEditWebHTML(){
     <div id="editorBilahWrap">${htmlBilahBawahEditor()}</div>`;
 }
 function editorHapusPilihan(){
-  if(!wajibTingkat("pengurus")||!editorPilihan) return;
+  if(!wajibTingkat("owner")||!editorPilihan) return;
   if(editorPilihan.jenis==="teks") editorHapusTulisan();
   else if(editorPilihan.jenis==="gambar") editorHapusGambar();
   else editorMintaHapusElemen();
@@ -4365,17 +4379,17 @@ function renderUlangEditor(){
   renderAdmin();
 }
 function editorSetPerangkat(perangkat){
-  if(!wajibTingkat("pengurus")) return;
+  if(!wajibTingkat("owner")) return;
   editorPerangkat=perangkat==="desktop"?"desktop":"hp";
   renderUlangEditor();
 }
 function editorSetBersih(bersih){
-  if(!wajibTingkat("pengurus")) return;
+  if(!wajibTingkat("owner")) return;
   editorBersih=!!bersih;
   renderUlangEditor();
 }
 function editorBatalPilihan(){
-  if(!wajibTingkat("pengurus")) return;
+  if(!wajibTingkat("owner")) return;
   editorPilihan=null; editorPilihGaleri=false;
   perbaruiPilihanEditorDiTempat();
 }
@@ -4446,7 +4460,7 @@ function barSectionEditor(doc,section,nama,bisaPindah,tampil){
   return bar;
 }
 function renderEditorVisualCanvas(){
-  if(tingkatMasuk!=="pengurus"||adminTab!=="editWeb") return;
+  if(tingkatMasuk!=="owner"||adminTab!=="editWeb") return;
   const wrap=$("editorCanvas"); if(!wrap) return;
   pastikanEditorDraft();
   const lebar=editorPerangkat==="desktop"?1180:430;
@@ -4599,7 +4613,7 @@ function mulaiEditTulisan(el){
   }catch(e){}
 }
 function editorFokusTulisan(){
-  if(!wajibTingkat("pengurus")||!editorPilihan||editorPilihan.jenis!=="teks") return;
+  if(!wajibTingkat("owner")||!editorPilihan||editorPilihan.jenis!=="teks") return;
   const frame=$("editorFrame"); if(!frame||!frame.contentDocument) return;
   const el=frame.contentDocument.querySelector(`[data-edit-teks="${CSS.escape(editorPilihan.key)}"]`);
   if(el){ el.scrollIntoView({block:"center"}); mulaiEditTulisan(el); }
@@ -4633,7 +4647,7 @@ function selesaiEditTulisan(el){
   perbaruiToolbarEditor();
 }
 function editorHapusTulisan(){
-  if(!wajibTingkat("pengurus")||!editorPilihan||editorPilihan.jenis!=="teks") return;
+  if(!wajibTingkat("owner")||!editorPilihan||editorPilihan.jenis!=="teks") return;
   catatSebelumEditor();
   simpanTeksEditor(editorPilihan.key,"");
   selesaiUbahEditor("Tulisan dihapus");
@@ -4641,7 +4655,7 @@ function editorHapusTulisan(){
   renderUlangEditor();
 }
 async function editorGantiGambar(input){
-  if(!wajibTingkat("pengurus")||!editorPilihan||editorPilihan.jenis!=="gambar") return;
+  if(!wajibTingkat("owner")||!editorPilihan||editorPilihan.jenis!=="gambar") return;
   const file=input.files&&input.files[0]; input.value="";
   if(!file) return;
   if(!file.type.startsWith("image/")){
@@ -4661,7 +4675,7 @@ async function editorGantiGambar(input){
   renderUlangEditor();
 }
 function editorHapusGambar(){
-  if(!wajibTingkat("pengurus")||!editorPilihan||editorPilihan.jenis!=="gambar") return;
+  if(!wajibTingkat("owner")||!editorPilihan||editorPilihan.jenis!=="gambar") return;
   catatSebelumEditor();
   const key=editorPilihan.key, ev=normalisasiEditVisual(pastikanEditorDraft());
   if(key.startsWith("tambahan:")){
@@ -4673,7 +4687,7 @@ function editorHapusGambar(){
   renderUlangEditor();
 }
 function editorMintaHapusElemen(){
-  if(!wajibTingkat("pengurus")||!editorPilihan) return;
+  if(!wajibTingkat("owner")||!editorPilihan) return;
   mintaKonfirmasiAdmin("hapus-elemen-visual",editorPilihan.key);
 }
 function editorHapusElemenTerkonfirmasi(key){
@@ -4693,7 +4707,7 @@ function buatIdTambahanVisual(){
   return "baru-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,6);
 }
 function editorTambahElemen(jenis){
-  if(!wajibTingkat("pengurus")) return;
+  if(!wajibTingkat("owner")) return;
   const targetEl=$("editorTargetSection");
   if(targetEl) editorTarget=targetEl.value;
   catatSebelumEditor();
@@ -4716,7 +4730,7 @@ function editorTambahElemen(jenis){
   renderUlangEditor();
 }
 async function editorTambahFoto(input){
-  if(!wajibTingkat("pengurus")) return;
+  if(!wajibTingkat("owner")) return;
   const file=input.files&&input.files[0]; input.value="";
   if(!file) return;
   if(!file.type.startsWith("image/")){
@@ -4738,7 +4752,7 @@ async function editorTambahFoto(input){
   renderUlangEditor();
 }
 function editorPindahSection(section,arah){
-  if(!wajibTingkat("pengurus")) return;
+  if(!wajibTingkat("owner")) return;
   catatSebelumEditor();
   const draft=pastikanEditorDraft(), ev=normalisasiEditVisual(draft);
   if(section.startsWith("custom:")){
@@ -4754,7 +4768,7 @@ function editorPindahSection(section,arah){
   renderUlangEditor();
 }
 function editorToggleSection(section){
-  if(!wajibTingkat("pengurus")) return;
+  if(!wajibTingkat("owner")) return;
   catatSebelumEditor();
   const draft=pastikanEditorDraft();
   if(section.startsWith("custom:")){
@@ -4771,7 +4785,7 @@ function editorToggleSection(section){
   renderUlangEditor();
 }
 function editorTerapkan(){
-  if(!wajibTingkat("pengurus")) return;
+  if(!wajibTingkat("owner")) return;
   pastikanEditorDraft();
   const cek=periksaEditor(editorDraft,cfg.waPengelola);
   if(cek.blokir.length){
@@ -4800,7 +4814,7 @@ function editorTerapkan(){
   render();
 }
 function editorBatal(){
-  if(!wajibTingkat("pengurus")) return;
+  if(!wajibTingkat("owner")) return;
   editorDraft=null; editorDraftAwal=false; editorPilihan=null;
   editorLog=[]; editorUndo=[]; editorRedo=[]; editorPeriksa=false; editorAutosaveAt=0;
   localStorage.removeItem(LS_EDITOR_DRAFT);
@@ -4808,7 +4822,7 @@ function editorBatal(){
   renderUlangEditor();
 }
 
-/* ---------- Pengurus Web: form per bagian Logo/Hero/No1-8/Footer ----------
+/* ---------- Owner: form per bagian Logo/Hero/No1-8/Footer ----------
    Ganti editor ketuk pratinjau. Isi form -> Simpan Draft -> Preview -> Terbitkan.
    Draft tersimpan di perangkat ini (DEMO); tamu baru melihat sesudah Terbitkan. */
 const LS_BAGIAN_DRAFT="primovia_transit_bagian_draft_v1";
@@ -4864,11 +4878,11 @@ function setPathBagian(obj,path,val){
   const last=seg[seg.length-1]; o[isNaN(last)?last:Number(last)]=val;
 }
 function bagianUbah(path,val,angka){
-  if(!wajibTingkat("pengurus")) return;
+  if(!wajibTingkat("owner")) return;
   setPathBagian(pastikanBagianDraft(),path,angka?Number(val)||0:val);
   bagianPreviewHTML=""; simpanBagianDraft(false);
 }
-function bagianPilih(id){ if(!wajibTingkat("pengurus")) return; bagianAktif=id; renderAdmin(); }
+function bagianPilih(id){ if(!wajibTingkat("owner")) return; bagianAktif=id; renderAdmin(); }
 const DAFTAR_BAGIAN={keunggulan:()=>({}),langkah:()=>({judul:"Langkah baru",isi:""}),
  fasilitas:()=>({nama:"Fasilitas baru",kelompok:"kamar",ikon:"",wajib:false}),
  kontak:()=>({label:"Adm baru",wa:"",tampil:""}),
@@ -4884,13 +4898,13 @@ function daftarBagian(jenis){
   seg.forEach(k=>o=o[k]); return o;
 }
 function bagianTambah(jenis){
-  if(!wajibTingkat("pengurus")) return;
+  if(!wajibTingkat("owner")) return;
   const d=daftarBagian(jenis);
   d.push(jenis==="keunggulan"?"Keunggulan baru":DAFTAR_BAGIAN[jenis]());
   bagianPreviewHTML=""; simpanBagianDraft(false); renderAdmin();
 }
 function bagianHapus(jenis,idx){
-  if(!wajibTingkat("pengurus")) return;
+  if(!wajibTingkat("owner")) return;
   const d=daftarBagian(jenis), item=d[idx];
   if(jenis==="fasilitas"&&item&&item.wajib){
     adminNotice="Fasilitas wajib tidak bisa dihapus: "+item.nama+". Ini yang paling dicari tamu."; renderAdmin(); return;
@@ -4898,7 +4912,7 @@ function bagianHapus(jenis,idx){
   d.splice(idx,1); bagianPreviewHTML=""; simpanBagianDraft(false); renderAdmin();
 }
 async function bagianFoto(input,path){
-  if(!wajibTingkat("pengurus")) return;
+  if(!wajibTingkat("owner")) return;
   const file=input.files&&input.files[0]; input.value="";
   if(!file) return;
   if(!file.type.startsWith("image/")){ adminNotice="File ini bukan foto. Pilih foto dari galeri ya."; renderAdmin(); return; }
@@ -4931,7 +4945,7 @@ function terapkanSnapshotBagian(snap){
   t.seo.judul=snap.footer.seoJudul; t.seo.deskripsi=snap.footer.seoDeskripsi;
 }
 function bagianPreview(){
-  if(!wajibTingkat("pengurus")) return;
+  if(!wajibTingkat("owner")) return;
   simpanBagianDraft(false);
   const cfgLama=structuredClone(cfg);
   terapkanSnapshotBagian(structuredClone(pastikanBagianDraft()));
@@ -4971,7 +4985,7 @@ function validasiBagian(snap){
   return salah;
 }
 function bagianTerbitkan(){
-  if(!wajibTingkat("pengurus")) return;
+  if(!wajibTingkat("owner")) return;
   simpanBagianDraft(false);
   const snap=structuredClone(pastikanBagianDraft());
   const salah=validasiBagian(snap);
@@ -4989,7 +5003,7 @@ function bagianTerbitkan(){
   render();
 }
 function bagianBuangDraft(){
-  if(!wajibTingkat("pengurus")) return;
+  if(!wajibTingkat("owner")) return;
   localStorage.removeItem(LS_BAGIAN_DRAFT);
   bagianDraft=snapshotBagianDariCfg(); bagianPreviewHTML="";
   adminNotice="Draft dibuang. Web tamu tidak berubah."; renderAdmin();
@@ -5141,12 +5155,11 @@ function renderAdmin(){
     ringkasan:()=>panelRingkasanOwnerHTML(now), kinerja:()=>panelKinerjaHTML(now),
     pembukuan:()=>panelPembukuanHTML(now), laporan:()=>panelLaporanHTML(now),
     editWeb:()=>panelEditWebHTML(),
-    akunKaryawan:()=>panelAkunHTML("karyawan"), akunOwner:()=>panelAkunHTML("owner")
+    akunKaryawan:()=>panelAkunGabunganHTML()
   };
   const bantuan={
     karyawan:"Di kartu tamu, tombol hijau adalah langkah berikutnya. Sebelum berubah, akan ada pertanyaan “Ya / Batal”.",
-    owner:"Lihat kinerja karyawan, pembukuan, bonus, hasil tamu, dan kelola akun Karyawan di tab Karyawan.",
-    pengurus:"Pilih bagian Logo, Hero, No 1–8, atau Footer, isi formnya, simpan draft, preview, lalu terbitkan. Akun Owner dikelola di tab Akun Owner."
+    owner:"Ringkasan, kinerja, pembukuan, dan laporan ada di tabnya masing-masing. Edit Web untuk logo, fasilitas, galeri, dan tulisan. Akun Karyawan dan Owner dikelola di tab Akun."
   }[tingkatMasuk];
   $("viewAdmin").innerHTML=`<div class="admin-shell">
     <div class="admin-top">
@@ -5173,7 +5186,7 @@ function renderAdmin(){
     ${tingkat.tabs.map(([id])=>panel(id,isiPanel[id]())).join("")}
     ${adminTab==="pengaturan"&&tingkatMasuk==="owner"?`<section class="admin-panel" aria-label="Pengaturan usaha">${panelPengaturanHTML()}</section>`:""}
   </div>`;
-  if(tingkatMasuk==="pengurus"&&adminTab==="editWeb"&&bagianPreviewHTML) tampilkanPreviewBagian();
+  if(tingkatMasuk==="owner"&&adminTab==="editWeb"&&bagianPreviewHTML) tampilkanPreviewBagian();
   if(tingkatMasuk==="karyawan"){ renderFeedHariIni(); renderFeedPesanan(); }
   if(tingkatMasuk==="owner") renderGuestList();
   if(adminTab==="pengaturan"&&tingkatMasuk==="owner") renderConfigForm();
@@ -5235,23 +5248,25 @@ function detailKonfirmasi(type,id){
 }
 function mintaKonfirmasiAdmin(type,id){
   if(!adminMasuk) return;
-  const tingkatUntuk={"reset-demo":"owner","reset-tampilan":"pengurus","hapus-elemen-visual":"pengurus","reset-editor-visual":"pengurus"};
+  const tingkatUntuk={"reset-demo":"owner","reset-tampilan":"owner","hapus-elemen-visual":"owner","reset-editor-visual":"owner"};
   let wajib=tingkatUntuk[type]||"karyawan";
   if(type==="nonaktifkan-akun"||type==="aktifkan-akun"){
     const a=(cfg.akun||[]).find(x=>x.id===id);
-    wajib=a&&a.tingkat==="karyawan"?"owner":a&&a.tingkat==="owner"?"pengurus":null;
-    if(!wajib){ adminNotice="Akun itu tidak bisa diubah dari tingkat ini."; renderAdmin(); return; }
+    wajib="owner";
+    if(!a||a.id===akunMasukId){ adminNotice="Akun kamu sendiri tidak bisa diubah dari sini. Ganti PIN lewat tombol PIN Saya."; renderAdmin(); return; }
+    if(type==="nonaktifkan-akun"&&a.tingkat==="owner"&&akunTingkat("owner").filter(x=>x.aktif!==false).length<=1){
+      adminNotice="Owner aktif terakhir tidak bisa dinonaktifkan, nanti tidak ada yang bisa masuk dashboard Owner."; renderAdmin(); return; }
   }
   if(tingkatMasuk!==wajib){
     adminNotice="Tindakan itu bukan jobdesk tingkat akun ini."; renderAdmin(); return;
   }
   if(type==="hapus-elemen-visual"){
-    if(tingkatMasuk!=="pengurus") return;
+    if(tingkatMasuk!=="owner") return;
     editorHapusElemenTerkonfirmasi(id);
     return;
   }
   if(type==="reset-editor-visual"){
-    if(tingkatMasuk!=="pengurus") return;
+    if(tingkatMasuk!=="owner") return;
     catatSebelumEditor();
     editorDraft=structuredClone(CONFIG.tampilan);
     editorDraftAwal=true; editorPilihan=null;
@@ -5307,8 +5322,8 @@ function jalankanKonfirmasiAdmin(){
   if(type==="reset-demo"){ resetAll(); return; }
   if(type==="nonaktifkan-akun"||type==="aktifkan-akun"){
     const a=(cfg.akun||[]).find(x=>x.id===id); if(!a) return;
-    const wajib=a.tingkat==="karyawan"?"owner":a.tingkat==="owner"?"pengurus":null;
-    if(tingkatMasuk!==wajib) return;
+    if(tingkatMasuk!=="owner"||a.id===akunMasukId) return;
+    if(type==="nonaktifkan-akun"&&a.tingkat==="owner"&&akunTingkat("owner").filter(x=>x.aktif!==false).length<=1) return;
     a.aktif=type==="aktifkan-akun";
     if(a.adminKode){ const adm=(cfg.admins||[]).find(x=>x.kode===a.adminKode); if(adm) adm.aktif=a.aktif; }
     save();
@@ -5316,7 +5331,7 @@ function jalankanKonfirmasiAdmin(){
     render(); return;
   }
   if(type==="reset-tampilan"){
-    if(tingkatMasuk!=="pengurus") return;
+    if(tingkatMasuk!=="owner") return;
     cfg.tampilan=structuredClone(CONFIG.tampilan);
     cfg.tagline=CONFIG.tagline; cfg.lokasi=CONFIG.lokasi; cfg.keunggulan=[...CONFIG.keunggulan];
     draftLogoWeb=""; draftHeroWeb=""; editorDraft=null; editorDraftAwal=false; editorPilihan=null;
@@ -5449,7 +5464,7 @@ function saveConfig(){ if(!wajibTingkat("owner")) return;
   }catch(e){ $("cfgMsg").innerHTML='<div class="err">Pengaturan belum bisa disimpan. Periksa data kamar, atau minta bantuan pemilik.</div>'; }
 }
 function resetAll(){ if(!wajibTingkat("owner")) return; localStorage.removeItem(LS_CFG); localStorage.removeItem(LS_BOOK); localStorage.removeItem("primovia_transit_last_submit"); localStorage.removeItem(LS_TICKET); lastSubmitAt=0; formMulaiAt=Date.now();
-  cfg=structuredClone(CONFIG); cfg.akun=akunAwalDemo(CONFIG.pins,cfg.admins); delete cfg.pins; cfg.pemulihanPengurus=null; bookings=seedDemo(); templateBookingId=null; adminTab="ringkasan"; adminFormKamar=null; adminNotice="Berhasil! Data contoh sudah mulai ulang."; save(); render(); }
+  cfg=structuredClone(CONFIG); cfg.akun=akunAwalDemo(CONFIG.pins,cfg.admins); delete cfg.pins; cfg.pemulihanOwner=null; bookings=seedDemo(); templateBookingId=null; adminTab="ringkasan"; adminFormKamar=null; adminNotice="Berhasil! Data contoh sudah mulai ulang."; save(); render(); }
 
 cekJadwalTerbitEditor();
 render();
