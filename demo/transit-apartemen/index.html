@@ -3251,10 +3251,10 @@ function panelAkunHTML(target){
     </section>`;
 }
 function panelAkunGabunganHTML(){
-  return panelAkunHTML("karyawan")+panelAkunHTML("owner");
+  return panelAkunHTML("karyawan");
 }
 function buatAkunDariForm(target){
-  if(!wajibTingkat("owner")) return;
+  if(target!=="karyawan"||!wajibTingkat("owner")) return;
   const nama=$("akunNama-"+target).value.trim(), hp=$("akunHp-"+target).value.replace(/\D/g,""),
     pin=$("akunPinSementara-"+target).value.trim(), msg=$("akunFormMsg-"+target);
   const salah=[];
@@ -3312,7 +3312,7 @@ function panelPengaturanHTML(){
   <section class="admin-section-card admin-settings">
     <label for="cName">Nama usaha</label><input id="cName">
     <label for="cWa">Nomor WhatsApp pengelola</label><input id="cWa" inputmode="tel" placeholder="Contoh: 6285719494023">
-    <p class="note">Akun dan PIN dikelola per orang: Owner membuat/mereset akun Karyawan dan Owner lain di tab <strong>Akun</strong>. PIN tidak disimpan mentah.</p>
+    <p class="note">Akun dan PIN dikelola per orang: Owner membuat/mereset akun Karyawan di tab <strong>Akun</strong>. PIN tidak disimpan mentah.</p>
     <div class="admin-form-grid duo">
       <div><label for="cDp">DP dari harga kamar (%)</label><input id="cDp" type="number" min="0" max="100" inputmode="numeric"></div>
       <div><label for="cDeposit">Deposit tamu (Rp)</label><input id="cDeposit" type="number" min="0" inputmode="numeric"></div>

@@ -488,3 +488,11 @@ dan Owner aktif terakhir tidak bisa dinonaktifkan. Instalasi baru tidak
 lagi membuat akun Pengurus Web/PIN 3333; Cynthia/Raynaldi/Satria adalah
 Owner dengan PIN awal DEMO 2222. Draft/terbit Edit Web dan akun masih
 DEMO per perangkat, backend bersama menyusul.
+
+## Panel Akun Owner dihapus (21 Des 2026)
+
+Keputusan Arief: bagian **Akun Owner** (daftar akun Owner + form Buat
+Akun Owner Baru) dihapus dari tab Akun dashboard Owner. Tab Akun
+sekarang hanya mengelola **Akun Karyawan**. Akun Owner yang sudah ada
+(Cynthia/Raynaldi/Satria) tetap bisa login seperti biasa; yang hilang
+hanya panel pengelolaannya di UI.
