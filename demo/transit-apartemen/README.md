@@ -90,3 +90,22 @@ contoh fiktif. Foto listing tampil di magicpin
 (https://img.magicpin.com/lh3/lZ8KprQ4e8SYKJvbjjXPJYJhbYzUfPLno7Kr0FLRhpYqpg7s5licEsLP_XaRSyIpgezMydYvtYxwo22AgW5VBgGZRw)
 tetapi tidak diunduh/rehost karena hak pakai tidak jelas; galeri tetap
 placeholder berlabel dengan tautan share.google di atas.
+
+## Perbaikan overflow HP + foto galeri (20 Des 2026 malam)
+
+Screenshot HP Arief menunjukkan halaman bisa digeser kiri-kanan dan galeri
+masih placeholder. Akar overflow: honeypot anti-spam `.hp{left:-9999px}`
+tanpa ancestor berposisi memperluas area gulir ke kiri; ditambah grid `1fr`
+tanpa `minmax(0,…)`, anak flex/grid tanpa `min-width:0`, dan header mobile
+yang anaknya tidak boleh menyusut. Perbaikan: honeypot jadi kotak 1px
+ter-clip, `html,body{overflow-x:clip;max-width:100%}` di semua ukuran,
+semua grid `minmax(0,1fr)`, anak grid/flex `min-width:0`, sticky booking
+bar `max-width:calc(100vw - 24px)`, kata panjang `overflow-wrap:break-word`.
+
+Galeri sekarang tayang: foto pertama dari listing CRS Room di Google Maps
+(URL img.magicpin.com/lh3/… yang tercatat di atas, hotlink dengan label
+"Foto listing Google Maps · DEMO contoh", tidak diunduh/rehost), tiga foto
+berikutnya foto contoh apartemen Unsplash (photo-1522708323590-d24dbb6b0267,
+photo-1595526114035-0d45ed16cfbf, photo-1620626011761-996317b8d101) berlabel
+jelas "Foto contoh (Unsplash), bukan CRS Room". Semua `loading=lazy`,
+`aspect-ratio:4/3`, alt text, fallback "Foto belum termuat" bila gagal.
