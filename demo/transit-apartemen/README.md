@@ -445,3 +445,25 @@ dengan pilihan ukuran **HP / Desktop** dan **Mode Edit / Pratinjau Bersih**
 - Hak akses hanya Pengurus Web; tab tidak tampil dan tindakan edit
   ditolak untuk Karyawan/Owner. Anti-kedip dipertahankan (tanpa reveal
   scroll/animasi editor), SEO/storytelling dasar tidak berubah.
+
+## Editor Pengurus Web sesuai riset (20 Des 2026, 22.34)
+
+Sesuai `riset-pengurus-web.md`: satu pintu **Edit Web** berbasis kartu
+tugas (Ganti Foto Utama, Buat Promo, Ubah Tulisan, Atur Galeri,
+Logo & Warna, Judul di Google) — tab Logo/Tulisan/Tampilan lama
+dihapus agar tidak tumpang tindih. Pratinjau asli ketuk tulisan/foto,
+bilah aksi bawah dekat jempol (Ganti/Hapus/Urungkan/Selesai),
+**draft tersimpan otomatis** di perangkat + status waktu tersimpan,
+**Urungkan/Ulangi** per tindakan, lompat ke bagian, daftar isi
+tersembunyi + tampilkan lagi, **Periksa Perubahan** (daftar perubahan
+bahasa manusia + pemeriksaan tulisan kosong/foto tanpa caption-alt/
+tombol WA/reservasi tersembunyi/SEO), **Terbitkan/Jadwalkan**
+(jadwal DEMO perangkat ini, tayang saat halaman dibuka sesudah
+waktunya; backend nanti otomatis dari server), **riwayat versi**
+10 terakhir + kembalikan ke draft, template promo bertanggal
+(otomatis sembunyi sesudah selesai di web tamu), caption/alt foto +
+pilih dari galeri, layar **Judul di Google** dengan pratinjau hasil
+pencarian dan tautan samakan manual Google Maps/Instagram/Facebook
+(tidak diklaim tersinkron otomatis). Kerangka terkunci palet poster/
+golden ratio, form reservasi dikunci, hak akses hanya Pengurus Web,
+anti-kedip, label DEMO data perangkat.
