@@ -722,6 +722,44 @@ footer .footer-brand{color:var(--peach)}
 .cerita-aksi a.act{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 22px;border-radius:6px;background:var(--primary-bg);color:var(--primary-ink);font-weight:700;text-decoration:none}
 .cerita-aksi a.btn{border:1px solid var(--ink);color:var(--ink);background:transparent}
 @media(max-width:560px){.cerita-aksara b{font-size:34px}.cerita-card p{font-size:16px}.cerita-aksi .act,.cerita-aksi .btn{width:100%;justify-content:center}}
+
+/* ===== Footer rapih seimbang (screenshot Arief) ===== */
+footer{padding:var(--s5) 5vw var(--s4)}
+.footer-in{max-width:1172px;margin:0 auto;display:block}
+.footer-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s4);align-items:start}
+.footer-kolom{min-width:0}
+.footer-logo{width:55px;height:55px;margin:0 0 var(--s2)}
+.footer-brand{margin:0 0 8px}
+.footer-kolom p{margin:0;max-width:38ch;line-height:1.618;color:var(--footer-ink)}
+.footer-judul{margin:0 0 var(--s3);font-size:11px;font-weight:800;letter-spacing:.16em;
+ text-transform:uppercase;color:var(--peach)}
+.footer-tautan{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2)}
+.footer-tautan a{color:var(--footer-ink);text-decoration:none;line-height:1.4}
+.footer-tautan a:hover,.footer-tautan a:focus-visible{color:var(--peach);text-decoration:underline;text-underline-offset:4px}
+.footer-kontak{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2)}
+.footer-kontak a{display:inline-flex;align-items:center;gap:var(--s2);min-height:40px;
+ color:var(--footer-ink);text-decoration:none;line-height:1.4;overflow-wrap:anywhere}
+.footer-kontak a:hover,.footer-kontak a:focus-visible{color:var(--peach)}
+.footer-kontak .sosmed-ikon{flex:0 0 auto;width:36px;height:36px;background:transparent;
+ border-color:rgba(219,208,198,.40);color:var(--footer-ink)}
+.footer-kontak a:hover .sosmed-ikon{border-color:var(--peach);color:var(--peach)}
+.footer-bawah{margin-top:var(--s4);padding-top:var(--s3);
+ border-top:1px solid rgba(219,208,198,.28);display:flex;flex-wrap:wrap;
+ align-items:center;justify-content:space-between;gap:var(--s2) var(--s3)}
+.footer-bawah p{margin:0;font-size:13px;line-height:1.5;color:var(--krem,#dbd0c6)}
+footer .footer-bawah button{width:auto;min-width:0;min-height:44px;padding:10px 21px;
+ align-self:center;border:1px solid rgba(219,206,172,.65);border-radius:6px;
+ background:transparent;color:var(--footer-ink);font:inherit;font-weight:700;cursor:pointer}
+footer .footer-bawah button:hover,footer .footer-bawah button:focus-visible{
+ border-color:var(--peach);color:var(--peach)}
+@media(min-width:560px) and (max-width:1020px){
+ .footer-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .footer-kolom-brand{grid-column:1/-1}
+}
+@media(min-width:1021px){
+ footer{padding:var(--s5) 34px var(--s4)}
+ .footer-grid{grid-template-columns:minmax(0,1.618fr) minmax(0,1fr) minmax(0,1.618fr);gap:var(--s5)}
+}
 </style>
 <script>(()=>{try{const t=localStorage.getItem('arief-theme');document.documentElement.dataset.theme=(t==='dark'||t==='light')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}})();</script>
 </head>
@@ -770,7 +808,7 @@ footer .footer-brand{color:var(--peach)}
       <div class="step"><b>4</b><div><strong>Lunasi, KTP ke satpam, masuk kamar.</strong><br><span class="note">Foto KTP tidak diunggah ke website.</span></div></div>
     </div></div>
     <section id="ticketSection" class="hidden" aria-live="polite"></section>
-    <div class="sec"><p class="kicker">Fasilitas</p><h2>Fasilitas, seperti di rumah</h2>
+    <div class="sec"><p class="kicker">Fasilitas</p><h2 id="fasilitas">Fasilitas, seperti di rumah</h2>
     <div class="card fasilitas-card"><div id="fasilitasUmum"></div>
     <div class="hubungi"><h3 class="fas-judul">Ikuti &amp; hubungi kami<small>Fast respon</small></h3>
     <div class="kontak-grid" id="kontakGrid" aria-label="Pintasan Instagram, Facebook, dan WhatsApp CRS Room"></div></div></div></div>
@@ -833,11 +871,35 @@ footer .footer-brand{color:var(--peach)}
   <section id="viewAdmin" class="hidden"></section>
 </main>
 <footer><div class="footer-in">
-  <div><img class="footer-logo" src="img/logo-crs.svg" alt="Logo CRS Room" width="55" height="55" loading="lazy"><div class="footer-brand">CRS Room by Primovia</div>
-  <p>Cynthia · Raynaldi · Satria — hangat seperti rumah, di Margonda Residence 3, Depok.</p>
-  <p>Demo by Primovia · data contoh fiktif, tersimpan di perangkat ini.</p></div>
-  <div class="footer-aksi"><div class="footer-sosmed" aria-label="Pintasan media sosial CRS Room"><a class="sosmed-ikon" href="https://www.instagram.com/crsroom_id/" target="_blank" rel="noopener" aria-label="Instagram CRS Room @crsroom_id" title="Instagram @crsroom_id"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a><a class="sosmed-ikon" href="https://www.facebook.com/search/top?q=Crs%20Room%20Margonda%20Residence%203%20Depok" target="_blank" rel="noopener" aria-label="Facebook Crs Room" title="Facebook Crs Room"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg></a><a class="sosmed-ikon" href="https://wa.me/6285719494023" target="_blank" rel="noopener" aria-label="WhatsApp CRS Room Adm 2" title="WhatsApp Adm 2"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1-1.5 2.5 1c-.3 1.5-1.3 2.2-2.8 2C10.7 15.9 8.1 13.3 7.5 8.8c-.2-1.5.5-2.5 2-2.8l1 2.5L9 9.5z" fill="currentColor" stroke="none"/></svg></a></div>
-  <button onclick="bukaLoginAdmin()">Admin</button></div>
+ <div class="footer-grid">
+  <div class="footer-kolom footer-kolom-brand">
+   <img class="footer-logo" src="img/logo-crs.svg" alt="Logo CRS Room" width="55" height="55" loading="lazy">
+   <div class="footer-brand">CRS Room by Primovia</div>
+   <p>Cynthia · Raynaldi · Satria — hangat seperti rumah, di Margonda Residence 3, Depok.</p>
+  </div>
+  <nav class="footer-kolom" aria-label="Tautan cepat">
+   <h3 class="footer-judul">Tautan cepat</h3>
+   <ul class="footer-tautan">
+    <li><a href="#kamar">Kamar</a></li>
+    <li><a href="#galeri">Galeri</a></li>
+    <li><a href="#fasilitas">Fasilitas</a></li>
+    <li><a href="#reservasi">Reservasi</a></li>
+   </ul>
+  </nav>
+  <div class="footer-kolom">
+   <h3 class="footer-judul">Hubungi kami</h3>
+   <ul class="footer-kontak">
+    <li><a href="https://www.instagram.com/crsroom_id/" target="_blank" rel="noopener" aria-label="Instagram CRS Room @crsroom_id"><span class="sosmed-ikon"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></span><span>Instagram @crsroom_id</span></a></li>
+    <li><a href="https://www.facebook.com/search/top?q=Crs%20Room%20Margonda%20Residence%203%20Depok" target="_blank" rel="noopener" aria-label="Facebook Crs Room"><span class="sosmed-ikon"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true" focusable="false"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg></span><span>Facebook Crs Room</span></a></li>
+    <li><a href="https://wa.me/6281282759493" target="_blank" rel="noopener" aria-label="WhatsApp CRS Room Adm 1"><span class="sosmed-ikon"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1-1.5 2.5 1c-.3 1.5-1.3 2.2-2.8 2C10.7 15.9 8.1 13.3 7.5 8.8c-.2-1.5.5-2.5 2-2.8l1 2.5L9 9.5z" fill="currentColor" stroke="none"/></svg></span><span>WhatsApp Adm 1 · 0812-8275-9493</span></a></li>
+    <li><a href="https://wa.me/6285719494023" target="_blank" rel="noopener" aria-label="WhatsApp CRS Room Adm 2"><span class="sosmed-ikon"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1-1.5 2.5 1c-.3 1.5-1.3 2.2-2.8 2C10.7 15.9 8.1 13.3 7.5 8.8c-.2-1.5.5-2.5 2-2.8l1 2.5L9 9.5z" fill="currentColor" stroke="none"/></svg></span><span>WhatsApp Adm 2 · 0857-1949-4023</span></a></li>
+   </ul>
+  </div>
+ </div>
+ <div class="footer-bawah">
+  <p>Demo by Primovia · data contoh fiktif, tersimpan di perangkat ini.</p>
+  <button type="button" onclick="bukaLoginAdmin()">Admin</button>
+ </div>
 </div></footer>
 <div class="sticky-book" aria-label="Pesan cepat">
   <div><small>Harga transparan</small><strong id="stickyHarga">Lihat harga kamar</strong></div>

@@ -242,3 +242,18 @@ listing, telepon Adm 2, priceRange Rp100.000+, rating 5,0 dari 9
 ulasan, fasilitas, sameAs Instagram @crsroom_id, hasMap share.google),
 heading hierarchy rapi, alt foto deskriptif natural. Tanpa keyword
 stuffing. Ejaan nama mengikuti Arief terbaru: Raynaldi.
+
+## Footer rapih seimbang (20 Des 2026 malam)
+
+Footer hijau tua tidak lagi kosong sebelah kanan: tiga kolom — brand
+(logo pas, CRS ROOM BY PRIMOVIA, Cynthia · Raynaldi · Satria — hangat
+seperti rumah, Margonda Residence 3 Depok), tautan cepat (Kamar,
+Galeri, Fasilitas, Reservasi), hubungi kami berikon (Instagram
+@crsroom_id, Facebook Crs Room, WhatsApp Adm 1/2). Baris bawah kecil
+"Demo by Primovia · data contoh fiktif, tersimpan di perangkat ini"
+dengan tombol Admin ukuran normal sejajar kanan. Mobile bertumpuk rata
+kiri jarak Fibonacci (560–1020px brand penuh + dua kolom), desktop
+grid golden ratio 1,618fr/1fr/1,618fr. Palet poster hijau tua/krem/
+peach, kontras AA (krem/hijau tua 10,4:1, peach/hijau tua 8,17:1).
+Ejaan Raynaldi di seluruh halaman (screenshot lama masih ejaan lama dari
+salinan publik lama).
