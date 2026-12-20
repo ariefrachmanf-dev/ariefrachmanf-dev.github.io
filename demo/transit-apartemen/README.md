@@ -1,9 +1,10 @@
 # CRS Room — Demo Transit Apartemen by Primovia
 
 CRS Room adalah nama demo dua tampilan untuk broker/pengelola transit apartemen resmi di Depok.
-Tampilan dirapikan mengikuti bahasa desain company profile Arunika Karya (demo Primovia):
-serif editorial, kicker berjarak, spacing lega, kartu radius kecil, header blur,
-dengan identitas Primovia dark navy + teal-mint.
+Tampilan memakai bahasa desain yang sama persis dengan company profile Arunika Karya (demo Primovia):
+paper hangat #f6f1e8, ink #1d1a16, clay #a84a24, olive #5c6650, garis #ddd2c2,
+kartu #fffaf2, Georgia serif editorial, kicker berjarak, section lega, header blur paper,
+tombol radius 6px, footer blok ink, plus mode gelap hangat Arunika (terang/gelap).
 Data contoh fiktif, bukan usaha atau klien nyata.
 
 ## Tampilan pengguna
