@@ -165,3 +165,30 @@ di folder proyek lokal. Di browser foto tampil normal sebagai gambar.
 - Logo CRS dipotong tepat lingkaran putihnya dari foto logo (512x512, sudut transparan), tampil bulat penuh di header/footer/favicon.
 - Header mobile satu baris muat 360px; kartu kamar sama rata selebar layar; form reservasi label di atas input; footer bertumpuk tombol Admin ukuran normal.
 - Fasilitas dari poster CRS Fasilitas (6 Maret 2025): full furnished, FREE WiFi, FREE kopi gula & teh, TV Android Netflix & YouTube, handuk & sabun, peralatan makan, air mineral, kulkas & kompor; kontak Adm 1 0812-8275-9493 dan Adm 2 0857-1949-4023.
+
+## Desktop rapi + pintasan sosmed + aksen hijau logo (20 Des 2026 malam)
+- Desktop >1020px: container maks 1240px di tengah (konten 1172px sejajar
+  header/footer), hero teks 38,2% + lukisan foto dominan 61,8%, langkah 2x2
+  rata, galeri asimetris 61,8/38,2 sejajar tanpa geser, kartu kamar 3 kolom
+  sejajar sama rata (foto aspect phi, tombol sejajar bawah), form reservasi
+  dua kolom label-input maks 1000px, FAQ maks 880px, footer grid
+  61,8/38,2 dengan aksi+sosmed rata kanan, spacing Fibonacci, tanpa
+  overflow horizontal, baris teks dibatasi 65ch.
+- Pintasan sosmed (ikon SVG, label aksesibel, target _blank rel noopener):
+  Instagram @crsroom_id https://www.instagram.com/crsroom_id/ ,
+  WhatsApp Adm 2 https://wa.me/6285719494023 dan Adm 1
+  https://wa.me/6281282759493 , Facebook Crs Room — URL persis halaman
+  Facebook BELUM TERVerifikasi (tidak ada di README/pencarian publik),
+  sementara memakai tautan pencarian
+  https://www.facebook.com/search/top?q=Crs%20Room%20Margonda%20Residence%203%20Depok
+  ganti bila Arief memberi URL persisnya. Penempatan: ikon kecil di header
+  desktop saja, pil berlabel di bagian Fasilitas/kontak, ikon di footer;
+  mobile header tetap ringkas (sosmed di kontak + footer).
+- Warna aksen hijau logo CRS: sampel piksel logo-crs.png, hijau dominan
+  #406030 (median piksel hijau #456035). Aksen clay diganti hijau ini di
+  tombol utama, kicker, harga aksen, chip/filter aktif, tautan hover,
+  fokus, badge, gradien hero. Tema 3 warna: hijau logo #406030 + paper
+  #f6f1e8 + ink #1d1a16, gradasi hanya hijau (#5a7350, #cfe0c2; mode gelap
+  #a8c69a/#b5d1a6). Kontras AA: putih di atas #406030 = 7,16:1,
+  #406030 di atas paper = 6,36:1, di atas kartu #fffaf2 = 6,89:1;
+  mode gelap #a8c69a di atas #171310 = 9,86:1.
