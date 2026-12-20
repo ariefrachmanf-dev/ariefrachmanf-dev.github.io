@@ -271,3 +271,60 @@ sebagai pembuka, sisanya grid 2 kolom sama rata aspect phi sama,
 caption sejajar bawah, gap Fibonacci, tanpa celah kosong (karya-4/8
 tidak lagi span di mobile); layar ≤360px 1 kolom. Desktop asimetris
 golden ratio tetap dengan figure stretch sejajar.
+
+## Dashboard admin familiar + kelola kamar (20 Des 2026 malam)
+
+Admin muda yang paham Instagram/TikTok/Facebook/Traveloka: dashboard
+admin memakai pola aplikasi yang familiar, bukan tabel teknis.
+Tab bawah di HP dan tab atas di desktop: **Hari Ini, Pesanan, Kamar,
+Uang, Konten** (ikon + kata, badge jumlah yang perlu ditangani di Pesanan).
+Pengaturan lewat tombol roda gigi, keluar lewat tombol Keluar.
+
+- **Hari Ini:** ringkasan angka besar kamar kosong, tamu datang hari
+  ini, uang masuk hari ini (DP + sisa, deposit tidak dihitung),
+  lalu feed kartu tamu yang perlu ditangani.
+- **Pesanan:** pencarian besar nama/nomor HP/kode booking, filter
+  Hari Ini / Semua Pesanan, kartu seperti feed media sosial (avatar
+  inisial, foto kamar, status berwarna + ikon + kata: kuning
+  Menunggu DP, hijau DP Sudah Masuk, merah Tamu di Kamar, abu
+  Selesai), langkah bernomor, dan **satu tombol hijau utama** per
+  kartu (DP Sudah Masuk → Tamu Sudah Datang → KTP Sudah ke Satpam →
+  Tamu Masuk Kamar → Tamu Sudah Pulang). Pilihan lain (tambah waktu
+  tunggu, batal, tidak datang, kode kamar) di lipatan "Pilihan lain".
+  Semua tindakan penting minta konfirmasi sederhana Ya/Batal dan
+  diakhiri pesan sukses besar. Pesan WhatsApp siap kirim dibuka
+  sebagai lembar bawah seperti media sosial.
+- **Kamar:** kartu listing seperti Traveloka (foto, status, tipe,
+  lantai, maksimal tamu, deskripsi, fasilitas, jadwal hari ini,
+  harga mulai). Tombol besar **+ Tambah Kamar** dan **Edit Kamar**:
+  form sederhana nama/nomor, tipe, lantai, maksimal tamu, fasilitas,
+  deskripsi, harga 3/6/12/24 jam, sewa bulanan opsional, dan unggah
+  foto dari HP dengan pratinjau besar seperti posting Instagram.
+  Foto dikompres di perangkat (maks sisi 900px, JPEG, target
+  <±420KB) lalu disimpan sebagai data URL di `localStorage` bersama
+  konfigurasi kamar; kamar baru/edit langsung tampil di katalog
+  tamu. Hapus kamar dengan konfirmasi; kamar dengan pesanan aktif
+  tidak bisa dihapus. Validasi bahasa sederhana.
+  **Batas jujur DEMO:** foto dan kamar tambahan tersimpan di
+  HP/perangkat ini saja, belum otomatis tampil di HP admin lain;
+  penyimpanan bersama/backend menyusul paket berbayar. Bila memori
+  perangkat penuh, penyimpanan dibatalkan dan admin diberi tahu.
+- **Konten:** bagian **Fasilitas** (daftar Di kamar + Di gedung,
+  tombol **+ Tambah Fasilitas** dengan nama, pilihan kelompok, dan
+  pilihan ikon sederhana; hapus dengan konfirmasi) dan **Galeri**
+  (grid foto seperti Instagram, tombol **+ Tambah Foto** unggah dari
+  HP dengan pratinjau + caption, hapus foto dengan konfirmasi).
+  Perubahan langsung tampil/hilang di halaman tamu. Foto galeri
+  dikompres dan disimpan di perangkat ini saja (label DEMO jujur);
+  fasilitas tersimpan sebagai nama + kelompok + ikon di
+  `localStorage`.
+- **Uang:** uang masuk hari ini, ringkasan 30 hari bahasa sederhana,
+  kartu bonus admin + salin tautan khusus, daftar tamu, tombol
+  **Unduh Laporan** dan **Salin Laporan** (istilah CSV/hold/template
+  tidak tampil ke admin).
+- Bahasa Indonesia sederhana, tombol utama min 60px, target sentuh
+  besar, bantuan "Bingung? Ikuti tombol hijau", palet poster CRS,
+  label DEMO, PIN admin, dan logika booking/DP/tiket/bonus/
+  pembukuan/anti-spam lama dipertahankan. Tindakan admin mencatat
+  waktu DP masuk/datang/KTP/masuk/pulang untuk ringkasan uang
+  hari ini; data lama memakai jam mulai sebagai perkiraan.
