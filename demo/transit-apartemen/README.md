@@ -72,14 +72,21 @@ PIN demo hanya disebut kecil di dialog admin.
 
 ## Data contoh dari Google Maps (20 Des 2026)
 
-Listing publik yang ditemukan: **crs room_id Apartemen Margonda Residence 3 depok**,
-Jl. Margonda Raya No.Kav. 88, Beji, Depok, Jawa Barat 16423 (area D'Mall),
-telepon/WA publik +62 857-1949-4023, status tampil buka (jam rinci hanya
-Minggu 00.00 pada data yang terbaca). Koordinat listing dipakai untuk tombol
-rute Maps. Fasilitas gedung (terhubung D'Mall, kolam renang, keamanan 24 jam,
-access card, laundry, ATM center) dari listing publik Margonda Residence 3.
+Tautan persis dari Arief: https://share.google/LnOdYE7AelOC11ROo
+Listing publik: **crs room_id Apartemen Margonda Residence 3 depok**,
+Jl. Margonda Raya No.Kav. 88, Kemiri Muka, Kecamatan Beji, Kota Depok,
+Jawa Barat 16423 (belakang D'Mall), telepon/WA publik +62 857-1949-4023,
+rating 5,0 dari 9 ulasan online (tampil pada listing magicpin yang
+terhubung ke data Google), Instagram @crsroom_id menyebut staycation di
+Margonda Residence 3 belakang D'Mall dengan fasilitas full, Facebook
+Crs Room menyebut akses 24 jam dan sewa harian. Koordinat listing dipakai
+untuk tombol rute Maps. Fasilitas gedung (akses 24 jam, belakang D'Mall,
+kolam renang, keamanan 24 jam, access card, laundry, ATM center) dari
+listing publik Margonda Residence 3.
 
-BELUM TERVerifikasi dari listing CRS Room: rating/jumlah ulasan, harga/tipe
-kamar khusus CRS, jam operasional lengkap, dan foto. Harga kamar di demo
-tetap contoh fiktif. Foto tidak diunduh/rehost karena hak pakai tidak jelas;
-galeri tetap placeholder berlabel dengan tautan ke Google Maps.
+BELUM TERVerifikasi dari listing CRS Room: harga/tipe kamar khusus CRS,
+jam operasional lengkap per hari, dan foto. Harga kamar di demo tetap
+contoh fiktif. Foto listing tampil di magicpin
+(https://img.magicpin.com/lh3/lZ8KprQ4e8SYKJvbjjXPJYJhbYzUfPLno7Kr0FLRhpYqpg7s5licEsLP_XaRSyIpgezMydYvtYxwo22AgW5VBgGZRw)
+tetapi tidak diunduh/rehost karena hak pakai tidak jelas; galeri tetap
+placeholder berlabel dengan tautan share.google di atas.
