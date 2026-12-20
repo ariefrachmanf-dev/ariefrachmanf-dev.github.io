@@ -1385,6 +1385,16 @@ html[data-theme="dark"] .editor-cek-blokir{color:#ffb4a2}
 .editor-bilah-aksi .admin-btn:disabled{opacity:.42;cursor:not-allowed}
 @media(min-width:761px){.editor-bilah-bawah{bottom:18px}}
 .editor-ruang-bawah{height:190px}
+.editor-langkah{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.editor-langkah div{border:1.5px solid var(--line);border-radius:14px;padding:12px;background:var(--card);text-align:center}
+.editor-langkah b{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 6px;border-radius:50%;background:var(--soft);font-size:16px}
+.editor-langkah span{font-weight:850;font-size:14.5px;line-height:1.35;display:block}
+.editor-langkah .aktif{border-color:var(--hijau-logo,#456236);outline:2px solid var(--hijau-logo,#456236);outline-offset:1px}
+.editor-langkah .aktif b{background:var(--hijau-logo,#456236);color:#fff}
+.editor-judul-langkah{font-size:19px;margin:20px 0 10px}
+.editor-lanjutan{border:1px dashed var(--line);border-radius:16px;padding:6px 16px;margin:14px 0;background:var(--card)}
+.editor-lanjutan>summary{min-height:56px;display:flex;align-items:center;font-weight:900;font-size:16.5px;cursor:pointer}
+.editor-lanjutan[open]{padding-bottom:16px}
 .visual-promo{margin:21px 0;border:2px solid var(--hijau-tua,#25371f);border-radius:2px;overflow:hidden;background:var(--card)}
 .visual-promo img{display:block;width:100%;aspect-ratio:1.618/1;object-fit:cover}
 .visual-promo-isi{padding:21px}
@@ -4302,7 +4312,7 @@ function panelEditWebHTML(){
       :(ev.gambarMeta[pilihan.key]||{caption:"",alt:""}))
     :null;
   return `<div class="admin-panel-head"><div><h3>Edit Web</h3>
-      <p>Satu pintu untuk semua edit web tamu. Ketuk yang mau diganti, lihat hasilnya seperti tamu, periksa perubahan, lalu terbitkan. Format tetap mengikuti kerangka web.</p></div></div>
+      <p>Cuma 3 langkah. Belum diterbitkan = tamu belum melihat perubahanmu, jadi aman dicoba.</p></div></div>
     <section class="editor-status-atas" aria-live="polite">
       <div><b>${editorKotor()?"Ada draft belum diterbitkan":"Web tayang = draft sekarang"}</b><br>
       <span id="editorStatus">${esc(statusDraftEditor())}</span><br>
@@ -4315,11 +4325,19 @@ function panelEditWebHTML(){
         ${jadwal?`<button type="button" class="admin-btn" onclick="editorBatalJadwal()">Batalkan Jadwal</button>`:""}
       </div>
     </section>
+    <div class="editor-langkah" aria-label="Tiga langkah edit web">
+      <div class="${editorPeriksa?"":"aktif"}"><b>1</b><span>Pilih yang mau diubah</span></div>
+      <div class="${editorPeriksa?"":"aktif"}"><b>2</b><span>Edit &amp; lihat pratinjau</span></div>
+      <div class="${editorPeriksa?"aktif":""}"><b>3</b><span>Periksa &amp; terbitkan</span></div>
+    </div>
+    <h4 class="editor-judul-langkah">1 · Mau ubah apa?</h4>
     <div class="editor-tugas-grid" role="group" aria-label="Kartu tugas Edit Web">
       ${tugas.map(([id,judul,ket,ikon])=>`<button type="button" class="editor-tugas" aria-pressed="${editorTugas===id}" onclick="editorSetTugas('${id}')">
         <span class="editor-tugas-ikon">${ikonAdmin(ikon)}</span><b>${judul}</b><small>${ket}</small></button>`).join("")}
     </div>
     ${panelTugasEditorHTML()}
+    <h4 class="editor-judul-langkah">2 · Edit langsung di pratinjau</h4>
+    <p class="note">Ketuk tulisan atau foto bergaris hijau di pratinjau bawah. Tombol ini cuma untuk melompat ke bagiannya:</p>
     <nav class="editor-lompat" aria-label="Lompat ke bagian pratinjau">
       ${lompat.map(([id,label])=>`<button type="button" onclick="editorLompatKe('${id}')">${label}</button>`).join("")}
     </nav>
@@ -4334,7 +4352,7 @@ function panelEditWebHTML(){
         <button type="button" aria-pressed="${editorBersih}" onclick="editorSetBersih(true)">👀 Pratinjau Bersih</button>
       </div>
       ${editorPerangkat==="desktop"?'<p class="note">Di HP, desktop hanya untuk cek kasar. Edit besar lebih nyaman di laptop.</p>':""}
-      <h4>Tambah isi baru</h4>
+      <details class="editor-lanjutan"><summary>Tambah isi baru (kalau perlu saja)</summary>
       <div class="editor-target"><label for="editorTargetSection">Tambah di bagian</label>
         <select id="editorTargetSection" onchange="editorTarget=this.value">${opsiTargetEditor()}</select></div>
       <div class="editor-add-grid" style="margin-top:12px">
@@ -4346,6 +4364,7 @@ function panelEditWebHTML(){
         <button type="button" class="editor-add-btn" onclick="editorTambahElemen('fasilitas')"><span>+</span>Kartu Fasilitas</button>
         <button type="button" class="editor-add-btn" onclick="editorTambahElemen('section')"><span>+</span>Bagian Baru</button>
       </div>
+      </details>
       <div class="editor-pilihan" id="editorPilihanInfo" aria-live="polite">
         ${pilihan?`<b>Dipilih: ${esc(pilihan.label)}</b>Pakai bilah aksi di bawah layar, dekat jempol.`
           :`<b>Belum ada yang dipilih</b>Ketuk tulisan, foto, atau kartu di pratinjau bawah ini.`}
@@ -4357,14 +4376,13 @@ function panelEditWebHTML(){
       <small>${editorPerangkat==="hp"?"ukuran HP":"ukuran desktop"} · garis hijau = bisa diedit · form reservasi dikunci</small></div>
       <div class="editor-canvas" id="editorCanvas" aria-label="Pratinjau web tamu yang bisa diedit"></div>
     </div>
-    ${tersembunyi.length?`<section class="editor-panel-tugas" aria-label="Isi tersembunyi" style="margin-top:14px">
-      <h4>Isi Tersembunyi (${tersembunyi.length})</h4>
+    ${tersembunyi.length?`<details class="editor-lanjutan"><summary>Isi tersembunyi (${tersembunyi.length}) — tampilkan lagi</summary>
       <p class="note">Yang disembunyikan tidak hilang. Tampilkan lagi kapan pun.</p>
       <div class="editor-tersembunyi">${tersembunyi.map(x=>`<div class="editor-tersembunyi-item">
         <span>${esc(x.label)}</span>
         <button type="button" class="admin-btn" onclick="editorTampilkanLagi('${esc(x.key)}')">Tampilkan Lagi</button>
       </div>`).join("")}</div>
-    </section>`:""}
+    </details>`:""}
     ${editorPeriksa?`<section class="editor-periksa" id="editorPeriksaPanel" aria-label="Periksa perubahan sebelum terbit">
       <h4>Periksa Perubahan</h4>
       ${perubahan.ringkasan.length?`<ul>${perubahan.ringkasan.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`
@@ -4373,30 +4391,34 @@ function panelEditWebHTML(){
       ${cek.blokir.map(x=>`<p class="editor-cek-blokir">⛔ ${esc(x)}</p>`).join("")}
       ${cek.peringatan.map(x=>`<p class="editor-cek-awas">⚠️ ${esc(x)}</p>`).join("")}
       ${!cek.blokir.length&&!cek.peringatan.length?'<p class="editor-cek-ok">✓ Pemeriksaan aman: tulisan, foto, tombol WA, dan Judul di Google tidak ada masalah.</p>':""}
-      <label for="editorJadwalWaktu" style="display:block;font-weight:850;margin:16px 0 6px">Jadwalkan terbit (DEMO perangkat ini)</label>
+      <details class="editor-lanjutan"><summary>Jadwalkan terbit nanti (opsional)</summary>
+      <label for="editorJadwalWaktu" style="display:block;font-weight:850;margin:16px 0 6px">Waktu terbit (DEMO perangkat ini)</label>
       <input id="editorJadwalWaktu" type="datetime-local" style="width:100%;min-height:56px;padding:13px 14px;border:1.5px solid var(--input-line);border-radius:12px;background:var(--input-bg);color:var(--ink);font:inherit;font-size:16px">
       <p class="note">Jadwal demo tayang saat halaman dibuka sesudah waktunya. Backend nanti tayang otomatis dari server.</p>
+      <button type="button" class="admin-btn" onclick="editorJadwalkan()" ${cek.blokir.length?"disabled":""}>Jadwalkan</button></details>
       <div class="editor-aksi-grid">
         <button type="button" class="admin-btn utama" onclick="editorTerapkan()" ${cek.blokir.length?"disabled":""}>${ikonAdmin("cek")}Terbitkan Sekarang</button>
-        <button type="button" class="admin-btn" onclick="editorJadwalkan()" ${cek.blokir.length?"disabled":""}>Jadwalkan</button>
         <button type="button" class="admin-btn" onclick="editorSetBersih(true)">Lihat Seperti Tamu</button>
         <button type="button" class="admin-btn" onclick="editorPeriksa=false;renderUlangEditor()">Kembali Mengedit</button>
       </div>
     </section>`:""}
-    <section class="editor-panel-tugas" aria-label="Riwayat versi" style="margin-top:14px">
-      <h4>Riwayat Versi</h4>
+    <details class="editor-lanjutan"><summary>Riwayat versi lama (kalau mau kembali)</summary>
       ${versi.length?`<div class="editor-versi">${versi.map((v,i)=>`<div class="editor-versi-item">
         <div><b>${i===0?"Versi sebelum terakhir terbit":"Versi lama"}</b><br>
         <small>${esc(fmtWaktu(v.waktu))} · oleh ${esc(v.oleh||"Pengurus Web")} · ${esc(v.label||"")}</small></div>
         <button type="button" class="admin-btn" onclick="editorKembalikanVersi('${esc(v.id)}')">Kembalikan ke Draft</button>
       </div>`).join("")}</div>`
       :'<p class="note">Belum ada versi lama. Sesudah pertama kali menerbitkan, versi sebelumnya tersimpan di sini.</p>'}
-    </section>
+    </details>
+    <h4 class="editor-judul-langkah">3 · Sudah puas? Periksa lalu terbitkan</h4>
     <div class="editor-actions">
       <button type="button" class="admin-btn utama" onclick="editorBukaPeriksa()">${ikonAdmin("cek")}Periksa & Terbitkan</button>
       <button type="button" class="admin-btn" onclick="editorBatal()">Buang Draft</button>
-      <button type="button" class="admin-btn bahaya" onclick="mintaKonfirmasiAdmin('reset-editor-visual','')">${ikonAdmin("hapus")}Kembali ke Tampilan Awal</button>
     </div>
+    <details class="editor-lanjutan"><summary>Zona hati-hati</summary>
+      <p class="note">Mengembalikan seluruh tampilan ke awal. Draft dan edit visual hilang, data booking tidak ikut terhapus.</p>
+      <button type="button" class="admin-btn bahaya" onclick="mintaKonfirmasiAdmin('reset-editor-visual','')">${ikonAdmin("hapus")}Kembali ke Tampilan Awal</button>
+    </details>
     <div class="editor-ruang-bawah" aria-hidden="true"></div>
     <div id="editorBilahWrap">${htmlBilahBawahEditor()}</div>`;
 }
