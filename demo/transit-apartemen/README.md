@@ -414,3 +414,34 @@ PIN disimpan sebagai **hash sederhana + salt di perangkat demo**
   baru untuk amplop baru. Jangan foto/simpan kode di HP/chat.
 - Hak akses ditegakkan di UI sesuai jobdesk; batas jujur DEMO tetap:
   data akun di `localStorage` perangkat ini, backend menyusul.
+
+## Editor visual Pengurus Web (20 Des 2026, 22.18)
+
+Tab **Edit Web** khusus Pengurus Web menampilkan pratinjau asli web tamu
+keseluruhan (header, hero, semua section, footer) di dalam halaman admin,
+dengan pilihan ukuran **HP / Desktop** dan **Mode Edit / Pratinjau Bersih**
+(tanpa garis edit). Mengeditnya seperti edit posting media sosial:
+
+- Ketuk tulisan untuk mengganti langsung di tempat (contenteditable
+  terkendali, tempel teks polos saja), tombol **Hapus Tulisan** untuk
+  menghilangkan tulisan.
+- Ketuk foto untuk memilihnya, lalu **Ganti Gambar** (unggah dari HP,
+  dikompres di perangkat) atau **Hapus Gambar**.
+- Tombol tambah berkerangka: **+ Judul, + Paragraf, + Tombol WA, + Foto,
+  + Kartu Fasilitas, + Bagian Baru**, ditambah ke bagian tujuan yang
+  dipilih (atau tombol "+ Tambah di Sini" di bar tiap bagian). Elemen
+  tambahan memakai palet poster, tipografi, spacing Fibonacci, dan
+  aspect-ratio golden yang sama; layout bebas tidak dibuka sehingga
+  admin tidak bisa merusak kerangka web.
+- **Hapus Elemen** dengan konfirmasi Ya/Batal (form reservasi dikunci
+  agar booking tidak rusak; menyembunyikan section Reservasi tetap bisa
+  dari bar section).
+- Bar tiap bagian: **↑ Naik / ↓ Turun** urutan section dan
+  **Sembunyikan / Tampilkan** section, termasuk bagian baru.
+- Perubahan masuk draft dulu: **Terapkan Perubahan** menyimpan ke
+  `cfg.tampilan.editVisual` di `localStorage` perangkat ini (DEMO,
+  label jujur di UI), **Batal** membuang draft, **Kembali ke Tampilan
+  Awal** mengembalikan pratinjau ke tampilan semula sebelum diterapkan.
+- Hak akses hanya Pengurus Web; tab tidak tampil dan tindakan edit
+  ditolak untuk Karyawan/Owner. Anti-kedip dipertahankan (tanpa reveal
+  scroll/animasi editor), SEO/storytelling dasar tidak berubah.

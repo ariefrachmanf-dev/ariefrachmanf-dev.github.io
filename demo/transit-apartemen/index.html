@@ -1261,6 +1261,60 @@ html[data-theme="dark"] .admin-notice .admin-notice-ikon{color:#14200f}
 .kode-cadangan{display:block;font-size:clamp(22px,6vw,32px);font-weight:900;letter-spacing:.06em;text-align:center;
  border:2px dashed var(--primary-bg);border-radius:16px;padding:18px 10px;margin:16px 0;background:var(--input-bg);overflow-wrap:anywhere}
 @media(max-width:640px){.akun-row{align-items:stretch;flex-direction:column}.akun-aksi{grid-template-columns:1fr 1fr}}
+
+/* ===== Editor visual Pengurus Web: pratinjau asli, kerangka terkunci ===== */
+.editor-toolbar{border:1px solid var(--line);background:var(--card);border-radius:18px;
+ padding:16px;margin:0 0 14px}
+.editor-toolbar h4{font-size:19px;margin:14px 0 8px}
+.editor-toolbar h4:first-child{margin-top:0}
+.editor-segment{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:6px;
+ background:var(--soft);border-radius:15px}
+.editor-segment button{min-height:56px;border:0;border-radius:11px;background:transparent;
+ color:var(--muted);font:inherit;font-weight:900;cursor:pointer;padding:10px}
+.editor-segment button[aria-pressed="true"]{background:var(--card);color:var(--ink);
+ box-shadow:0 5px 16px rgba(29,26,22,.12)}
+.editor-add-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:760px){.editor-add-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.editor-add-btn{display:flex;align-items:center;justify-content:center;gap:9px;min-height:60px;
+ padding:13px 12px;border:1.5px dashed var(--hijau-logo,#456236);border-radius:14px;
+ background:var(--adm-green-bg,#dcead2);color:var(--adm-green-ink,#24451c);
+ font:inherit;font-size:15.5px;font-weight:900;cursor:pointer;text-align:center}
+.editor-add-btn span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;
+ background:var(--primary-bg);color:var(--primary-ink);font-size:23px;line-height:1;flex:0 0 auto}
+.editor-target select{min-height:58px;font-size:16px}
+.editor-pilihan{border:1.5px solid var(--hijau-logo,#456236);background:var(--adm-green-bg,#dcead2);
+ color:var(--adm-green-ink,#24451c);border-radius:14px;padding:14px 16px;margin-top:14px;
+ font-size:15.5px;line-height:1.55}
+.editor-pilihan b{display:block;font-size:17px}
+.editor-aksi-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.editor-aksi-grid .admin-btn{min-height:56px;font-size:15px;padding:12px}
+.editor-aksi-grid .admin-btn:disabled{opacity:.42;cursor:not-allowed}
+.editor-status{font-weight:850;color:var(--muted);margin:12px 2px 0;line-height:1.5}
+.editor-frame-wrap{border:2px solid var(--hijau-tua,#25371f);border-radius:20px;overflow:hidden;
+ background:var(--paper);margin:0 auto}
+.editor-frame-head{display:flex;align-items:center;gap:10px;background:var(--hijau-tua,#25371f);
+ color:#f6efe1;padding:12px 16px;font-weight:900;line-height:1.4}
+.editor-frame-head small{color:var(--peach,#dbceac);font-weight:750}
+.editor-canvas{overflow:auto;background:var(--soft);padding:14px}
+.editor-iframe{display:block;border:0;background:var(--paper);margin:0 auto;
+ box-shadow:0 10px 28px rgba(29,26,22,.16);transform-origin:top left}
+.editor-actions{position:sticky;bottom:96px;z-index:15;display:grid;gap:10px;margin-top:14px;
+ background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;
+ box-shadow:0 10px 26px rgba(29,26,22,.14)}
+@media(min-width:761px){.editor-actions{bottom:18px;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr)}}
+.editor-actions .admin-btn{min-height:62px}
+.visual-tambahan{margin-top:21px}
+.visual-judul{font-family:var(--serif);font-weight:400;line-height:1.08}
+.visual-foto{margin:21px 0;border:1px solid var(--line);border-radius:2px;overflow:hidden;background:var(--card)}
+.visual-foto img{display:block;width:100%;aspect-ratio:1.618/1;object-fit:cover}
+.visual-foto figcaption{padding:13px 16px;color:var(--muted);line-height:1.5}
+.visual-fasilitas{display:flex;gap:13px;align-items:flex-start;border:1px solid var(--line);
+ border-radius:2px;background:var(--card);padding:21px}
+.visual-fasilitas h3{margin:0 0 5px}
+.visual-fasilitas p{margin:0;color:var(--muted);line-height:1.618}
+.visual-tombol-wa{display:inline-flex;align-items:center;justify-content:center;min-height:56px;
+ padding:14px 24px;border-radius:6px;background:var(--primary-bg);color:var(--primary-ink);
+ font-weight:900;text-decoration:none}
 </style>
 <script>(()=>{try{const t=localStorage.getItem('arief-theme');document.documentElement.dataset.theme=(t==='dark'||t==='light')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}})();</script>
 </head>
@@ -1456,7 +1510,8 @@ const CONFIG = {
       footerDesc:"Cynthia · Raynaldi · Satria — hangat seperti rumah, di Margonda Residence 3, Depok."
     },
     tampil:{cara:true,fasilitas:true,galeri:true,kamar:true,reservasi:true,aturan:true,tentang:true,faq:true},
-    urutan:["cara","fasilitas","galeri","kamar","reservasi","aturan","tentang","faq"]
+    urutan:["cara","fasilitas","galeri","kamar","reservasi","aturan","tentang","faq"],
+    editVisual:{teks:{},gambar:{},sembunyi:[],tambahan:[]} // editor visual Pengurus Web (DEMO, perangkat ini)
   },
   dpPersen: 50,                          // DP dari harga paket
   holdMenit: 30,                         // kamar hanya di-hold sementara selama ini; lewat tanpa DP lunas = batal otomatis
@@ -1509,6 +1564,7 @@ cfg.tampilan={...structuredClone(CONFIG.tampilan),...cfg.tampilan,
   teks:{...CONFIG.tampilan.teks,...(cfg.tampilan.teks||{})},
   tampil:{...CONFIG.tampilan.tampil,...(cfg.tampilan.tampil||{})}};
 if(!Array.isArray(cfg.tampilan.urutan)||cfg.tampilan.urutan.length!==8) cfg.tampilan.urutan=[...CONFIG.tampilan.urutan];
+if(!cfg.tampilan.editVisual||typeof cfg.tampilan.editVisual!=="object") cfg.tampilan.editVisual=structuredClone(CONFIG.tampilan.editVisual);
 if(Array.isArray(cfg.admins)&&cfg.admins.length&&cfg.admins.every(a=>/contoh/i.test(a.nama||""))&&cfg.admins.some(a=>/Rani|Bimo|Sari/.test(a.nama||""))) cfg.admins=structuredClone(CONFIG.admins);
 if(!Array.isArray(cfg.galeri)||cfg.galeri.some(x=>!x||typeof x!=="object"||/^https?:/.test(x.src||"")||!(x.alt||"").includes("Margonda")&&!(x.alt||"").includes("Depok"))) cfg.galeri=CONFIG.galeri; // galeri lama (listing/Unsplash) diganti foto CRS Room
 (cfg.kamar||[]).forEach(k=>{const d=CONFIG.kamar.find(x=>x.id===k.id); if(d&&!k.foto) k.foto=d.foto});
@@ -1733,7 +1789,7 @@ const TINGKAT_AKUN={
   owner:{nama:"Owner",ikon:"👑",jobdesk:"Kinerja karyawan, pembukuan, bonus, dan hasil tamu",
     tabs:[["ringkasan","Ringkasan","hari"],["kinerja","Kinerja","tamu"],["pembukuan","Pembukuan","uang"],["laporan","Laporan","pesanan"],["akunKaryawan","Karyawan","tamu"]]},
   pengurus:{nama:"Pengurus Web",ikon:"🎨",jobdesk:"Logo, tulisan, dan tampilan web tamu",
-    tabs:[["logo","Logo & Foto","kamera"],["tulisan","Tulisan","edit"],["tampilan","Tampilan","konten"],["pratinjau","Pratinjau","cek"],["akunOwner","Akun Owner","tamu"]]}
+    tabs:[["editWeb","Edit Web","edit"],["logo","Logo & Foto","kamera"],["tulisan","Tulisan","edit"],["tampilan","Tampilan","konten"],["akunOwner","Akun Owner","tamu"]]}
 };
 function tabBolehTingkat(tingkat,tab){
   const t=TINGKAT_AKUN[tingkat]; return !!t&&t.tabs.some(([id])=>id===tab);
@@ -2002,7 +2058,7 @@ function sudahSimpanKodeCadangan(){
 function keluarAdmin(){
   adminMasuk=false; tingkatMasuk=null; akunMasukId=null; lewatPemulihan=false; kodeCadanganBaru="";
   templateBookingId=null; adminFormKamar=null; adminFormFasilitas=false; adminFormGaleri=false; draftFotoGaleri=""; adminNotice="";
-  draftLogoWeb=""; draftHeroWeb="";
+  draftLogoWeb=""; draftHeroWeb=""; editorDraft=null; editorPilihan=null; editorDraftAwal=false; editorBersih=false; editorScroll=0;
   document.body.classList.remove("admin-mode");
   tutupKonfirmasiAdmin(); tutupPesanWA(); tutupGantiPin(); tutupKodeCadangan(); tutupLoginAdmin();
   $("viewAdmin").innerHTML="";           // hapus seluruh elemen admin dari DOM
@@ -2106,6 +2162,181 @@ function terapkanTampilan(){
     el.style.display=(t.tampil&&t.tampil[id]===false)?"none":"";
   });
 }
+
+/* ---------- Editor visual Pengurus Web (kerangka terkunci) ----------
+   Tulisan/gambar/elemen tambahan disimpan sebagai lapisan editVisual di
+   cfg.tampilan (perangkat ini, DEMO). Admin hanya bisa mengubah isi di
+   dalam kerangka yang ada: palet, tipografi, spacing, dan urutan section
+   tetap mengikuti desain web tamu, layout bebas tidak dibuka. */
+function editVisualKosong(){ return {teks:{},gambar:{},sembunyi:[],tambahan:[]}; }
+function normalisasiEditVisual(tampilan){
+  const t=tampilan||{};
+  if(!t.editVisual||typeof t.editVisual!=="object") t.editVisual=editVisualKosong();
+  const ev=t.editVisual;
+  if(!ev.teks||typeof ev.teks!=="object") ev.teks={};
+  if(!ev.gambar||typeof ev.gambar!=="object") ev.gambar={};
+  if(!Array.isArray(ev.sembunyi)) ev.sembunyi=[];
+  if(!Array.isArray(ev.tambahan)) ev.tambahan=[];
+  ev.tambahan=ev.tambahan.filter(x=>x&&x.id&&x.jenis);
+  return ev;
+}
+function hashVisual(s){
+  let h=5381; const str=String(s||"");
+  for(let i=0;i<str.length;i++) h=((h<<5)+h+str.charCodeAt(i))>>>0;
+  return h.toString(36);
+}
+function scopeVisual(el){
+  const custom=el.closest&&el.closest("[data-sec-custom]");
+  if(custom) return "custom:"+custom.dataset.secCustom;
+  const sec=el.closest&&el.closest("[data-sec]");
+  if(sec) return sec.dataset.sec;
+  if(el.closest&&el.closest(".hero")) return "hero";
+  if(el.closest&&el.closest("footer")) return "footer";
+  if(el.closest&&el.closest("header")) return "header";
+  return "halaman";
+}
+function teksAsliVisual(el){
+  const badge=el.querySelector&&el.querySelector(":scope > .badge, :scope > small");
+  if(badge){
+    const node=[...el.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());
+    if(node) return node.textContent.trim();
+  }
+  return String(el.textContent||"").replace(/\s+/g," ").trim();
+}
+function setTeksVisual(el,val){
+  const badge=el.querySelector&&el.querySelector(":scope > .badge, :scope > small");
+  if(badge){
+    let node=[...el.childNodes].find(n=>n.nodeType===3);
+    if(!node){ node=el.ownerDocument.createTextNode(""); el.insertBefore(node,el.firstChild); }
+    node.textContent=val+" ";
+    return;
+  }
+  el.textContent=val;
+}
+const SELEKTOR_TEKS_VISUAL="h1,h2,h3,h4,p,summary,label,button.act,button.mini,a.btn,a.act,.chip,.fas-nama,.kontak-kartu b,.kontak-kartu small,.step strong,.step .note,.footer-brand,.footer-judul,.footer-tautan a,.footer-kontak a span:last-child,.badge,.cerita-aksara span,.langkah-booking span,.room-facts li span,.room-facts li b,figcaption b,figcaption span";
+const SELEKTOR_ELEMEN_VISUAL="figure,.card,.step,.fas-item,.kontak-kartu,details,.chip,.footer-kolom,.cerita-aksara > div,.filterbar button";
+function tandaiEditVisual(root){
+  if(!root||!root.querySelectorAll) return;
+  const hitung=new Map();
+  const kunci=(dasar)=>{ const n=(hitung.get(dasar)||0)+1; hitung.set(dasar,n); return dasar+"|"+n; };
+  root.querySelectorAll(SELEKTOR_TEKS_VISUAL).forEach(el=>{
+    if(el.closest(".hp,.editor-bar,script,style")) return;
+    if(el.classList&&el.classList.contains("hero-harga")) return;
+    if(el.tagName==="LABEL"&&el.querySelector("input,select,textarea")) return;
+    if(el.closest(".visual-tambahan,.visual-section-baru")) return;
+    const anak=[...el.querySelectorAll(SELEKTOR_TEKS_VISUAL)]
+      .filter(x=>!x.classList.contains("badge")&&x.tagName!=="SMALL"&&String(x.textContent||"").trim());
+    if(anak.length) return;
+    if(!el.dataset.editAsli) el.dataset.editAsli=teksAsliVisual(el);
+    if(!el.dataset.editAsli) return;
+    if(!el.dataset.editTeks){
+      const kelas=String(el.className||"").split(/\s+/).filter(Boolean).slice(0,2).join(".");
+      el.dataset.editTeks=kunci(scopeVisual(el)+"|teks|"+el.tagName.toLowerCase()+"."+kelas+"|"+hashVisual(el.dataset.editAsli));
+    }
+  });
+  root.querySelectorAll("img").forEach(img=>{
+    if(img.closest(".editor-bar")) return;
+    if(img.closest(".visual-tambahan,.visual-section-baru")) return;
+    if(!img.dataset.editGambarAsli) img.dataset.editGambarAsli=img.getAttribute("src")||"";
+    if(!img.dataset.editGambar){
+      const nama=String(img.dataset.editGambarAsli).split("/").pop().split("?")[0].slice(0,40);
+      img.dataset.editGambar=kunci(scopeVisual(img)+"|gambar|"+nama+"|"+hashVisual(img.dataset.editGambarAsli.slice(0,120)));
+    }
+  });
+  root.querySelectorAll(SELEKTOR_ELEMEN_VISUAL).forEach(el=>{
+    if(el.id==="bookingCard") return; /* form reservasi dikunci agar booking tidak rusak */
+    if(el.closest(".visual-tambahan,.visual-section-baru")) return;
+    if(!el.dataset.editElemenAsli){
+      const penanda=el.querySelector("h3,figcaption b,.fas-nama,.kontak-kartu b,summary,.step strong,strong");
+      el.dataset.editElemenAsli=String((penanda?teksAsliVisual(penanda):el.textContent)||"")
+        .replace(/\s+/g," ").trim().slice(0,90);
+    }
+    if(!el.dataset.editElemen){
+      const kelas=String(el.className||"").split(/\s+/).filter(Boolean).slice(0,2).join(".");
+      el.dataset.editElemen=kunci(scopeVisual(el)+"|elemen|"+el.tagName.toLowerCase()+"."+kelas+"|"+hashVisual(el.dataset.editElemenAsli));
+    }
+  });
+}
+function htmlElemenTambahanVisual(item){
+  const kunciTeks=f=>`data-edit-teks="tambahan:${esc(item.id)}:${f}"`;
+  const kunciElemen=`data-edit-elemen="tambahan:${esc(item.id)}"`;
+  if(item.jenis==="judul")
+    return `<div class="visual-tambahan" ${kunciElemen}><h2 class="visual-judul" ${kunciTeks("judul")}>${esc(item.judul||"Judul baru")}</h2></div>`;
+  if(item.jenis==="paragraf")
+    return `<div class="visual-tambahan" ${kunciElemen}><p ${kunciTeks("isi")}>${esc(item.isi||"")}</p></div>`;
+  if(item.jenis==="tombolWA")
+    return `<div class="visual-tambahan" ${kunciElemen}><a class="visual-tombol-wa" href="https://wa.me/${esc(cfg.waPengelola)}" target="_blank" rel="noopener" ${kunciTeks("judul")}>${esc(item.judul||"Chat WhatsApp")}</a></div>`;
+  if(item.jenis==="foto")
+    return `<figure class="visual-tambahan visual-foto" ${kunciElemen}>${item.src?`<img src="${esc(item.src)}" alt="${esc(item.judul||"Foto CRS Room")}" loading="lazy" decoding="async" data-edit-gambar="tambahan:${esc(item.id)}">`:`<div class="gal-fallback" data-edit-gambar="tambahan:${esc(item.id)}">Foto belum dipilih</div>`}<figcaption ${kunciTeks("judul")}>${esc(item.judul||"Foto CRS Room")}</figcaption></figure>`;
+  if(item.jenis==="fasilitas")
+    return `<div class="visual-tambahan visual-fasilitas" ${kunciElemen}><span class="fas-ikon">${ikonFas(item.judul||"Fasilitas","umum")}</span><div><h3 ${kunciTeks("judul")}>${esc(item.judul||"Fasilitas baru")}</h3><p ${kunciTeks("isi")}>${esc(item.isi||"")}</p></div></div>`;
+  if(item.jenis==="section")
+    return `<div class="sec visual-section-baru" data-sec-custom="${esc(item.id)}" style="order:${Number(item.urutan||20)}" ${kunciElemen}><p class="kicker">Bagian baru</p><h2 ${kunciTeks("judul")}>${esc(item.judul||"Bagian baru")}</h2><p ${kunciTeks("isi")}>${esc(item.isi||"")}</p><div class="visual-section-isi"></div></div>`;
+  return "";
+}
+function wadahTambahanVisual(root,section){
+  if(section==="hero") return root.querySelector(".hero-copy")||root.querySelector(".hero");
+  if(section==="footer") return root.querySelector(".footer-in")||root.querySelector("footer");
+  if(section&&section.startsWith("custom:")){
+    const sec=root.querySelector(`[data-sec-custom="${section.slice(7)}"]`);
+    return sec?sec.querySelector(".visual-section-isi"):null;
+  }
+  return root.querySelector(`[data-sec="${section}"]`);
+}
+function renderElemenTambahanVisual(root,tampilan){
+  if(!root||!root.querySelectorAll) return;
+  root.querySelectorAll(".visual-tambahan,.visual-section-baru").forEach(el=>el.remove());
+  const ev=normalisasiEditVisual(tampilan);
+  const guest=root.querySelector("#viewGuest,.editor-guest")||root;
+  const sisip=(html,wadah)=>{
+    if(!html||!wadah) return;
+    const tpl=root.createElement?root.createElement("template"):document.createElement("template");
+    tpl.innerHTML=html.trim();
+    wadah.appendChild(tpl.content.firstElementChild);
+  };
+  ev.tambahan.filter(x=>x.jenis==="section").forEach(item=>sisip(htmlElemenTambahanVisual(item),guest));
+  ev.tambahan.filter(x=>x.jenis!=="section").forEach(item=>{
+    sisip(htmlElemenTambahanVisual(item),wadahTambahanVisual(root,item.section)||guest);
+  });
+}
+function terapkanEditVisual(root,tampilan){
+  if(!root||!root.querySelectorAll) return;
+  const ev=normalisasiEditVisual(tampilan);
+  tandaiEditVisual(root);
+  root.querySelectorAll("[data-edit-teks]").forEach(el=>{
+    const key=el.dataset.editTeks;
+    if(key.startsWith("tambahan:")) return;
+    if(Object.prototype.hasOwnProperty.call(ev.teks,key)){
+      const val=String(ev.teks[key]??"");
+      if(val===""){ el.style.display="none"; el.dataset.editDisembunyi="1"; }
+      else { setTeksVisual(el,val); if(el.dataset.editDisembunyi){ el.style.display=""; delete el.dataset.editDisembunyi; } }
+    }
+  });
+  root.querySelectorAll("[data-edit-gambar]").forEach(el=>{
+    const key=el.dataset.editGambar;
+    if(key.startsWith("tambahan:")) return;
+    if(Object.prototype.hasOwnProperty.call(ev.gambar,key)){
+      const val=String(ev.gambar[key]??"");
+      if(val===""){ el.style.display="none"; el.dataset.editDisembunyi="1"; }
+      else {
+        if(el.tagName==="IMG") el.src=val;
+        if(el.dataset.editDisembunyi){ el.style.display=""; delete el.dataset.editDisembunyi; }
+      }
+    }
+  });
+  const sembunyi=new Set(ev.sembunyi);
+  root.querySelectorAll("[data-edit-elemen]").forEach(el=>{
+    if(sembunyi.has(el.dataset.editElemen)){ el.style.display="none"; el.dataset.editDisembunyi="1"; }
+    else if(el.dataset.editDisembunyi){ el.style.display=""; delete el.dataset.editDisembunyi; }
+  });
+  const urutan=Array.isArray(tampilan&&tampilan.urutan)?tampilan.urutan:CONFIG.tampilan.urutan;
+  root.querySelectorAll("[data-sec]").forEach(el=>{
+    const idx=urutan.indexOf(el.dataset.sec);
+    el.style.order=String(10+(idx<0?99:idx));
+    el.style.display=(tampilan&&tampilan.tampil&&tampilan.tampil[el.dataset.sec]===false)?"none":"";
+  });
+}
+
 function render(){
   bersihkanHold();
   terapkanTampilan();
@@ -2147,6 +2378,8 @@ function render(){
   const selAdm=$("fAdmin"), curAdm=selAdm.value||ref||"";
   selAdm.innerHTML='<option value="">Tidak tahu / langsung</option>'+(cfg.admins||[]).filter(a=>a.aktif!==false).map(a=>`<option value="${esc(a.kode)}">${esc(a.nama)} (${esc(a.kode)})</option>`).join("");
   if([...selAdm.options].some(o=>o.value===curAdm)) selAdm.value=curAdm;
+  renderElemenTambahanVisual(document,cfg.tampilan);
+  terapkanEditVisual(document,cfg.tampilan);
   $("btnViewGuest").classList.toggle("on",!adminMasuk);
   $("btnViewAdmin").classList.toggle("on",adminMasuk);
   renderTicket();
@@ -3358,6 +3591,513 @@ function panelPratinjauHTML(){
     <button type="button" class="admin-btn utama" style="margin-top:16px" onclick="keluarAdmin()">${ikonAdmin("cek")}Lihat Web Tamu Asli</button>`;
 }
 
+
+/* ---------- Pengurus Web: Edit Web langsung di pratinjau asli ---------- */
+let editorDraft=null, editorBersih=false, editorPerangkat="hp";
+let editorPilihan=null, editorTarget="hero", editorDraftAwal=false, editorScroll=0;
+function pastikanEditorDraft(){
+  if(!editorDraft){ editorDraft=structuredClone(cfg.tampilan); editorDraftAwal=false; }
+  normalisasiEditVisual(editorDraft);
+  return editorDraft;
+}
+function editorKotor(){
+  if(!editorDraft) return false;
+  return editorDraftAwal||JSON.stringify(editorDraft)!==JSON.stringify(cfg.tampilan);
+}
+function opsiTargetEditor(){
+  const dasar=[["hero","Bagian atas (hero)"],["cara","Cara pesan"],["fasilitas","Fasilitas"],
+    ["galeri","Galeri"],["kamar","Kamar"],["reservasi","Reservasi"],["aturan","Aturan"],
+    ["tentang","Cerita kami"],["faq","Pertanyaan tamu"],["footer","Bawah halaman (footer)"]];
+  const custom=(pastikanEditorDraft().editVisual.tambahan||[])
+    .filter(x=>x.jenis==="section").map(x=>["custom:"+x.id,"Bagian baru: "+(x.judul||"Tanpa judul")]);
+  return [...dasar,...custom].map(([id,label])=>
+    `<option value="${esc(id)}" ${editorTarget===id?"selected":""}>${esc(label)}</option>`).join("");
+}
+function panelEditWebHTML(){
+  pastikanEditorDraft();
+  const pilihan=editorPilihan;
+  const bisaTeks=!!(pilihan&&pilihan.jenis==="teks");
+  const bisaGambar=!!(pilihan&&pilihan.jenis==="gambar");
+  const bisaElemen=!!pilihan;
+  return `<div class="admin-panel-head"><div><h3>Edit Web</h3>
+      <p>Ini tampilan web tamu asli. Ketuk tulisan untuk mengganti, ketuk foto untuk mengganti foto, lalu tekan <strong>Terapkan Perubahan</strong>. Format tetap mengikuti kerangka web, jadi tidak bisa berantakan.</p></div></div>
+    <section class="editor-toolbar" aria-label="Alat edit web">
+      <h4>1. Lihat sebagai</h4>
+      <div class="editor-segment" role="group" aria-label="Pilih ukuran pratinjau">
+        <button type="button" aria-pressed="${editorPerangkat==="hp"}" onclick="editorSetPerangkat('hp')">📱 HP</button>
+        <button type="button" aria-pressed="${editorPerangkat==="desktop"}" onclick="editorSetPerangkat('desktop')">💻 Desktop</button>
+      </div>
+      <div class="editor-segment" role="group" aria-label="Pilih mode pratinjau" style="margin-top:10px">
+        <button type="button" aria-pressed="${!editorBersih}" onclick="editorSetBersih(false)">✏️ Mode Edit</button>
+        <button type="button" aria-pressed="${editorBersih}" onclick="editorSetBersih(true)">👀 Pratinjau Bersih</button>
+      </div>
+      <h4>2. Tambah isi baru</h4>
+      <div class="editor-target"><label for="editorTargetSection">Tambah di bagian</label>
+        <select id="editorTargetSection" onchange="editorTarget=this.value">${opsiTargetEditor()}</select></div>
+      <div class="editor-add-grid" style="margin-top:12px">
+        <button type="button" class="editor-add-btn" onclick="editorTambahElemen('judul')"><span>+</span>Judul</button>
+        <button type="button" class="editor-add-btn" onclick="editorTambahElemen('paragraf')"><span>+</span>Paragraf</button>
+        <button type="button" class="editor-add-btn" onclick="editorTambahElemen('tombolWA')"><span>+</span>Tombol WA</button>
+        <label class="editor-add-btn"><span>+</span>Foto
+          <input type="file" accept="image/*" class="hp" onchange="editorTambahFoto(this)"></label>
+        <button type="button" class="editor-add-btn" onclick="editorTambahElemen('fasilitas')"><span>+</span>Kartu Fasilitas</button>
+        <button type="button" class="editor-add-btn" onclick="editorTambahElemen('section')"><span>+</span>Bagian Baru</button>
+      </div>
+      <div class="editor-pilihan" id="editorPilihanInfo" aria-live="polite">
+        ${pilihan?`<b>Dipilih: ${esc(pilihan.label)}</b>Pakai tombol di bawah, atau ketuk langsung tulisannya di pratinjau.`
+          :`<b>Belum ada yang dipilih</b>Ketuk tulisan, foto, atau kartu di pratinjau bawah ini.`}
+      </div>
+      <div class="editor-aksi-grid">
+        <button type="button" class="admin-btn" id="editorBtnTeks" ${bisaTeks?"":"disabled"} onclick="editorFokusTulisan()">${ikonAdmin("edit")}Ganti Tulisan</button>
+        <button type="button" class="admin-btn" id="editorBtnHapusTeks" ${bisaTeks?"":"disabled"} onclick="editorHapusTulisan()">${ikonAdmin("hapus")}Hapus Tulisan</button>
+        <label class="admin-btn ${bisaGambar?"":""}" id="editorBtnGambar" ${bisaGambar?"":'aria-disabled="true" style="opacity:.42;pointer-events:none"'}>${ikonAdmin("kamera")}Ganti Gambar
+          <input type="file" accept="image/*" class="hp" onchange="editorGantiGambar(this)"></label>
+        <button type="button" class="admin-btn" id="editorBtnHapusGambar" ${bisaGambar?"":"disabled"} onclick="editorHapusGambar()">${ikonAdmin("hapus")}Hapus Gambar</button>
+        <button type="button" class="admin-btn bahaya" id="editorBtnHapusElemen" ${bisaElemen?"":"disabled"} onclick="editorMintaHapusElemen()">${ikonAdmin("hapus")}Hapus Elemen</button>
+        <button type="button" class="admin-btn" onclick="editorBatalPilihan()">Batal Pilihan</button>
+      </div>
+      <p class="editor-status" id="editorStatus">${editorKotor()
+        ?"Ada perubahan yang belum diterapkan. Tamu belum melihat perubahan ini."
+        :"Belum ada perubahan. DEMO: perubahan tersimpan di perangkat ini saja."}</p>
+    </section>
+    <div class="editor-frame-wrap">
+      <div class="editor-frame-head"><span>${editorBersih?"👀 Pratinjau bersih":"✏️ Pratinjau asli web tamu"}</span>
+      <small>${editorPerangkat==="hp"?"ukuran HP":"ukuran desktop"} · garis hijau = bisa diedit</small></div>
+      <div class="editor-canvas" id="editorCanvas" aria-label="Pratinjau web tamu yang bisa diedit"></div>
+    </div>
+    <div class="editor-actions">
+      <button type="button" class="admin-btn utama" onclick="editorTerapkan()">${ikonAdmin("cek")}Terapkan Perubahan</button>
+      <button type="button" class="admin-btn" onclick="editorBatal()">Batal</button>
+      <button type="button" class="admin-btn bahaya" onclick="mintaKonfirmasiAdmin('reset-editor-visual','')">${ikonAdmin("hapus")}Kembali ke Tampilan Awal</button>
+    </div>`;
+}
+function tangkapScrollEditor(){
+  const frame=$("editorFrame");
+  try{ if(frame&&frame.contentWindow) editorScroll=frame.contentWindow.scrollY||0; }catch(e){}
+}
+function renderUlangEditor(){
+  tangkapScrollEditor();
+  renderAdmin();
+}
+function editorSetPerangkat(perangkat){
+  if(!wajibTingkat("pengurus")) return;
+  editorPerangkat=perangkat==="desktop"?"desktop":"hp";
+  renderUlangEditor();
+}
+function editorSetBersih(bersih){
+  if(!wajibTingkat("pengurus")) return;
+  editorBersih=!!bersih;
+  renderUlangEditor();
+}
+function editorBatalPilihan(){
+  if(!wajibTingkat("pengurus")) return;
+  editorPilihan=null;
+  renderUlangEditor();
+}
+function perbaruiToolbarEditor(){
+  const info=$("editorPilihanInfo"); if(!info) return;
+  const p=editorPilihan;
+  info.innerHTML=p?`<b>Dipilih: ${esc(p.label)}</b>Pakai tombol di bawah, atau ketuk langsung tulisannya di pratinjau.`
+    :`<b>Belum ada yang dipilih</b>Ketuk tulisan, foto, atau kartu di pratinjau bawah ini.`;
+  const atur=(id,bisa)=>{ const el=$(id); if(el) el.disabled=!bisa; };
+  atur("editorBtnTeks",!!(p&&p.jenis==="teks"));
+  atur("editorBtnHapusTeks",!!(p&&p.jenis==="teks"));
+  atur("editorBtnHapusGambar",!!(p&&p.jenis==="gambar"));
+  atur("editorBtnHapusElemen",!!p);
+  const btnGambar=$("editorBtnGambar");
+  if(btnGambar){
+    const bisa=!!(p&&p.jenis==="gambar");
+    btnGambar.style.opacity=bisa?"":".42";
+    btnGambar.style.pointerEvents=bisa?"":"none";
+    btnGambar.setAttribute("aria-disabled",String(!bisa));
+  }
+  const status=$("editorStatus");
+  if(status) status.textContent=editorKotor()
+    ?"Ada perubahan yang belum diterapkan. Tamu belum melihat perubahan ini."
+    :"Belum ada perubahan. DEMO: perubahan tersimpan di perangkat ini saja.";
+  const target=$("editorTargetSection"); if(target) target.value=editorTarget;
+}
+function cssDiDalamEditor(){
+  return `
+  header{position:static!important}
+  .sticky-book{position:static!important;margin:21px}
+  body:not(.editor-bersih) [data-edit-teks],body:not(.editor-bersih) [data-edit-gambar]{
+    outline:2px dashed rgba(69,98,54,.55);outline-offset:3px;cursor:pointer}
+  body:not(.editor-bersih) [data-edit-teks]:hover,body:not(.editor-bersih) [data-edit-gambar]:hover{
+    outline:3px solid #456236;outline-offset:3px}
+  body:not(.editor-bersih) .editor-terpilih{outline:4px solid #456236!important;outline-offset:4px!important}
+  body:not(.editor-bersih) [contenteditable="true"]{outline:4px solid #456236!important;
+    outline-offset:4px;background:rgba(219,206,172,.35);cursor:text}
+  .editor-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px;
+    padding:10px 12px;border:2px dashed #456236;border-radius:12px;background:#dcead2;color:#24451c;
+    font-family:Inter,system-ui,sans-serif;font-size:14px;font-weight:850}
+  .editor-bar b{margin-right:auto}
+  .editor-bar button{min-height:48px;padding:10px 14px;border:1.5px solid #456236;border-radius:10px;
+    background:#fffaf0;color:#24451c;font:inherit;font-weight:900;cursor:pointer}
+  .editor-bar button:disabled{opacity:.4;cursor:not-allowed}
+  body.editor-bersih .editor-bar{display:none!important}
+  .editor-section-tersembunyi{opacity:.45}
+  .editor-section-tersembunyi::before{content:"Bagian ini disembunyikan dari tamu";
+    display:block;font-family:Inter,system-ui,sans-serif;font-weight:900;color:#7a1f16;margin-bottom:10px}
+  *{transition:none!important;animation:none!important}
+  `;
+}
+function bersihkanKlonEditor(el){
+  el.removeAttribute("id");
+  el.querySelectorAll("[id]").forEach(x=>x.removeAttribute("id"));
+  el.querySelectorAll("*").forEach(x=>{
+    [...x.attributes].forEach(a=>{ if(a.name.startsWith("on")) x.removeAttribute(a.name); });
+    if(x.tagName==="A"){ x.removeAttribute("href"); x.removeAttribute("target"); }
+    if(["INPUT","SELECT","TEXTAREA","BUTTON"].includes(x.tagName)) x.disabled=true;
+  });
+  return el;
+}
+function barSectionEditor(doc,section,nama,bisaPindah,tampil){
+  const bar=doc.createElement("div");
+  bar.className="editor-bar";
+  bar.innerHTML=`<b>Bagian: ${esc(nama)}</b>
+    <button type="button" data-editor-aksi="target" data-section="${esc(section)}">+ Tambah di Sini</button>
+    ${bisaPindah?`<button type="button" data-editor-aksi="naik" data-section="${esc(section)}" aria-label="Naikkan bagian ${esc(nama)}">↑ Naik</button>
+    <button type="button" data-editor-aksi="turun" data-section="${esc(section)}" aria-label="Turunkan bagian ${esc(nama)}">↓ Turun</button>
+    <button type="button" data-editor-aksi="tampil" data-section="${esc(section)}">${tampil?"Sembunyikan":"Tampilkan"}</button>`:""}`;
+  return bar;
+}
+function renderEditorVisualCanvas(){
+  if(tingkatMasuk!=="pengurus"||adminTab!=="editWeb") return;
+  const wrap=$("editorCanvas"); if(!wrap) return;
+  pastikanEditorDraft();
+  const lebar=editorPerangkat==="desktop"?1180:430;
+  const tinggi=editorPerangkat==="desktop"?980:760;
+  wrap.innerHTML="";
+  const frame=document.createElement("iframe");
+  frame.id="editorFrame";
+  frame.className="editor-iframe";
+  frame.title="Pratinjau asli web tamu CRS Room";
+  frame.style.width=lebar+"px";
+  frame.style.height=tinggi+"px";
+  const gaya=[...document.querySelectorAll("style")].map(s=>s.textContent).join("\n");
+  frame.srcdoc=`<!DOCTYPE html><html lang="id" data-theme="${esc(document.documentElement.dataset.theme||"light")}"><head><meta charset="UTF-8"><meta name="viewport" content="width=${lebar}"><style>${gaya}\n${cssDiDalamEditor()}</style></head><body class="${editorBersih?"editor-bersih":""}"></body></html>`;
+  wrap.appendChild(frame);
+  const sesuaikanSkala=()=>{
+    const tersedia=Math.max(280,wrap.clientWidth-28);
+    const skala=Math.min(1,tersedia/lebar);
+    frame.style.transform=`scale(${skala})`;
+    frame.style.marginLeft=Math.max(0,(tersedia-lebar*skala)/2)+"px";
+    wrap.style.height=(tinggi*skala+28)+"px";
+  };
+  sesuaikanSkala();
+  frame.addEventListener("load",()=>{
+    const doc=frame.contentDocument; if(!doc||!doc.body) return;
+    const salin=(el,kelas)=>{
+      if(!el) return null;
+      const klon=bersihkanKlonEditor(doc.importNode(el,true));
+      if(kelas) klon.classList.add(kelas);
+      klon.classList.remove("hidden");
+      return klon;
+    };
+    const header=salin(document.querySelector("header"),"editor-header");
+    const main=doc.createElement("main");
+    const guest=salin($("viewGuest"),"editor-guest");
+    if(guest) main.appendChild(guest);
+    const footer=salin(document.querySelector("footer"),"editor-footer");
+    const sticky=salin(document.querySelector(".sticky-book"),"editor-sticky");
+    [header,main,footer,sticky].forEach(el=>{ if(el) doc.body.appendChild(el); });
+    renderElemenTambahanVisual(doc,editorDraft);
+    terapkanEditVisual(doc,editorDraft);
+    if(!editorBersih){
+      doc.querySelectorAll("[data-sec]").forEach(sec=>{
+        const id=sec.dataset.sec;
+        if(editorDraft.tampil&&editorDraft.tampil[id]===false){
+          sec.style.display=""; sec.classList.add("editor-section-tersembunyi");
+        }
+        sec.insertBefore(barSectionEditor(doc,id,NAMA_SECTION[id]||id,true,
+          !(editorDraft.tampil&&editorDraft.tampil[id]===false)),sec.firstChild);
+      });
+      doc.querySelectorAll("[data-sec-custom]").forEach(sec=>{
+        sec.insertBefore(barSectionEditor(doc,"custom:"+sec.dataset.secCustom,
+          "Bagian baru",true,true),sec.firstChild);
+      });
+      const hero=doc.querySelector(".hero");
+      if(hero) hero.insertBefore(barSectionEditor(doc,"hero","Bagian atas (hero)",false,true),hero.firstChild);
+      const foot=doc.querySelector("footer .footer-in")||doc.querySelector("footer");
+      if(foot) foot.insertBefore(barSectionEditor(doc,"footer","Bawah halaman (footer)",false,true),foot.firstChild);
+    }
+    tandaiPilihanEditor(doc);
+    pasangEventEditor(doc);
+    try{ frame.contentWindow.scrollTo(0,editorScroll||0); }catch(e){}
+    sesuaikanSkala();
+  });
+}
+function tandaiPilihanEditor(doc){
+  doc.querySelectorAll(".editor-terpilih").forEach(el=>el.classList.remove("editor-terpilih"));
+  if(!editorPilihan||editorBersih) return;
+  const attr=editorPilihan.jenis==="teks"?"data-edit-teks"
+    :editorPilihan.jenis==="gambar"?"data-edit-gambar":"data-edit-elemen";
+  const el=doc.querySelector(`[${attr}="${CSS.escape(editorPilihan.key)}"]`);
+  if(el) el.classList.add("editor-terpilih");
+}
+function pilihEditor(jenis,key,label,section){
+  editorPilihan={jenis,key,label,section:section||editorTarget};
+  if(section) editorTarget=section;
+  perbaruiToolbarEditor();
+  const frame=$("editorFrame");
+  if(frame&&frame.contentDocument) tandaiPilihanEditor(frame.contentDocument);
+}
+function pasangEventEditor(doc){
+  doc.addEventListener("click",e=>{
+    if(editorBersih) return;
+    const barBtn=e.target.closest("[data-editor-aksi]");
+    if(barBtn){
+      e.preventDefault();
+      const section=barBtn.dataset.section, aksi=barBtn.dataset.editorAksi;
+      if(aksi==="target"){
+        editorTarget=section; perbaruiToolbarEditor();
+        const status=$("editorStatus");
+        if(status) status.textContent="Bagian tujuan dipilih. Sekarang tekan tombol + Judul / + Paragraf / + Foto di atas.";
+        window.scrollTo({top:0,behavior:"smooth"});
+      }
+      else if(aksi==="naik") editorPindahSection(section,-1);
+      else if(aksi==="turun") editorPindahSection(section,1);
+      else if(aksi==="tampil") editorToggleSection(section);
+      return;
+    }
+    const tautan=e.target.closest("a,button,input,select,textarea,label,summary");
+    if(tautan&&!e.target.closest("[data-edit-teks]")) e.preventDefault();
+    const gambar=e.target.closest("[data-edit-gambar]");
+    if(gambar){
+      e.preventDefault();
+      pilihEditor("gambar",gambar.dataset.editGambar,
+        gambar.tagName==="IMG"?"Foto: "+(gambar.alt||"gambar"):"Foto",
+        scopeVisual(gambar));
+      return;
+    }
+    const teks=e.target.closest("[data-edit-teks]");
+    if(teks){
+      e.preventDefault();
+      pilihEditor("teks",teks.dataset.editTeks,
+        "Tulisan: "+teksAsliVisual(teks).slice(0,60),scopeVisual(teks));
+      mulaiEditTulisan(teks);
+      return;
+    }
+    const elemen=e.target.closest("[data-edit-elemen]");
+    if(elemen){
+      e.preventDefault();
+      pilihEditor("elemen",elemen.dataset.editElemen,
+        "Elemen: "+String(elemen.textContent||"").replace(/\s+/g," ").trim().slice(0,60),
+        scopeVisual(elemen));
+    }
+  });
+  doc.addEventListener("focusout",e=>{
+    const el=e.target.closest&&e.target.closest("[contenteditable='true']");
+    if(el) selesaiEditTulisan(el);
+  });
+  doc.addEventListener("keydown",e=>{
+    const el=e.target.closest&&e.target.closest("[contenteditable='true']");
+    if(!el) return;
+    if(e.key==="Enter"&&!e.shiftKey){ e.preventDefault(); el.blur(); }
+    if(e.key==="Escape"){ el.dataset.editorBatal="1"; el.blur(); }
+  });
+  doc.addEventListener("paste",e=>{
+    const el=e.target.closest&&e.target.closest("[contenteditable='true']");
+    if(!el) return;
+    e.preventDefault();
+    const teks=(e.clipboardData||doc.defaultView.clipboardData).getData("text/plain");
+    doc.execCommand("insertText",false,teks);
+  });
+}
+function mulaiEditTulisan(el){
+  if(editorBersih||!el) return;
+  el.dataset.editorSebelum=teksAsliVisual(el);
+  el.setAttribute("contenteditable","true");
+  el.focus();
+  try{
+    const range=el.ownerDocument.createRange();
+    range.selectNodeContents(el);
+    const sel=el.ownerDocument.defaultView.getSelection();
+    sel.removeAllRanges(); sel.addRange(range);
+  }catch(e){}
+}
+function editorFokusTulisan(){
+  if(!wajibTingkat("pengurus")||!editorPilihan||editorPilihan.jenis!=="teks") return;
+  const frame=$("editorFrame"); if(!frame||!frame.contentDocument) return;
+  const el=frame.contentDocument.querySelector(`[data-edit-teks="${CSS.escape(editorPilihan.key)}"]`);
+  if(el){ el.scrollIntoView({block:"center"}); mulaiEditTulisan(el); }
+}
+function simpanTeksEditor(key,val){
+  const draft=pastikanEditorDraft(), ev=normalisasiEditVisual(draft);
+  if(key.startsWith("tambahan:")){
+    const [,id,field]=key.split(":");
+    const item=ev.tambahan.find(x=>x.id===id);
+    if(item) item[field]=val;
+  }else{
+    ev.teks[key]=val;
+  }
+}
+function selesaiEditTulisan(el){
+  const key=el.dataset.editTeks;
+  el.removeAttribute("contenteditable");
+  if(el.dataset.editorBatal){
+    delete el.dataset.editorBatal;
+    setTeksVisual(el,el.dataset.editorSebelum||"");
+    return;
+  }
+  const val=String(el.innerText||el.textContent||"").replace(/\s+\n/g,"\n").trim();
+  simpanTeksEditor(key,val);
+  if(val==="") el.style.display="none";
+  else setTeksVisual(el,val);
+  editorPilihan={jenis:"teks",key,label:"Tulisan: "+(val||"(dihapus)").slice(0,60),
+    section:scopeVisual(el)};
+  perbaruiToolbarEditor();
+}
+function editorHapusTulisan(){
+  if(!wajibTingkat("pengurus")||!editorPilihan||editorPilihan.jenis!=="teks") return;
+  simpanTeksEditor(editorPilihan.key,"");
+  adminNotice="Tulisan dihapus dari pratinjau. Tekan Terapkan Perubahan supaya tamu melihatnya.";
+  renderUlangEditor();
+}
+async function editorGantiGambar(input){
+  if(!wajibTingkat("pengurus")||!editorPilihan||editorPilihan.jenis!=="gambar") return;
+  const file=input.files&&input.files[0]; input.value="";
+  if(!file) return;
+  if(!file.type.startsWith("image/")){
+    adminNotice="File ini bukan gambar. Pilih foto dari galeri ya."; renderUlangEditor(); return;
+  }
+  try{
+    const hasil=await kompresFotoKamar(file);
+    const key=editorPilihan.key, ev=normalisasiEditVisual(pastikanEditorDraft());
+    if(key.startsWith("tambahan:")){
+      const item=ev.tambahan.find(x=>x.id===key.split(":")[1]);
+      if(item) item.src=hasil;
+    }else ev.gambar[key]=hasil;
+    adminNotice="Foto diganti di pratinjau. Tekan Terapkan Perubahan supaya tamu melihatnya.";
+  }catch(e){ adminNotice="Gambar belum bisa dibuka. Coba gambar lain ya."; }
+  renderUlangEditor();
+}
+function editorHapusGambar(){
+  if(!wajibTingkat("pengurus")||!editorPilihan||editorPilihan.jenis!=="gambar") return;
+  const key=editorPilihan.key, ev=normalisasiEditVisual(pastikanEditorDraft());
+  if(key.startsWith("tambahan:")){
+    ev.tambahan=ev.tambahan.filter(x=>x.id!==key.split(":")[1]);
+    editorPilihan=null;
+  }else ev.gambar[key]="";
+  adminNotice="Gambar dihapus dari pratinjau. Tekan Terapkan Perubahan supaya tamu melihatnya.";
+  renderUlangEditor();
+}
+function editorMintaHapusElemen(){
+  if(!wajibTingkat("pengurus")||!editorPilihan) return;
+  mintaKonfirmasiAdmin("hapus-elemen-visual",editorPilihan.key);
+}
+function editorHapusElemenTerkonfirmasi(key){
+  const ev=normalisasiEditVisual(pastikanEditorDraft());
+  if(String(key).startsWith("tambahan:")){
+    ev.tambahan=ev.tambahan.filter(x=>x.id!==String(key).split(":")[1]);
+  }else if(!ev.sembunyi.includes(key)){
+    ev.sembunyi.push(key);
+  }
+  editorPilihan=null;
+  adminNotice="Elemen dihapus dari pratinjau. Tekan Terapkan Perubahan supaya tamu melihatnya.";
+  renderUlangEditor();
+}
+function buatIdTambahanVisual(){
+  return "baru-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,6);
+}
+function editorTambahElemen(jenis){
+  if(!wajibTingkat("pengurus")) return;
+  const targetEl=$("editorTargetSection");
+  if(targetEl) editorTarget=targetEl.value;
+  const ev=normalisasiEditVisual(pastikanEditorDraft());
+  const item={id:buatIdTambahanVisual(),jenis,section:editorTarget,judul:"",isi:"",src:""};
+  if(jenis==="judul") item.judul="Judul baru";
+  else if(jenis==="paragraf") item.isi="Tulis kalimat baru di sini.";
+  else if(jenis==="tombolWA") item.judul="Chat WhatsApp";
+  else if(jenis==="fasilitas"){ item.judul="Fasilitas baru"; item.isi="Keterangan singkat fasilitas."; }
+  else if(jenis==="section"){
+    item.section="baru"; item.judul="Bagian baru";
+    item.isi="Tulis isi bagian baru di sini.";
+    item.urutan=20+ev.tambahan.filter(x=>x.jenis==="section").length;
+  }else return;
+  ev.tambahan.push(item);
+  editorPilihan={jenis:"elemen",key:"tambahan:"+item.id,
+    label:"Elemen baru: "+(item.judul||item.isi),section:item.section};
+  adminNotice="Elemen baru ditambah di pratinjau. Ketuk tulisannya untuk mengganti, lalu tekan Terapkan Perubahan.";
+  renderUlangEditor();
+}
+async function editorTambahFoto(input){
+  if(!wajibTingkat("pengurus")) return;
+  const file=input.files&&input.files[0]; input.value="";
+  if(!file) return;
+  if(!file.type.startsWith("image/")){
+    adminNotice="File ini bukan gambar. Pilih foto dari galeri ya."; renderUlangEditor(); return;
+  }
+  const targetEl=$("editorTargetSection");
+  if(targetEl) editorTarget=targetEl.value;
+  try{
+    const hasil=await kompresFotoKamar(file);
+    const ev=normalisasiEditVisual(pastikanEditorDraft());
+    const item={id:buatIdTambahanVisual(),jenis:"foto",section:editorTarget,
+      judul:"Foto CRS Room",isi:"",src:hasil};
+    ev.tambahan.push(item);
+    editorPilihan={jenis:"gambar",key:"tambahan:"+item.id,label:"Foto baru",section:item.section};
+    adminNotice="Foto baru ditambah di pratinjau. Tekan Terapkan Perubahan supaya tamu melihatnya.";
+  }catch(e){ adminNotice="Gambar belum bisa dibuka. Coba gambar lain ya."; }
+  renderUlangEditor();
+}
+function editorPindahSection(section,arah){
+  if(!wajibTingkat("pengurus")) return;
+  const draft=pastikanEditorDraft(), ev=normalisasiEditVisual(draft);
+  if(section.startsWith("custom:")){
+    const item=ev.tambahan.find(x=>x.id===section.slice(7));
+    if(item) item.urutan=Math.max(9,Number(item.urutan||20)+arah);
+  }else{
+    const u=draft.urutan, i=u.indexOf(section), j=i+arah;
+    if(i<0||j<0||j>=u.length) return;
+    [u[i],u[j]]=[u[j],u[i]];
+  }
+  adminNotice="Urutan bagian dipindah di pratinjau. Tekan Terapkan Perubahan supaya tamu melihatnya.";
+  renderUlangEditor();
+}
+function editorToggleSection(section){
+  if(!wajibTingkat("pengurus")) return;
+  const draft=pastikanEditorDraft();
+  if(section.startsWith("custom:")){
+    const ev=normalisasiEditVisual(draft);
+    ev.tambahan=ev.tambahan.filter(x=>x.id!==section.slice(7));
+    adminNotice="Bagian baru dihapus dari pratinjau. Tekan Terapkan Perubahan.";
+  }else{
+    draft.tampil[section]=draft.tampil[section]===false?true:false;
+    adminNotice=draft.tampil[section]
+      ?"Bagian ditampilkan lagi di pratinjau. Tekan Terapkan Perubahan."
+      :"Bagian disembunyikan di pratinjau. Tekan Terapkan Perubahan.";
+  }
+  renderUlangEditor();
+}
+function editorTerapkan(){
+  if(!wajibTingkat("pengurus")) return;
+  pastikanEditorDraft();
+  const tampilanLama=structuredClone(cfg.tampilan);
+  const taglineLama=cfg.tagline, lokasiLama=cfg.lokasi, unggulLama=[...cfg.keunggulan];
+  cfg.tampilan=structuredClone(editorDraft);
+  if(editorDraftAwal){
+    cfg.tagline=CONFIG.tagline; cfg.lokasi=CONFIG.lokasi; cfg.keunggulan=[...CONFIG.keunggulan];
+  }
+  if(!simpanCfgAman()){
+    cfg.tampilan=tampilanLama; cfg.tagline=taglineLama; cfg.lokasi=lokasiLama; cfg.keunggulan=unggulLama;
+    adminNotice="Belum bisa diterapkan. Memori perangkat penuh, coba foto lebih kecil.";
+    renderUlangEditor(); return;
+  }
+  editorDraft=structuredClone(cfg.tampilan);
+  editorDraftAwal=false;
+  adminNotice="Berhasil! Perubahan web tamu sudah diterapkan.";
+  tangkapScrollEditor();
+  render();
+}
+function editorBatal(){
+  if(!wajibTingkat("pengurus")) return;
+  editorDraft=null; editorDraftAwal=false; editorPilihan=null;
+  adminNotice="Perubahan dibatalkan. Web tamu tidak berubah.";
+  renderUlangEditor();
+}
+
 function renderAdmin(){
   if(!adminMasuk||!tingkatMasuk){ $("viewAdmin").innerHTML=""; return; }
   document.body.classList.add("admin-mode");
@@ -3377,6 +4117,7 @@ function renderAdmin(){
     kamar:()=>panelKamarHTML(now), konten:()=>panelKontenHTML(),
     ringkasan:()=>panelRingkasanOwnerHTML(now), kinerja:()=>panelKinerjaHTML(now),
     pembukuan:()=>panelPembukuanHTML(now), laporan:()=>panelLaporanHTML(now),
+    editWeb:()=>panelEditWebHTML(),
     logo:()=>panelLogoWebHTML(), tulisan:()=>panelTulisanHTML(),
     tampilan:()=>panelTampilanHTML(), pratinjau:()=>panelPratinjauHTML(),
     akunKaryawan:()=>panelAkunHTML("karyawan"), akunOwner:()=>panelAkunHTML("owner")
@@ -3384,7 +4125,7 @@ function renderAdmin(){
   const bantuan={
     karyawan:"Di kartu tamu, tombol hijau adalah langkah berikutnya. Sebelum berubah, akan ada pertanyaan “Ya / Batal”.",
     owner:"Lihat kinerja karyawan, pembukuan, bonus, hasil tamu, dan kelola akun Karyawan di tab Karyawan.",
-    pengurus:"Ubah logo, tulisan, tampilan web tamu, dan kelola akun Owner di tab Akun Owner. Kode cadangan amplop hanya sekali pakai."
+    pengurus:"Edit web langsung di pratinjau asli tab Edit Web, ubah logo/tulisan/tampilan, dan kelola akun Owner di tab Akun Owner. Kode cadangan amplop hanya sekali pakai."
   }[tingkatMasuk];
   $("viewAdmin").innerHTML=`<div class="admin-shell">
     <div class="admin-top">
@@ -3411,6 +4152,7 @@ function renderAdmin(){
     ${tingkat.tabs.map(([id])=>panel(id,isiPanel[id]())).join("")}
     ${adminTab==="pengaturan"&&tingkatMasuk==="owner"?`<section class="admin-panel" aria-label="Pengaturan usaha">${panelPengaturanHTML()}</section>`:""}
   </div>`;
+  if(tingkatMasuk==="pengurus"&&adminTab==="editWeb") renderEditorVisualCanvas();
   if(tingkatMasuk==="karyawan"){ renderFeedHariIni(); renderFeedPesanan(); }
   if(tingkatMasuk==="owner") renderGuestList();
   if(adminTab==="pengaturan"&&tingkatMasuk==="owner") renderConfigForm();
@@ -3466,6 +4208,8 @@ function detailKonfirmasi(type,id){
     "hapus-galeri":{judul:"Hapus foto ini?",teks:`Foto “${((cfg.galeri||[])[Number(id)]||{}).label||"galeri"}” akan hilang dari galeri tamu.`,ya:"Ya, Hapus Foto",ikon:"hapus",bahaya:true},
     "reset-demo":{judul:"Hapus data contoh?",teks:"Semua pesanan dan pengaturan contoh di perangkat ini akan mulai ulang.",ya:"Ya, Hapus Data Contoh",ikon:"hapus",bahaya:true},
     "reset-tampilan":{judul:"Kembalikan tampilan awal?",teks:"Logo, foto utama, warna, tulisan, dan urutan bagian web tamu kembali seperti semula.",ya:"Ya, Kembalikan",ikon:"hapus",bahaya:true},
+    "hapus-elemen-visual":{judul:"Hapus elemen ini?",teks:"Elemen yang dipilih akan hilang dari pratinjau. Tamu baru melihatnya sesudah kamu menekan Terapkan Perubahan.",ya:"Ya, Hapus Elemen",ikon:"hapus",bahaya:true},
+    "reset-editor-visual":{judul:"Kembali ke tampilan awal?",teks:"Semua edit visual, logo, foto utama, warna, tulisan, dan urutan bagian di pratinjau kembali seperti semula. Tekan Terapkan Perubahan untuk menerapkannya ke web tamu.",ya:"Ya, Kembali Awal",ikon:"hapus",bahaya:true},
     "nonaktifkan-akun":(()=>{const a=(cfg.akun||[]).find(x=>x.id===id)||{};return {judul:"Nonaktifkan akun ini?",teks:`${a.nama||"Akun ini"} tidak bisa login lagi. Data pesanan dan bonus lamanya tetap tersimpan.`,ya:"Ya, Nonaktifkan",ikon:"hapus",bahaya:true};})(),
     "aktifkan-akun":(()=>{const a=(cfg.akun||[]).find(x=>x.id===id)||{};return {judul:"Aktifkan akun ini?",teks:`${a.nama||"Akun ini"} bisa login lagi. Sebaiknya reset PIN-nya juga.`,ya:"Ya, Aktifkan",ikon:"cek"};})()
   };
@@ -3473,7 +4217,7 @@ function detailKonfirmasi(type,id){
 }
 function mintaKonfirmasiAdmin(type,id){
   if(!adminMasuk) return;
-  const tingkatUntuk={"reset-demo":"owner","reset-tampilan":"pengurus"};
+  const tingkatUntuk={"reset-demo":"owner","reset-tampilan":"pengurus","hapus-elemen-visual":"pengurus","reset-editor-visual":"pengurus"};
   let wajib=tingkatUntuk[type]||"karyawan";
   if(type==="nonaktifkan-akun"||type==="aktifkan-akun"){
     const a=(cfg.akun||[]).find(x=>x.id===id);
@@ -3482,6 +4226,19 @@ function mintaKonfirmasiAdmin(type,id){
   }
   if(tingkatMasuk!==wajib){
     adminNotice="Tindakan itu bukan jobdesk tingkat akun ini."; renderAdmin(); return;
+  }
+  if(type==="hapus-elemen-visual"){
+    if(tingkatMasuk!=="pengurus") return;
+    editorHapusElemenTerkonfirmasi(id);
+    return;
+  }
+  if(type==="reset-editor-visual"){
+    if(tingkatMasuk!=="pengurus") return;
+    editorDraft=structuredClone(CONFIG.tampilan);
+    editorDraftAwal=true; editorPilihan=null;
+    adminNotice="Pratinjau sudah kembali ke tampilan awal. Tekan Terapkan Perubahan supaya tamu melihatnya.";
+    renderUlangEditor();
+    return;
   }
   if(type==="hapus-kamar"){
     const aktif=bookings.some(b=>b.kamarId===id&&["menunggu","dp","checkin"].includes(b.status));
@@ -3542,7 +4299,7 @@ function jalankanKonfirmasiAdmin(){
     if(tingkatMasuk!=="pengurus") return;
     cfg.tampilan=structuredClone(CONFIG.tampilan);
     cfg.tagline=CONFIG.tagline; cfg.lokasi=CONFIG.lokasi; cfg.keunggulan=[...CONFIG.keunggulan];
-    draftLogoWeb=""; draftHeroWeb="";
+    draftLogoWeb=""; draftHeroWeb=""; editorDraft=null; editorDraftAwal=false; editorPilihan=null;
     simpanTampilan("Berhasil! Tampilan web tamu sudah kembali seperti awal.");
     return;
   }
