@@ -589,6 +589,111 @@ footer button{align-self:flex-start;width:auto;height:auto;min-height:44px;paddi
  .footer-aksi{display:flex;flex-direction:column;align-items:flex-end;gap:var(--s3)}
  .footer-aksi .footer-sosmed{justify-content:flex-end;margin-top:0}
 }
+
+/* ===== Perapihan screenshot HP 21.11: urutan langkah, fasilitas, hubungi kami ===== */
+/* Lebar menengah (761-1020px) sebelumnya memakai kolom golden 61,8/38,2
+   sehingga Empat langkah zigzag tidak rata. Di bawah desktop semua
+   urutan bertumpuk 1 kolom sama rata; 2x2 hanya di desktop >1020px. */
+@media(max-width:1020px){
+ .hero{grid-template-columns:minmax(0,1fr);gap:var(--s4)}
+ .hero-figure{transform:none;order:2}
+ .steps{grid-template-columns:minmax(0,1fr);gap:var(--s2)}
+ .steps .step{width:100%;grid-column:auto}
+ .steps .step:nth-child(3){grid-column:auto}
+}
+/* Fasilitas katalog lukisan: kelompok + ikon garis hijau logo */
+.fasilitas-card{padding:var(--s4)}
+.fas-grup+.fas-grup{margin-top:var(--s4)}
+.fas-judul{display:flex;align-items:baseline;gap:var(--s2);margin:0 0 var(--s3);
+ font-family:var(--serif);font-style:italic;font-weight:400;font-size:22px;color:var(--ink)}
+.fas-judul::after{content:"";flex:1;border-top:1px solid var(--line);transform:translateY(-4px)}
+.fas-judul small{font-family:var(--sans);font-style:normal;font-size:11px;font-weight:800;
+ letter-spacing:.14em;text-transform:uppercase;color:var(--clay);white-space:nowrap}
+.fas-grid{list-style:none;margin:0;padding:0;display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)}
+.fas-item{display:flex;align-items:center;gap:var(--s2);min-width:0;min-height:76px;
+ padding:var(--s2);border:1px solid var(--line);border-radius:2px;background:var(--paper);
+ transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease}
+.fas-item:hover{border-color:var(--clay);transform:translateY(-2px);box-shadow:0 13px 21px rgba(29,26,22,.10)}
+.fas-ikon{flex:0 0 auto;width:44px;height:44px;border-radius:50%;display:inline-flex;
+ align-items:center;justify-content:center;color:var(--clay);
+ background:rgba(64,96,48,.10);border:1px solid rgba(64,96,48,.22)}
+html[data-theme="dark"] .fas-ikon{background:rgba(168,198,154,.12);border-color:rgba(168,198,154,.30)}
+.fas-ikon svg{width:23px;height:23px}
+.fas-nama{font-size:14.5px;font-weight:650;line-height:1.4;overflow-wrap:break-word;min-width:0}
+/* Hubungi kami: kartu besar berikon, WA utama hijau logo penuh */
+.hubungi{margin-top:var(--s4);padding-top:var(--s4);border-top:1px solid var(--line)}
+.hubungi .fas-judul{margin-bottom:var(--s3)}
+.kontak-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)}
+.kontak-kartu{position:relative;display:flex;flex-direction:column;gap:6px;min-width:0;
+ min-height:132px;padding:var(--s3);border:1px solid var(--line);border-radius:2px;
+ background:var(--paper);color:var(--ink);text-decoration:none;
+ transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease}
+.kontak-kartu:hover,.kontak-kartu:active{border-color:var(--clay);transform:translateY(-2px);
+ box-shadow:0 13px 21px rgba(29,26,22,.12)}
+.kontak-kartu .fas-ikon{margin-bottom:2px}
+.kontak-kartu b{font-size:16px;line-height:1.3;overflow-wrap:break-word}
+.kontak-kartu small{font-size:13px;color:var(--muted);line-height:1.45;overflow-wrap:break-word}
+.kontak-kartu .kontak-panah{position:absolute;top:var(--s3);right:var(--s3);color:var(--clay);font-weight:800}
+.kontak-kartu.utama{background:var(--primary-bg);border-color:var(--primary-bg);color:var(--primary-ink)}
+.kontak-kartu.utama small{color:var(--primary-ink);opacity:.88}
+.kontak-kartu.utama .fas-ikon{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.35);color:var(--primary-ink)}
+.kontak-kartu.utama .kontak-panah{color:var(--primary-ink)}
+@media(max-width:760px){
+ .fasilitas-card{padding:var(--s3)}
+ .fas-item{min-height:82px;padding:12px;gap:10px}
+ .fas-ikon{width:40px;height:40px}
+ .fas-nama{font-size:14px}
+ .kontak-kartu{min-height:126px;padding:var(--s2)}
+ .kontak-kartu .kontak-panah{top:var(--s2);right:var(--s2)}
+}
+@media(max-width:360px){
+ .fas-grid{grid-template-columns:minmax(0,1fr)}
+ .kontak-grid{grid-template-columns:minmax(0,1fr)}
+ .kontak-kartu{min-height:0}
+}
+@media(min-width:1021px){
+ .fas-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s3)}
+ .fas-item{min-height:89px;padding:var(--s3)}
+ .kontak-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s3)}
+ .kontak-kartu{min-height:144px}
+}
+@media(prefers-reduced-motion:reduce){.fas-item,.kontak-kartu{transition:none}.fas-item:hover,.kontak-kartu:hover{transform:none}}
+
+/* ===== Palet brand CRS Room dari poster Arief (sampel piksel terukur) =====
+   Hijau tua #25371f, hijau logo #456236, cokelat tanah #755842,
+   krem #dbd0c6, peach #dbceac. Latar krem hangat = tint krem poster,
+   tombol aksen hijau logo, fasilitas+hubungi band hijau tua teks krem,
+   cokelat/peach aksen sekunder garis/badge/bintang. */
+:root{--hijau-tua:#25371f;--hijau-logo:#456236;--cokelat:#755842;--krem:#dbd0c6;--peach:#dbceac;
+--paper:#f6efe1;--card:#fffaf0;--clay:#456236;--olive:#5c7350;--line:#ddd0ba;
+--primary-bg:#456236;--soft:#ecdcbc;--dawn:#e9d9b4;--gallery-bg:#e9dfc9;
+--footer-bg:#25371f;--footer-ink:#f0e7d6;--header-bg:rgba(246,239,225,.90)}
+html:not([data-theme="dark"]) .kicker{color:var(--cokelat)}
+html:not([data-theme="dark"]) .sec .kicker::before{color:var(--hijau-logo)}
+.demo{background:var(--peach);color:var(--hijau-tua)}
+.bintang{color:#9a7200;letter-spacing:.14em;font-size:17px;vertical-align:-1px}
+html[data-theme="dark"] .bintang{color:#e9c33c}
+.hero-harga .rating{color:var(--muted);font-weight:600}
+/* Band gelap hijau tua: fasilitas + hubungi kami, teks krem */
+.fasilitas-card{background:var(--hijau-tua);border-color:var(--hijau-tua);color:#f0e7d6;
+ box-shadow:0 34px 55px rgba(37,55,31,.28)}
+.fasilitas-card .fas-judul{color:#f6efe1}
+.fasilitas-card .fas-judul::after{border-top-color:rgba(219,208,198,.30)}
+.fasilitas-card .fas-judul small{color:var(--peach)}
+.fasilitas-card .fas-item{background:rgba(219,208,198,.07);border-color:rgba(219,208,198,.22);color:#f0e7d6}
+.fasilitas-card .fas-item:hover{border-color:var(--peach);box-shadow:0 13px 21px rgba(0,0,0,.28)}
+.fasilitas-card .fas-ikon{background:rgba(219,206,172,.16);border-color:rgba(219,206,172,.42);color:var(--peach)}
+.fasilitas-card .hubungi{border-top-color:rgba(219,208,198,.30)}
+.fasilitas-card .kontak-kartu{background:rgba(219,208,198,.07);border-color:rgba(219,208,198,.28);color:#f6efe1}
+.fasilitas-card .kontak-kartu small{color:var(--krem)}
+.fasilitas-card .kontak-kartu:hover,.fasilitas-card .kontak-kartu:active{border-color:var(--peach);box-shadow:0 13px 21px rgba(0,0,0,.30)}
+.fasilitas-card .kontak-kartu .kontak-panah{color:var(--peach)}
+.fasilitas-card .kontak-kartu.utama{background:var(--hijau-logo);border-color:var(--peach);color:#fff}
+.fasilitas-card .kontak-kartu.utama small{color:#f6efe1}
+.fasilitas-card .kontak-kartu.utama .fas-ikon{background:rgba(246,239,225,.18);border-color:rgba(246,239,225,.45);color:#f6efe1}
+.fasilitas-card .kontak-kartu.utama .kontak-panah{color:var(--peach)}
+footer .footer-brand{color:var(--peach)}
 </style>
 <script>(()=>{try{const t=localStorage.getItem('arief-theme');document.documentElement.dataset.theme=(t==='dark'||t==='light')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}})();</script>
 </head>
@@ -637,7 +742,9 @@ footer button{align-self:flex-start;width:auto;height:auto;min-height:44px;paddi
     </div></div>
     <section id="ticketSection" class="hidden" aria-live="polite"></section>
     <div class="sec"><p class="kicker">Fasilitas</p><h2>Fasilitas</h2>
-    <div class="card"><div class="chips" id="fasilitasUmum"></div><div class="kontak-admin" id="kontakAdmin"></div><div class="sosmed-row" aria-label="Pintasan media sosial CRS Room"><span class="kontak-judul">Ikuti &amp; hubungi kami</span><a class="sosmed-pil" href="https://www.instagram.com/crsroom_id/" target="_blank" rel="noopener" aria-label="Instagram CRS Room @crsroom_id"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>Instagram @crsroom_id</a><a class="sosmed-pil" href="https://www.facebook.com/search/top?q=Crs%20Room%20Margonda%20Residence%203%20Depok" target="_blank" rel="noopener" aria-label="Facebook Crs Room"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg>Facebook Crs Room</a><a class="sosmed-pil" href="https://wa.me/6285719494023" target="_blank" rel="noopener" aria-label="WhatsApp CRS Room Adm 2"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1-1.5 2.5 1c-.3 1.5-1.3 2.2-2.8 2C10.7 15.9 8.1 13.3 7.5 8.8c-.2-1.5.5-2.5 2-2.8l1 2.5L9 9.5z" fill="currentColor" stroke="none"/></svg>WhatsApp Adm 2</a><a class="sosmed-pil" href="https://wa.me/6281282759493" target="_blank" rel="noopener" aria-label="WhatsApp CRS Room Adm 1"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1-1.5 2.5 1c-.3 1.5-1.3 2.2-2.8 2C10.7 15.9 8.1 13.3 7.5 8.8c-.2-1.5.5-2.5 2-2.8l1 2.5L9 9.5z" fill="currentColor" stroke="none"/></svg>WhatsApp Adm 1</a></div></div></div>
+    <div class="card fasilitas-card"><div id="fasilitasUmum"></div>
+    <div class="hubungi"><h3 class="fas-judul">Ikuti &amp; hubungi kami<small>Fast respon</small></h3>
+    <div class="kontak-grid" id="kontakGrid" aria-label="Pintasan Instagram, Facebook, dan WhatsApp CRS Room"></div></div></div></div>
 
     <div class="sec"><p class="kicker">Galeri</p><h2>Galeri</h2>
     <div class="galeri" id="galeri"></div>
@@ -743,11 +850,11 @@ const CONFIG = {
   aturan: "Bawa KTP fisik asli, serahkan ke satpam. Tamu maks sesuai kapasitas. Dilarang melanggar hukum & aturan gedung. Check-out tepat waktu. Deposit kembali bila kamar utuh.",
   kamar: [
     { id:"A101", foto:"img/studio-oranye.svg", nama:"Kamar A101 — Studio", tipe:"Studio, lantai 1", fasilitas:"AC, TV, Wi-Fi, kamar mandi dalam, air panas", maksTamu:2,
-      sewaBulanan:1800000, harga:{ "3":90000, "6":140000, "12":200000, "24":300000 } },
+      sewaBulanan:1800000, harga:{ "3":110000, "6":160000, "12":220000, "24":330000 } },
     { id:"A102", foto:"img/studio-krem.svg", nama:"Kamar A102 — Studio", tipe:"Studio, lantai 1", fasilitas:"AC, TV, Wi-Fi, kamar mandi dalam", maksTamu:2,
-      sewaBulanan:1600000, harga:{ "3":80000, "6":125000, "12":180000, "24":270000 } },
+      sewaBulanan:1600000, harga:{ "3":100000, "6":140000, "12":200000, "24":300000 } },
     { id:"B205", foto:"img/kamar-balkon.svg", nama:"Kamar B205 — Deluxe", tipe:"1BR, lantai 2", fasilitas:"AC, TV 43\", Wi-Fi, dapur mini, balkon, kamar mandi dalam", maksTamu:3,
-      sewaBulanan:2400000, harga:{ "3":130000, "6":200000, "12":290000, "24":420000 } }
+      sewaBulanan:2400000, harga:{ "3":140000, "6":220000, "12":320000, "24":460000 } }
   ],
   paketJam: [3,6,12,24],
   toleransiDatangMenit: 60,
@@ -777,6 +884,7 @@ if((cfg.faq||[]).some(([,a])=>(a||"").length>110)) cfg.faq=CONFIG.faq;
 if((cfg.aturan||"").length>220) cfg.aturan=CONFIG.aturan;
 if(!Array.isArray(cfg.galeri)||cfg.galeri.some(x=>!x||typeof x!=="object"||/^https?:/.test(x.src||""))) cfg.galeri=CONFIG.galeri; // galeri lama (listing/Unsplash) diganti foto CRS Room
 (cfg.kamar||[]).forEach(k=>{const d=CONFIG.kamar.find(x=>x.id===k.id); if(d&&!k.foto) k.foto=d.foto});
+(cfg.kamar||[]).forEach(k=>{const d=CONFIG.kamar.find(x=>x.id===k.id); if(d&&Object.values(k.harga||{}).some(v=>v<100000)) k.harga=structuredClone(d.harga)}); // katalog lama mulai <100rb -> Start 100K poster
 let bookings = load(LS_BOOK) || seedDemo();
 function load(k){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):null }catch(e){ return null } }
 function save(){ localStorage.setItem(LS_CFG,JSON.stringify(cfg)); localStorage.setItem(LS_BOOK,JSON.stringify(bookings)); }
@@ -1027,6 +1135,53 @@ function kamarById(id){ return cfg.kamar.find(k=>k.id===id); }
 function bersihkanHold(){ const a=kedaluwarsakanHold(bookings,Date.now(),cfg.holdMenit); const b=tandaiDpHangus(bookings,Date.now(),cfg.toleransiDatangMenit); if(a||b) save(); }
 let formMulaiAt=Date.now();
 
+
+/* Fasilitas berkelompok dengan ikon garis hijau logo (katalog lukisan) */
+const IKON_FAS={
+ furnished:'<path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6"/><path d="M3 18h18"/><path d="M5 10V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4"/><path d="M5 21v-3M19 21v-3"/>',
+ wifi:'<path d="M2.5 9a15 15 0 0 1 19 0"/><path d="M5.5 12.5a10.5 10.5 0 0 1 13 0"/><path d="M8.6 16a6 6 0 0 1 6.8 0"/><circle cx="12" cy="19.4" r="1.1" fill="currentColor" stroke="none"/>',
+ kopi:'<path d="M4 9h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5V9z"/><path d="M16 10h1.5a3 3 0 0 1 0 6H16"/><path d="M7.5 5.5c0-1 .8-1.2.8-2.2M11.5 5.5c0-1 .8-1.2.8-2.2"/>',
+ tv:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M10 9.5l5 2.5-5 2.5z"/><path d="M9 21h6"/>',
+ handuk:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M6 8h12"/>',
+ makan:'<path d="M7 3v7M4.5 3v4a2.5 2.5 0 0 0 5 0V3M7 10v11"/><path d="M17 3c-1.7 1.8-2.5 4.5-2.5 7 0 1.7.8 2.5 2.5 2.5V21M17 3v18"/>',
+ air:'<path d="M12 3c3.5 4.2 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 2.5-6.8 6-11z"/><path d="M9.5 14.5a2.8 2.8 0 0 0 2 3"/>',
+ kulkas:'<rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M6 9.5h12"/><path d="M9 6v1.5M9 12.5V15"/>',
+ akses:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+ mall:'<path d="M4 21V8l8-5 8 5v13"/><path d="M4 21h16"/><path d="M9.5 21v-5h5v5"/><path d="M8 10h.01M12 10h.01M16 10h.01"/>',
+ kolam:'<path d="M2 16c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2"/><path d="M2 20c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2" transform="translate(0,-1)"/><path d="M7 13V5a2 2 0 0 1 4 0M14 13V5a2 2 0 0 1 4 0"/>',
+ aman:'<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>',
+ kartu:'<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19"/><path d="M6 15h4"/>',
+ laundry:'<rect x="5" y="2.5" width="14" height="19" rx="2"/><circle cx="12" cy="13" r="4.5"/><path d="M8 6h.01M11 6h4"/>',
+ atm:'<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 9.5h.01M18 14.5h.01"/>',
+ umum:'<path d="M12 21c-4-3.5-7-6.6-7-10.5A7 7 0 0 1 12 4a7 7 0 0 1 7 6.5C19 14.4 16 17.5 12 21z"/><path d="M12 17v-6M9.5 13.5L12 11l2.5 2.5"/>'};
+function ikonFas(nama){
+  const n=String(nama||"").toLowerCase();
+  const kunci=[["furnished","furnished"],["wifi","wifi"],["wi-fi","wifi"],["kopi","kopi"],["teh","kopi"],
+   ["tv","tv"],["netflix","tv"],["handuk","handuk"],["sabun","handuk"],["makan","makan"],
+   ["air mineral","air"],["kulkas","kulkas"],["kompor","kulkas"],["akses 24","akses"],
+   ["d'mall","mall"],["mall","mall"],["kolam","kolam"],["keamanan","aman"],["access card","kartu"],
+   ["laundry","laundry"],["atm","atm"]];
+  const k=(kunci.find(([t])=>n.includes(t))||[])[1]||"umum";
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${IKON_FAS[k]}</svg>`;
+}
+const FAS_GEDUNG=["akses 24 jam","belakang d'mall","kolam renang","keamanan 24 jam","access card","laundry","atm center"];
+function renderFasilitas(daftar){
+  const kamar=[],gedung=[];
+  (daftar||[]).forEach(x=>{ (FAS_GEDUNG.includes(String(x).toLowerCase())?gedung:kamar).push(x); });
+  const grup=(judul,items)=>items.length?`<section class="fas-grup" aria-label="Fasilitas ${judul}"><h3 class="fas-judul">${judul}<small>${items.length} fasilitas</small></h3><ul class="fas-grid">${items.map(x=>`<li class="fas-item"><span class="fas-ikon">${ikonFas(x)}</span><span class="fas-nama">${esc(x)}</span></li>`).join("")}</ul></section>`:"";
+  return grup("Di kamar",kamar)+grup("Di gedung",gedung);
+}
+const IKON_SOSMED={
+ instagram:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>',
+ facebook:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg>',
+ whatsapp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1-1.5 2.5 1c-.3 1.5-1.3 2.2-2.8 2C10.7 15.9 8.1 13.3 7.5 8.8c-.2-1.5.5-2.5 2-2.8l1 2.5L9 9.5z" fill="currentColor" stroke="none"/></svg>'};
+function renderKontakGrid(kontak){
+  const urut=[...(kontak||[])].sort((a,b)=>(/2/.test(b.label)?1:0)-(/2/.test(a.label)?1:0));
+  const wa=urut.map((k,i)=>`<a class="kontak-kartu${i===0?" utama":""}" href="https://wa.me/${esc(k.wa)}" target="_blank" rel="noopener" aria-label="WhatsApp CRS Room ${esc(k.label)} ${esc(k.tampil)}"><span class="kontak-panah" aria-hidden="true">↗</span><span class="fas-ikon">${IKON_SOSMED.whatsapp}</span><b>WhatsApp ${esc(k.label)}</b><small>${esc(k.tampil)}${i===0?" · admin utama":""}</small></a>`).join("");
+  return `<a class="kontak-kartu" href="https://www.instagram.com/crsroom_id/" target="_blank" rel="noopener" aria-label="Instagram CRS Room @crsroom_id"><span class="kontak-panah" aria-hidden="true">↗</span><span class="fas-ikon">${IKON_SOSMED.instagram}</span><b>Instagram</b><small>@crsroom_id</small></a>`
+   +`<a class="kontak-kartu" href="https://www.facebook.com/search/top?q=Crs%20Room%20Margonda%20Residence%203%20Depok" target="_blank" rel="noopener" aria-label="Facebook Crs Room"><span class="kontak-panah" aria-hidden="true">↗</span><span class="fas-ikon">${IKON_SOSMED.facebook}</span><b>Facebook</b><small>Crs Room</small></a>`+wa;
+}
+
 function render(){
   bersihkanHold();
   $("bizName").textContent = cfg.namaUsaha;
@@ -1034,8 +1189,8 @@ function render(){
   $("heroTagline").textContent = cfg.tagline||cfg.namaUsaha;
   $("heroLokasi").textContent = cfg.lokasi||cfg.kota;
   $("heroKeunggulan").innerHTML=(cfg.keunggulan||[]).slice(0,3).map(x=>`<span class="chip">${esc(x)}</span>`).join("");
-  $("fasilitasUmum").innerHTML=(cfg.fasilitasUmum||[]).map(x=>`<span class="chip">${esc(x)}</span>`).join("");
-  $("kontakAdmin").innerHTML=`<span class="kontak-judul">Kontak pengelola</span>`+(cfg.kontakAdmin||[]).map(k=>`<a href="https://wa.me/${esc(k.wa)}" target="_blank" rel="noopener">${esc(k.label)} · ${esc(k.tampil)}</a>`).join("");
+  $("fasilitasUmum").innerHTML=renderFasilitas(cfg.fasilitasUmum||[]);
+  $("kontakGrid").innerHTML=renderKontakGrid(cfg.kontakAdmin||[]);
   const galeriFoto=(cfg.galeri||[]).filter(x=>x&&typeof x==="object"&&x.src);
   const galeriTampil=galeriFoto.length?galeriFoto:CONFIG.galeri;
   $("galeri").innerHTML=galeriTampil.map((x,i)=>`<figure class="karya-${i+1}"><img src="${esc(x.src)}" alt="${esc(x.alt||x.label||"Foto galeri")}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'gal-fallback\'>Foto belum termuat</div>'"><figcaption><b>${esc(x.label||"")}</b>${esc(x.ket||"")}</figcaption></figure>`).join("");
@@ -1374,7 +1529,7 @@ render();
 if(new URLSearchParams(location.search).get("admin")==="1") bukaLoginAdmin();
 </script>
 <script>(()=>{const L=document.getElementById('themeLight'),D=document.getElementById('themeDark');function sync(){const d=document.documentElement.dataset.theme==='dark';L.setAttribute('aria-pressed',String(!d));D.setAttribute('aria-pressed',String(d))}function set(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('arief-theme',t)}catch(e){}sync()}L.onclick=()=>set('light');D.onclick=()=>set('dark');sync()})();</script>
-<script>(()=>{try{const min=Math.min(...cfg.kamar.flatMap(k=>cfg.paketJam.map(j=>hitungHarga(k,j))));const t='Mulai '+rp(min)+' · total tampil sebelum kirim';const a=document.getElementById('heroHarga');if(a)a.textContent=t;const b=document.getElementById('stickyHarga');if(b)b.textContent='Mulai '+rp(min)}catch(e){}
+<script>(()=>{try{const min=Math.min(...cfg.kamar.flatMap(k=>cfg.paketJam.map(j=>hitungHarga(k,j))));const a=document.getElementById('heroHarga');if(a)a.innerHTML='<span class="bintang" role="img" aria-label="Rating 5,0 dari 5 bintang">★★★★★</span> <span class="rating">5,0</span> · Mulai '+rp(Math.max(min,100000))+' · DEMO contoh · total tampil sebelum kirim';const b=document.getElementById('stickyHarga');if(b)b.textContent='Mulai '+rp(Math.max(min,100000))}catch(e){}
 window.pilihKamar=id=>{const sel=document.getElementById('fRoom');if(sel){sel.value=id;sel.dispatchEvent(new Event('change',{bubbles:true}))}document.getElementById('bookingCard').scrollIntoView({behavior:'smooth'})};
 document.querySelectorAll('.filterbar button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.filterbar button').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));const f=btn.dataset.filter;document.querySelectorAll('#roomGrid .card').forEach(c=>{c.style.display=(f==='semua'||(f==='kosong'&&c.dataset.status==='kosong')||(f==='3'&&Number(c.dataset.maks)>=3))?'':'none'})}));
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window){document.documentElement.classList.add('js-reveal');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('.sec,.hero').forEach(el=>io.observe(el))}})();</script>

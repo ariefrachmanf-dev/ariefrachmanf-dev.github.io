@@ -192,3 +192,33 @@ di folder proyek lokal. Di browser foto tampil normal sebagai gambar.
   #a8c69a/#b5d1a6). Kontras AA: putih di atas #406030 = 7,16:1,
   #406030 di atas paper = 6,36:1, di atas kartu #fffaf2 = 6,89:1;
   mode gelap #a8c69a di atas #171310 = 9,86:1.
+
+## Urutan rapi + fasilitas/kontak menarik + palet poster (20 Des 2026 malam)
+- Screenshot HP 21.11: Empat langkah zigzag 61,8/38,2 di lebar menengah
+  (breakpoint 860px) terlihat berantakan. Sekarang di ≤1020px langkah
+  bertumpuk 1 kolom sama rata selebar layar nomor 1-2-3-4 berurutan,
+  hero juga 1 kolom; 2x2 rata hanya desktop >1020px. Urutan section
+  Hero, Cara pesan (No.01), Fasilitas (02), Galeri (03), Kamar (04),
+  Reservasi (05), Aturan (06), Tentang (07), FAQ (08).
+- Fasilitas bukan chip pil abu-abu lagi: grid katalog berikon SVG garis
+  hijau logo, kelompok Di kamar (8: full furnished, FREE WiFi, FREE kopi
+  gula & teh, TV Android Netflix & YouTube, handuk & sabun, peralatan
+  makan, air mineral, kulkas & kompor) dan Di gedung (7: akses 24 jam,
+  belakang D'Mall, kolam renang, keamanan 24 jam, access card, laundry,
+  ATM center). Mobile 2 kolom rata, desktop 4 kolom.
+- Hubungi kami jadi kartu besar berikon: Instagram @crsroom_id, Facebook
+  Crs Room, WhatsApp Adm 2 (utama, hijau logo penuh), WhatsApp Adm 1;
+  mobile 2 kolom rata, desktop sebaris 4 kolom, hover/aktif jelas.
+- Palet brand dari poster CRS Room (sampel piksel terukur dari file
+  poster Arief): hijau tua #25371f (latar poster), hijau logo #456236
+  (kotak CRS ROOM/Start 100K), cokelat tanah #755842, krem #dbd0c6,
+  peach #dbceac (swatch bawah poster). Tema: latar krem hangat
+  #f6efe1 (tint krem), tombol aksen hijau logo #456236, band
+  Fasilitas+Hubungi dan footer hijau tua #25371f teks krem,
+  cokelat/peach aksen sekunder kicker/badge/garis/bintang.
+  Kontras AA: putih/hijau logo 6,88:1, krem/hijau tua 10,4:1,
+  peach/hijau tua 8,17:1, cokelat/paper 5,68:1.
+- Poster "Start 100K" + bintang lima: katalog kamar contoh disesuaikan
+  mulai Rp100.000 (A102 100rb, A101 110rb, B205 140rb per 3 jam; harga
+  lama tersimpan <100rb dimigrasi), hero menampilkan ★★★★★ 5,0 ·
+  Mulai Rp100.000 · DEMO contoh. Harga tetap contoh fiktif berlabel DEMO.
