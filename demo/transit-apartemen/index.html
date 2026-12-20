@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transit Apartemen — Demo Produk Primovia</title>
+<meta name="description" content="Demo produk Primovia: company profile, booking transit apartemen, tiket temu admin, dashboard okupansi, pembukuan, dan bonus admin. Data contoh fiktif.">
+<style>
+:root{--navy:#0b1626;--navy2:#12233c;--teal:#2dd4bf;--mint:#99f6e4;--bone:#f4f1ea;--muted:#9fb3c8;--red:#f87171;--amber:#fbbf24;--green:#34d399;--card:#132741;--line:#24405f}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--navy);color:var(--bone)}
+header{position:sticky;top:0;background:rgba(11,22,38,.95);backdrop-filter:blur(8px);padding:14px 16px;border-bottom:1px solid var(--line);z-index:5}
+h1{font-size:20px;margin:0}h2{font-size:17px;margin:22px 0 10px}h3{font-size:15px;margin:0 0 6px}
+.sub{color:var(--muted);font-size:13px;margin-top:4px}
+.demo{display:inline-block;background:var(--amber);color:#111;font-weight:700;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:middle;margin-left:8px}
+main{max-width:860px;margin:0 auto;padding:16px}
+.tabs{display:flex;gap:8px;margin:14px 0}
+.tabs button{flex:1;padding:12px;border-radius:999px;border:1px solid var(--line);background:var(--navy2);color:var(--bone);font-weight:600;cursor:pointer}
+.tabs button.on{background:var(--teal);color:#06231f;border-color:var(--teal)}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px}
+.b-kosong{background:rgba(52,211,153,.18);color:var(--green)}.b-terisi{background:rgba(248,113,113,.18);color:var(--red)}.b-dipesan{background:rgba(251,191,36,.18);color:var(--amber)}.b-hold{background:rgba(167,139,250,.2);color:#c4b5fd}.b-kedaluwarsa{background:rgba(159,179,200,.16);color:var(--muted)}.b-ketat{background:rgba(248,113,113,.2);color:var(--red)}
+.price{color:var(--mint);font-weight:700}
+label{display:block;font-size:13px;color:var(--muted);margin:12px 0 4px}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0d1d33;color:var(--bone);font-size:15px}
+button.act{width:100%;padding:14px;border:0;border-radius:12px;background:var(--teal);color:#06231f;font-weight:800;font-size:15px;cursor:pointer;margin-top:16px}
+button.act:disabled{opacity:.45;cursor:not-allowed}
+button.mini{padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:var(--navy2);color:var(--bone);cursor:pointer;font-size:13px;margin:4px 4px 0 0}
+button.mini:hover{border-color:var(--teal)}
+.row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.row b{text-align:right}.total{font-size:17px;color:var(--mint)}
+.note{font-size:13px;color:var(--muted);line-height:1.55}
+.err{background:rgba(248,113,113,.15);border:1px solid var(--red);color:#fecaca;padding:12px;border-radius:12px;margin-top:12px;font-size:14px}
+.ok{background:rgba(52,211,153,.13);border:1px solid var(--green);padding:12px;border-radius:12px;margin-top:12px;font-size:14px}
+.hidden{display:none}footer{padding:24px 16px 40px;text-align:center;color:var(--muted);font-size:12px}
+pre{white-space:pre-wrap;background:#0d1d33;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px;line-height:1.5}
+small{color:var(--muted)}
+.hero{background:linear-gradient(135deg,var(--navy2),#0d2b2b);border:1px solid var(--line);border-radius:20px;padding:22px 18px;margin-top:6px}
+.hero h2{margin:0 0 8px;font-size:24px;line-height:1.25}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{background:rgba(45,212,191,.14);color:var(--mint);border:1px solid var(--line);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.galeri{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(min-width:640px){.galeri{grid-template-columns:repeat(4,1fr)}}
+.galeri div{background:#0d1d33;border:1px dashed var(--line);border-radius:14px;padding:26px 10px;text-align:center;color:var(--muted);font-size:13px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+details summary{cursor:pointer;font-weight:600}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px;color:var(--bone)}
+.check input{width:auto;margin-top:3px;transform:scale(1.25)}
+.hp{position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+.scrollx{overflow-x:auto}
+.b-prioritas{background:rgba(52,211,153,.18);color:var(--green)}
+.b-standar{background:rgba(45,212,191,.16);color:var(--mint)}
+.b-konfirmasi{background:rgba(251,191,36,.18);color:var(--amber)}
+.occ{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.occ .card{text-align:center;padding:14px 8px}
+.occ .num{font-size:30px;font-weight:800;line-height:1.1}
+.tl{position:relative;height:26px;background:#0d1d33;border:1px solid var(--line);border-radius:8px;margin:6px 0 2px}
+.tl .seg{position:absolute;top:2px;bottom:2px;border-radius:6px;background:var(--amber);min-width:4px}
+.tl .seg.in{background:var(--red)}
+.tl .seg.hold{background:#a78bfa}
+.tl .now{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--teal)}
+.tlscale{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+footer button{background:none;border:0;color:var(--muted);font-size:12px;cursor:pointer;text-decoration:underline;padding:6px}
+.overlay{position:fixed;inset:0;background:rgba(4,10,20,.78);display:flex;align-items:center;justify-content:center;padding:18px;z-index:20}
+.overlay .card{width:100%;max-width:360px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.viewswitch{display:flex;gap:8px;margin-top:12px}.viewswitch button{flex:1;min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--navy2);color:var(--bone);font-weight:700;cursor:pointer}
+.viewswitch button.on{background:var(--teal);color:#06231f}
+.ticket{border:2px dashed var(--teal);background:#0d2b2b}
+.steps{display:grid;gap:8px;margin:12px 0}.step{display:flex;gap:10px;align-items:flex-start;background:#0d1d33;border:1px solid var(--line);border-radius:10px;padding:10px}
+.step b{flex:0 0 28px;height:28px;border-radius:50%;background:var(--teal);color:#06231f;display:grid;place-items:center}
+.actions{display:flex;flex-wrap:wrap;gap:8px}.actions .mini{min-height:44px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}.stat .num{font-size:22px;font-weight:800;color:var(--mint)}
+a.btn{display:inline-block;min-height:44px;padding:11px 14px;border-radius:10px;background:var(--teal);color:#06231f;font-weight:800;text-decoration:none}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1><span id="bizName">—</span><span class="demo">DEMO</span></h1>
+  <div class="sub" id="bizSub">Reservasi transit resmi · produk demo Primovia</div>
+  <nav class="viewswitch" aria-label="Pilih tampilan">
+    <button type="button" id="btnViewGuest" class="on" onclick="keluarAdmin()">Tampilan Pengguna</button>
+    <button type="button" id="btnViewAdmin" onclick="bukaLoginAdmin()">Tampilan Admin (PIN demo 1234)</button>
+  </nav>
+</header>
+<main>
+  <!-- ============ SISI TAMU ============ -->
+  <section id="viewGuest">
+    <div class="hero">
+      <h2 id="heroTagline">—</h2>
+      <p class="note" id="heroLokasi"></p>
+      <div class="chips" id="heroKeunggulan"></div>
+      <button class="act" onclick="document.getElementById('bookingCard').scrollIntoView({behavior:'smooth'})">Pesan Sekarang — Langsung ke WhatsApp</button>
+      <p class="note" style="margin-top:10px">Penginapan resmi: identitas tamu tercatat, kapasitas kamar dipatuhi, aturan gedung dihormati.</p>
+    </div>
+
+    <h2>Alur ketemu admin, sampai masuk kamar</h2>
+    <div class="card"><div class="steps">
+      <div class="step"><b>1</b><div><strong>Booking dan DP / bayar di tempat.</strong><br><span class="note">Kamar di-hold sementara. Lewat batas datang tanpa kabar, DP hangus dan kamar dilepas.</span></div></div>
+      <div class="step"><b>2</b><div><strong>Tiket digital muncul.</strong><br><span class="note">Isinya kode booking, titik temu tetap, patokan, tombol Maps, dan admin yang menjemput. Foto saja tidak cukup.</span></div></div>
+      <div class="step"><b>3</b><div><strong>Klik Saya berangkat, lalu Saya sudah sampai.</strong><br><span class="note">Kalau nyasar, chat WhatsApp admin dari tiket dan bagikan live location sementara di WhatsApp.</span></div></div>
+      <div class="step"><b>4</b><div><strong>Ketemu, cocokkan kode, lunasi, KTP fisik ke satpam.</strong><br><span class="note">Admin mengantar ke kamar dan menekan check-in. Foto KTP tidak diunggah atau disimpan di website ini.</span></div></div>
+    </div></div>
+    <section id="ticketSection" class="hidden" aria-live="polite"></section>
+    <h2>Fasilitas</h2>
+    <div class="card"><div class="chips" id="fasilitasUmum"></div></div>
+
+    <h2>Galeri</h2>
+    <div class="galeri" id="galeri"></div>
+    <p class="note">Placeholder demo — diganti foto asli pengelola saat pemasangan.</p>
+
+    <h2>Pilih kamar</h2>
+    <div class="grid" id="roomGrid"></div>
+
+    <h2>Buat reservasi</h2>
+    <div class="card" id="bookingCard">
+      <label>Kamar</label><select id="fRoom"></select>
+      <label>Paket transit</label><select id="fPkg"></select>
+      <label>Mulai (tanggal &amp; jam check-in)</label><input type="datetime-local" id="fStart">
+      <label>Nama tamu (sesuai KTP)</label><input id="fName" placeholder="Nama lengkap" autocomplete="name">
+      <label>Nomor WhatsApp tamu</label><input id="fWa" placeholder="08xxxxxxxxxx" inputmode="tel" autocomplete="tel">
+      <label>Jumlah tamu</label><input id="fGuests" type="number" min="1" max="4" value="1">
+      <label>Pilihan pembayaran</label>
+      <select id="fBayar">
+        <option value="dp">Saya transfer DP sekarang (kamar terkunci setelah DP masuk)</option>
+        <option value="lunas">Saya bayar lunas sekarang</option>
+        <option value="cod">Bayar di tempat saat ketemu admin (tetap wajib datang tepat waktu)</option>
+        <option value="tanya">Tanya-tanya dulu (hold singkat, belum terkunci)</option>
+      </select>
+      <label for="fAdmin">Admin yang mempromosikan / mengantar (untuk bonus admin)</label><select id="fAdmin"></select>
+      <p class="note">Bila membuka dari link admin, pilihan ini terisi otomatis. Bonus dihitung dari tamu yang benar-benar check-in.</p>
+      <label class="check"><input type="checkbox" id="fSetuju"> <span>Saya menyetujui aturan menginap di bawah ini, termasuk kapasitas kamar dan larangan kegiatan melanggar hukum/aturan gedung.</span></label>
+      <label class="check"><input type="checkbox" id="fSiapKtp"> <span>Saya siap membawa KTP fisik asli dan menyerahkannya ke satpam saat check-in. Saya paham foto KTP tidak diunggah ke website ini.</span></label>
+      <div class="hp" aria-hidden="true"><label>Jangan diisi</label><input id="fWebsite" tabindex="-1" autocomplete="off"></div>
+      <div id="summary" style="margin-top:14px"></div>
+      <div id="guestMsg"></div>
+      <button class="act" id="btnBook" onclick="submitBooking()">Kirim Reservasi via WhatsApp</button>
+      <p class="note" id="rulesText"></p>
+    </div>
+
+    <h2>Aturan menginap</h2>
+    <div class="card"><p class="note" id="rulesText2" style="margin:0"></p></div>
+
+    <h2>Tanya jawab (FAQ)</h2>
+    <div id="faqList"></div>
+  </section>
+
+  <!-- Admin TIDAK ada di DOM publik: isi section ini dirender hanya setelah PIN benar. -->
+  <section id="viewAdmin" class="hidden"></section>
+</main>
+<footer>Produk demo oleh <b>Primovia</b> · Data contoh fiktif, bukan usaha nyata. Data tersimpan lokal di perangkat ini; belum ada payment gateway, WhatsApp API resmi, atau database bersama. PIN demo 1234 hanya penghalang tampilan, bukan keamanan server.<br><button onclick="bukaLoginAdmin()">Admin</button></footer>
+
+<script>
+/* =====================================================================
+   KONFIGURASI PRESET — GANTI DI SINI UNTUK KLIEN BARU (±15 menit)
+   Atau lewat panel Admin > Pengaturan preset (tersimpan di localStorage).
+   ===================================================================== */
+const CONFIG = {
+  namaUsaha: "Transit Sejahtera (Contoh Demo)",
+  kota: "Depok",
+  tagline: "Istirahat transit yang bersih, tenang, dan resmi — pesan langsung, tanpa ribet.",
+  keunggulan: ["Check-in fleksibel 24 jam","Kamar dibersihkan tiap tamu","Harga transparan, tanpa biaya tersembunyi","Pengelola resmi, identitas tercatat"],
+  fasilitasUmum: ["Wi-Fi kencang","AC & air panas","Parkir motor/mobil","Air mineral & perlengkapan mandi","Resepsionis/admin siaga via WA"],
+  lokasi: "Area Margonda, Beji, Depok — dekat kampus, stasiun, dan pusat kuliner. (Alamat lengkap & tautan peta diisi pengelola saat pemasangan.)",
+  galeri: ["Foto kamar studio","Foto kamar deluxe","Foto kamar mandi","Foto area parkir"],
+  faq: [
+    ["Bagaimana cara memesan?","Pilih kamar & paket jam di halaman ini, isi data, lalu kirim ringkasannya ke WhatsApp pengelola. Kamar di-hold sementara 30 menit; hanya terkunci penuh setelah DP masuk, lewat batas itu booking batal otomatis."],
+    ["Apakah wajib menunjukkan KTP?","Wajib membawa KTP fisik asli untuk diserahkan ke satpam dan dicatat di daftar tamu. Jangan unggah foto KTP ke website ini."],
+    ["Berapa DP-nya?","DP sesuai persentase di ringkasan harga, ditransfer manual. Sisa dibayar saat check-in. Deposit dikembalikan bila kamar & inventaris utuh."],
+    ["Bagaimana jika terlambat check-out?","Keterlambatan dikenai biaya paket berikutnya. Kabari admin lebih dulu lewat WhatsApp bila butuh perpanjangan."],
+    ["Bolehkah membawa tamu tambahan?","Hanya sampai kapasitas kamar dan wajib lapor ke pengelola. Tamu tambahan di luar kapasitas tidak diperkenankan."]
+  ],
+  waPengelola: "6281254581345",          // nomor WA pengelola, format 628…
+  adminPin: "1234",                      // PIN demo pemilik untuk membuka dashboard admin — WAJIB diganti saat pemasangan
+  dpPersen: 50,                          // DP dari harga paket
+  holdMenit: 30,                         // kamar hanya di-hold sementara selama ini; lewat tanpa DP lunas = batal otomatis
+  maksBookingAktifPerWa: 2,              // batas booking aktif per nomor WA di perangkat ini (anti-spam)
+  jedaSubmitDetik: 60,                   // jeda minimum antar pengiriman form di perangkat ini
+  minIsiFormDetik: 8,                    // form terisi lebih cepat dari ini dianggap bot
+  deposit: 100000,                       // Rp, dikembalikan saat check-out bila kamar utuh
+  aturan: "Check-in wajib membawa KTP fisik asli, diserahkan ke satpam, dan tercatat di buku tamu. Foto KTP tidak disimpan di website. Maksimal tamu sesuai kapasitas kamar. Dilarang membawa tamu tambahan tanpa lapor, dilarang kegiatan melanggar hukum & aturan gedung. Check-out tepat waktu; keterlambatan dikenai biaya paket berikutnya. Deposit kembali penuh bila kamar & inventaris utuh.",
+  kamar: [
+    { id:"A101", nama:"Kamar A101 — Studio", tipe:"Studio, lantai 1", fasilitas:"AC, TV, Wi-Fi, kamar mandi dalam, air panas", maksTamu:2,
+      sewaBulanan:1800000, harga:{ "3":90000, "6":140000, "12":200000, "24":300000 } },
+    { id:"A102", nama:"Kamar A102 — Studio", tipe:"Studio, lantai 1", fasilitas:"AC, TV, Wi-Fi, kamar mandi dalam", maksTamu:2,
+      sewaBulanan:1600000, harga:{ "3":80000, "6":125000, "12":180000, "24":270000 } },
+    { id:"B205", nama:"Kamar B205 — Deluxe", tipe:"1BR, lantai 2", fasilitas:"AC, TV 43\", Wi-Fi, dapur mini, balkon, kamar mandi dalam", maksTamu:3,
+      sewaBulanan:2400000, harga:{ "3":130000, "6":200000, "12":290000, "24":420000 } }
+  ],
+  paketJam: [3,6,12,24],
+  toleransiDatangMenit: 60,
+  bonusPerTamuCheckin: 20000,
+  titikTemu: { nama:"Pos satpam / titik temu utama (contoh demo)", patokan:"Tunggu di pos satpam atau minimarket terdekat dari gerbang. Jangan masuk lobi sendiri; admin menjemput dari titik ini.", mapsUrl:"https://www.google.com/maps/search/?api=1&query=Margonda+Depok" },
+  admins: [
+    {kode:"ADM01", nama:"Admin Rani (contoh)", wa:"6281200000001"},
+    {kode:"ADM02", nama:"Admin Bimo (contoh)", wa:"6281200000002"},
+    {kode:"ADM03", nama:"Admin Sari (contoh)", wa:"6281200000003"}
+  ]
+};
+/* ======================= akhir konfigurasi ======================= */
+
+const LS_CFG="primovia_transit_config_v2", LS_BOOK="primovia_transit_bookings_v2", LS_TICKET="primovia_transit_last_ticket";
+let cfg = {...structuredClone(CONFIG), ...(load(LS_CFG)||{})};
+let bookings = load(LS_BOOK) || seedDemo();
+function load(k){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):null }catch(e){ return null } }
+function save(){ localStorage.setItem(LS_CFG,JSON.stringify(cfg)); localStorage.setItem(LS_BOOK,JSON.stringify(bookings)); }
+function seedDemo(){
+  const now=Date.now(), h=3600e3, d=24*h;
+  const mk=(id,kamarId,mulai,jam,status,adminKode,harga,dp,nama)=>({id,kamarId,paketJam:jam,mulai,selesai:mulai+jam*h,nama,wa:"6281200000099",jumlahTamu:2,harga,dp,deposit:100000,status,kodeAkses:"",dibuat:mulai-2*h,holdSampai:mulai-h,pilihanBayar:"dp",skor:90,penanda:"Prioritas",adminKode,temuStatus:status==="checkin"||status==="checkout"?"checkin":"belum",ktpSatpam:status==="checkin"||status==="checkout"});
+  return [
+    mk("DMO-001","A102",now-1*h,6,"checkin","ADM01",125000,62500,"Tamu Contoh A (fiktif)"),
+    mk("DMO-002","B205",now+2*h,12,"dp","ADM02",290000,145000,"Tamu Contoh B (fiktif)"),
+    mk("DMO-003","A101",now-3*d,12,"checkout","ADM01",200000,100000,"Tamu Contoh C (fiktif)"),
+    mk("DMO-004","A101",now-5*d,6,"checkout","ADM01",140000,70000,"Tamu Contoh D (fiktif)"),
+    mk("DMO-005","B205",now-2*d,3,"hangus","ADM03",130000,65000,"Tamu Contoh E tidak datang (fiktif)"),
+    mk("DMO-006","A102",now-8*d,24,"checkout","ADM02",270000,135000,"Tamu Contoh F (fiktif)")
+  ];
+}
+/* ---------- logika inti (diuji dengan node) ---------- */
+function hitungHarga(kamar, jam){ return kamar.harga[String(jam)] ?? null; }
+function hitungDP(harga, persen){ return Math.round(harga*persen/100); }
+function holdSampaiBooking(b, holdMenit){
+  if(b.holdSampai) return b.holdSampai;
+  return (b.dibuat||0) + (holdMenit??30)*60e3; // booking lama tanpa holdSampai
+}
+function holdKedaluwarsa(b, now, holdMenit){
+  return b.status==="menunggu" && now >= holdSampaiBooking(b, holdMenit);
+}
+function kedaluwarsakanHold(bookings, now, holdMenit){
+  let berubah=0;
+  bookings.forEach(b=>{ if(holdKedaluwarsa(b,now,holdMenit)){ b.status="kedaluwarsa"; berubah++; } });
+  return berubah;
+}
+function perpanjangHold(b, now, menit, holdMenit){
+  if(!b || b.status!=="menunggu") return false;
+  b.holdSampai = Math.max(now, holdSampaiBooking(b,holdMenit)) + (menit??30)*60e3;
+  return true;
+}
+function bookingMenghalangi(b, now, holdMenit){
+  if(!["menunggu","dp","checkin"].includes(b.status)) return false;
+  if(holdKedaluwarsa(b, now??Date.now(), holdMenit)) return false;
+  return true;
+}
+function bentrok(bookings, kamarId, mulai, selesai, kecualiId, now, holdMenit){
+  return bookings.some(b => b.kamarId===kamarId && b.id!==kecualiId &&
+    bookingMenghalangi(b, now, holdMenit) &&
+    mulai < b.selesai && selesai > b.mulai);
+}
+function statusKamar(bookings, kamarId, now, holdMenit){
+  const aktif = bookings.filter(b=>b.kamarId===kamarId && bookingMenghalangi(b,now,holdMenit));
+  if(aktif.some(b=>b.status==="checkin" && now>=b.mulai && now<b.selesai)) return "terisi";
+  const berikut = aktif.filter(b=>b.selesai>now).sort((a,b)=>a.mulai-b.mulai)[0];
+  if(berikut) return berikut.status==="menunggu" ? "hold" : "dipesan";
+  return "kosong";
+}
+function normalisasiWA(raw){
+  let d=String(raw??"").replace(/\D/g,"");
+  if(d.startsWith("62")) return d;
+  if(d.startsWith("0")) return "62"+d.slice(1);
+  if(d.startsWith("8")) return "62"+d;
+  return d;
+}
+function validWAIndonesia(raw){
+  const d=normalisasiWA(raw);
+  return /^628[1-9]\d{7,11}$/.test(d); // 628 + 8..12 digit = total 11..15, awalan seluler Indonesia
+}
+function saringTamu({nama,wa,jumlahTamu,kapasitas,setujuAturan,siapKtp,pilihanBayar,honeypot}){
+  const errors=[];
+  if(honeypot) errors.push("spam");
+  if(!nama || nama.trim().split(/\s+/).length<1 || nama.trim().length<3)
+    errors.push("Isi nama lengkap sesuai KTP dulu ya.");
+  if(!validWAIndonesia(wa))
+    errors.push("Nomor WhatsApp belum valid. Pakai nomor Indonesia aktif, contoh 081234567890.");
+  if(!(jumlahTamu>=1)) errors.push("Jumlah tamu minimal 1.");
+  if(jumlahTamu>kapasitas)
+    errors.push(`Kamar ini maksimal ${kapasitas} tamu. Kurangi jumlah tamu atau pilih kamar yang lebih besar.`);
+  if(!setujuAturan) errors.push("Centang persetujuan aturan menginap dulu ya.");
+  if(!siapKtp) errors.push("Penginapan resmi wajib mencatat identitas. Centang kesiapan menunjukkan KTP asli saat check-in.");
+  let skor=0; const alasan=[];
+  if(nama && nama.trim().length>=3){skor+=20;alasan.push("nama lengkap");}
+  if(validWAIndonesia(wa)){skor+=25;alasan.push("WA valid");}
+  if(jumlahTamu>=1 && jumlahTamu<=kapasitas){skor+=15;alasan.push("jumlah tamu sesuai kapasitas");}
+  if(setujuAturan){skor+=15;alasan.push("setuju aturan");}
+  if(siapKtp){skor+=15;alasan.push("siap KTP");}
+  if(pilihanBayar==="lunas"){skor+=10;alasan.push("bayar lunas");}
+  else if(pilihanBayar==="dp"){skor+=10;alasan.push("siap DP");}
+  const penanda = skor>=85 ? "Prioritas" : skor>=60 ? "Standar" : "Perlu konfirmasi";
+  return {ok:errors.length===0, errors, skor, penanda, alasan};
+}
+function namaNorm(nama){ return String(nama??"").trim().toLowerCase().replace(/\s+/g," "); }
+function cekBatasBooking(bookings, {nama,wa,kamarId,mulai}, now, opts){
+  const maks=(opts&&opts.maksBookingAktifPerWa)??2, holdMenit=opts&&opts.holdMenit;
+  const waN=normalisasiWA(wa), errors=[];
+  const aktifWa=bookings.filter(b=>normalisasiWA(b.wa)===waN && bookingMenghalangi(b,now,holdMenit));
+  if(aktifWa.length>=maks)
+    errors.push(`Nomor WhatsApp ini sudah punya ${aktifWa.length} booking aktif (maksimal ${maks}). Selesaikan atau batalkan salah satunya dulu lewat admin ya.`);
+  const duplikat=bookings.some(b=>bookingMenghalangi(b,now,holdMenit) &&
+    namaNorm(b.nama)===namaNorm(nama) && normalisasiWA(b.wa)===waN &&
+    b.kamarId===kamarId && b.mulai===mulai);
+  if(duplikat)
+    errors.push("Booking yang sama persis (nama, WhatsApp, kamar, dan jam mulai) sudah tercatat. Tidak perlu dikirim ulang — lanjutkan pembayaran DP atau hubungi admin.");
+  return {ok:errors.length===0, errors, aktifWa:aktifWa.length, duplikat};
+}
+function isiTerlaluCepat(mulaiIsiAt, now, minDetik){
+  return (now-(mulaiIsiAt||now)) < ((minDetik??8)*1000);
+}
+function risikoFiktif(bookings, {wa,mulai,pilihanBayar,skor,penanda}, now, holdMenit){
+  const waN=normalisasiWA(wa), alasan=[];
+  const riwayat=bookings.filter(b=>normalisasiWA(b.wa)===waN);
+  const kedaluwarsa=riwayat.filter(b=>b.status==="kedaluwarsa"||holdKedaluwarsa(b,now,holdMenit)).length;
+  const berulang24=riwayat.filter(b=>(b.dibuat||0) > now-24*3600e3).length;
+  if(kedaluwarsa>=2) alasan.push(`hold kedaluwarsa ${kedaluwarsa}x dari nomor ini di perangkat ini`);
+  else if(kedaluwarsa===1) alasan.push("pernah 1x hold kedaluwarsa dari nomor ini");
+  if(berulang24>=2) alasan.push(`booking berulang dari nomor ini (${berulang24}x dalam 24 jam di perangkat ini)`);
+  if(mulai-now < 60*60e3) alasan.push("jam mulai sangat dekat (<1 jam)");
+  if(pilihanBayar==="tanya") alasan.push("pilihan tanya dulu, belum siap DP");
+  if((skor??100)<60) alasan.push("skor saringan rendah");
+  const ketat = kedaluwarsa>=2 || alasan.length>=2;
+  return {label: ketat ? "Perlu verifikasi ketat" : (penanda||"Standar"), ketat, alasan, kedaluwarsa, berulang24};
+}
+function buatKodeBooking(now, acak){
+  const r=String(acak??Math.random().toString(36).slice(2,6)).toUpperCase().replace(/[^A-Z0-9]/g,"").padEnd(4,"0").slice(0,4);
+  return "TRX-"+Number(now).toString(36).toUpperCase()+"-"+r;
+}
+function csvEscape(v){ const s=String(v??""); return /[",\n;]/.test(s) ? '"'+s.replace(/"/g,'""')+'"' : s; }
+function buatCSV(bookings, cfg){
+  const head=["Kode","Nama Tamu","WhatsApp","Kamar","Check-in","Check-out","Durasi (jam)","Jumlah Tamu","Harga","DP","Deposit","Sisa","Pilihan Bayar","Penanda Saringan","Skor","Status","Hold Sampai","Penanda Risiko","Admin","Status Temu","KTP ke Satpam"];
+  const rows=[...bookings].sort((a,b)=>a.mulai-b.mulai).map(b=>{
+    const k=cfg.kamar.find(x=>x.id===b.kamarId);
+    return [b.id,b.nama,b.wa,k?k.nama:b.kamarId,new Date(b.mulai).toISOString(),new Date(b.selesai).toISOString(),
+      b.paketJam,b.jumlahTamu,b.harga,b.dp,b.deposit,b.harga-b.dp,b.pilihanBayar||"dp",b.penanda||"",b.skor??"",b.status,b.holdSampai?new Date(b.holdSampai).toISOString():"",b.risikoLabel||"",b.adminKode||"",b.temuStatus||"",b.ktpSatpam?"ya":"belum"];
+  });
+  return [head,...rows].map(r=>r.map(csvEscape).join(",")).join("\n");
+}
+function laporanHarian(bookings, cfg, fmtWaktu, rp){
+  const rows=[...bookings].sort((a,b)=>a.mulai-b.mulai);
+  const lines=[`DAFTAR TAMU — ${cfg.namaUsaha}`,""];
+  if(!rows.length) lines.push("(belum ada booking)");
+  rows.forEach((b,i)=>{
+    const k=cfg.kamar.find(x=>x.id===b.kamarId);
+    lines.push(`${i+1}. ${b.nama} (${b.wa}) — ${k?k.nama:b.kamarId}`);
+    lines.push(`   ${fmtWaktu(b.mulai)} s.d. ${fmtWaktu(b.selesai)} (${b.paketJam} jam, ${b.jumlahTamu} tamu)`);
+    lines.push(`   Harga ${rp(b.harga)} · DP ${rp(b.dp)} · sisa ${rp(b.harga-b.dp)} · status ${b.status} · saringan ${b.penanda||"-"} (${b.skor??"-"}) · kode ${b.id}`);
+  });
+  const aktif=rows.filter(b=>["menunggu","dp","checkin"].includes(b.status));
+  lines.push("",`Total booking: ${rows.length} · aktif: ${aktif.length} · nilai aktif: ${rp(aktif.reduce((a,b)=>a+b.harga,0))}`);
+  return lines.join("\n");
+}
+function awalHari(ts){ const d=new Date(ts); d.setHours(0,0,0,0); return d.getTime(); }
+function bookingAktif(bookings, now, holdMenit){ return bookings.filter(b=>bookingMenghalangi(b,now,holdMenit)); }
+function detailKamar(bookings, kamarId, now, holdMenit){
+  const aktif=bookingAktif(bookings,now,holdMenit).filter(b=>b.kamarId===kamarId).sort((a,b)=>a.mulai-b.mulai);
+  const sedang=aktif.find(b=>b.status==="checkin" && now>=b.mulai && now<b.selesai);
+  const berikut=aktif.find(b=>b.selesai>now && b!==sedang);
+  const status=sedang?"terisi":berikut?(berikut.status==="menunggu"?"hold":"dipesan"):"kosong";
+  return {status, sedang:sedang||null, berikut:berikut||null,
+    terisiSampai:sedang?sedang.selesai:null,
+    pesananMulai:berikut?berikut.mulai:null,
+    holdSampai:berikut&&berikut.status==="menunggu"?holdSampaiBooking(berikut,holdMenit):null};
+}
+function ringkasanOkupansi(bookings, cfg, now){
+  const r={total:cfg.kamar.length,terisi:0,hold:0,dipesan:0,kosong:0,persenTerisi:0};
+  cfg.kamar.forEach(k=>{ r[detailKamar(bookings,k.id,now,cfg.holdMenit).status]++; });
+  r.persenTerisi=r.total?Math.round(r.terisi/r.total*100):0;
+  return r;
+}
+function jadwalHariIni(bookings, kamarId, now, holdMenit){
+  const mulaiHari=awalHari(now), selesaiHari=mulaiHari+24*3600e3;
+  return bookingAktif(bookings,now,holdMenit)
+    .filter(b=>b.kamarId===kamarId && b.mulai<selesaiHari && b.selesai>mulaiHari)
+    .sort((a,b)=>a.mulai-b.mulai)
+    .map(b=>({...b, tampilMulai:Math.max(b.mulai,mulaiHari), tampilSelesai:Math.min(b.selesai,selesaiHari)}));
+}
+function cekPin(input, pin){
+  const a=String(input??"").trim(), b=String(pin??"").trim();
+  return b.length>=4 && a.length===b.length && a===b;
+}
+function pinValid(pin){ return /^[A-Za-z0-9]{4,12}$/.test(String(pin??"").trim()); }
+function tandaiDpHangus(bookings, now, toleransiMenit){
+  let berubah=0;
+  bookings.forEach(b=>{ if(b.status==="dp" && now > b.mulai + (toleransiMenit??60)*60e3){ b.status="hangus"; b.temuStatus="tidak-datang"; berubah++; } });
+  return berubah;
+}
+function hitungPembukuan(bookings, cfg, now){
+  const bulanIni=bookings.filter(b=>b.mulai>=now-30*24*3600e3);
+  const masuk=bulanIni.filter(b=>["checkin","checkout"].includes(b.status));
+  const dpHangus=bulanIni.filter(b=>b.status==="hangus");
+  const pemasukanKamar=masuk.reduce((a,b)=>a+b.harga,0);
+  const dpDiterima=bulanIni.filter(b=>["dp","checkin","checkout","hangus"].includes(b.status)).reduce((a,b)=>a+b.dp,0);
+  const pelunasan=masuk.reduce((a,b)=>a+(b.harga-b.dp),0);
+  const nilaiDpHangus=dpHangus.reduce((a,b)=>a+b.dp,0);
+  const sewaBulanan=(cfg.kamar||[]).reduce((a,k)=>a+(k.sewaBulanan||0),0);
+  const bonus=(cfg.admins||[]).reduce((a,adm)=>a+masuk.filter(b=>b.adminKode===adm.kode).length*(cfg.bonusPerTamuCheckin||0),0);
+  return {pemasukanKamar,dpDiterima,pelunasan,nilaiDpHangus,sewaBulanan,bonus,untungBersih:pemasukanKamar+nilaiDpHangus-sewaBulanan-bonus,jumlahCheckin:masuk.length,jumlahHangus:dpHangus.length};
+}
+function hitungBonusAdmin(bookings, cfg, now){
+  return (cfg.admins||[]).map(adm=>{
+    const milik=bookings.filter(b=>b.adminKode===adm.kode && b.mulai>=now-30*24*3600e3);
+    const checkin=milik.filter(b=>["checkin","checkout"].includes(b.status)).length;
+    return {...adm,booking:milik.length,checkin,bonus:checkin*(cfg.bonusPerTamuCheckin||0),link:"?ref="+adm.kode};
+  });
+}
+/* ---------- akhir logika inti ---------- */
+
+const rp = n => "Rp"+Number(n).toLocaleString("id-ID");
+const fmtWaktu = ts => new Date(ts).toLocaleString("id-ID",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+const $ = id => document.getElementById(id);
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let templateBookingId = null;
+
+/* ---------- sesi admin (PIN) ----------
+   Publik hanya melihat company profile + form pesan WA. Dashboard pemilik,
+   daftar tamu, template, dan pengaturan dirender HANYA setelah PIN benar,
+   dan dihapus lagi dari DOM saat keluar. Sesi hanya di memori: refresh
+   halaman kembali ke tampilan pelanggan. */
+let adminMasuk=false;
+function pinTersimpan(){ return cfg.adminPin || CONFIG.adminPin; }
+function bukaLoginAdmin(){
+  tutupLoginAdmin();
+  const o=document.createElement("div"); o.className="overlay"; o.id="loginAdmin";
+  o.innerHTML=`<div class="card"><h3>Masuk Admin Pengelola</h3>
+    <p class="note">Khusus pemilik/pengelola. Pelanggan tidak perlu masuk ke sini — pemesanan cukup lewat halaman utama &amp; WhatsApp.</p>
+    <label>PIN admin</label>
+    <input id="pinInput" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN demo: 1234">
+    <div id="pinMsg"></div>
+    <button class="act" onclick="masukAdmin()">Masuk</button>
+    <button class="mini" onclick="tutupLoginAdmin()">Batal</button></div>`;
+  document.body.appendChild(o);
+  $("pinInput").focus();
+  $("pinInput").addEventListener("keydown",e=>{ if(e.key==="Enter") masukAdmin(); });
+}
+function tutupLoginAdmin(){ const o=$("loginAdmin"); if(o) o.remove(); }
+function masukAdmin(){
+  if(!cekPin($("pinInput").value, pinTersimpan())){
+    $("pinMsg").innerHTML='<div class="err">PIN salah. Coba lagi.</div>'; return;
+  }
+  adminMasuk=true; tutupLoginAdmin();
+  $("viewGuest").classList.add("hidden");
+  $("viewAdmin").classList.remove("hidden");
+  render(); window.scrollTo(0,0);
+}
+function keluarAdmin(){
+  adminMasuk=false; templateBookingId=null;
+  $("viewAdmin").innerHTML="";           // hapus seluruh elemen admin dari DOM
+  $("viewAdmin").classList.add("hidden");
+  $("viewGuest").classList.remove("hidden");
+  render(); window.scrollTo(0,0);
+}
+function kamarById(id){ return cfg.kamar.find(k=>k.id===id); }
+function bersihkanHold(){ const a=kedaluwarsakanHold(bookings,Date.now(),cfg.holdMenit); const b=tandaiDpHangus(bookings,Date.now(),cfg.toleransiDatangMenit); if(a||b) save(); }
+let formMulaiAt=Date.now();
+
+function render(){
+  bersihkanHold();
+  $("bizName").textContent = cfg.namaUsaha;
+  $("bizSub").textContent = `Reservasi transit resmi · ${cfg.kota} · preset Primovia`;
+  $("rulesText").textContent = cfg.aturan;
+  $("rulesText2").textContent = cfg.aturan;
+  $("heroTagline").textContent = cfg.tagline||cfg.namaUsaha;
+  $("heroLokasi").textContent = cfg.lokasi||cfg.kota;
+  $("heroKeunggulan").innerHTML=(cfg.keunggulan||[]).map(x=>`<span class="chip">${esc(x)}</span>`).join("");
+  $("fasilitasUmum").innerHTML=(cfg.fasilitasUmum||[]).map(x=>`<span class="chip">${esc(x)}</span>`).join("");
+  $("galeri").innerHTML=(cfg.galeri||[]).map(x=>`<div>${esc(x)}<br><small>placeholder</small></div>`).join("");
+  $("faqList").innerHTML=(cfg.faq||[]).map(([q,a])=>`<details><summary>${esc(q)}</summary><p class="note">${esc(a)}</p></details>`).join("");
+  const now = Date.now();
+  $("roomGrid").innerHTML = cfg.kamar.map(k=>{
+    const st = statusKamar(bookings,k.id,now,cfg.holdMenit);
+    const label = {kosong:"Kosong",terisi:"Terisi",dipesan:"Ada pesanan",hold:"Di-hold sementara"}[st];
+    const harga = cfg.paketJam.map(j=>`${j} jam ${rp(hitungHarga(k,j))}`).join(" · ");
+    return `<div class="card"><h3>${esc(k.nama)} <span class="badge b-${st}">${label}</span></h3>
+      <div class="note">${esc(k.tipe)} · maks ${k.maksTamu} tamu<br>${esc(k.fasilitas)}</div>
+      <div class="price" style="margin-top:8px">${harga}</div></div>`;
+  }).join("");
+  const selRoom=$("fRoom"), cur=selRoom.value;
+  selRoom.innerHTML = cfg.kamar.map(k=>`<option value="${esc(k.id)}">${esc(k.nama)}</option>`).join("");
+  if(cur) selRoom.value=cur;
+  const selPkg=$("fPkg"), curP=selPkg.value;
+  selPkg.innerHTML = cfg.paketJam.map(j=>`<option value="${j}">Paket ${j} jam</option>`).join("");
+  if(curP) selPkg.value=curP;
+  if(!$("fStart").value){ const d=new Date(now+3600e3); d.setMinutes(0,0,0);
+    $("fStart").value = new Date(d.getTime()-d.getTimezoneOffset()*60e3).toISOString().slice(0,16); }
+  const ref=new URLSearchParams(location.search).get("ref");
+  const selAdm=$("fAdmin"), curAdm=selAdm.value||ref||"";
+  selAdm.innerHTML='<option value="">Tidak tahu / langsung</option>'+(cfg.admins||[]).map(a=>`<option value="${esc(a.kode)}">${esc(a.nama)} (${esc(a.kode)})</option>`).join("");
+  if([...selAdm.options].some(o=>o.value===curAdm)) selAdm.value=curAdm;
+  $("btnViewGuest").classList.toggle("on",!adminMasuk);
+  $("btnViewAdmin").classList.toggle("on",adminMasuk);
+  renderTicket();
+  renderSummary(); if(adminMasuk) renderAdmin();
+}
+
+function adminByKode(kode){ return (cfg.admins||[]).find(a=>a.kode===kode); }
+function renderTicket(){
+  const id=localStorage.getItem(LS_TICKET); const b=bookings.find(x=>x.id===id); const el=$("ticketSection");
+  if(!b){ el.classList.add("hidden"); el.innerHTML=""; return; }
+  const adm=adminByKode(b.adminKode); const k=kamarById(b.kamarId); const t=cfg.titikTemu||{};
+  const waAdmin=adm&&adm.wa?adm.wa:cfg.waPengelola;
+  const pesanNyasar=encodeURIComponent(`Halo admin, saya tamu kode booking ${b.id}. Saya sudah dekat tapi belum menemukan titik temu. Saya akan bagikan live location sementara di WhatsApp ini, mohon dipandu.`);
+  el.classList.remove("hidden");
+  el.innerHTML=`<h2>Tiket digital dan alur temu</h2><div class="card ticket">
+    <h3>Kode booking: ${esc(b.id)}</h3>
+    <div class="row"><span>Unit</span><b>${esc(k?k.nama:b.kamarId)}</b></div>
+    <div class="row"><span>Jam check-in</span><b>${fmtWaktu(b.mulai)}</b></div>
+    <div class="row"><span>Batas datang</span><b>${fmtWaktu(b.mulai+(cfg.toleransiDatangMenit??60)*60e3)} — lewat itu DP hangus</b></div>
+    <div class="row"><span>Status</span><b>${STATUS_LABEL[b.status]||b.status} · temu: ${esc(b.temuStatus||"belum")}</b></div>
+    <div class="row"><span>Admin penjemput</span><b>${adm?esc(adm.nama):"Admin pengelola"}</b></div>
+    <p><strong>Titik temu:</strong> ${esc(t.nama||"Pos satpam")}<br><span class="note">${esc(t.patokan||"")}</span></p>
+    <p class="note">Saat ketemu: sebutkan kode booking, lunasi sisa ${rp(Math.max(0,b.harga-b.dp))}, serahkan KTP fisik ke satpam, lalu admin mengantar ke kamar.</p>
+    <div class="actions">
+      <a class="btn" href="${esc(t.mapsUrl||"#")}" target="_blank" rel="noopener">Buka titik temu di Maps</a>
+      <button class="mini" type="button" onclick="ubahTemu('${b.id}','berangkat')">Saya berangkat</button>
+      <button class="mini" type="button" onclick="ubahTemu('${b.id}','sudah-sampai')">Saya sudah sampai</button>
+      <a class="btn" href="https://wa.me/${waAdmin}?text=${pesanNyasar}" target="_blank" rel="noopener">Chat admin / live location</a>
+    </div></div>`;
+}
+function ubahTemu(id,st){ const b=bookings.find(x=>x.id===id); if(b){ b.temuStatus=st; save(); render(); document.getElementById("ticketSection").scrollIntoView({behavior:"smooth"}); } }
+function pilihan(){
+  const kamar=kamarById($("fRoom").value), jam=Number($("fPkg").value);
+  const mulai=new Date($("fStart").value).getTime(), selesai=mulai+jam*3600e3;
+  const harga=kamar?hitungHarga(kamar,jam):null;
+  return {kamar,jam,mulai,selesai,harga,dp:harga==null?null:hitungDP(harga,cfg.dpPersen)};
+}
+function renderSummary(){
+  const p=pilihan(); if(!p.kamar||p.harga==null||isNaN(p.mulai)){$("summary").innerHTML="";return;}
+  bersihkanHold(); const clash=bentrok(bookings,p.kamar.id,p.mulai,p.selesai,null,Date.now(),cfg.holdMenit);
+  $("summary").innerHTML=`
+    <div class="row"><span>Check-in</span><b>${fmtWaktu(p.mulai)}</b></div>
+    <div class="row"><span>Check-out</span><b>${fmtWaktu(p.selesai)}</b></div>
+    <div class="row"><span>Harga paket ${p.jam} jam</span><b>${rp(p.harga)}</b></div>
+    <div class="row"><span>DP ${cfg.dpPersen}% (transfer manual)</span><b>${rp(p.dp)}</b></div>
+    <div class="row"><span>Deposit (kembali saat check-out)</span><b>${rp(cfg.deposit)}</b></div>
+    <div class="row total"><span>Bayar saat booking (DP+deposit)</span><b>${rp(p.dp+cfg.deposit)}</b></div>
+    <div class="row"><span>Sisa saat check-in</span><b>${rp(p.harga-p.dp)}</b></div>
+    <div class="row"><span>Hold kamar</span><b>${cfg.holdMenit??30} menit, lalu batal otomatis bila DP belum masuk</b></div>
+    ${clash?'<div class="err">Jam tersebut bentrok dengan booking lain di kamar ini. Pilih jam atau kamar lain.</div>':''}`;
+  $("btnBook").disabled = clash;
+}
+["fRoom","fPkg","fStart"].forEach(id=>document.addEventListener("change",e=>{if(e.target.id===id)renderSummary();}));
+
+let lastSubmitAt = Number(load("primovia_transit_last_submit")||0);
+function submitBooking(){
+  bersihkanHold();
+  const now=Date.now();
+  const p=pilihan(), nama=$("fName").value.trim(), waRaw=$("fWa").value, tamu=Number($("fGuests").value);
+  const msg=$("guestMsg");
+  const jedaMs=(cfg.jedaSubmitDetik??60)*1000, sisaJeda=lastSubmitAt+jedaMs-now;
+  if(sisaJeda>0) return msg.innerHTML=`<div class="err">Tunggu ${Math.ceil(sisaJeda/1000)} detik sebelum mengirim lagi ya (anti-spam).</div>`;
+  if(isiTerlaluCepat(formMulaiAt, now, cfg.minIsiFormDetik))
+    return msg.innerHTML='<div class="err">Form terisi terlalu cepat, terdeteksi seperti bot. Periksa lagi datanya pelan-pelan, lalu kirim ulang.</div>';
+  const saring=saringTamu({nama,wa:waRaw,jumlahTamu:tamu,kapasitas:p.kamar.maksTamu,
+    setujuAturan:$("fSetuju").checked,siapKtp:$("fSiapKtp").checked,
+    pilihanBayar:$("fBayar").value,honeypot:$("fWebsite").value});
+  if(!saring.ok){
+    if(saring.errors.includes("spam")) return msg.innerHTML='<div class="err">Pengiriman ditolak sistem anti-spam.</div>';
+    return msg.innerHTML=`<div class="err">${saring.errors.map(esc).join("<br>")}</div>`;
+  }
+  if(p.mulai < now-5*60e3) return msg.innerHTML='<div class="err">Jam mulai sudah lewat, pilih jam lain.</div>';
+  const batas=cekBatasBooking(bookings,{nama,wa:waRaw,kamarId:p.kamar.id,mulai:p.mulai},now,
+    {maksBookingAktifPerWa:cfg.maksBookingAktifPerWa,holdMenit:cfg.holdMenit});
+  if(!batas.ok) return msg.innerHTML=`<div class="err">${batas.errors.map(esc).join("<br>")}</div>`;
+  if(bentrok(bookings,p.kamar.id,p.mulai,p.selesai,null,now,cfg.holdMenit))
+    return msg.innerHTML='<div class="err">Maaf, jam itu sedang di-hold/diisi booking lain (anti double-booking). Pilih jam/kamar lain, atau coba lagi setelah hold-nya lewat.</div>';
+  const wa=normalisasiWA(waRaw);
+  let id=buatKodeBooking(now);
+  while(bookings.some(b=>b.id===id)) id=buatKodeBooking(now);
+  const holdSampai=now+(cfg.holdMenit??30)*60e3;
+  const risiko=risikoFiktif(bookings,{wa,mulai:p.mulai,pilihanBayar:$("fBayar").value,skor:saring.skor,penanda:saring.penanda},now,cfg.holdMenit);
+  const b={id,kamarId:p.kamar.id,paketJam:p.jam,mulai:p.mulai,selesai:p.selesai,nama,
+    wa,jumlahTamu:tamu,harga:p.harga,dp:p.dp,
+    deposit:cfg.deposit,status:"menunggu",kodeAkses:"",dibuat:now,holdSampai,
+    pilihanBayar:$("fBayar").value,skor:saring.skor,penanda:saring.penanda,
+    risikoLabel:risiko.label,risikoAlasan:risiko.alasan,adminKode:$("fAdmin").value||"",temuStatus:"belum",ktpSatpam:false};
+  bookings.push(b); localStorage.setItem(LS_TICKET,id); lastSubmitAt=now; formMulaiAt=now;
+  localStorage.setItem("primovia_transit_last_submit",String(lastSubmitAt)); save();
+  const bayarLabel={dp:`Saya siap transfer DP ${rp(p.dp)} + deposit ${rp(cfg.deposit)} = ${rp(p.dp+cfg.deposit)}`,
+    lunas:`Saya siap bayar lunas ${rp(p.harga)} + deposit ${rp(cfg.deposit)}`,
+    cod:`Saya pilih bayar di tempat saat ketemu admin, total ${rp(p.harga)} + deposit ${rp(cfg.deposit)}`,tanya:"Saya mau tanya-tanya dulu sebelum DP"}[$("fBayar").value];
+  const teks=`Halo ${cfg.namaUsaha}, saya mau reservasi transit.\n\nKode booking: ${id}\nNama (sesuai KTP): ${nama}\nWhatsApp: ${wa}\nKamar: ${p.kamar.nama}\nPaket: ${p.jam} jam\nCheck-in: ${fmtWaktu(p.mulai)}\nCheck-out: ${fmtWaktu(p.selesai)}\nJumlah tamu: ${tamu}\nHarga: ${rp(p.harga)}\nDP ${cfg.dpPersen}%: ${rp(p.dp)} + deposit ${rp(cfg.deposit)} = ${rp(p.dp+cfg.deposit)}\nSisa saat check-in: ${rp(p.harga-p.dp)}\n\nINSTRUKSI DP: kamar hanya di-hold sementara sampai ${fmtWaktu(holdSampai)} (${cfg.holdMenit??30} menit). Transfer DP ${rp(p.dp)} + deposit ${rp(cfg.deposit)} = ${rp(p.dp+cfg.deposit)} sebelum batas itu dan kirim bukti transfer di chat ini; kamar terkunci penuh setelah admin menandai DP lunas. Bila lewat batas, booking ${id} batal otomatis dan kamar dilepas.\n\nHasil saringan otomatis: ${saring.penanda} (skor ${saring.skor}/100 — ${saring.alasan.join(", ")}). Penanda risiko: ${risiko.label}${risiko.alasan.length?" ("+risiko.alasan.join("; ")+")":""}. Saya menyetujui aturan menginap & siap menunjukkan KTP asli saat check-in. Saya akan membawa KTP fisik asli untuk diserahkan ke satpam; saya tidak mengunggah foto KTP ke website.\n${bayarLabel}. Mohon info rekening & konfirmasinya. Terima kasih.`;
+  msg.innerHTML=`<div class="ok">Reservasi <b>${id}</b> tercatat dengan status <b>Menunggu DP</b>. Kamar hanya <b>di-hold sementara sampai ${fmtWaktu(holdSampai)}</b> — transfer DP <b>${rp(p.dp+cfg.deposit)}</b> (DP+deposit) sebelum batas itu, bila lewat booking batal otomatis. Penanda saringan: <b>${saring.penanda}</b> (skor ${saring.skor}/100). Tiket digital dan titik temu ada di bagian atas halaman. Klik tombol di bawah untuk mengirim ringkasannya ke WhatsApp pengelola.<br><br>
+    <a href="https://wa.me/${cfg.waPengelola}?text=${encodeURIComponent(teks)}" target="_blank" rel="noopener"><button class="act" style="margin-top:0">Buka WhatsApp Pengelola</button></a></div>`;
+  render();
+}
+
+/* ---------- admin ---------- */
+const STATUS_LABEL={menunggu:"Menunggu DP (hold)",dp:"DP lunas",checkin:"Sedang menginap",checkout:"Selesai (check-out)",batal:"Batal",kedaluwarsa:"Kedaluwarsa (hold lewat)",hangus:"DP hangus (tidak datang)"};
+function renderGuestList(){
+  const rows=[...bookings].sort((a,b)=>a.mulai-b.mulai);
+  if(!rows.length){ $("guestList").innerHTML='<p class="note">Belum ada tamu tercatat.</p>'; return; }
+  $("guestList").innerHTML=`<table><thead><tr><th>Tamu</th><th>Kamar & waktu sewa</th><th>Harga</th><th>Saringan</th><th>Status</th></tr></thead><tbody>${
+    rows.map(b=>{const k=kamarById(b.kamarId);const pen=b.penanda||"Standar";
+      return `<tr><td><b>${esc(b.nama)}</b><br><small>${esc(b.wa)} · ${b.jumlahTamu} tamu · ${esc(b.id)}</small></td>
+      <td>${esc(k?k.nama:b.kamarId)}<br><small>${fmtWaktu(b.mulai)} → ${fmtWaktu(b.selesai)} (${b.paketJam} jam)</small></td>
+      <td>${rp(b.harga)}<br><small>DP ${rp(b.dp)} · sisa ${rp(b.harga-b.dp)}</small></td>
+      <td><span class="badge b-${pen==="Prioritas"?"prioritas":pen==="Standar"?"standar":"konfirmasi"}">${esc(pen)}</span><br><small>skor ${b.skor??"-"}/100</small>${b.risikoLabel==="Perlu verifikasi ketat"?`<br><span class="badge b-ketat">Perlu verifikasi ketat</span><br><small>${esc((b.risikoAlasan||[]).join("; "))}</small>`:""}</td>
+      <td>${STATUS_LABEL[b.status]||b.status}</td></tr>`;}).join("")
+  }</tbody></table>`;
+}
+function unduhCSV(){ if(!adminMasuk) return;
+  const blob=new Blob(["\ufeff"+buatCSV(bookings,cfg)],{type:"text/csv;charset=utf-8"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+  a.download="daftar-tamu-transit.csv"; a.click(); URL.revokeObjectURL(a.href);
+}
+async function salinLaporan(btn){ if(!adminMasuk) return;
+  try{ await navigator.clipboard.writeText(laporanHarian(bookings,cfg,fmtWaktu,rp)); btn.textContent="Laporan tersalin ✓"; }
+  catch(e){ btn.textContent="Gagal menyalin — unduh CSV saja"; }
+}
+function renderOwnerDash(){
+  const now=Date.now(), r=ringkasanOkupansi(bookings,cfg,now);
+  const jam=ts=>new Date(ts).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"});
+  const kartu=(num,label,cls)=>`<div class="card"><div class="num" style="color:var(--${cls})">${num}</div><div class="note">${label}</div></div>`;
+  const papan=cfg.kamar.map(k=>{
+    const d=detailKamar(bookings,k.id,now,cfg.holdMenit);
+    const label={kosong:"Kosong",terisi:"Terisi",dipesan:"Ada pesanan",hold:"Di-hold sementara"}[d.status];
+    const info=d.status==="terisi"?`Terisi sampai ${jam(d.terisiSampai)} · ${esc(d.sedang.nama)}`
+      :d.status==="hold"?`Di-hold ${esc(d.berikut.nama)} untuk ${fmtWaktu(d.pesananMulai)} · hold lewat ${fmtWaktu(d.holdSampai)} bila DP belum masuk`
+      :d.status==="dipesan"?`Pesanan berikutnya ${fmtWaktu(d.pesananMulai)} · ${esc(d.berikut.nama)}`
+      :"Siap dijual sekarang";
+    const jadwal=jadwalHariIni(bookings,k.id,now,cfg.holdMenit);
+    const hari0=awalHari(now), pct=ts=>((ts-hari0)/(24*3600e3)*100).toFixed(2);
+    const seg=jadwal.map(b=>`<div class="seg ${b.status==="checkin"?"in":b.status==="menunggu"?"hold":""}" title="${esc(b.nama)} ${jam(b.mulai)}-${jam(b.selesai)}" style="left:${pct(b.tampilMulai)}%;width:${Math.max(0.6,pct(b.tampilSelesai)-pct(b.tampilMulai))}%"></div>`).join("");
+    const daftar=jadwal.length?jadwal.map(b=>`<div class="row"><span>${jam(b.mulai)}–${jam(b.selesai)} · ${esc(b.nama)}</span><b>${STATUS_LABEL[b.status]}</b></div>`).join("")
+      :'<p class="note" style="margin:6px 0 0">Tidak ada jadwal hari ini — kosong seharian.</p>';
+    return `<div class="card" style="margin-bottom:10px"><h3>${esc(k.nama)} <span class="badge b-${d.status}">${label}</span></h3>
+      <div class="note">${info}</div>
+      <div class="tl">${seg}<div class="now" style="left:${pct(now)}%"></div></div>
+      <div class="tlscale"><span>00.00</span><span>06.00</span><span>12.00</span><span>18.00</span><span>24.00</span></div>
+      ${daftar}</div>`;
+  }).join("");
+  $("ownerDash").innerHTML=`
+    <div class="occ" style="grid-template-columns:repeat(4,1fr)">${kartu(r.terisi,`Terisi dari ${r.total} kamar`,"red")}${kartu(r.hold,"Di-hold sementara","amber")}${kartu(r.dipesan,"Ada pesanan (DP)","amber")}${kartu(r.kosong,"Kosong siap jual","green")}</div>
+    <p class="note" style="margin:10px 0">Okupansi sekarang <b>${r.persenTerisi}%</b> (${r.terisi}/${r.total} kamar terisi) · diperbarui ${jam(now)} · garis teal pada timeline = jam sekarang, blok merah = sedang menginap, blok ungu = hold menunggu DP, blok kuning = pesanan DP lunas.</p>
+    ${papan}`;
+}
+function renderBookkeeping(){
+  const p=hitungPembukuan(bookings,cfg,Date.now());
+  const stat=(label,val)=>`<div class="stat"><div class="note">${label}</div><div class="num">${rp(val)}</div></div>`;
+  $("bookkeeping").innerHTML=`<div class="stats">
+    ${stat("Pemasukan kamar check-in",p.pemasukanKamar)}${stat("DP diterima",p.dpDiterima)}
+    ${stat("Pelunasan di tempat",p.pelunasan)}${stat("DP hangus",p.nilaiDpHangus)}
+    ${stat("Sewa bulanan ke pemilik unit",p.sewaBulanan)}${stat("Bonus admin",p.bonus)}
+    ${stat("Untung bersih demo",p.untungBersih)}<div class="stat"><div class="note">Tamu check-in / DP hangus</div><div class="num">${p.jumlahCheckin} / ${p.jumlahHangus}</div></div>
+  </div><p class="note">Rumus demo: pemasukan kamar + DP hangus − sewa bulanan pemilik − bonus admin. Deposit tidak dihitung pemasukan karena dikembalikan bila kamar utuh.</p>`;
+  const rows=hitungBonusAdmin(bookings,cfg,Date.now());
+  $("bonusAdmin").innerHTML=`<div class="card scrollx"><table><thead><tr><th>Admin</th><th>Kode/link</th><th>Booking 30 hari</th><th>Check-in</th><th>Bonus</th></tr></thead><tbody>${
+    rows.map(a=>`<tr><td><b>${esc(a.nama)}</b></td><td>${esc(a.kode)}<br><small>${esc(location.pathname+a.link)}</small></td><td>${a.booking}</td><td>${a.checkin}</td><td><b>${rp(a.bonus)}</b></td></tr>`).join("")
+  }</tbody></table></div>`;
+}
+function renderAdmin(){
+  if(!adminMasuk){ $("viewAdmin").innerHTML=""; return; }
+  $("viewAdmin").innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <h2 style="margin:0">Admin Pengelola</h2>
+      <button class="mini" onclick="keluarAdmin()">Keluar ke tampilan pelanggan</button>
+    </div>
+    <h2>Dashboard pemilik — kondisi kamar sekarang</h2>
+    <div id="ownerDash"></div>
+    <h2>Pembukuan broker 30 hari terakhir</h2><div id="bookkeeping"></div>
+    <h2>Bonus admin 30 hari terakhir</h2><p class="note">Bonus tidak hilang: tiap admin punya kode/link sendiri. Bonus dihitung hanya dari tamu yang benar-benar check-in, bukan booking fiktif.</p><div id="bonusAdmin"></div>
+    <h2>Draft daftar tamu (otomatis)</h2>
+    <p class="note">Setiap booking otomatis masuk daftar ini: nama, WA, kamar, waktu sewa, harga, DP, sisa, status, dan penanda saringan keseriusan. Unduh CSV untuk spreadsheet, atau salin teksnya untuk laporan harian.</p>
+    <div class="card"><div class="scrollx" id="guestList"></div>
+      <button class="mini" onclick="unduhCSV()">Unduh CSV daftar tamu</button>
+      <button class="mini" onclick="salinLaporan(this)">Salin laporan harian (teks)</button>
+    </div>
+    <h2>Daftar booking</h2>
+    <div id="bookingList"></div>
+    <h2>Template pesan WhatsApp</h2>
+    <p class="note">Pilih booking di atas (tombol “Template”), lalu salin pesan yang dibutuhkan. Kode akses diisi manual oleh admin — jangan pernah dibagikan sebelum DP lunas &amp; identitas tamu terverifikasi.</p>
+    <div id="templates"></div>
+    <h2>Pengaturan preset (konfigurasi klien)</h2>
+    <div class="card">
+      <label>Nama usaha</label><input id="cName">
+      <label>Nomor WhatsApp pengelola (format 628…)</label><input id="cWa">
+      <label>PIN admin (4–12 huruf/angka — ganti dari PIN demo)</label><input id="cPin" autocomplete="new-password">
+      <label>DP (% dari harga paket)</label><input id="cDp" type="number" min="0" max="100">
+      <label>Deposit (Rp, 0 = tanpa deposit)</label><input id="cDeposit" type="number" min="0">
+      <label>Hold kamar menunggu DP (menit, lalu batal otomatis)</label><input id="cHold" type="number" min="5" max="240">
+      <label>Maksimal booking aktif per nomor WA</label><input id="cMaksWa" type="number" min="1" max="10">
+      <label>Jeda antar pengiriman form (detik, anti-spam)</label><input id="cJeda" type="number" min="0" max="600">
+      <label>Waktu isi form minimum (detik, lebih cepat = bot)</label><input id="cMinIsi" type="number" min="0" max="120">
+      <label>Toleransi datang sebelum DP hangus (menit)</label><input id="cToleransi" type="number" min="0" max="240">
+      <label>Bonus admin per tamu check-in (Rp)</label><input id="cBonus" type="number" min="0">
+      <label>Nama titik temu tetap</label><input id="cTitikNama">
+      <label>Patokan titik temu</label><textarea id="cTitikPatokan" rows="2"></textarea>
+      <label>Tautan Maps titik temu</label><input id="cTitikMaps">
+      <label>Aturan check-in / check-out &amp; tata tertib</label><textarea id="cRules" rows="4"></textarea>
+      <label>Daftar kamar &amp; harga paket (JSON — kamar: id, nama, tipe, fasilitas, maksTamu; paket jam: harga per kamar di “harga”)</label>
+      <textarea id="cJson" rows="12" spellcheck="false"></textarea>
+      <div id="cfgMsg"></div>
+      <button class="act" onclick="saveConfig()">Simpan Konfigurasi</button>
+      <button class="mini" onclick="resetAll()">Reset demo (hapus booking &amp; konfigurasi tersimpan)</button>
+    </div>`;
+  renderOwnerDash();
+  renderBookkeeping();
+  renderGuestList();
+  const list=bookings.filter(b=>["menunggu","dp","checkin"].includes(b.status)).sort((a,b)=>b.dibuat-a.dibuat);
+  $("bookingList").innerHTML = list.length? list.map(b=>{
+    const k=kamarById(b.kamarId);
+    const btns=[];
+    if(b.status==="menunggu"){ btns.push(`<button class="mini" onclick="setStatus('${b.id}','dp')">Tandai DP lunas (kunci kamar)</button>`);
+      btns.push(`<button class="mini" onclick="perpanjangHoldAdmin('${b.id}')">Perpanjang hold +${cfg.holdMenit??30} menit</button>`); }
+    if(b.status==="dp"){ btns.push(`<button class="mini" onclick="setTemuAdmin('${b.id}','ketemu')">Sudah ketemu, antar ke kamar</button>`);
+      btns.push(`<button class="mini" onclick="setKtpSatpam('${b.id}')">KTP fisik sudah ke satpam</button>`);
+      btns.push(`<button class="mini" onclick="setStatus('${b.id}','checkin')">Check-in</button>`);
+      btns.push(`<button class="mini" onclick="setStatus('${b.id}','hangus')">Tidak datang — DP hangus</button>`); }
+    if(b.status==="checkin") btns.push(`<button class="mini" onclick="setStatus('${b.id}','checkout')">Check-out</button>`);
+    if(["menunggu","dp"].includes(b.status)) btns.push(`<button class="mini" onclick="setStatus('${b.id}','batal')">Batalkan</button>`);
+    btns.push(`<button class="mini" onclick="templateBookingId='${b.id}';renderTemplates()">Template WA</button>`);
+    return `<div class="card" style="margin-bottom:10px"><h3>${esc(b.id)} · ${esc(k?k.nama:b.kamarId)}
+      <span class="badge b-${b.status==="checkin"?"terisi":b.status==="batal"||b.status==="checkout"?"kosong":"dipesan"}">${STATUS_LABEL[b.status]}</span></h3>
+      <div class="note">${esc(b.nama)} · ${esc(b.wa)} · ${b.jumlahTamu} tamu<br>
+      ${fmtWaktu(b.mulai)} → ${fmtWaktu(b.selesai)} (${b.paketJam} jam)<br>
+      Harga ${rp(b.harga)} · DP ${rp(b.dp)} · deposit ${rp(b.deposit)}<br>Saringan: ${esc(b.penanda||'-')} (skor ${b.skor??'-'}/100) · pilihan bayar: ${esc(b.pilihanBayar||'dp')}<br>Admin: ${esc(b.adminKode||'langsung')} · status temu: ${esc(b.temuStatus||'belum')} · KTP ke satpam: ${b.ktpSatpam?'sudah':'belum'}${b.status==="menunggu"?`<br>Hold sampai ${fmtWaktu(holdSampaiBooking(b,cfg.holdMenit))} — lewat itu batal otomatis`:""}${b.risikoLabel==="Perlu verifikasi ketat"?`<br><span class="badge b-ketat">Perlu verifikasi ketat</span> ${esc((b.risikoAlasan||[]).join("; "))}`:""}</div>
+      <label>Kode akses (diisi manual admin)</label>
+      <input value="${esc(b.kodeAkses)}" placeholder="mis. 4821 / kunci di resepsionis" onchange="setKode('${b.id}',this.value)">
+      <div>${btns.join("")}</div></div>`;
+  }).join("") : '<p class="note">Tidak ada booking aktif. Booking kedaluwarsa/batal/selesai tetap tercatat di draft daftar tamu di atas.</p>';
+  renderTemplates();
+  renderConfigForm();
+}
+function setTemuAdmin(id,st){ if(!adminMasuk) return; const b=bookings.find(x=>x.id===id); if(b){b.temuStatus=st;save();render();} }
+function setKtpSatpam(id){ if(!adminMasuk) return; const b=bookings.find(x=>x.id===id); if(b){b.ktpSatpam=true;save();render();} }
+function setStatus(id,st){ if(!adminMasuk) return; const b=bookings.find(x=>x.id===id); if(b){b.status=st;save();render();} }
+function perpanjangHoldAdmin(id){ if(!adminMasuk) return; const b=bookings.find(x=>x.id===id);
+  if(perpanjangHold(b,Date.now(),cfg.holdMenit,cfg.holdMenit)){ save(); render(); } }
+function setKode(id,v){ if(!adminMasuk) return; const b=bookings.find(x=>x.id===id); if(b){b.kodeAkses=v.trim();save();renderTemplates();} }
+
+function templatesFor(b){
+  const k=kamarById(b.kamarId), sisa=b.harga-b.dp;
+  return {
+   "Konfirmasi + DP":`Halo ${b.nama}, reservasi Anda di ${cfg.namaUsaha} kami terima.\nKode booking: ${b.id}\nKamar: ${k?k.nama:b.kamarId}, paket ${b.paketJam} jam\nCheck-in: ${fmtWaktu(b.mulai)}\nCheck-out: ${fmtWaktu(b.selesai)}\nTotal: ${rp(b.harga)} · DP ${rp(b.dp)} + deposit ${rp(b.deposit)} = ${rp(b.dp+b.deposit)}\nKamar hanya di-hold sementara sampai ${fmtWaktu(holdSampaiBooking(b,cfg.holdMenit))}. Silakan transfer ke rekening yang kami kirim sebelum batas itu, lalu kirim bukti transfernya di sini. Kamar terkunci penuh setelah DP masuk; bila lewat batas, booking batal otomatis. Terima kasih.`,
+   "Verifikasi dan titik temu":`Halo ${b.nama}, booking ${b.id} di ${cfg.namaUsaha}. Titik temu kita di ${(cfg.titikTemu||{}).nama||"pos satpam"}. Patokan: ${(cfg.titikTemu||{}).patokan||""} Maps: ${(cfg.titikTemu||{}).mapsUrl||""}\nMohon bawa KTP fisik asli untuk diserahkan ke satpam; jangan unggah foto KTP ke website. Transfer DP ${rp(b.dp)} + deposit ${rp(b.deposit)} = ${rp(b.dp+b.deposit)} sebelum hold berakhir ${fmtWaktu(holdSampaiBooking(b,cfg.holdMenit))}, lalu kirim bukti transfernya. Bila lewat batas datang tanpa kabar, DP hangus. Terima kasih.`,
+   "Info grup admin":`BOOKING TRANSIT ${b.id}\nTamu: ${b.nama} (${b.wa})\nUnit: ${k?k.nama:b.kamarId} · ${fmtWaktu(b.mulai)} s.d. ${fmtWaktu(b.selesai)}\nAdmin penjemput: ${b.adminKode||"langsung"} · status temu: ${b.temuStatus||"belum"}\nHarga ${rp(b.harga)} · DP ${rp(b.dp)} · sisa ${rp(sisa)}\nTitik temu: ${(cfg.titikTemu||{}).nama||"pos satpam"}. KTP fisik ke satpam saat check-in.`,
+   "Pengingat check-in":`Halo ${b.nama}, mengingatkan check-in Anda di ${cfg.namaUsaha} pada ${fmtWaktu(b.mulai)} (kode ${b.id}).\nMohon bawa KTP fisik asli untuk diserahkan ke satpam, sisa pembayaran ${rp(sisa)} dibayar saat check-in. Sampai jumpa, hati-hati di jalan.`,
+   "Kode akses":`Halo ${b.nama}, pembayaran Anda sudah kami terima. Kode akses kamar ${k?k.nama:b.kamarId}: ${b.kodeAkses||"[ISI KODE AKSES DULU DI PANEL ADMIN]"}\nCheck-out maksimal ${fmtWaktu(b.selesai)}. Mohon jaga ketenangan & aturan gedung. Butuh bantuan, balas pesan ini.`,
+   "Terima kasih / check-out":`Halo ${b.nama}, terima kasih sudah menginap di ${cfg.namaUsaha}. Deposit ${rp(b.deposit)} kami kembalikan penuh setelah pengecekan kamar. Semoga perjalanan Anda lancar, kami tunggu kunjungan berikutnya.`
+  };
+}
+function renderTemplates(){
+  const b=bookings.find(x=>x.id===templateBookingId);
+  if(!b){ $("templates").innerHTML='<p class="note">Belum ada booking dipilih.</p>'; return; }
+  $("templates").innerHTML=Object.entries(templatesFor(b)).map(([judul,teks])=>`
+    <div class="card" style="margin-bottom:10px"><h3>${judul} — ${esc(b.id)}</h3><pre>${esc(teks)}</pre>
+    <button class="mini" onclick="salin(this)" data-teks="${esc(teks)}">Salin pesan</button>
+    <a href="https://wa.me/${b.wa}?text=${encodeURIComponent(teks)}" target="_blank" rel="noopener"><button class="mini">Kirim ke WA tamu</button></a></div>`).join("");
+}
+async function salin(btn){ try{ await navigator.clipboard.writeText(btn.dataset.teks); btn.textContent="Tersalin ✓"; }
+  catch(e){ btn.textContent="Gagal menyalin — salin manual"; } }
+
+/* ---------- konfigurasi ---------- */
+function renderConfigForm(){
+  $("cName").value=cfg.namaUsaha; $("cWa").value=cfg.waPengelola; $("cPin").value=pinTersimpan();
+  $("cDp").value=cfg.dpPersen; $("cDeposit").value=cfg.deposit; $("cRules").value=cfg.aturan;
+  $("cToleransi").value=cfg.toleransiDatangMenit??60; $("cBonus").value=cfg.bonusPerTamuCheckin??0;
+  $("cTitikNama").value=(cfg.titikTemu||{}).nama||""; $("cTitikPatokan").value=(cfg.titikTemu||{}).patokan||""; $("cTitikMaps").value=(cfg.titikTemu||{}).mapsUrl||"";
+  $("cHold").value=cfg.holdMenit??30; $("cMaksWa").value=cfg.maksBookingAktifPerWa??2;
+  $("cJeda").value=cfg.jedaSubmitDetik??60; $("cMinIsi").value=cfg.minIsiFormDetik??8;
+  if(document.activeElement!==$("cJson"))
+    $("cJson").value=JSON.stringify({kamar:cfg.kamar,paketJam:cfg.paketJam,admins:cfg.admins},null,2);
+}
+function saveConfig(){ if(!adminMasuk) return;
+  try{
+    const parsed=JSON.parse($("cJson").value);
+    if(!Array.isArray(parsed.kamar)||!parsed.kamar.length) throw new Error("daftar kamar kosong");
+    if(!pinValid($("cPin").value)) throw new Error("PIN admin harus 4–12 huruf/angka");
+    cfg={...cfg,adminPin:$("cPin").value.trim(),namaUsaha:$("cName").value.trim()||cfg.namaUsaha,
+      waPengelola:$("cWa").value.replace(/\D/g,""),dpPersen:Number($("cDp").value),
+      deposit:Number($("cDeposit").value),aturan:$("cRules").value,
+      holdMenit:Math.max(5,Number($("cHold").value)||30),
+      maksBookingAktifPerWa:Math.max(1,Number($("cMaksWa").value)||2),
+      jedaSubmitDetik:Math.max(0,Number($("cJeda").value)||0),
+      minIsiFormDetik:Math.max(0,Number($("cMinIsi").value)||0),
+      toleransiDatangMenit:Math.max(0,Number($("cToleransi").value)||0),
+      bonusPerTamuCheckin:Math.max(0,Number($("cBonus").value)||0),
+      titikTemu:{nama:$("cTitikNama").value.trim(),patokan:$("cTitikPatokan").value.trim(),mapsUrl:$("cTitikMaps").value.trim()},
+      kamar:parsed.kamar,paketJam:parsed.paketJam||[3,6,12,24],admins:parsed.admins||cfg.admins};
+    save(); $("cfgMsg").innerHTML='<div class="ok">Konfigurasi tersimpan di perangkat ini.</div>'; render();
+  }catch(e){ $("cfgMsg").innerHTML=`<div class="err">JSON tidak valid: ${esc(e.message)}</div>`; }
+}
+function resetAll(){ if(!adminMasuk) return; localStorage.removeItem(LS_CFG); localStorage.removeItem(LS_BOOK); localStorage.removeItem("primovia_transit_last_submit"); localStorage.removeItem(LS_TICKET); lastSubmitAt=0; formMulaiAt=Date.now();
+  cfg=structuredClone(CONFIG); bookings=seedDemo(); templateBookingId=null; save(); render(); }
+
+render();
+if(new URLSearchParams(location.search).get("admin")==="1") bukaLoginAdmin();
+</script>
+</body>
+</html>
