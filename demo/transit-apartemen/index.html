@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CRS Room — Demo Transit Apartemen by Primovia</title>
 <meta name="theme-color" content="#f6f1e8">
+<link rel="icon" type="image/svg+xml" href="img/logo-crs.svg">
+<link rel="apple-touch-icon" href="img/logo-crs.svg">
+<meta property="og:image" content="img/kamar-biru.svg">
 <meta property="og:type" content="website">
 <meta property="og:title" content="CRS Room — Demo Transit Apartemen by Primovia">
 <meta property="og:description" content="CRS Room, demo Primovia: booking transit apartemen resmi di Depok. Data contoh fiktif.">
@@ -475,6 +478,15 @@ footer{margin-top:var(--s6);padding:var(--s5) 5vw}
  .step b{font-size:var(--t3)}
 }
 @media(prefers-reduced-motion:reduce){.hero-figure,.galeri figure.karya-3{transform:none}}
+/* Logo CRS Room: huruf C hijau awan mega mendung, tampil bulat */
+.brand{display:flex;align-items:center;gap:10px}
+.logo-crs{width:42px;height:42px;border-radius:50%;object-fit:cover;flex:0 0 auto;border:1px solid var(--line);background:#fff}
+.footer-logo{width:55px;height:55px;border-radius:50%;object-fit:cover;border:1px solid var(--line);background:#fff;margin-bottom:13px}
+@media(max-width:640px){.logo-crs{width:36px;height:36px}}
+.room-foto{display:block;width:100%;height:auto;aspect-ratio:1.618/1;object-fit:cover;border-radius:2px;margin-bottom:var(--s3)}
+.galeri figure.karya-8{grid-column:1/-1}
+.galeri figure.karya-8 img{aspect-ratio:2.618/1}
+@media(max-width:760px){.galeri figure.karya-8 img{aspect-ratio:1.618/1}}
 </style>
 <script>(()=>{try{const t=localStorage.getItem('arief-theme');document.documentElement.dataset.theme=(t==='dark'||t==='light')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}})();</script>
 </head>
@@ -482,7 +494,7 @@ footer{margin-top:var(--s6);padding:var(--s5) 5vw}
 <a class="skip" href="#konten">Lewati ke isi</a>
 <header>
  <div class="header-in">
-  <div class="brand">
+  <div class="brand"><img class="logo-crs" src="img/logo-crs.svg" alt="Logo CRS Room" width="42" height="42">
   <h1><span id="bizName">CRS ROOM</span><span class="demo">DEMO</span></h1>
   </div>
   <nav class="mainnav" aria-label="Navigasi halaman">
@@ -506,7 +518,7 @@ footer{margin-top:var(--s6);padding:var(--s5) 5vw}
       <div class="chips" id="heroKeunggulan"></div>
       <div class="hero-aksi"><button class="act" onclick="document.getElementById('bookingCard').scrollIntoView({behavior:'smooth'})">Pesan Sekarang</button><a class="btn" href="#kamar">Lihat Kamar</a></div>
     </div>
-    <figure class="hero-figure lukisan"><img src="https://img.magicpin.com/lh3/lZ8KprQ4e8SYKJvbjjXPJYJhbYzUfPLno7Kr0FLRhpYqpg7s5licEsLP_XaRSyIpgezMydYvtYxwo22AgW5VBgGZRw" alt="Foto listing CRS Room Apartemen Margonda Residence 3 dari Google Maps" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'gal-fallback\'>Foto belum termuat</div>'"><figcaption><b>CRS Room, Margonda Residence 3</b><span>Foto listing Google Maps · DEMO contoh</span></figcaption></figure>
+    <figure class="hero-figure lukisan"><img src="img/kamar-biru.svg" alt="Kamar CRS Room dengan bed biru dan lukisan kuda putih" fetchpriority="high" decoding="async" onerror="this.outerHTML='<div class=\'gal-fallback\'>Foto belum termuat</div>'"><figcaption><b>CRS Room, Margonda Residence 3</b><span>Foto CRS Room · DEMO contoh</span></figcaption></figure>
     </div>
 
     <div class="sec"><p class="kicker">Cara pesan</p><h2 id="alur">Empat langkah</h2>
@@ -522,7 +534,7 @@ footer{margin-top:var(--s6);padding:var(--s5) 5vw}
 
     <div class="sec"><p class="kicker">Galeri</p><h2>Galeri</h2>
     <div class="galeri" id="galeri"></div>
-    <p class="note">Foto pertama dari listing CRS Room di Google Maps (DEMO contoh). Foto lain foto contoh apartemen (Unsplash), bukan foto CRS Room. Lihat foto &amp; ulasan asli di <a href="https://share.google/LnOdYE7AelOC11ROo" target="_blank" rel="noopener">Google Maps</a>.</p></div>
+    <p class="note">Semua foto di galeri ini foto CRS Room (DEMO contoh). Lihat ulasan asli di <a href="https://share.google/LnOdYE7AelOC11ROo" target="_blank" rel="noopener">Google Maps</a>.</p></div>
 
     <div class="sec"><p class="kicker">Kamar</p><h2 id="kamar">Pilih kamar</h2>
     <div class="filterbar" role="group" aria-label="Saring kamar">
@@ -572,7 +584,7 @@ footer{margin-top:var(--s6);padding:var(--s5) 5vw}
   <section id="viewAdmin" class="hidden"></section>
 </main>
 <footer><div class="footer-in">
-  <div><div class="footer-brand">CRS Room by Primovia</div>
+  <div><img class="footer-logo" src="img/logo-crs.svg" alt="Logo CRS Room" width="55" height="55" loading="lazy"><div class="footer-brand">CRS Room by Primovia</div>
   <p>Cynthia · Renaldi · Satria</p>
   <p>Demo by Primovia · data contoh fiktif, tersimpan di perangkat ini.</p></div>
   <button onclick="bukaLoginAdmin()">Admin</button>
@@ -595,14 +607,14 @@ const CONFIG = {
   fasilitasUmum: ["Akses 24 jam","Belakang D'Mall","Kolam renang","Keamanan 24 jam","Access card","Laundry","ATM center"], // fasilitas gedung Margonda Residence 3 (listing publik)
   lokasi: "Margonda Residence 3, Jl. Margonda Raya Kav. 88, Kemiri Muka, Beji, Depok 16423 — belakang D'Mall. Rating listing 5,0 dari 9 ulasan online.", // alamat publik listing crs room_id di Google Maps
   galeri: [
-    {label:"CRS Room", ket:"Foto listing Google Maps · DEMO contoh", alt:"Foto listing CRS Room Apartemen Margonda Residence 3 dari Google Maps",
-     src:"https://img.magicpin.com/lh3/lZ8KprQ4e8SYKJvbjjXPJYJhbYzUfPLno7Kr0FLRhpYqpg7s5licEsLP_XaRSyIpgezMydYvtYxwo22AgW5VBgGZRw"},
-    {label:"Studio", ket:"Foto contoh (Unsplash), bukan CRS Room", alt:"Foto contoh ruang studio apartemen",
-     src:"https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80"},
-    {label:"Kamar tidur", ket:"Foto contoh (Unsplash), bukan CRS Room", alt:"Foto contoh kamar tidur apartemen",
-     src:"https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=800&q=80"},
-    {label:"Kamar mandi", ket:"Foto contoh (Unsplash), bukan CRS Room", alt:"Foto contoh kamar mandi apartemen",
-     src:"https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=800&q=80"}
+    {label:"Kamar biru", ket:"Foto CRS Room · DEMO contoh", alt:"Kamar CRS Room bed biru lukisan kuda putih lampu lantai", src:"img/kamar-biru.svg"},
+    {label:"Studio oranye", ket:"Foto CRS Room · DEMO contoh", alt:"Studio CRS Room oranye abu TV dapur lemari cermin", src:"img/studio-oranye.svg"},
+    {label:"Gedung", ket:"Foto CRS Room · DEMO contoh", alt:"Gedung apartemen Margonda Residence 3 dari bawah", src:"img/gedung.svg"},
+    {label:"Kamar mandi", ket:"Foto CRS Room · DEMO contoh", alt:"Kamar mandi CRS Room shower wastafel toilet", src:"img/kamar-mandi.svg"},
+    {label:"Kamar motif", ket:"Foto CRS Room · DEMO contoh", alt:"Kamar CRS Room oranye wallpaper motif handuk biru", src:"img/kamar-motif.svg"},
+    {label:"Studio krem", ket:"Foto CRS Room · DEMO contoh", alt:"Studio CRS Room krem meja TV kulkas mini AC", src:"img/studio-krem.svg"},
+    {label:"Kamar balkon", ket:"Foto CRS Room · DEMO contoh", alt:"Kamar CRS Room cokelat sofa oranye balkon", src:"img/kamar-balkon.svg"},
+    {label:"Kamar hitam", ket:"Foto CRS Room · DEMO contoh", alt:"Kamar CRS Room hitam sofa oranye jendela", src:"img/kamar-hitam.svg"}
   ],
   faq: [
     ["Cara pesan?","Pilih kamar & jam, isi data, kirim ke WhatsApp. Kamar terkunci setelah DP masuk."],
@@ -621,11 +633,11 @@ const CONFIG = {
   deposit: 100000,                       // Rp, dikembalikan saat check-out bila kamar utuh
   aturan: "Bawa KTP fisik asli, serahkan ke satpam. Tamu maks sesuai kapasitas. Dilarang melanggar hukum & aturan gedung. Check-out tepat waktu. Deposit kembali bila kamar utuh.",
   kamar: [
-    { id:"A101", nama:"Kamar A101 — Studio", tipe:"Studio, lantai 1", fasilitas:"AC, TV, Wi-Fi, kamar mandi dalam, air panas", maksTamu:2,
+    { id:"A101", foto:"img/studio-oranye.svg", nama:"Kamar A101 — Studio", tipe:"Studio, lantai 1", fasilitas:"AC, TV, Wi-Fi, kamar mandi dalam, air panas", maksTamu:2,
       sewaBulanan:1800000, harga:{ "3":90000, "6":140000, "12":200000, "24":300000 } },
-    { id:"A102", nama:"Kamar A102 — Studio", tipe:"Studio, lantai 1", fasilitas:"AC, TV, Wi-Fi, kamar mandi dalam", maksTamu:2,
+    { id:"A102", foto:"img/studio-krem.svg", nama:"Kamar A102 — Studio", tipe:"Studio, lantai 1", fasilitas:"AC, TV, Wi-Fi, kamar mandi dalam", maksTamu:2,
       sewaBulanan:1600000, harga:{ "3":80000, "6":125000, "12":180000, "24":270000 } },
-    { id:"B205", nama:"Kamar B205 — Deluxe", tipe:"1BR, lantai 2", fasilitas:"AC, TV 43\", Wi-Fi, dapur mini, balkon, kamar mandi dalam", maksTamu:3,
+    { id:"B205", foto:"img/kamar-balkon.svg", nama:"Kamar B205 — Deluxe", tipe:"1BR, lantai 2", fasilitas:"AC, TV 43\", Wi-Fi, dapur mini, balkon, kamar mandi dalam", maksTamu:3,
       sewaBulanan:2400000, harga:{ "3":130000, "6":200000, "12":290000, "24":420000 } }
   ],
   paketJam: [3,6,12,24],
@@ -652,6 +664,8 @@ if((cfg.fasilitasUmum||[]).includes("Air mineral")) cfg.fasilitasUmum=CONFIG.fas
 if((cfg.keunggulan||[]).length>3) cfg.keunggulan=CONFIG.keunggulan;
 if((cfg.faq||[]).some(([,a])=>(a||"").length>110)) cfg.faq=CONFIG.faq;
 if((cfg.aturan||"").length>220) cfg.aturan=CONFIG.aturan;
+if(!Array.isArray(cfg.galeri)||cfg.galeri.some(x=>!x||typeof x!=="object"||/^https?:/.test(x.src||""))) cfg.galeri=CONFIG.galeri; // galeri lama (listing/Unsplash) diganti foto CRS Room
+(cfg.kamar||[]).forEach(k=>{const d=CONFIG.kamar.find(x=>x.id===k.id); if(d&&!k.foto) k.foto=d.foto});
 let bookings = load(LS_BOOK) || seedDemo();
 function load(k){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):null }catch(e){ return null } }
 function save(){ localStorage.setItem(LS_CFG,JSON.stringify(cfg)); localStorage.setItem(LS_BOOK,JSON.stringify(bookings)); }
@@ -919,7 +933,7 @@ function render(){
     const st = statusKamar(bookings,k.id,now,cfg.holdMenit);
     const label = {kosong:"Kosong",terisi:"Terisi",dipesan:"Ada pesanan",hold:"Di-hold"}[st];
     const harga = cfg.paketJam.map(j=>`<li><span>${j} jam</span><b>${rp(hitungHarga(k,j))}</b></li>`).join("");
-    return `<div class="card" data-status="${st}" data-maks="${k.maksTamu}"><h3>${esc(k.nama)} <span class="badge b-${st}">${label}</span></h3>
+    return `<div class="card" data-status="${st}" data-maks="${k.maksTamu}">${k.foto?`<img class="room-foto" src="${esc(k.foto)}" alt="Foto ${esc(k.nama)} CRS Room" loading="lazy" decoding="async">`:""}<h3>${esc(k.nama)} <span class="badge b-${st}">${label}</span></h3>
       <div class="note">${esc(k.tipe)} · maks ${k.maksTamu} tamu<br>${esc(k.fasilitas)}</div>
       <ul class="room-facts">${harga}</ul>
       <div class="room-cta"><button type="button" class="mini" onclick="pilihKamar('${esc(k.id)}')">Pilih kamar</button></div></div>`;

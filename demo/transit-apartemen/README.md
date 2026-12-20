@@ -137,3 +137,26 @@ Token golden ratio yang dipakai:
   motion pelan senyap (mati di prefers-reduced-motion).
 - HP tetap: tanpa overflow horizontal, tombol besar zona jempol,
   sticky booking, form ringkas; foto hero/galeri besar selebar layar.
+
+## Foto CRS Room + logo (20 Des 2026 malam)
+
+Arief mengirim 8 foto CRS Room + logo. Foto disimpan di `img/`
+(kamar-biru, studio-oranye, gedung, kamar-mandi, kamar-motif,
+studio-krem, kamar-balkon, kamar-hitam; maks lebar 1600px, JPEG
+kualitas 82) dan menggantikan foto listing/Unsplash sebelumnya:
+hero lukisan besar memakai kamar biru lukisan kuda putih, galeri
+golden-ratio asimetris memakai kedelapan foto, katalog kamar memakai
+foto studio oranye / studio krem / kamar balkon. Caption jujur
+"Foto CRS Room · DEMO contoh". Galeri lama yang tersimpan di
+localStorage perangkat otomatis dimigrasi ke foto baru.
+
+Logo CRS Room (huruf C hijau dengan awan batik mega mendung di
+lingkaran putih, dari Arief) disimpan `img/logo-crs.jpg` (crop
+persegi tengah 512px, desain tidak diubah), tampil bulat di header
+di samping CRS ROOM, di footer, dan sebagai favicon/apple-touch-icon.
+
+Catatan teknis push: connector GitHub snapshot hanya menerima file
+teks UTF-8 (JPEG biner ditolak), jadi foto yang dipush ke repo adalah
+bungkus SVG teks `img/*.svg` berisi data URI JPEG yang sama
+(lebar maks 1200px, kualitas 76); file `img/*.jpg` sumber tetap ada
+di folder proyek lokal. Di browser foto tampil normal sebagai gambar.
