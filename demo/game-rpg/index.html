@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Penguasa Makam Arkanum — Prototipe Map RPG 3D</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{position:fixed;inset:0;margin:0;height:100dvh;width:100%;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;background:#9fd3e8;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#17202a;touch-action:none}
+  canvas.webgl{position:fixed;inset:0;z-index:0;display:block;width:100%;height:100%;touch-action:none}
+  .hud{position:fixed;z-index:5;pointer-events:none}
+  #title{top:calc(10px + env(safe-area-inset-top));left:12px;background:rgba(18,24,32,.72);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:10px 12px;max-width:min(360px,58vw);backdrop-filter:blur(6px)}
+  #title h1{font-size:17px;margin:0 0 3px;letter-spacing:.2px}
+  #title p{font-size:12px;line-height:1.35;margin:0;opacity:.9}
+  #quest{top:calc(10px + env(safe-area-inset-top));right:12px;width:min(300px,42vw);background:rgba(255,250,235,.92);border:2px solid #8a6d3b;border-radius:14px;padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+  #quest b{font-size:13px;color:#5b4217}#quest div{font-size:13px;line-height:1.4;margin-top:3px}
+  #rep{margin-top:7px;font-size:12px;font-weight:700;color:#31572c}
+  #minimapWrap{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));background:rgba(18,24,32,.72);border-radius:16px;padding:7px;color:#fff;text-align:center;font-size:11px}
+  #minimap{display:block;width:132px;height:132px;border-radius:10px;background:#79a85b}
+  #toast{left:50%;bottom:calc(118px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(18,24,32,.86);color:#fff;padding:10px 14px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .25s;white-space:nowrap;max-width:92vw;text-overflow:ellipsis;overflow:hidden}
+  #help{left:12px;bottom:calc(12px + env(safe-area-inset-bottom));background:rgba(18,24,32,.66);color:#fff;border-radius:12px;padding:8px 10px;font-size:12px;line-height:1.45}
+  /* Touch controls */
+  #touch{position:fixed;inset:0;z-index:6;pointer-events:none;display:none}
+  body.touch #touch{display:block}
+  @media (pointer:coarse),(max-width:900px){#touch{display:block}#help{display:none}}
+  body.touch #help{display:none}
+  #joyBase{position:absolute;left:calc(18px + env(safe-area-inset-left));bottom:calc(26px + env(safe-area-inset-bottom));width:142px;height:142px;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.55);pointer-events:auto;touch-action:none}
+  #joyKnob{position:absolute;left:50%;top:50%;width:54px;height:54px;border-radius:50%;background:rgba(20,28,38,.78);border:2px solid #fff;transform:translate(-50%,-50%)}
+  .tbtn{position:absolute;pointer-events:auto;touch-action:none;border:2px solid rgba(255,255,255,.75);background:rgba(20,28,38,.72);color:#fff;border-radius:50%;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;user-select:none}
+  .tbtn:active{background:rgba(49,87,44,.9)}
+  #btnJump{right:calc(20px + env(safe-area-inset-right));bottom:calc(124px + env(safe-area-inset-bottom));width:80px;height:80px}
+  #btnAct{right:calc(112px + env(safe-area-inset-right));bottom:calc(30px + env(safe-area-inset-bottom));width:88px;height:88px;background:rgba(138,109,59,.85)}
+  #btnRun{right:calc(20px + env(safe-area-inset-right));bottom:calc(30px + env(safe-area-inset-bottom));width:76px;height:76px}
+  #camHint{position:absolute;right:calc(16px + env(safe-area-inset-right));bottom:calc(196px + env(safe-area-inset-bottom));color:#fff;background:rgba(18,24,32,.55);padding:5px 8px;border-radius:999px;font-size:11px}
+  @media (max-width:640px){
+    #title{max-width:52vw;padding:8px 10px}#title h1{font-size:14px}#title p{display:none}
+    #quest{width:44vw;padding:8px 10px}#quest div{font-size:12px}
+    #minimap{width:96px;height:96px}#minimapWrap{bottom:calc(190px + env(safe-area-inset-bottom));right:10px}
+    #toast{bottom:calc(196px + env(safe-area-inset-bottom));font-size:13px}
+  }
+  #loading{position:fixed;inset:0;z-index:20;background:#17202a;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
+  #loading h2{margin:0;font-size:24px}#loading p{margin:0;line-height:1.5;max-width:420px}
+  #startBtn{pointer-events:auto;touch-action:manipulation;border:0;border-radius:999px;background:#d8a928;color:#17202a;font-size:18px;font-weight:900;padding:16px 34px;min-width:190px;min-height:58px}
+  #startBtn:disabled{opacity:.55}
+</style>
+</head>
+<body>
+<div class="hud" id="title"><h1>Penguasa Makam Arkanum</h1><p>Prototipe cek map RPG 3D original. Jelajahi makam, desa, kota, hutan, sungai, dan gunung.</p></div>
+<div class="hud" id="quest"><b>Quest pertama: Kenali Wilayahmu</b><div id="questText">Pergi ke Desa Luma di barat, lalu tekan F / tombol AKSI di dekat papan desa.</div><div id="rep">Reputasi: 0 · Bawahan setia: 3</div></div>
+<div class="hud" id="help">WASD jalan · Shift lari · Spasi lompat<br>Drag mouse kamera · Scroll zoom · F interaksi</div>
+<div class="hud" id="minimapWrap"><canvas id="minimap" width="264" height="264"></canvas>Peta Arkanum</div>
+<div class="hud" id="toast"></div>
+<div id="loading"><h2>Penguasa Makam Arkanum</h2><p id="loadText">Memuat game 3D… pastikan internet aktif. Di HP: joystick kiri untuk jalan, geser layar kanan untuk kamera.</p><button id="startBtn" disabled>MEMUAT…</button></div>
+<div id="touch">
+  <div id="joyBase"><div id="joyKnob"></div></div>
+  <div id="camHint">Geser layar kanan: kamera</div>
+  <button type="button" class="tbtn" id="btnJump" aria-label="Lompat">LOMPAT</button>
+  <button type="button" class="tbtn" id="btnAct" aria-label="Interaksi">AKSI</button>
+  <button type="button" class="tbtn" id="btnRun" aria-label="Lari">LARI</button>
+</div>
+
+<script>
+(function(){
+var loadText=document.getElementById('loadText'),startBtn=document.getElementById('startBtn');
+window.addEventListener('error',function(e){ if(loadText&&document.getElementById('loading').style.display!=='none'){loadText.textContent='Game gagal dimuat: '+(e.message||'error')+'. Coba buka di Chrome Android, aktifkan internet, lalu refresh.'; startBtn.textContent='COBA LAGI'; startBtn.disabled=false; startBtn.onclick=function(){location.reload();};}});
+document.addEventListener('touchmove',function(e){e.preventDefault();},{passive:false});
+document.addEventListener('gesturestart',function(e){e.preventDefault();});
+var cdns=[
+ 'https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js',
+ 'https://unpkg.com/three@0.158.0/build/three.min.js',
+ 'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js'
+];
+function loadThree(i){
+ if(window.THREE){ready();return;}
+ if(i>=cdns.length){loadText.textContent='Three.js gagal dimuat dari semua CDN. Internet mungkin mati/diblokir. Sambungkan internet lalu tekan COBA LAGI.';startBtn.textContent='COBA LAGI';startBtn.disabled=false;startBtn.onclick=function(){location.reload();};return;}
+ var sc=document.createElement('script');sc.src=cdns[i];sc.onload=function(){window.THREE?ready():loadThree(i+1);};sc.onerror=function(){loadThree(i+1);};document.head.appendChild(sc);
+}
+function ready(){
+ loadText.textContent='Siap. Tekan MULAI, lalu pakai joystick kiri untuk jalan dan geser layar kanan untuk kamera.';
+ startBtn.textContent='▶ MULAI MAIN';startBtn.disabled=false;
+ startBtn.onclick=function(){document.getElementById('loading').style.display='none';document.body.classList.add('touch');try{initGame();}catch(err){document.getElementById('loading').style.display='flex';loadText.textContent='Error saat memulai: '+err.message;startBtn.textContent='COBA LAGI';startBtn.onclick=function(){location.reload();};}};
+}
+function initGame(){
+const THREE=window.THREE;
+
+const isTouch = matchMedia('(pointer:coarse)').matches || 'ontouchstart' in window || navigator.maxTouchPoints>0 || innerWidth<900;
+if (isTouch) document.body.classList.add('touch');
+
+const renderer = new THREE.WebGLRenderer({antialias:!isTouch, powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio, isTouch ? 1.5 : 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = !isTouch;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.domElement.className = 'webgl';
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x9fd3e8);
+scene.fog = new THREE.Fog(0x9fd3e8, 90, 230);
+
+const camera = new THREE.PerspectiveCamera(55, innerWidth/innerHeight, .1, 500);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x4d7c4d, 1.65));
+const sun = new THREE.DirectionalLight(0xfff2cf, 2.4);
+sun.position.set(55, 80, 35);
+sun.castShadow = !isTouch;
+sun.shadow.mapSize.set(1024,1024);
+sun.shadow.camera.left=-90; sun.shadow.camera.right=90; sun.shadow.camera.top=90; sun.shadow.camera.bottom=-90;
+scene.add(sun);
+
+const M = {
+  grass:new THREE.MeshStandardMaterial({color:0x6fae56,roughness:1}),
+  darkGrass:new THREE.MeshStandardMaterial({color:0x4e8a45,roughness:1}),
+  road:new THREE.MeshStandardMaterial({color:0xc9a86a,roughness:1}),
+  water:new THREE.MeshStandardMaterial({color:0x3d9bc4,roughness:.25,metalness:.05,transparent:true,opacity:.88}),
+  stone:new THREE.MeshStandardMaterial({color:0x8d9299,roughness:.9}),
+  darkStone:new THREE.MeshStandardMaterial({color:0x454b54,roughness:.95}),
+  wood:new THREE.MeshStandardMaterial({color:0x7a4b2a,roughness:1}),
+  wall:new THREE.MeshStandardMaterial({color:0xf1dfbd,roughness:1}),
+  roof:new THREE.MeshStandardMaterial({color:0xa84f35,roughness:1}),
+  roofBlue:new THREE.MeshStandardMaterial({color:0x315f7d,roughness:1}),
+  leaf:new THREE.MeshStandardMaterial({color:0x2f7d3b,roughness:1}),
+  pine:new THREE.MeshStandardMaterial({color:0x1f6338,roughness:1}),
+  trunk:new THREE.MeshStandardMaterial({color:0x5d3b22,roughness:1}),
+  mountain:new THREE.MeshStandardMaterial({color:0x77808a,roughness:1,flatShading:true}),
+  snow:new THREE.MeshStandardMaterial({color:0xffffff,roughness:.8,flatShading:true}),
+  gold:new THREE.MeshStandardMaterial({color:0xd8a928,roughness:.35,metalness:.55}),
+  cloak:new THREE.MeshStandardMaterial({color:0x20242e,roughness:.85}),
+  skin:new THREE.MeshStandardMaterial({color:0xe8b48c,roughness:.8}),
+  teal:new THREE.MeshStandardMaterial({color:0x1f8a7a,roughness:.8}),
+  purple:new THREE.MeshStandardMaterial({color:0x5b3a8e,roughness:.8}),
+  red:new THREE.MeshStandardMaterial({color:0x9e2f35,roughness:.8}),
+};
+const colliders=[]; // {x,z,r}
+function mesh(geo,mat,x=0,y=0,z=0,parent=scene){
+  const m=new THREE.Mesh(geo,mat); m.position.set(x,y,z);
+  m.castShadow=!isTouch; m.receiveShadow=true; parent.add(m); return m;
+}
+function box(w,h,d,mat,x,y,z,parent=scene){return mesh(new THREE.BoxGeometry(w,h,d),mat,x,y,z,parent)}
+function cyl(rt,rb,h,mat,x,y,z,seg=14,parent=scene){return mesh(new THREE.CylinderGeometry(rt,rb,h,seg),mat,x,y,z,parent)}
+function cone(r,h,mat,x,y,z,seg=18,parent=scene){return mesh(new THREE.ConeGeometry(r,h,seg),mat,x,y,z,parent)}
+function label(text,x,y,z,color='#ffffff'){
+  const c=document.createElement('canvas'); c.width=512; c.height=112;
+  const g=c.getContext('2d');
+  g.fillStyle='rgba(18,24,32,.72)'; if(g.roundRect){g.beginPath();g.roundRect(36,18,440,76,24);g.fill();}else{g.fillRect(36,18,440,76);}
+  g.font='700 42px system-ui'; g.textAlign='center'; g.textBaseline='middle'; g.fillStyle=color;
+  g.fillText(text,256,58);
+  const tex=new THREE.CanvasTexture(c); tex.colorSpace=THREE.SRGBColorSpace;
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:false}));
+  s.position.set(x,y,z); s.scale.set(15,3.3,1); scene.add(s); return s;
+}
+
+/* Ground with gentle color patches */
+const ground=mesh(new THREE.CircleGeometry(118,72),M.grass,0,0,0);
+ground.rotation.x=-Math.PI/2; ground.castShadow=false;
+for(let i=0;i<70;i++){
+  const a=Math.random()*Math.PI*2, r=18+Math.random()*92;
+  const p=mesh(new THREE.CircleGeometry(3+Math.random()*7,20),M.darkGrass,Math.cos(a)*r,.015,Math.sin(a)*r);
+  p.rotation.x=-Math.PI/2; p.castShadow=false;
+}
+/* Roads: tomb -> village -> city, tomb -> forest */
+function road(x1,z1,x2,z2,w=4.2){
+  const dx=x2-x1,dz=z2-z1,len=Math.hypot(dx,dz);
+  const r=box(w,.08,len,M.road,(x1+x2)/2,.045,(z1+z2)/2);
+  r.rotation.y=Math.atan2(dx,dz); r.castShadow=false; return r;
+}
+road(0,18,-48,-8); road(-48,-8,52,-24); road(0,18,8,-58); road(52,-24,68,34,3.6);
+/* River: segmented blue ribbon east side + bridge */
+for(let i=0;i<26;i++){
+  const z=-105+i*8.4, x=34+Math.sin(i*.55)*9;
+  const seg=box(7,.07,9.5,M.water,x,.06,z); seg.rotation.y=Math.cos(i*.55)*.28; seg.castShadow=false;
+}
+const bridge=box(13,.55,5,M.wood,35,.55,-17); bridge.rotation.y=.12;
+for(const dx of [-5.8,5.8]) box(.45,1.2,5,M.wood,35+dx,1.05,-17);
+
+/* Tomb of Arkanum (center-south) */
+const tomb=new THREE.Group(); tomb.position.set(0,0,24); scene.add(tomb);
+box(30,1.2,24,M.stone,0,.6,0,tomb);
+box(24,1.2,19,M.darkStone,0,1.75,0,tomb);
+box(17,5,14,M.darkStone,0,4.8,0,tomb);
+const tombRoof=cone(12.5,6,M.darkStone,0,10.3,0,4,tomb); tombRoof.rotation.y=Math.PI/4; tombRoof.scale.z=.78;
+cyl(1.1,1.5,6,M.gold,0,15.4,0,12,tomb);
+mesh(new THREE.SphereGeometry(1.35,20,14),M.gold,0,18.8,0,tomb);
+box(4.6,6.4,.5,new THREE.MeshStandardMaterial({color:0x11151c}),0,4.2,-7.25,tomb);
+for(const x of [-10,-6.5,6.5,10]){ cyl(.65,.8,7,M.stone,x,4.6,-9.5,12,tomb); box(1.8,.7,1.8,M.gold,x,8.35,-9.5,tomb); }
+for(const x of [-13,13]) for(const z of [-10,10]){ cyl(.35,.5,4.6,M.darkStone,x,2.3,z,10,tomb); mesh(new THREE.SphereGeometry(.62,14,10),M.teal,x,5,z,tomb); }
+label('Makam Arkanum',0,23,24,'#ffe08a'); colliders.push({x:0,z:24,r:13});
+
+/* Houses */
+function house(x,z,ry=0,roofMat=M.roof,scale=1){
+  const g=new THREE.Group(); g.position.set(x,0,z); g.rotation.y=ry; g.scale.setScalar(scale); scene.add(g);
+  box(6,3.6,5,M.wall,0,1.8,0,g);
+  const r=cone(4.7,2.6,roofMat,0,4.9,0,4,g); r.rotation.y=Math.PI/4; r.scale.z=.82;
+  box(1.25,2.25,.18,M.wood,0,1.15,-2.58,g);
+  box(1.05,1.05,.16,M.gold,-1.7,2.15,-2.58,g);
+  box(1.05,1.05,.16,M.gold,1.7,2.15,-2.58,g);
+  colliders.push({x,z,r:3.7*scale}); return g;
+}
+/* Village Luma (west) */
+const villagePos=[[-58,-14],[-49,-18],[-41,-13],[-56,-2],[-44,1],[-51,7]];
+villagePos.forEach((p,i)=>house(p[0],p[1],(i%3-1)*.35,M.roof,.92));
+cyl(2.2,2.5,1.1,M.stone,-49,.55,-8,18); cyl(.18,.18,3.4,M.wood,-49,2.4,-8,8);
+const wellRoof=cone(2.8,1.2,M.roof,-49,4.5,-8,4); wellRoof.rotation.y=Math.PI/4;
+label('Desa Luma',-49,10,-8,'#d8ffd0'); colliders.push({x:-49,z:-8,r:3});
+/* Small city Briven (east) */
+const cityPos=[[58,-34],[68,-30],[60,-20],[72,-16],[55,-10],[76,-28],[66,-40]];
+cityPos.forEach((p,i)=>house(p[0],p[1],(i%4-1.5)*.22,i%2?M.roofBlue:M.roof,1.18));
+box(7,11,7,M.stone,66,5.5,-24); cone(5.6,4,M.roofBlue,66,13,-24,4).rotation.y=Math.PI/4;
+cyl(.8,1,4,M.gold,66,16.8,-24,10); colliders.push({x:66,z:-24,r:5.2});
+box(18,3.2,1.2,M.stone,66,1.6,-45); box(1.2,3.2,18,M.stone,48,1.6,-28);
+label('Kota Kecil Briven',66,21,-24,'#cfe8ff');
+
+/* Forest + trees everywhere (lightweight shared geometry/material) */
+const trunkGeo=new THREE.CylinderGeometry(.28,.42,2.2,7);
+const leafGeo=new THREE.ConeGeometry(1.75,4.6,9);
+const ballGeo=new THREE.SphereGeometry(1.75,10,8);
+function tree(x,z,s=1,pine=true){
+  const t=mesh(trunkGeo,M.trunk,x,1.1*s,z); t.scale.setScalar(s);
+  const c=mesh(pine?leafGeo:ballGeo,pine?M.pine:M.leaf,x,(pine?4.2:3.8)*s,z); c.scale.setScalar(s);
+}
+let placed=0;
+while(placed<170){
+  const a=Math.random()*Math.PI*2, r=24+Math.random()*88;
+  let x=Math.cos(a)*r, z=Math.sin(a)*r;
+  if(placed<95){ x=-18-Math.random()*62; z=-42-Math.random()*48; } // dense NW forest
+  if(Math.hypot(x,z-24)<20||Math.hypot(x+49,z+8)<16||Math.hypot(x-66,z+24)<19) continue;
+  if(Math.abs(x-(34+Math.sin((z+105)/8.4*.55)*9))<6) continue;
+  tree(x,z,.8+Math.random()*.9,Math.random()<.68); placed++;
+}
+label('Hutan Rimbun',-48,13,-62,'#bfffc4');
+/* Mountains north/east rim */
+for(const [x,z,h,r] of [[-78,-88,34,24],[-38,-102,42,29],[4,-106,36,25],[86,-72,38,27],[98,-18,30,22],[-102,28,28,21]]){
+  cone(r,h,M.mountain,x,h/2,z,7);
+  cone(r*.38,h*.36,M.snow,x,h*.84,z,7);
+  colliders.push({x,z,r:r*.72});
+}
+label('Pegunungan Utara',-8,34,-96,'#ffffff');
+/* Clouds */
+for(let i=0;i<14;i++){
+  const g=new THREE.Group(); g.position.set(-100+Math.random()*200,34+Math.random()*16,-100+Math.random()*200); scene.add(g);
+  const cm=new THREE.MeshStandardMaterial({color:0xffffff,roughness:1,transparent:true,opacity:.88});
+  for(let j=0;j<4;j++){const s=mesh(new THREE.SphereGeometry(3+Math.random()*3,12,8),cm,j*3.4-5,Math.random(),Math.random()*2,g);s.scale.y=.45;s.castShadow=false;}
+}
+
+/* Characters */
+function character(cloakMat,scale=1){
+  const g=new THREE.Group();
+  const body=mesh(new THREE.CapsuleGeometry(.62,1.05,6,14),cloakMat,0,1.35,0,g);
+  const skirt=cone(1.0,1.7,cloakMat,0,.85,0,16,g); skirt.rotation.x=Math.PI;
+  mesh(new THREE.SphereGeometry(.48,18,14),M.skin,0,2.55,0,g);
+  const hood=cone(.68,1.05,cloakMat,0,2.95,.08,16,g);
+  const staff=cyl(.055,.055,2.7,M.wood,.82,1.55,-.15,8,g); staff.rotation.z=.12;
+  mesh(new THREE.SphereGeometry(.24,14,10),M.teal,.98,2.95,-.15,g);
+  g.scale.setScalar(scale); scene.add(g); return g;
+}
+const player=character(M.cloak,1.05); player.position.set(0,0,8);
+const retainers=[character(M.teal,.92),character(M.purple,.92),character(M.red,.92)];
+retainers.forEach((r,i)=>r.position.set(-3+i*3,0,12));
+/* NPC villagers / citizens */
+const npcs=[];
+for(let i=0;i<10;i++){
+  const n=character(i%2?M.teal:M.purple,.82);
+  const base=i<5?[-49,-8]:[64,-24];
+  n.position.set(base[0]+(Math.random()-.5)*18,0,base[1]+(Math.random()-.5)*16);
+  n.userData={base,phase:Math.random()*10}; npcs.push(n);
+}
+/* Quest marker */
+const marker=cone(1.1,2.4,M.gold,-49,6.5,-8,4); marker.rotation.x=Math.PI;
+const ring=mesh(new THREE.TorusGeometry(3.2,.14,8,40),M.gold,-49,.18,-8); ring.rotation.x=Math.PI/2;
+
+/* Input */
+const keys={}; let joyX=0,joyY=0,touchRun=false;
+addEventListener('keydown',e=>{keys[e.code]=true; if(e.code==='Space')e.preventDefault(); if(e.code==='KeyF')interact();});
+addEventListener('keyup',e=>keys[e.code]=false);
+let yaw=.15,pitch=.42,dist=isTouch?24:21,dragging=false,lastX=0,lastY=0,camTouchId=null;
+renderer.domElement.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='touch' && e.clientX<innerWidth*.45) return;
+  dragging=true; lastX=e.clientX; lastY=e.clientY; camTouchId=e.pointerId;
+  try{renderer.domElement.setPointerCapture(e.pointerId);}catch(_){}
+});
+renderer.domElement.addEventListener('pointermove',e=>{
+  if(!dragging||e.pointerId!==camTouchId)return;
+  yaw-=(e.clientX-lastX)*.006; pitch=THREE.MathUtils.clamp(pitch+(e.clientY-lastY)*.005,.12,1.15);
+  lastX=e.clientX; lastY=e.clientY;
+});
+const endDrag=e=>{if(e.pointerId===camTouchId){dragging=false;camTouchId=null;}};
+renderer.domElement.addEventListener('pointerup',endDrag);
+renderer.domElement.addEventListener('pointercancel',endDrag);
+addEventListener('wheel',e=>{dist=THREE.MathUtils.clamp(dist+Math.sign(e.deltaY)*2,11,38)},{passive:true});
+addEventListener('resize',()=>{
+  camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight);
+});
+
+/* Virtual joystick */
+const joyBase=document.getElementById('joyBase'),joyKnob=document.getElementById('joyKnob');
+let joyId=null;
+function setJoy(e){
+  const r=joyBase.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  let dx=e.clientX-cx,dy=e.clientY-cy; const len=Math.hypot(dx,dy),max=42;
+  if(len>max){dx*=max/len;dy*=max/len;}
+  joyX=dx/max; joyY=dy/max;
+  joyKnob.style.transform=`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px))`;
+}
+joyBase.addEventListener('pointerdown',e=>{joyId=e.pointerId;try{joyBase.setPointerCapture(joyId);}catch(_){}setJoy(e);e.preventDefault();});
+joyBase.addEventListener('pointermove',e=>{if(e.pointerId===joyId)setJoy(e);});
+const joyEnd=e=>{if(e.pointerId===joyId){joyId=null;joyX=joyY=0;joyKnob.style.transform='translate(-50%,-50%)';}};
+joyBase.addEventListener('pointerup',joyEnd); joyBase.addEventListener('pointercancel',joyEnd);
+let vy=0,grounded=true;
+function jump(){if(grounded){vy=8.2;grounded=false;}}
+document.getElementById('btnJump').addEventListener('pointerdown',e=>{e.preventDefault();jump();});
+document.getElementById('btnAct').addEventListener('pointerdown',e=>{e.preventDefault();interact();});
+const runBtn=document.getElementById('btnRun');
+runBtn.addEventListener('pointerdown',e=>{e.preventDefault();touchRun=true;});
+runBtn.addEventListener('pointerup',()=>touchRun=false);
+runBtn.addEventListener('pointercancel',()=>touchRun=false);
+/* Touch fallback for older Android WebViews */
+function joyTouch(e){e.preventDefault();const t=e.changedTouches[0];setJoy(t);}
+joyBase.addEventListener('touchstart',joyTouch,{passive:false});
+joyBase.addEventListener('touchmove',joyTouch,{passive:false});
+joyBase.addEventListener('touchend',e=>{e.preventDefault();joyX=joyY=0;joyKnob.style.transform='translate(-50%,-50%)';},{passive:false});
+for(const [id,fn] of [['btnJump',jump],['btnAct',interact]]){
+  document.getElementById(id).addEventListener('touchstart',e=>{e.preventDefault();fn();},{passive:false});
+}
+runBtn.addEventListener('touchstart',e=>{e.preventDefault();touchRun=true;},{passive:false});
+runBtn.addEventListener('touchend',e=>{e.preventDefault();touchRun=false;},{passive:false});
+/* Camera touch fallback on canvas right side */
+let camTouch=null;
+renderer.domElement.addEventListener('touchstart',e=>{
+  for(const t of e.changedTouches){ if(t.clientX>innerWidth*.42 && camTouch===null){camTouch={id:t.identifier,x:t.clientX,y:t.clientY};} }
+},{passive:false});
+renderer.domElement.addEventListener('touchmove',e=>{
+  e.preventDefault();
+  for(const t of e.changedTouches){ if(camTouch&&t.identifier===camTouch.id){
+    yaw-=(t.clientX-camTouch.x)*.007;
+    pitch=THREE.MathUtils.clamp(pitch+(t.clientY-camTouch.y)*.006,.12,1.15);
+    camTouch.x=t.clientX;camTouch.y=t.clientY;
+  }}
+},{passive:false});
+const camTouchEnd=e=>{for(const t of e.changedTouches){if(camTouch&&t.identifier===camTouch.id)camTouch=null;}};
+renderer.domElement.addEventListener('touchend',camTouchEnd);
+renderer.domElement.addEventListener('touchcancel',camTouchEnd);
+
+/* Quest / reputation */
+let questStage=0,reputation=0;
+const questText=document.getElementById('questText'),repEl=document.getElementById('rep'),toastEl=document.getElementById('toast');
+let toastTimer=0;
+function toast(msg){toastEl.textContent=msg;toastEl.style.opacity=1;clearTimeout(toastTimer);toastTimer=setTimeout(()=>toastEl.style.opacity=0,2800);}
+function setQuest(stage){
+  questStage=stage;
+  const texts=[
+    'Pergi ke Desa Luma di barat, lalu tekan F / tombol AKSI di dekat sumur desa.',
+    'Warga desa menyambutmu. Lanjut ke Kota Kecil Briven di timur, tekan F / AKSI di dekat menara kota.',
+    'Kota mengenal namamu. Kembali ke Makam Arkanum dan tekan F / AKSI di gerbang makam.',
+    'Quest selesai. Wilayahmu dikenal, reputasi naik. Jelajahi hutan dan pegunungan, tahap berikutnya NPC + combat.'
+  ];
+  questText.textContent=texts[stage];
+  repEl.textContent=`Reputasi: ${reputation} · Bawahan setia: 3`;
+  const targets=[[-49,-8],[66,-24],[0,15],[0,15]];
+  marker.position.set(targets[stage][0],stage===1?19:6.5,targets[stage][1]);
+  ring.position.set(targets[stage][0],.18,targets[stage][1]);
+  marker.visible=ring.visible=stage<3;
+}
+function interact(){
+  const targets=[[-49,-8],[66,-24],[0,15]];
+  if(questStage>2){toast('Makam Arkanum tenang. Bawahanmu menunggu perintah berikutnya.');return;}
+  const [tx,tz]=targets[questStage];
+  if(Math.hypot(player.position.x-tx,player.position.z-tz)<8){
+    reputation+=questStage===0?10:15; setQuest(questStage+1);
+    toast(['Desa Luma: “Penguasa makam datang tanpa pasukan. Kami hormati itu.” +10 reputasi',
+           'Briven: “Namamu dicatat sebagai pelindung jalan dagang.” +15 reputasi',
+           'Quest selesai. Reputasi wilayahmu naik.'][questStage-1]||'Quest maju.');
+  } else toast('Belum ada yang bisa diajak bicara di sini. Ikuti penanda emas.');
+}
+setQuest(0); toast('Selamat datang, Penguasa Arkanum. Cek map dulu.');
+
+/* Minimap */
+const mm=document.getElementById('minimap').getContext('2d');
+const places=[['Makam',0,24,'#ffd75e'],['Desa',-49,-8,'#8dff7a'],['Kota',66,-24,'#7ac7ff'],['Hutan',-48,-62,'#2f7d3b'],['Gunung',-8,-96,'#fff']];
+function drawMinimap(){
+  const S=264,map=v=>(v+118)/236*S;
+  mm.clearRect(0,0,S,S); mm.fillStyle='#79a85b'; mm.fillRect(0,0,S,S);
+  mm.strokeStyle='#3d9bc4'; mm.lineWidth=9; mm.beginPath();
+  for(let i=0;i<=26;i++){const z=-105+i*8.4,x=34+Math.sin(i*.55)*9;i?mm.lineTo(map(x),map(z)):mm.moveTo(map(x),map(z));}
+  mm.stroke();
+  mm.strokeStyle='#c9a86a'; mm.lineWidth=6; mm.beginPath();
+  mm.moveTo(map(0),map(18)); mm.lineTo(map(-48),map(-8)); mm.lineTo(map(52),map(-24)); mm.stroke();
+  mm.font='700 19px system-ui'; mm.textAlign='center';
+  for(const [name,x,z,c] of places){
+    mm.fillStyle=c; mm.beginPath(); mm.arc(map(x),map(z),8,0,7); mm.fill();
+    mm.fillStyle='#102016'; mm.fillText(name,map(x),map(z)-13);
+  }
+  if(questStage<3){const t=[[-49,-8],[66,-24],[0,15]][questStage];
+    mm.strokeStyle='#ffd700';mm.lineWidth=4;mm.beginPath();mm.arc(map(t[0]),map(t[1]),15+Math.sin(performance.now()*.006)*3,0,7);mm.stroke();}
+  mm.save(); mm.translate(map(player.position.x),map(player.position.z)); mm.rotate(-player.rotation.y);
+  mm.fillStyle='#111'; mm.beginPath(); mm.moveTo(0,-13); mm.lineTo(9,10); mm.lineTo(-9,10); mm.closePath(); mm.fill();
+  mm.strokeStyle='#fff'; mm.lineWidth=3; mm.stroke(); mm.restore();
+}
+
+/* Main loop */
+const clock=new THREE.Clock();
+let walkPhase=0;
+function animate(){
+  const dt=Math.min(clock.getDelta(),.05), t=clock.elapsedTime;
+  let ix=(keys.KeyD?1:0)-(keys.KeyA?1:0)+joyX;
+  let iz=(keys.KeyS?1:0)-(keys.KeyW?1:0)+joyY;
+  const len=Math.hypot(ix,iz); if(len>1){ix/=len;iz/=len;}
+  const running=keys.ShiftLeft||keys.ShiftRight||touchRun;
+  const speed=running?15:8.5;
+  if(len>.08){
+    const sin=Math.sin(yaw),cos=Math.cos(yaw);
+    const wx=(ix*cos-iz*sin), wz=(-ix*sin-iz*cos);
+    player.position.x+=wx*speed*dt; player.position.z+=wz*speed*dt;
+    const targetRot=Math.atan2(wx,wz);
+    let d=targetRot-player.rotation.y;
+    while(d>Math.PI)d-=Math.PI*2; while(d<-Math.PI)d+=Math.PI*2;
+    player.rotation.y+=d*Math.min(1,dt*10);
+    walkPhase+=dt*(running?11:8);
+  }
+  if(keys.Space)jump();
+  vy-=22*dt; player.position.y+=vy*dt;
+  if(player.position.y<=0){player.position.y=0;vy=0;grounded=true;}
+  player.children[0].position.y=1.35+Math.abs(Math.sin(walkPhase))*.08;
+  const rr=Math.hypot(player.position.x,player.position.z);
+  if(rr>112){player.position.x*=112/rr;player.position.z*=112/rr;}
+  for(const c of colliders){
+    const dx=player.position.x-c.x,dz=player.position.z-c.z,d=Math.hypot(dx,dz);
+    if(d>0&&d<c.r){player.position.x=c.x+dx/d*c.r;player.position.z=c.z+dz/d*c.r;}
+  }
+  retainers.forEach((r,i)=>{
+    const back=new THREE.Vector3(Math.sin(player.rotation.y),0,Math.cos(player.rotation.y)).multiplyScalar(-4.2-i*1.6);
+    const side=new THREE.Vector3(Math.cos(player.rotation.y),0,-Math.sin(player.rotation.y)).multiplyScalar((i-1)*2.4);
+    const target=player.position.clone().add(back).add(side); target.y=0;
+    r.position.lerp(target,Math.min(1,dt*2.2));
+    r.rotation.y=player.rotation.y;
+    r.children[0].position.y=1.35+Math.abs(Math.sin(walkPhase+i))*.06;
+  });
+  npcs.forEach((n,i)=>{
+    const [bx,bz]=n.userData.base,p=n.userData.phase;
+    n.position.x=bx+Math.sin(t*.22+p)*6; n.position.z=bz+Math.cos(t*.17+p)*5;
+    n.rotation.y=Math.atan2(Math.cos(t*.22+p),-Math.sin(t*.17+p));
+  });
+  marker.rotation.y+=dt*2; marker.position.y=(questStage===1?19:6.5)+Math.sin(t*2.4)*.45;
+  ring.scale.setScalar(1+Math.sin(t*3)*.07);
+  const camTarget=player.position.clone().add(new THREE.Vector3(0,3,0));
+  camera.position.set(
+    player.position.x+Math.sin(yaw)*Math.cos(pitch)*dist,
+    player.position.y+Math.sin(pitch)*dist+2,
+    player.position.z+Math.cos(yaw)*Math.cos(pitch)*dist
+  );
+  camera.lookAt(camTarget);
+  drawMinimap();
+  renderer.render(scene,camera);
+}
+renderer.setAnimationLoop(animate);
+}
+loadThree(0);
+})();
+</script>
+</body>
+</html>
