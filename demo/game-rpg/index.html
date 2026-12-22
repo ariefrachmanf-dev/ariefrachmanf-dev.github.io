@@ -391,7 +391,7 @@ function drawMinimap(){
   }
   if(questStage<3){const t=[[-49,-8],[66,-24],[0,15]][questStage];
     mm.strokeStyle='#ffd700';mm.lineWidth=4;mm.beginPath();mm.arc(map(t[0]),map(t[1]),15+Math.sin(performance.now()*.006)*3,0,7);mm.stroke();}
-  mm.save(); mm.translate(map(player.position.x),map(player.position.z)); mm.rotate(-player.rotation.y);
+  mm.save(); mm.translate(map(player.position.x),map(player.position.z)); mm.rotate(Math.PI-player.rotation.y);
   mm.fillStyle='#111'; mm.beginPath(); mm.moveTo(0,-13); mm.lineTo(9,10); mm.lineTo(-9,10); mm.closePath(); mm.fill();
   mm.strokeStyle='#fff'; mm.lineWidth=3; mm.stroke(); mm.restore();
 }
@@ -408,7 +408,11 @@ function animate(){
   const speed=running?15:8.5;
   if(len>.08){
     const sin=Math.sin(yaw),cos=Math.cos(yaw);
-    const wx=(ix*cos-iz*sin), wz=(-ix*sin-iz*cos);
+    /* Kamera ada di offset (+sin,+cos) dari pemain dan melihat ke pemain,
+       jadi arah "maju" layar (W / joystick ke atas, iz<0) adalah (-sin,-cos),
+       dan arah kanan layar (D / joystick kanan) adalah (cos,-sin).
+       wx = kanan*ix + maju*(-iz) ; wz = kananZ*ix + majuZ*(-iz) */
+    const wx=(ix*cos+iz*sin), wz=(-ix*sin+iz*cos);
     player.position.x+=wx*speed*dt; player.position.z+=wz*speed*dt;
     const targetRot=Math.atan2(wx,wz);
     let d=targetRot-player.rotation.y;
