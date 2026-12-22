@@ -687,7 +687,7 @@ html[data-theme="dark"] .fas-ikon{background:rgba(168,198,154,.12);border-color:
 html:not([data-theme="dark"]) .kicker{color:var(--cokelat)}
 html:not([data-theme="dark"]) .sec .kicker::before{color:var(--hijau-logo)}
 .demo{background:var(--peach);color:var(--hijau-tua)}
-.bintang{color:#9a7200;letter-spacing:.14em;font-size:17px;vertical-align:-1px}
+.bintang{color:#856200;letter-spacing:.14em;font-size:17px;vertical-align:-1px}
 html[data-theme="dark"] .bintang{color:#e9c33c}
 .hero-harga .rating{color:var(--muted);font-weight:600}
 /* Band gelap hijau tua: fasilitas + hubungi kami, teks krem */
@@ -1451,8 +1451,8 @@ html[data-theme="dark"] .editor-cek-blokir{color:#ffb4a2}
    homey, promo ramah. Token itu dibawa ke web: hijau logo jadi
    aksen utama, krem hangat jadi latar, sage+pasir jadi pastelnya.
    Lilac/blush generik versi sebelumnya dibuang. */
-:root{--ink:#33302a;--paper:#f8f4ec;--clay:#446135;--olive:#5d7a4e;--line:#e2d8c6;
---card:#fffdf8;--muted:#74685a;--dawn:#e3ead9;--input-bg:#fffefa;--input-line:#d8cbb4;
+:root{--ink:#33302a;--paper:#f8f4ec;--clay:#446135;--olive:#4c6840;--line:#e2d8c6;
+--card:#fffdf8;--muted:#5f5245;--dawn:#e3ead9;--input-bg:#fffefa;--input-line:#d8cbb4;
 --header-bg:rgba(248,244,236,.88);--header-line:rgba(68,97,53,.18);
 --primary-bg:#446135;--primary-ink:#fff;--inkbtn-bg:#446135;--inkbtn-ink:#fff;
 --footer-bg:#33482a;--footer-ink:#f3ecdd;--soft:#eee5d4;--gallery-bg:#f1eadd;
@@ -1486,21 +1486,21 @@ html[data-theme="dark"] .lukisan,html[data-theme="dark"] .galeri figure{backgrou
 button.act,a.btn,.cerita-aksi a.act,.sticky-book button{border-radius:999px;font-family:var(--sans)}
 button.mini,input,select,textarea,pre{border-radius:14px}
 .chip{background:rgba(255,253,248,.88);border-color:rgba(68,97,53,.25)}
-.fasilitas-card{background:linear-gradient(145deg,#3c5732,#446135 55%,#526f43);
+.fasilitas-card{background:linear-gradient(145deg,#33482a,#3c5732 55%,#47603a);
  border-color:#33482a;color:#f3ecdd;box-shadow:0 24px 48px rgba(51,72,42,.28)}
 html[data-theme="dark"] .fasilitas-card{background:linear-gradient(145deg,#24331d,#2f4427 55%,#3a5230);color:#f1eadc;border-color:#3d4a38}
 .fasilitas-card .fas-judul{color:#f3ecdd}
 .fasilitas-card .fas-judul::after{border-top-color:rgba(243,236,221,.35)}
 .fasilitas-card .fas-judul small{color:#e8ddc4}
 .fasilitas-card .fas-item{background:rgba(255,253,248,.1);border-color:rgba(243,236,221,.28);color:#f3ecdd}
-.fasilitas-card .fas-ikon{background:rgba(243,236,221,.16);border-color:rgba(243,236,221,.4);color:#efe0c4}
+.fasilitas-card .fas-ikon{background:rgba(243,236,221,.08);border-color:rgba(243,236,221,.4);color:#efe0c4}
 .fasilitas-card .hubungi{border-top-color:rgba(243,236,221,.3)}
 .fasilitas-card .kontak-kartu{background:rgba(255,253,248,.1);border-color:rgba(243,236,221,.3);color:#f3ecdd}
 .fasilitas-card .kontak-kartu small{color:#e8ddc4}
 .fasilitas-card .kontak-kartu .kontak-panah{color:#efe0c4}
 .fasilitas-card .kontak-kartu.utama{background:#f3ecdd;border-color:#f3ecdd;color:#33482a}
 .fasilitas-card .kontak-kartu.utama small{color:#526f43}
-footer{background:linear-gradient(160deg,#33482a,#446135)}
+footer{background:linear-gradient(160deg,#2b3f24,#3c5732)}
 html[data-theme="dark"] footer{background:linear-gradient(160deg,#141b12,#22301d)}
 </style>
 <script>(()=>{try{const t=localStorage.getItem('arief-theme');document.documentElement.dataset.theme=(t==='dark'||t==='light')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}})();</script>
@@ -1520,6 +1520,38 @@ html[data-theme="dark"] footer{background:linear-gradient(160deg,#141b12,#22301d
 .bagian-aksi{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
 .bagian-foto{max-width:220px;border-radius:14px;display:block;margin:8px 0}
 .bagian-preview{width:100%;height:760px;border:1.5px solid var(--line);border-radius:18px;background:#fff}
+/* ===== Kontras terbaca (21 Des): audit terang+gelap =====
+   Akar masalah: teks putih keras di atas aksen yang berubah terang
+   di tema gelap/palet, muted+olive terang di latar soft, gradasi
+   hijau ujung terang, hover footer sewarna latar, disabled pudar. */
+.bagian-nav button[aria-pressed="true"]{background:var(--primary-bg);color:var(--primary-ink);border-color:var(--primary-bg)}
+.admin-guest-avatar,.editor-langkah .aktif b{background:var(--primary-bg);color:var(--primary-ink)}
+footer button:hover,footer button:focus-visible{border-color:var(--peach);color:var(--peach)}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+button.act:disabled,.editor-aksi-grid .admin-btn:disabled,.editor-bilah-aksi .admin-btn:disabled{opacity:.68}
+.admin-gallery-caption{background:linear-gradient(transparent,rgba(0,0,0,.84));text-shadow:0 1px 3px rgba(0,0,0,.65)}
+.kontak-kartu.utama small{opacity:1}
+
+/* ===== Pastel rapi (22 Des): moss+krem+ink, pastel hanya aksen kartu ===== */
+:root{--ink:#23281F;--paper:#F8F4EC;--clay:#446135;--olive:#3d5733;--muted:#4f463a;
+--primary-bg:#446135;--primary-ink:#fff;--pastel-sage:#dce8d2;--pastel-blush:#f6ddd8;--pastel-peach:#f7e3c8}
+html[data-theme="dark"]{--ink:#f8f4ec;--paper:#23281F;--card:#2c3328;--muted:#ddd2bd;--clay:#c4dcb2;--olive:#cfe3c0}
+.chip{background:var(--pastel-sage);color:#23281F;border-color:rgba(68,97,53,.35)}
+.chip:nth-child(2n){background:var(--pastel-blush)}
+.chip:nth-child(3n){background:var(--pastel-peach)}
+html[data-theme="dark"] .chip{background:#35452f;color:#f8f4ec;border-color:#5a7350}
+html[data-theme="dark"] .chip:nth-child(2n){background:#4a3833}
+html[data-theme="dark"] .chip:nth-child(3n){background:#4d4130}
+.step:nth-child(3n+1){background:var(--pastel-sage)}
+.step:nth-child(3n+2){background:var(--pastel-blush)}
+.step:nth-child(3n){background:var(--pastel-peach)}
+html[data-theme="dark"] .step{background:var(--card)}
+.b-kosong{background:var(--pastel-sage);color:#2f4a26}
+html[data-theme="dark"] .b-kosong{background:#35452f;color:#e6f0dc}
+.login-pilihan[aria-pressed="true"]{background:var(--pastel-sage);color:#23281F}
+.login-pilihan[aria-pressed="true"] span{color:#3d4a38}
+html[data-theme="dark"] .login-pilihan[aria-pressed="true"]{background:#35452f;color:#f8f4ec}
+html[data-theme="dark"] .login-pilihan[aria-pressed="true"] span{color:#ddd2bd}
 </style>
 </head>
 <body>
@@ -2397,7 +2429,7 @@ const PALET_WEB={
   hijau:{nama:"Hijau Logo",aksen:"#456236",tua:"#25371f",gelap:"#a8c69a"},
   cokelat:{nama:"Cokelat Tanah",aksen:"#755842",tua:"#3d2c20",gelap:"#d3ab8a"},
   olive:{nama:"Olive Tenang",aksen:"#5c7350",tua:"#2e3d28",gelap:"#b5d1a6"},
-  peach:{nama:"Peach Hangat",aksen:"#96682f",tua:"#4a3421",gelap:"#e3c493"}
+  peach:{nama:"Peach Hangat",aksen:"#8a5f2a",tua:"#4a3421",gelap:"#e3c493"}
 };
 function logoSrc(){ return (cfg.tampilan&&cfg.tampilan.logo)||"img/logo-crs.svg"; }
 function terapkanTampilan(){
@@ -4526,9 +4558,9 @@ function cssDiDalamEditor(){
   .editor-bar b{margin-right:auto}
   .editor-bar button{min-height:48px;padding:10px 14px;border:1.5px solid #456236;border-radius:10px;
     background:#fffaf0;color:#24451c;font:inherit;font-weight:900;cursor:pointer}
-  .editor-bar button:disabled{opacity:.4;cursor:not-allowed}
+  .editor-bar button:disabled{opacity:.68;cursor:not-allowed}
   body.editor-bersih .editor-bar{display:none!important}
-  .editor-section-tersembunyi{opacity:.45}
+  .editor-section-tersembunyi{opacity:.62}
   .editor-section-tersembunyi::before{content:"Bagian ini disembunyikan dari tamu";
     display:block;font-family:Inter,system-ui,sans-serif;font-weight:900;color:#7a1f16;margin-bottom:10px}
   *{transition:none!important;animation:none!important}
