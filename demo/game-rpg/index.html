@@ -27,7 +27,9 @@
   #joyBase{position:absolute;left:calc(18px + env(safe-area-inset-left));bottom:calc(26px + env(safe-area-inset-bottom));width:142px;height:142px;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.55);pointer-events:auto;touch-action:none}
   #joyKnob{position:absolute;left:50%;top:50%;width:54px;height:54px;border-radius:50%;background:rgba(20,28,38,.78);border:2px solid #fff;transform:translate(-50%,-50%)}
   .tbtn{position:absolute;pointer-events:auto;touch-action:none;border:2px solid rgba(255,255,255,.75);background:rgba(20,28,38,.72);color:#fff;border-radius:50%;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;user-select:none}
-  .tbtn:active{background:rgba(49,87,44,.9)}
+  .tbtn:active,.tbtn.active{background:rgba(49,87,44,.95);transform:scale(.94)}
+  #joyBase.active{border-color:#ffd75e;background:rgba(255,215,94,.22)}
+  body{-webkit-touch-callout:none}
   #btnJump{right:calc(20px + env(safe-area-inset-right));bottom:calc(124px + env(safe-area-inset-bottom));width:80px;height:80px}
   #btnAct{right:calc(112px + env(safe-area-inset-right));bottom:calc(30px + env(safe-area-inset-bottom));width:88px;height:88px;background:rgba(138,109,59,.85)}
   #btnRun{right:calc(20px + env(safe-area-inset-right));bottom:calc(30px + env(safe-area-inset-bottom));width:76px;height:76px}
@@ -129,7 +131,13 @@ const M = {
   teal:new THREE.MeshStandardMaterial({color:0x1f8a7a,roughness:.8}),
   purple:new THREE.MeshStandardMaterial({color:0x5b3a8e,roughness:.8}),
   red:new THREE.MeshStandardMaterial({color:0x9e2f35,roughness:.8}),
+  window:new THREE.MeshStandardMaterial({color:0xffd98a,roughness:.4,emissive:0xffaa33,emissiveIntensity:.55}),
+  lamp:new THREE.MeshStandardMaterial({color:0xffe6a3,roughness:.3,emissive:0xffbb44,emissiveIntensity:1.1}),
+  smoke:new THREE.MeshStandardMaterial({color:0xffffff,roughness:1,transparent:true,opacity:.32}),
+  flag:new THREE.MeshStandardMaterial({color:0x1f8a7a,roughness:.9,side:THREE.DoubleSide}),
+  flagGold:new THREE.MeshStandardMaterial({color:0xd8a928,roughness:.9,side:THREE.DoubleSide}),
 };
+const alive={water:[],clouds:[],smoke:[],birds:[],butterflies:[],flags:[],treeCrowns:[],leaves:null};
 const colliders=[]; // {x,z,r}
 function mesh(geo,mat,x=0,y=0,z=0,parent=scene){
   const m=new THREE.Mesh(geo,mat); m.position.set(x,y,z);
@@ -152,10 +160,16 @@ function label(text,x,y,z,color='#ffffff'){
 /* Ground with gentle color patches */
 const ground=mesh(new THREE.CircleGeometry(118,72),M.grass,0,0,0);
 ground.rotation.x=-Math.PI/2; ground.castShadow=false;
-for(let i=0;i<70;i++){
-  const a=Math.random()*Math.PI*2, r=18+Math.random()*92;
-  const p=mesh(new THREE.CircleGeometry(3+Math.random()*7,20),M.darkGrass,Math.cos(a)*r,.015,Math.sin(a)*r);
-  p.rotation.x=-Math.PI/2; p.castShadow=false;
+{
+  const patches=new THREE.InstancedMesh(new THREE.CircleGeometry(1,18),M.darkGrass,70);
+  const d=new THREE.Object3D();
+  for(let i=0;i<70;i++){
+    const a=Math.random()*Math.PI*2, r=18+Math.random()*92, sc=3+Math.random()*7;
+    d.position.set(Math.cos(a)*r,.015,Math.sin(a)*r);
+    d.rotation.set(-Math.PI/2,0,0); d.scale.set(sc,sc,1); d.updateMatrix();
+    patches.setMatrixAt(i,d.matrix);
+  }
+  patches.receiveShadow=true; scene.add(patches);
 }
 /* Roads: tomb -> village -> city, tomb -> forest */
 function road(x1,z1,x2,z2,w=4.2){
@@ -167,7 +181,7 @@ road(0,18,-48,-8); road(-48,-8,52,-24); road(0,18,8,-58); road(52,-24,68,34,3.6)
 /* River: segmented blue ribbon east side + bridge */
 for(let i=0;i<26;i++){
   const z=-105+i*8.4, x=34+Math.sin(i*.55)*9;
-  const seg=box(7,.07,9.5,M.water,x,.06,z); seg.rotation.y=Math.cos(i*.55)*.28; seg.castShadow=false;
+  const seg=box(7,.07,9.5,M.water,x,.06,z); seg.rotation.y=Math.cos(i*.55)*.28; seg.castShadow=false; seg.userData={x,z,i}; alive.water.push(seg);
 }
 const bridge=box(13,.55,5,M.wood,35,.55,-17); bridge.rotation.y=.12;
 for(const dx of [-5.8,5.8]) box(.45,1.2,5,M.wood,35+dx,1.05,-17);
@@ -191,8 +205,14 @@ function house(x,z,ry=0,roofMat=M.roof,scale=1){
   box(6,3.6,5,M.wall,0,1.8,0,g);
   const r=cone(4.7,2.6,roofMat,0,4.9,0,4,g); r.rotation.y=Math.PI/4; r.scale.z=.82;
   box(1.25,2.25,.18,M.wood,0,1.15,-2.58,g);
-  box(1.05,1.05,.16,M.gold,-1.7,2.15,-2.58,g);
-  box(1.05,1.05,.16,M.gold,1.7,2.15,-2.58,g);
+  box(1.05,1.05,.16,M.window,-1.7,2.15,-2.58,g);
+  box(1.05,1.05,.16,M.window,1.7,2.15,-2.58,g);
+  box(.62,1.5,.62,M.stone,1.9,5.1,.7,g);
+  for(let i=0;i<3;i++){
+    const puff=mesh(new THREE.SphereGeometry(.34,8,6),M.smoke,1.9,6+i*.75,.7,g);
+    puff.castShadow=false; puff.userData={off:i/3};
+    alive.smoke.push(puff);
+  }
   colliders.push({x,z,r:3.7*scale}); return g;
 }
 /* Village Luma (west) */
@@ -213,18 +233,32 @@ label('Kota Kecil Briven',66,21,-24,'#cfe8ff');
 const trunkGeo=new THREE.CylinderGeometry(.28,.42,2.2,7);
 const leafGeo=new THREE.ConeGeometry(1.75,4.6,9);
 const ballGeo=new THREE.SphereGeometry(1.75,10,8);
-function tree(x,z,s=1,pine=true){
-  const t=mesh(trunkGeo,M.trunk,x,1.1*s,z); t.scale.setScalar(s);
-  const c=mesh(pine?leafGeo:ballGeo,pine?M.pine:M.leaf,x,(pine?4.2:3.8)*s,z); c.scale.setScalar(s);
-}
+const treeData=[];
+function tree(x,z,s=1,pine=true){ treeData.push({x,z,s,pine,phase:Math.random()*6.28}); }
 let placed=0;
 while(placed<170){
   const a=Math.random()*Math.PI*2, r=24+Math.random()*88;
   let x=Math.cos(a)*r, z=Math.sin(a)*r;
-  if(placed<95){ x=-18-Math.random()*62; z=-42-Math.random()*48; } // dense NW forest
+  if(placed<95){ x=-18-Math.random()*62; z=-42-Math.random()*48; }
   if(Math.hypot(x,z-24)<20||Math.hypot(x+49,z+8)<16||Math.hypot(x-66,z+24)<19) continue;
   if(Math.abs(x-(34+Math.sin((z+105)/8.4*.55)*9))<6) continue;
   tree(x,z,.8+Math.random()*.9,Math.random()<.68); placed++;
+}
+{
+  const d=new THREE.Object3D();
+  const trunks=new THREE.InstancedMesh(trunkGeo,M.trunk,treeData.length);
+  treeData.forEach((tr,i)=>{
+    d.position.set(tr.x,1.1*tr.s,tr.z); d.rotation.set(0,0,0); d.scale.setScalar(tr.s);
+    d.updateMatrix(); trunks.setMatrixAt(i,d.matrix);
+  });
+  trunks.castShadow=!isTouch; trunks.receiveShadow=true; scene.add(trunks);
+  for(const pine of [true,false]){
+    const items=treeData.filter(tr=>tr.pine===pine);
+    const crowns=new THREE.InstancedMesh(pine?leafGeo:ballGeo,pine?M.pine:M.leaf,items.length);
+    crowns.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    crowns.castShadow=!isTouch; crowns.receiveShadow=true; scene.add(crowns);
+    alive.treeCrowns.push({inst:crowns,items,pine});
+  }
 }
 label('Hutan Rimbun',-48,13,-62,'#bfffc4');
 /* Mountains north/east rim */
@@ -235,10 +269,10 @@ for(const [x,z,h,r] of [[-78,-88,34,24],[-38,-102,42,29],[4,-106,36,25],[86,-72,
 }
 label('Pegunungan Utara',-8,34,-96,'#ffffff');
 /* Clouds */
-for(let i=0;i<14;i++){
+for(let i=0;i<12;i++){
   const g=new THREE.Group(); g.position.set(-100+Math.random()*200,34+Math.random()*16,-100+Math.random()*200); scene.add(g);
   const cm=new THREE.MeshStandardMaterial({color:0xffffff,roughness:1,transparent:true,opacity:.88});
-  for(let j=0;j<4;j++){const s=mesh(new THREE.SphereGeometry(3+Math.random()*3,12,8),cm,j*3.4-5,Math.random(),Math.random()*2,g);s.scale.y=.45;s.castShadow=false;}
+  for(let j=0;j<3;j++){const s=mesh(new THREE.SphereGeometry(3+Math.random()*3,12,8),cm,j*3.4-5,Math.random(),Math.random()*2,g);s.scale.y=.45;s.castShadow=false;} g.userData.speed=.7+Math.random()*.9; alive.clouds.push(g);
 }
 
 /* Characters */
@@ -249,7 +283,15 @@ function character(cloakMat,scale=1){
   mesh(new THREE.SphereGeometry(.48,18,14),M.skin,0,2.55,0,g);
   const hood=cone(.68,1.05,cloakMat,0,2.95,.08,16,g);
   const staff=cyl(.055,.055,2.7,M.wood,.82,1.55,-.15,8,g); staff.rotation.z=.12;
-  mesh(new THREE.SphereGeometry(.24,14,10),M.teal,.98,2.95,-.15,g);
+  const orb=mesh(new THREE.SphereGeometry(.24,14,10),M.teal,.98,2.95,-.15,g);
+  function arm(side){
+    const pivot=new THREE.Group(); pivot.position.set(.68*side,2.05,0); g.add(pivot);
+    const a=mesh(new THREE.CapsuleGeometry(.17,.62,4,10),cloakMat,0,-.48,0,pivot);
+    mesh(new THREE.SphereGeometry(.18,10,8),M.skin,0,-.95,0,pivot);
+    pivot.rotation.z=.22*side; return pivot;
+  }
+  const armL=arm(-1),armR=arm(1);
+  g.userData.parts={body,skirt,hood,staff,orb,armL,armR};
   g.scale.setScalar(scale); scene.add(g); return g;
 }
 const player=character(M.cloak,1.05); player.position.set(0,0,8);
@@ -261,84 +303,218 @@ for(let i=0;i<10;i++){
   const n=character(i%2?M.teal:M.purple,.82);
   const base=i<5?[-49,-8]:[64,-24];
   n.position.set(base[0]+(Math.random()-.5)*18,0,base[1]+(Math.random()-.5)*16);
-  n.userData={base,phase:Math.random()*10}; npcs.push(n);
+  n.userData.base=base; n.userData.phase=Math.random()*10; npcs.push(n);
+}
+/* Living details: flags, lamps, flowers, birds, butterflies, falling leaves */
+function flag(x,z,mat,h=7){
+  cyl(.09,.12,h,M.wood,x,h/2,z,8);
+  mesh(new THREE.SphereGeometry(.22,10,8),M.gold,x,h+.15,z);
+  const geo=new THREE.PlaneGeometry(2.4,1.25,8,3);
+  const f=mesh(geo,mat,x+1.28,h-.75,z); f.castShadow=false;
+  alive.flags.push({mesh:f,base:geo.attributes.position.array.slice(),phase:Math.random()*6});
+}
+flag(-7,15,M.flagGold,8.5); flag(7,15,M.flag,8.5);
+flag(-49,-14,M.flag,7); flag(60,-17,M.flagGold,8);
+function lamp(x,z){
+  cyl(.09,.13,3.1,M.darkStone,x,1.55,z,8);
+  const bulb=mesh(new THREE.SphereGeometry(.34,12,9),M.lamp,x,3.3,z); bulb.castShadow=false;
+}
+lamp(-5,13); lamp(5,13); lamp(-44,-6); lamp(-54,-10); lamp(58,-26); lamp(72,-22); lamp(30,-13); lamp(40,-21);
+{
+  const flowers=new THREE.InstancedMesh(new THREE.SphereGeometry(.17,7,6),
+    new THREE.MeshStandardMaterial({roughness:.8}),130);
+  const d=new THREE.Object3D(), cols=[0xff6b9d,0xffd75e,0xffffff,0xb388ff,0xff8a5c];
+  for(let i=0;i<130;i++){
+    const cx=[-49,0,66,-25][i%4], cz=[-8,14,-24,-35][i%4];
+    d.position.set(cx+(Math.random()-.5)*30,.22,cz+(Math.random()-.5)*24);
+    d.rotation.set(0,0,0); d.scale.setScalar(.8+Math.random()*.9); d.updateMatrix();
+    flowers.setMatrixAt(i,d.matrix);
+    flowers.setColorAt(i,new THREE.Color(cols[i%cols.length]));
+  }
+  scene.add(flowers);
+}
+for(let i=0;i<9;i++){
+  const b=new THREE.Group(); scene.add(b);
+  const bm=new THREE.MeshStandardMaterial({color:i%2?0x33404f:0xf2f2f2,roughness:.9,side:THREE.DoubleSide});
+  const bodyB=mesh(new THREE.CapsuleGeometry(.14,.5,3,8),bm,0,0,0,b); bodyB.rotation.x=Math.PI/2;
+  function wing(side){
+    const pivot=new THREE.Group(); b.add(pivot);
+    const w=mesh(new THREE.BoxGeometry(1.15,.04,.42),bm,.62*side,0,0,pivot); w.castShadow=false;
+    return pivot;
+  }
+  b.userData={cx:(Math.random()-.5)*90,cz:-20-Math.random()*55,r:14+Math.random()*22,
+    h:24+Math.random()*13,speed:.14+Math.random()*.12,phase:Math.random()*6.28,
+    wingL:wing(-1),wingR:wing(1)};
+  alive.birds.push(b);
+}
+for(let i=0;i<11;i++){
+  const bf=new THREE.Group(); scene.add(bf);
+  const cols=[0xff6b9d,0xffa53c,0x7ac7ff,0xb388ff];
+  const wm=new THREE.MeshStandardMaterial({color:cols[i%4],roughness:.7,side:THREE.DoubleSide});
+  function bwing(side){
+    const pivot=new THREE.Group(); bf.add(pivot);
+    const w=mesh(new THREE.CircleGeometry(.34,10),wm,.34*side,0,0,pivot);
+    w.rotation.x=-Math.PI/2; w.castShadow=false; return pivot;
+  }
+  const cx=[-49,0,66][i%3],cz=[-8,14,-24][i%3];
+  bf.userData={cx,cz,phase:Math.random()*6.28,wingL:bwing(-1),wingR:bwing(1)};
+  alive.butterflies.push(bf);
+}
+{
+  const N=70,pos=new Float32Array(N*3);
+  for(let i=0;i<N;i++){pos[i*3]=-80+Math.random()*70;pos[i*3+1]=Math.random()*14;pos[i*3+2]=-90+Math.random()*70;}
+  const geo=new THREE.BufferGeometry();
+  geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  alive.leaves=new THREE.Points(geo,new THREE.PointsMaterial({color:0x7fbf4d,size:.42,transparent:true,opacity:.85}));
+  scene.add(alive.leaves);
 }
 /* Quest marker */
 const marker=cone(1.1,2.4,M.gold,-49,6.5,-8,4); marker.rotation.x=Math.PI;
 const ring=mesh(new THREE.TorusGeometry(3.2,.14,8,40),M.gold,-49,.18,-8); ring.rotation.x=Math.PI/2;
 
-/* Input */
+/* Input: multi-touch simultan, tiap jari dilacak per pointerId.
+   Joystick + geser kamera + LOMPAT/AKSI/LARI bisa ditekan bersamaan,
+   tidak saling membatalkan. Dua jari di area kamera = pinch zoom. */
 const keys={}; let joyX=0,joyY=0,touchRun=false;
+let yaw=.15,pitch=.42,dist=isTouch?24:21;
+let vy=0,grounded=true;
+function jump(){if(grounded){vy=8.2;grounded=false;}}
 addEventListener('keydown',e=>{keys[e.code]=true; if(e.code==='Space')e.preventDefault(); if(e.code==='KeyF')interact();});
 addEventListener('keyup',e=>keys[e.code]=false);
-let yaw=.15,pitch=.42,dist=isTouch?24:21,dragging=false,lastX=0,lastY=0,camTouchId=null;
-renderer.domElement.addEventListener('pointerdown',e=>{
-  if(e.pointerType==='touch' && e.clientX<innerWidth*.45) return;
-  dragging=true; lastX=e.clientX; lastY=e.clientY; camTouchId=e.pointerId;
-  try{renderer.domElement.setPointerCapture(e.pointerId);}catch(_){}
-});
-renderer.domElement.addEventListener('pointermove',e=>{
-  if(!dragging||e.pointerId!==camTouchId)return;
-  yaw-=(e.clientX-lastX)*.006; pitch=THREE.MathUtils.clamp(pitch+(e.clientY-lastY)*.005,.12,1.15);
-  lastX=e.clientX; lastY=e.clientY;
-});
-const endDrag=e=>{if(e.pointerId===camTouchId){dragging=false;camTouchId=null;}};
-renderer.domElement.addEventListener('pointerup',endDrag);
-renderer.domElement.addEventListener('pointercancel',endDrag);
 addEventListener('wheel',e=>{dist=THREE.MathUtils.clamp(dist+Math.sign(e.deltaY)*2,11,38)},{passive:true});
 addEventListener('resize',()=>{
   camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix();
   renderer.setSize(innerWidth,innerHeight);
 });
+addEventListener('contextmenu',e=>e.preventDefault());
 
-/* Virtual joystick */
 const joyBase=document.getElementById('joyBase'),joyKnob=document.getElementById('joyKnob');
-let joyId=null;
-function setJoy(e){
+const btnJump=document.getElementById('btnJump'),btnAct=document.getElementById('btnAct'),runBtn=document.getElementById('btnRun');
+const pointers=new Map(); // pointerId -> {role,x,y}
+const runPointers=new Set();
+let pinchDist=0;
+
+function setJoy(clientX,clientY){
   const r=joyBase.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
-  let dx=e.clientX-cx,dy=e.clientY-cy; const len=Math.hypot(dx,dy),max=42;
+  let dx=clientX-cx,dy=clientY-cy; const len=Math.hypot(dx,dy),max=46;
   if(len>max){dx*=max/len;dy*=max/len;}
   joyX=dx/max; joyY=dy/max;
   joyKnob.style.transform=`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px))`;
 }
-joyBase.addEventListener('pointerdown',e=>{joyId=e.pointerId;try{joyBase.setPointerCapture(joyId);}catch(_){}setJoy(e);e.preventDefault();});
-joyBase.addEventListener('pointermove',e=>{if(e.pointerId===joyId)setJoy(e);});
-const joyEnd=e=>{if(e.pointerId===joyId){joyId=null;joyX=joyY=0;joyKnob.style.transform='translate(-50%,-50%)';}};
-joyBase.addEventListener('pointerup',joyEnd); joyBase.addEventListener('pointercancel',joyEnd);
-let vy=0,grounded=true;
-function jump(){if(grounded){vy=8.2;grounded=false;}}
-document.getElementById('btnJump').addEventListener('pointerdown',e=>{e.preventDefault();jump();});
-document.getElementById('btnAct').addEventListener('pointerdown',e=>{e.preventDefault();interact();});
-const runBtn=document.getElementById('btnRun');
-runBtn.addEventListener('pointerdown',e=>{e.preventDefault();touchRun=true;});
-runBtn.addEventListener('pointerup',()=>touchRun=false);
-runBtn.addEventListener('pointercancel',()=>touchRun=false);
-/* Touch fallback for older Android WebViews */
-function joyTouch(e){e.preventDefault();const t=e.changedTouches[0];setJoy(t);}
-joyBase.addEventListener('touchstart',joyTouch,{passive:false});
-joyBase.addEventListener('touchmove',joyTouch,{passive:false});
-joyBase.addEventListener('touchend',e=>{e.preventDefault();joyX=joyY=0;joyKnob.style.transform='translate(-50%,-50%)';},{passive:false});
-for(const [id,fn] of [['btnJump',jump],['btnAct',interact]]){
-  document.getElementById(id).addEventListener('touchstart',e=>{e.preventDefault();fn();},{passive:false});
+function resetJoy(){joyX=joyY=0;joyKnob.style.transform='translate(-50%,-50%)';joyBase.classList.remove('active');}
+function camPointers(){return [...pointers.values()].filter(p=>p.role==='cam');}
+function releasePointer(id){
+  const rec=pointers.get(id); if(!rec)return;
+  pointers.delete(id);
+  if(rec.role==='joy')resetJoy();
+  if(rec.role==='run'){runPointers.delete(id);touchRun=runPointers.size>0;
+    if(!touchRun)runBtn.classList.remove('active');}
+  if(rec.role==='jump')btnJump.classList.remove('active');
+  if(rec.role==='act')btnAct.classList.remove('active');
+  if(camPointers().length<2)pinchDist=0;
 }
-runBtn.addEventListener('touchstart',e=>{e.preventDefault();touchRun=true;},{passive:false});
-runBtn.addEventListener('touchend',e=>{e.preventDefault();touchRun=false;},{passive:false});
-/* Camera touch fallback on canvas right side */
-let camTouch=null;
-renderer.domElement.addEventListener('touchstart',e=>{
-  for(const t of e.changedTouches){ if(t.clientX>innerWidth*.42 && camTouch===null){camTouch={id:t.identifier,x:t.clientX,y:t.clientY};} }
-},{passive:false});
-renderer.domElement.addEventListener('touchmove',e=>{
+function bindControl(el,role,onDown){
+  el.addEventListener('pointerdown',e=>{
+    e.preventDefault(); e.stopPropagation();
+    try{el.setPointerCapture(e.pointerId);}catch(_){}
+    // Jari kedua di joystick yang sama: abaikan, jari pertama tetap pegang.
+    if(role==='joy'&&[...pointers.values()].some(p=>p.role==='joy'))return;
+    pointers.set(e.pointerId,{role,x:e.clientX,y:e.clientY});
+    if(role==='joy'){joyBase.classList.add('active');setJoy(e.clientX,e.clientY);}
+    if(role==='run'){runPointers.add(e.pointerId);touchRun=true;runBtn.classList.add('active');}
+    if(role==='jump'){btnJump.classList.add('active');jump();}
+    if(role==='act'){btnAct.classList.add('active');interact();}
+    if(onDown)onDown(e);
+  },{passive:false});
+  el.addEventListener('pointermove',e=>{
+    const rec=pointers.get(e.pointerId); if(!rec||rec.role!==role)return;
+    e.preventDefault();
+    if(role==='joy')setJoy(e.clientX,e.clientY);
+    rec.x=e.clientX; rec.y=e.clientY;
+  },{passive:false});
+  const end=e=>{e.preventDefault();releasePointer(e.pointerId);};
+  el.addEventListener('pointerup',end,{passive:false});
+  el.addEventListener('pointercancel',end,{passive:false});
+  el.addEventListener('lostpointercapture',e=>releasePointer(e.pointerId));
+}
+bindControl(joyBase,'joy');
+bindControl(btnJump,'jump');
+bindControl(btnAct,'act');
+bindControl(runBtn,'run');
+
+/* Kamera: sentuhan di canvas (area mana pun di luar kontrol) */
+renderer.domElement.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='mouse'&&e.button!==0)return;
   e.preventDefault();
-  for(const t of e.changedTouches){ if(camTouch&&t.identifier===camTouch.id){
-    yaw-=(t.clientX-camTouch.x)*.007;
-    pitch=THREE.MathUtils.clamp(pitch+(t.clientY-camTouch.y)*.006,.12,1.15);
-    camTouch.x=t.clientX;camTouch.y=t.clientY;
-  }}
+  try{renderer.domElement.setPointerCapture(e.pointerId);}catch(_){}
+  pointers.set(e.pointerId,{role:'cam',x:e.clientX,y:e.clientY});
+  const cams=camPointers();
+  if(cams.length===2)pinchDist=Math.hypot(cams[0].x-cams[1].x,cams[0].y-cams[1].y);
 },{passive:false});
-const camTouchEnd=e=>{for(const t of e.changedTouches){if(camTouch&&t.identifier===camTouch.id)camTouch=null;}};
-renderer.domElement.addEventListener('touchend',camTouchEnd);
-renderer.domElement.addEventListener('touchcancel',camTouchEnd);
+renderer.domElement.addEventListener('pointermove',e=>{
+  const rec=pointers.get(e.pointerId); if(!rec||rec.role!=='cam')return;
+  e.preventDefault();
+  const cams=camPointers();
+  if(cams.length>=2){
+    rec.x=e.clientX; rec.y=e.clientY;
+    const d=Math.hypot(cams[0].x-cams[1].x,cams[0].y-cams[1].y);
+    if(pinchDist>0&&d>0)dist=THREE.MathUtils.clamp(dist*(pinchDist/d),11,38);
+    pinchDist=d; return;
+  }
+  yaw-=(e.clientX-rec.x)*.006;
+  pitch=THREE.MathUtils.clamp(pitch+(e.clientY-rec.y)*.005,.12,1.15);
+  rec.x=e.clientX; rec.y=e.clientY;
+},{passive:false});
+const camEnd=e=>releasePointer(e.pointerId);
+renderer.domElement.addEventListener('pointerup',camEnd);
+renderer.domElement.addEventListener('pointercancel',camEnd);
+renderer.domElement.addEventListener('lostpointercapture',camEnd);
+
+/* Fallback Touch Events HANYA bila Pointer Events tidak ada
+   (WebView Android sangat lama). Identifier tiap jari dilacak terpisah. */
+if(!window.PointerEvent){
+  const tmap=new Map();
+  function tStart(role,fn){return e=>{e.preventDefault();
+    for(const t of e.changedTouches){
+      if(role==='joy'&&[...tmap.values()].includes('joy'))continue;
+      tmap.set(t.identifier,role);
+      if(role==='joy'){joyBase.classList.add('active');setJoy(t.clientX,t.clientY);}
+      if(role==='run'){runPointers.add(t.identifier);touchRun=true;runBtn.classList.add('active');}
+      if(role==='jump'){btnJump.classList.add('active');jump();}
+      if(role==='act'){btnAct.classList.add('active');interact();}
+      if(role==='cam')pointers.set(t.identifier,{role:'cam',x:t.clientX,y:t.clientY});
+    }};}
+  function tEnd(e){e.preventDefault();
+    for(const t of e.changedTouches){
+      const role=tmap.get(t.identifier); tmap.delete(t.identifier);
+      if(role==='joy')resetJoy();
+      if(role==='run'){runPointers.delete(t.identifier);touchRun=runPointers.size>0;
+        if(!touchRun)runBtn.classList.remove('active');}
+      if(role==='jump')btnJump.classList.remove('active');
+      if(role==='act')btnAct.classList.remove('active');
+      if(role==='cam')pointers.delete(t.identifier);
+    }}
+  joyBase.addEventListener('touchstart',tStart('joy'),{passive:false});
+  joyBase.addEventListener('touchmove',e=>{e.preventDefault();
+    for(const t of e.changedTouches)if(tmap.get(t.identifier)==='joy')setJoy(t.clientX,t.clientY);},{passive:false});
+  btnJump.addEventListener('touchstart',tStart('jump'),{passive:false});
+  btnAct.addEventListener('touchstart',tStart('act'),{passive:false});
+  runBtn.addEventListener('touchstart',tStart('run'),{passive:false});
+  renderer.domElement.addEventListener('touchstart',tStart('cam'),{passive:false});
+  renderer.domElement.addEventListener('touchmove',e=>{e.preventDefault();
+    for(const t of e.changedTouches){const rec=pointers.get(t.identifier);
+      if(rec&&rec.role==='cam'){yaw-=(t.clientX-rec.x)*.006;
+        pitch=THREE.MathUtils.clamp(pitch+(t.clientY-rec.y)*.005,.12,1.15);
+        rec.x=t.clientX;rec.y=t.clientY;}}},{passive:false});
+  for(const el of [joyBase,btnJump,btnAct,runBtn,renderer.domElement]){
+    el.addEventListener('touchend',tEnd,{passive:false});
+    el.addEventListener('touchcancel',tEnd,{passive:false});
+  }
+}
+/* Semua jari lepas saat tab disembunyikan / jendela blur */
+function releaseAll(){[...pointers.keys()].forEach(releasePointer);runPointers.clear();touchRun=false;resetJoy();}
+addEventListener('blur',releaseAll);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseAll();});
 
 /* Quest / reputation */
 let questStage=0,reputation=0;
@@ -423,7 +599,13 @@ function animate(){
   if(keys.Space)jump();
   vy-=22*dt; player.position.y+=vy*dt;
   if(player.position.y<=0){player.position.y=0;vy=0;grounded=true;}
-  player.children[0].position.y=1.35+Math.abs(Math.sin(walkPhase))*.08;
+  const moving=len>.08, pp=player.userData.parts;
+  const bob=moving?Math.abs(Math.sin(walkPhase))*.1:Math.sin(t*2)*.025;
+  pp.body.position.y=1.35+bob; pp.skirt.position.y=.85+bob*.7;
+  pp.armL.rotation.x=moving?Math.sin(walkPhase)*.75:Math.sin(t*2)*.07;
+  pp.armR.rotation.x=moving?-Math.sin(walkPhase)*.75:-Math.sin(t*2)*.07;
+  pp.staff.rotation.x=moving?Math.sin(walkPhase)*.14:Math.sin(t*1.6)*.05;
+  pp.orb.position.y=2.95+Math.sin(t*2.6)*.06;
   const rr=Math.hypot(player.position.x,player.position.z);
   if(rr>112){player.position.x*=112/rr;player.position.z*=112/rr;}
   for(const c of colliders){
@@ -436,13 +618,80 @@ function animate(){
     const target=player.position.clone().add(back).add(side); target.y=0;
     r.position.lerp(target,Math.min(1,dt*2.2));
     r.rotation.y=player.rotation.y;
-    r.children[0].position.y=1.35+Math.abs(Math.sin(walkPhase+i))*.06;
+    const rp=r.userData.parts, rb=moving?Math.abs(Math.sin(walkPhase+i*1.3))*.09:Math.sin(t*2+i)*.02;
+    rp.body.position.y=1.35+rb; rp.skirt.position.y=.85+rb*.7;
+    rp.armL.rotation.x=moving?Math.sin(walkPhase+i*1.3)*.7:Math.sin(t*2+i)*.06;
+    rp.armR.rotation.x=moving?-Math.sin(walkPhase+i*1.3)*.7:-Math.sin(t*2+i)*.06;
   });
   npcs.forEach((n,i)=>{
     const [bx,bz]=n.userData.base,p=n.userData.phase;
     n.position.x=bx+Math.sin(t*.22+p)*6; n.position.z=bz+Math.cos(t*.17+p)*5;
     n.rotation.y=Math.atan2(Math.cos(t*.22+p),-Math.sin(t*.17+p));
+    const np=n.userData.parts, nb=Math.abs(Math.sin(t*5.2+p))*.08;
+    np.body.position.y=1.35+nb; np.skirt.position.y=.85+nb*.7;
+    np.armL.rotation.x=Math.sin(t*5.2+p)*.65;
+    np.armR.rotation.x=-Math.sin(t*5.2+p)*.65;
   });
+  /* Dunia hidup */
+  for(const seg of alive.water){
+    seg.position.y=.06+Math.sin(t*2.1+seg.userData.i*.9)*.028;
+    seg.position.x=seg.userData.x+Math.sin(t*.8+seg.userData.i)*.18;
+  }
+  M.water.opacity=.84+Math.sin(t*1.7)*.05;
+  for(const c of alive.clouds){c.position.x+=c.userData.speed*dt;if(c.position.x>130)c.position.x=-130;}
+  {
+    const d=animate._dummy||(animate._dummy=new THREE.Object3D());
+    for(const tc of alive.treeCrowns){
+      tc.items.forEach((tr,i)=>{
+        d.position.set(tr.x,(tc.pine?4.2:3.8)*tr.s,tr.z);
+        d.rotation.set(Math.cos(t*1.15+tr.phase)*.032,0,Math.sin(t*1.35+tr.phase)*.045);
+        d.scale.setScalar(tr.s); d.updateMatrix();
+        tc.inst.setMatrixAt(i,d.matrix);
+      });
+      tc.inst.instanceMatrix.needsUpdate=true;
+    }
+  }
+  for(const puff of alive.smoke){
+    const k=(t*.16+puff.userData.off)%1;
+    puff.position.y=6+k*2.6;
+    puff.position.x=1.9+k*1.1;
+    puff.scale.setScalar(.7+k*1.7);
+  }
+  for(const f of alive.flags){
+    const pos=f.mesh.geometry.attributes.position, base=f.base;
+    for(let i=0;i<pos.count;i++){
+      const x=base[i*3];
+      pos.setZ(i,Math.sin(x*2.4-t*7+f.phase)*.16*((x+1.2)/2.4));
+    }
+    pos.needsUpdate=true;
+  }
+  for(const b of alive.birds){
+    const u=b.userData,a=t*u.speed+u.phase;
+    b.position.set(u.cx+Math.cos(a)*u.r,u.h+Math.sin(t*.9+u.phase)*1.4,u.cz+Math.sin(a)*u.r);
+    b.rotation.y=-a;
+    const flap=Math.sin(t*9+u.phase)*.65;
+    u.wingL.rotation.z=flap; u.wingR.rotation.z=-flap;
+  }
+  for(const bf of alive.butterflies){
+    const u=bf.userData;
+    bf.position.set(u.cx+Math.sin(t*.55+u.phase)*7,1.5+Math.sin(t*2.2+u.phase)*.55,
+      u.cz+Math.cos(t*.42+u.phase*1.7)*6);
+    bf.rotation.y=Math.sin(t*.55+u.phase)*1.2;
+    const flap=Math.sin(t*16+u.phase)*.95;
+    u.wingL.rotation.z=flap; u.wingR.rotation.z=-flap;
+  }
+  if(alive.leaves){
+    const pos=alive.leaves.geometry.attributes.position;
+    for(let i=0;i<pos.count;i++){
+      let y=pos.getY(i)-dt*1.15;
+      if(y<.15)y=13+Math.random()*3;
+      pos.setY(i,y);
+      pos.setX(i,pos.getX(i)+Math.sin(t*1.8+i)*dt*.8);
+    }
+    pos.needsUpdate=true;
+  }
+  M.window.emissiveIntensity=.52+Math.sin(t*6.3)*.07+Math.sin(t*17.7)*.03;
+  M.lamp.emissiveIntensity=1.05+Math.sin(t*5.1)*.14;
   marker.rotation.y+=dt*2; marker.position.y=(questStage===1?19:6.5)+Math.sin(t*2.4)*.45;
   ring.scale.setScalar(1+Math.sin(t*3)*.07);
   const camTarget=player.position.clone().add(new THREE.Vector3(0,3,0));

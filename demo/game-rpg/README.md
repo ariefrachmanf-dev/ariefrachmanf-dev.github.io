@@ -22,11 +22,12 @@ Buka `index.html` di browser laptop atau HP. Butuh internet untuk memuat Three.j
 - **LOMPAT** — lompat
 - **AKSI** — interaksi / lanjut quest
 - **LARI** — tahan untuk lari
+- **Multi-touch** — joystick, geser kamera, dan tombol LOMPAT/AKSI/LARI bisa ditekan bersamaan dengan banyak jari; dua jari di area kamera untuk pinch zoom
 
 Quest pertama: Desa Luma → Kota Kecil Briven → kembali ke Makam Arkanum. Reputasi naik tiap tahap.
 
 ## Performa mobile
-Mode sentuh otomatis: antialias dan shadow dimatikan, pixel ratio dibatasi 1.5, geometri/material pohon dipakai bersama.
+Mode sentuh otomatis: antialias dan shadow dimatikan, pixel ratio dibatasi 1.5, pohon dan petak rumput memakai InstancedMesh. Dunia hidup: pohon bergoyang, air sungai bergerak, awan melayang, burung terbang, kupu-kupu, daun jatuh, asap cerobong, bendera berkibar, lampu dan jendela menyala, NPC/bawahan/pemain beranimasi jalan.
 
 ## Tahap berikutnya (belum dibuat)
 Level/HP, combat, inventory, toko, skill, boss, save game, dialog bercabang, dungeon.
