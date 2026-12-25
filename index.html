@@ -79,6 +79,19 @@ body.entered .fade{animation-play-state:running}
 #gateBtns .btn:hover{background:#4a3f35;border-color:#4a3f35}
 #gateBtns .btn.ghost{background:none;border:1px solid rgba(61,42,28,.45);border-radius:999px;padding:0 21px;color:#3d2a1c}
 #gateBtns .btn.ghost:hover{border-color:#3d2a1c;background:rgba(255,246,232,.28);color:#3d2a1c}
+/* kursor mengikuti: titik + cincin tertinggal halus (desktop), jejak bulu (sentuh) */
+#cursorDot,#cursorRing,#trail{display:none}
+@media(pointer:fine){
+ #cursorDot,#cursorRing{display:block;position:fixed;left:0;top:0;z-index:200;pointer-events:none;border-radius:50%;opacity:0;transition:opacity .34s var(--ease)}
+ #cursorDot{width:5px;height:5px;background:var(--accd)}
+ #cursorRing{width:34px;height:34px;border:1px solid var(--accd);transition:opacity .34s var(--ease),width .34s var(--ease),height .34s var(--ease),background .34s var(--ease)}
+ #cursorRing.big{width:55px;height:55px;background:color-mix(in srgb,var(--acc) 21%,transparent)}
+ #cursorRing.down{width:21px;height:21px}
+ body:not(.entered) #cursorDot{background:#3d2a1c}
+ body:not(.entered) #cursorRing{border-color:rgba(61,42,28,.55)}
+ body:not(.entered) #cursorRing.big{background:rgba(255,246,232,.34)}
+}
+@media(pointer:coarse){#trail{display:block;position:fixed;inset:0;z-index:199;pointer-events:none}}
 /* hero masuk pelan sesudah gerbang */
 header{transform:translateY(-100%);opacity:0;transition:transform 1s var(--ease) .2s,opacity 1s var(--ease) .2s,background .9s,border-color .9s}
 body.entered header{transform:none;opacity:1}
@@ -99,9 +112,10 @@ body.entered .services{opacity:1;transform:none}
  #gateBtns .btn{min-width:0;flex:1 1 100%}
 }
 @media(max-height:560px){.lead{display:none}.svc p:not(.go){display:none}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}h1 .w>span{transform:none;opacity:1}#sky{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}h1 .w>span{transform:none;opacity:1}#sky,#cursorDot,#cursorRing,#trail{display:none!important}}
 </style></head><body>
 <div id="world" aria-hidden="true"><canvas id="sky"></canvas></div>
+<canvas id="trail" aria-hidden="true"></canvas><div id="cursorRing" aria-hidden="true"></div><div id="cursorDot" aria-hidden="true"></div>
 <div id="gate" role="dialog" aria-modal="true" aria-label="Gerbang masuk Primovia"><div class="gate-in">
 <div class="gate-load"><div id="gatePct" aria-live="polite">0%</div><p id="gateMsg">primovia sedang memuat…</p></div>
 <div class="gate-enter">
@@ -217,5 +231,59 @@ function enter(withSound){if(withSound)startAmbient();syncSoundBtn();
 document.getElementById('enterSound').onclick=()=>enter(true);
 document.getElementById('enterSilent').onclick=()=>enter(false);
 addEventListener('keydown',e=>{if(e.key==='Enter'&&gate.classList.contains('ready')&&document.body.contains(gate))enter(false);});
+})();
+</script><script id="cursor-js">
+(()=>{
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const fine=matchMedia('(pointer:fine)').matches;
+const dot=document.getElementById('cursorDot'),ring=document.getElementById('cursorRing');
+if(fine){
+ let tx=-99,ty=-99,dx=-99,dy=-99,rx=-99,ry=-99,seen=false;
+ addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'&&e.pointerType!=='pen')return;
+  tx=e.clientX;ty=e.clientY;
+  if(!seen){seen=true;dx=rx=tx;dy=ry=ty;dot.style.opacity=ring.style.opacity=1;}
+ },{passive:true});
+ addEventListener('pointerover',e=>{
+  ring.classList.toggle('big',!!e.target.closest('a,button,.svc'));
+ },{passive:true});
+ addEventListener('pointerdown',()=>ring.classList.add('down'),{passive:true});
+ addEventListener('pointerup',()=>ring.classList.remove('down'),{passive:true});
+ document.documentElement.addEventListener('pointerleave',()=>{seen=false;dot.style.opacity=ring.style.opacity=0;});
+ (function loop(){
+  if(seen){
+   dx+=(tx-dx)*.34;dy+=(ty-dy)*.34;   /* titik nyaris menempel */
+   rx+=(tx-rx)*.13;ry+=(ty-ry)*.13;   /* cincin tertinggal halus */
+   dot.style.transform=`translate(${dx}px,${dy}px) translate(-50%,-50%)`;
+   ring.style.transform=`translate(${rx}px,${ry}px) translate(-50%,-50%)`;
+  }
+  requestAnimationFrame(loop);
+ })();
+}else{
+ /* HP: jejak bulu pelan mengikuti sentuhan */
+ const cv=document.getElementById('trail'),c=cv.getContext('2d');
+ let W,H,feathers=[],lx=-99,ly=-99;
+ const size=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;};
+ size();addEventListener('resize',size);
+ const spawn=(x,y)=>{if(feathers.length>42)feathers.shift();
+  feathers.push({x,y,vx:(Math.random()-.5)*.34,vy:.21+Math.random()*.34,
+   a:Math.random()*6.283,va:(Math.random()-.5)*.021,s:5+Math.random()*8,life:1,ph:Math.random()*6.283});};
+ addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;lx=e.clientX;ly=e.clientY;spawn(lx,ly);},{passive:true});
+ addEventListener('pointermove',e=>{if(e.pointerType!=='touch')return;
+  if(Math.hypot(e.clientX-lx,e.clientY-ly)>21){lx=e.clientX;ly=e.clientY;spawn(lx,ly);}
+ },{passive:true});
+ (function loop(now){
+  if(feathers.length){c.clearRect(0,0,W,H);
+   const dark=document.documentElement.dataset.theme==='dark';
+   feathers=feathers.filter(f=>f.life>0);
+   feathers.forEach(f=>{f.life-=.008;f.x+=f.vx+Math.sin(now*.002+f.ph)*.21;f.y+=f.vy;f.a+=f.va;
+    c.save();c.translate(f.x,f.y);c.rotate(f.a);
+    c.beginPath();c.ellipse(0,0,f.s*.34,f.s,0,0,6.283);
+    c.fillStyle=dark?`rgba(246,194,155,${.55*f.life})`:`rgba(180,95,45,${.5*f.life})`;
+    c.fill();c.restore();});
+   if(!feathers.length)c.clearRect(0,0,W,H);
+  }
+  requestAnimationFrame(loop);
+ })(0);
+}
 })();
 </script></body></html>
