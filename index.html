@@ -208,6 +208,26 @@ body.doors-open .doors-stage:has(.d3:hover) .r3,body.doors-open .doors-stage:has
 .doors-stage:has(.d3:hover) .r3 .door-label strong{color:var(--accd)}
 .door-label strong{transition:color .35s var(--ease)}
 @media(max-width:760px){.doors::after{opacity:.34}}
+/* ruangan Layanan mode terang juga hidup: fajar hangat bergradasi, bukan putih polos —
+   cahaya bernapas lebih pekat, debu amber kelihatan, tepi ruangan menghangat */
+[data-theme=light] .doors{background:
+ radial-gradient(ellipse 90% 70% at 50% 42%,transparent 55%,rgba(122,74,44,.30) 100%),
+ radial-gradient(ellipse 55% 45% at 50% 30%,rgba(255,243,223,.85),transparent 70%),
+ linear-gradient(180deg,#F7E3C8 0%,#F2D3AE 52%,#E8BD8F 100%)}
+[data-theme=light] .doors::before{background:
+ radial-gradient(ellipse 34% 42% at 21% 58%,color-mix(in srgb,var(--accd) 46%,transparent),transparent 70%),
+ radial-gradient(ellipse 38% 46% at 50% 52%,color-mix(in srgb,var(--acc) 72%,transparent),transparent 72%),
+ radial-gradient(ellipse 34% 42% at 79% 58%,color-mix(in srgb,var(--accd) 46%,transparent),transparent 70%)}
+[data-theme=light] body.doors-open .doors::before{animation:roomBreathLight 7s ease-in-out infinite alternate}
+@keyframes roomBreathLight{from{opacity:.62;transform:scale(.985)}to{opacity:1;transform:scale(1.03)}}
+[data-theme=light] .doors::after{opacity:.8;background:
+ radial-gradient(circle,rgba(180,95,45,.65) 1.1px,transparent 1.8px),
+ radial-gradient(circle,rgba(255,243,223,.95) 1.4px,transparent 2.2px),
+ radial-gradient(circle,rgba(205,118,66,.7) .9px,transparent 1.6px);
+background-size:190px 230px,270px 310px,140px 170px;background-position:20px 40px,90px 120px,50px 10px}
+[data-theme=light] .doors-stage::before{background:radial-gradient(ellipse at center,color-mix(in srgb,var(--accd) 44%,transparent),transparent 68%)}
+[data-theme=light] .door-rise::before{background:radial-gradient(ellipse at 50% 46%,color-mix(in srgb,var(--accd) 58%,transparent),transparent 68%)}
+@media(max-width:760px){[data-theme=light] .doors::after{opacity:.5}}
 /* loading + gerbang masuk: satu dunia yang sama — gelap gerbang larut ke latar fajar beranda,
    ikon gerbang terurai jadi partikel logo, wordmark mengalir ke header; tanpa potongan layar */
 #gate{position:fixed;inset:0;z-index:100;pointer-events:auto;color:#F7EAD2;overflow:hidden;transition:opacity .9s var(--ease),visibility 0s 3.8s}
