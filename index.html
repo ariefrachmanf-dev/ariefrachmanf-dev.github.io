@@ -196,32 +196,91 @@ setTheme((()=>{try{return localStorage.getItem('primovia-theme')}catch(e){return
 themeBtn.onclick=()=>setTheme(root.dataset.theme==='dark'?'light':'dark');
 document.querySelectorAll('h1').forEach(h=>{h.innerHTML=h.textContent.trim().split(/\s+/).map((w,i)=>`<span class="w"><span style="--i:${i}">${w}</span></span>`).join(' ');});
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const cv=document.getElementById('sky'),ctx=cv.getContext('2d');let W,H,parts=[],mx=-999,my=-999,t=0;
-function sizeCv(){W=cv.width=innerWidth;H=cv.height=innerHeight;
-const n=reduced?0:(innerWidth<760?48:90);
-parts=Array.from({length:n},(_,i)=>({s:.4+Math.random()*.9,u:i/n,x:0,y:0,ph:Math.random()*6.283}));}
-sizeCv();addEventListener('resize',sizeCv);
-addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;},{passive:true});
-function shapePoint(p){
- const cx=W*(innerWidth<760?.5:.72),cy=H*(innerWidth<760?.3:.44),R=Math.min(W,H)*(innerWidth<760?.3:.36);
- let px,py;const u=p.u;
- if(u<.52){px=cx-R*.42;py=cy-R+(u/.52)*2*R;}
- else{const a=-Math.PI/2+((u-.52)/.48)*Math.PI;px=cx-R*.42+(Math.cos(a)*.5+.5)*R*1.05;py=cy-R*.48+Math.sin(a)*R*.52;}
- const breathe=1+Math.sin(t*.0004)*.04;
- return [cx+(px-cx)*breathe,cy+(py-cy)*breathe];
+const cv=document.getElementById('sky'),ctx=cv.getContext('2d');
+let W,H,parts=[],mx=-9999,my=-9999,t=0;
+/* sprite titik fajar: krem, pastel, bara, cokelat lembut */
+const sprites=['255,246,232','246,194,155','242,177,131','180,95,45'].map(rgb=>{
+ const c=document.createElement('canvas');c.width=c.height=32;const g=c.getContext('2d');
+ const gr=g.createRadialGradient(16,16,0,16,16,16);
+ gr.addColorStop(0,`rgba(${rgb},1)`);gr.addColorStop(.45,`rgba(${rgb},.75)`);gr.addColorStop(1,`rgba(${rgb},0)`);
+ g.fillStyle=gr;g.fillRect(0,0,32,32);return c;});
+function targetPoint(){
+ const r=Math.random();let x,y;
+ if(r<.30){ /* batang P */
+  x=-.44+(Math.random()-.5)*.075;y=-1+Math.random()*2;
+ }else if(r<.62){ /* mangkuk P: cincin elips tebal */
+  const a=Math.random()*6.283,rr=.92+Math.random()*.16;
+  x=-.44+(Math.cos(a)*.5+.5)*1.02*rr+(Math.random()-.5)*.03;
+  y=-.46+Math.sin(a)*.54*rr+(Math.random()-.5)*.03;
+  if(x<-.44)x=-.44+Math.random()*.05;
+ }else{ /* bulu: daun miring dari kiri-bawah ke kanan-atas, isi + tangkai */
+  const u=Math.pow(Math.random(),.82);
+  const bx=-.18+u*1.02,by=.98-u*2.02+Math.sin(u*2.4)*.10; /* tulang bulu melengkung */
+  const width=Math.sin(Math.min(1,u*1.12)*Math.PI)*.30*(1-u*.35);
+  const side=Math.random()<.5?-1:1;
+  const off=(r<.68?0:side*Math.pow(Math.random(),.62)*width);
+  const px=.89,py=.45; /* arah tegak lurus tulang */
+  x=bx+px*off+(Math.random()-.5)*.025;y=by+py*off+(Math.random()-.5)*.025;
+ }
+ return[x,y];
 }
-function frame(now){t=now;
- if(parts.length){ctx.clearRect(0,0,W,H);const dark=root.dataset.theme==='dark';
-  parts.forEach(p=>{let[x,y]=shapePoint(p);
-   y+=Math.sin(t*.001+p.ph)*7;x+=Math.cos(t*.0008+p.ph)*5;
-   const dx=x-mx,dy=y-my,d=Math.hypot(dx,dy);
-   if(d<110&&d>0){x+=dx/d*(110-d)*.35;y+=dy/d*(110-d)*.35;}
-   if(!p.x){p.x=x;p.y=y;}p.x+=(x-p.x)*.055;p.y+=(y-p.y)*.055;
-   const tw=.35+.65*Math.abs(Math.sin(t*.0012*p.s+p.ph));
-   ctx.beginPath();ctx.arc(p.x,p.y,1.3*p.s+tw,0,6.283);
-   ctx.fillStyle=dark?`rgba(246,194,155,${.6*tw})`:`rgba(180,95,45,${.52*tw})`;ctx.fill();});}
- requestAnimationFrame(frame);}
-requestAnimationFrame(frame);
+function layout(){
+ W=cv.width=innerWidth;H=cv.height=innerHeight;
+ const cx=W*(innerWidth<760?.5:.72),cy=H*(innerWidth<760?.30:.44);
+ const R=Math.min(W,H)*(innerWidth<760?.30:.37);
+ parts.forEach(p=>{p.tx=cx+p.nx*R;p.ty=cy+p.ny*R;});
+}
+function build(){
+ const n=reduced?900:(innerWidth<760?1150:2700);
+ parts=Array.from({length:n},()=>{
+  const[nx,ny]=targetPoint();
+  return{nx,ny,tx:0,ty:0,x:innerWidth*(.3+Math.random()*.65),y:innerHeight*(Math.random()*1.15),
+   vx:(Math.random()-.5)*1.4,vy:(Math.random()-.5)*1.4,
+   s:.8+Math.random()*1.9,ph:Math.random()*6.283,sp:.5+Math.random(),
+   spr:sprites[Math.random()<.34?0:Math.random()<.62?1:Math.random()<.86?2:3],
+   a:.38+Math.random()*.62};});
+ layout();
+ if(reduced){parts.forEach(p=>{p.x=p.tx;p.y=p.ty;});draw(0);}
+}
+function draw(now){
+ ctx.clearRect(0,0,W,H);
+ const dark=root.dataset.theme==='dark';
+ ctx.globalCompositeOperation=dark?'lighter':'source-over';
+ for(const p of parts){
+  const tw=.55+.45*Math.sin(now*.0016*p.sp+p.ph);
+  ctx.globalAlpha=p.a*tw*(dark?.95:.78);
+  const d=p.s*4.6;ctx.drawImage(p.spr,p.x-d/2,p.y-d/2,d,d);
+ }
+ ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+}
+function frame(now){
+ t=now;
+ const breathe=1+Math.sin(now*.00045)*.012;
+ for(const p of parts){
+  const tx=p.tx+(p.tx-W*.72)*(breathe-1),ty=p.ty+(p.ty-H*.44)*(breathe-1);
+  /* pegas pulang membentuk logo */
+  p.vx+=(tx-p.x)*.014;p.vy+=(ty-p.y)*.014;
+  /* kursor/jari menolak & mengacak partikel di sekitarnya */
+  const dx=p.x-mx,dy=p.y-my,d2=dx*dx+dy*dy,R=125;
+  if(d2<R*R&&d2>1){const d=Math.sqrt(d2),f=(1-d/R)*2.6;
+   p.vx+=dx/d*f+(Math.random()-.5)*.55;p.vy+=dy/d*f+(Math.random()-.5)*.55;}
+  p.vx*=.865;p.vy*=.865;p.x+=p.vx;p.y+=p.vy;
+ }
+ draw(now);
+ requestAnimationFrame(frame);
+}
+build();
+let rsz;addEventListener('resize',()=>{clearTimeout(rsz);rsz=setTimeout(()=>{layout();if(reduced){parts.forEach(p=>{p.x=p.tx;p.y=p.ty;});draw(0);}},140);});
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;},{passive:true});
+addEventListener('pointerdown',e=>{mx=e.clientX;my=e.clientY;},{passive:true});
+addEventListener('pointerleave',()=>{mx=my=-9999;},{passive:true});
+addEventListener('pointerup',()=>{if(matchMedia('(pointer:coarse)').matches)mx=my=-9999;},{passive:true});
+/* sambutan masuk: partikel meledak lembut lalu kembali membentuk P bulu */
+new MutationObserver(()=>{if(document.body.classList.contains('entered')&&!reduced){
+ parts.forEach(p=>{const a=Math.random()*6.283,f=.8+Math.random()*2.6;
+  p.vx+=Math.cos(a)*f;p.vy+=Math.sin(a)*f-.7;});}})
+ .observe(document.body,{attributes:true,attributeFilter:['class']});
+if(!reduced)requestAnimationFrame(frame);
 </script><script id="gate-js">
 (()=>{
 const gate=document.getElementById('gate'),pct=document.getElementById('gatePct'),fill=document.getElementById('gateFill'),bar=document.getElementById('gateBar');
