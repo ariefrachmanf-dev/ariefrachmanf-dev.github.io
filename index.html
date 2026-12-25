@@ -282,6 +282,70 @@ body.journey-open .j-step{animation:catIn .8s var(--ease) forwards;animation-del
  .j-step::before{left:calc(var(--g34)/2);top:var(--g34)}
  .j-branch{grid-template-columns:1fr}
 }
+
+/* katalog profesional, senada dashboard utama: fajar pastel yang sama,
+   lengkung pintu jadi bahasa bentuknya, Montserrat + Plus Jakarta Sans,
+   tombol aksen yang sama dengan hero; terang dan gelap satu keluarga */
+body.catalog-open #menuLayanan::after{right:0}
+.catalog .room-in{max-width:1020px}
+.cat-hero{display:grid;grid-template-columns:1fr auto;gap:var(--g34);align-items:end}
+.cat-door{width:89px;aspect-ratio:227/335;border-radius:999px 999px var(--g13) var(--g13);background-repeat:no-repeat;background-size:100% 100%;background-position:center;box-shadow:0 21px 34px rgba(122,74,44,.28),0 0 34px color-mix(in srgb,var(--acc) 45%,transparent)}
+.catalog[data-key=website] .cat-door{background-image:var(--pintu1-terang)}
+.catalog[data-key=otomatisasi] .cat-door{background-image:var(--pintu2-terang)}
+.catalog[data-key=iot] .cat-door{background-image:var(--pintu3-terang)}
+[data-theme=dark] .catalog[data-key=website] .cat-door{background-image:var(--pintu1-gelap)}
+[data-theme=dark] .catalog[data-key=otomatisasi] .cat-door{background-image:var(--pintu2-gelap)}
+[data-theme=dark] .catalog[data-key=iot] .cat-door{background-image:var(--pintu3-gelap)}
+.cat-meta{display:flex;flex-wrap:wrap;gap:var(--g8);margin-top:var(--g21)}
+.cat-meta span{border:1px solid color-mix(in srgb,var(--accd) 45%,transparent);border-radius:999px;padding:var(--g5) var(--g13);font-size:var(--g13);font-weight:700;color:var(--accd);background:color-mix(in srgb,var(--bg) 38%,transparent)}
+.cat-guide{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--g21);margin-top:var(--g34);padding:var(--g21);border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:var(--g21);background:color-mix(in srgb,var(--bg) 34%,transparent)}
+.cat-guide div strong{display:block;font-family:Montserrat;font-size:var(--g13);font-weight:600;margin-bottom:var(--g5)}
+.cat-guide div span{color:var(--mut)}
+.cat-guide .n{display:inline-flex;align-items:center;justify-content:center;width:var(--g21);height:var(--g21);border-radius:50%;border:1.5px solid var(--accd);color:var(--accd);font-family:Montserrat;font-weight:600;font-size:var(--g13);margin-bottom:var(--g8)}
+.cat-filters{display:flex;flex-wrap:wrap;gap:var(--g8);margin-top:var(--g34);align-items:center}
+.cat-filters .lbl{font-weight:700;letter-spacing:.14em;font-size:var(--g13);color:var(--accd);margin-right:var(--g8)}
+.cat-filter{appearance:none;border:1px solid color-mix(in srgb,var(--ink) 38%,transparent);background:color-mix(in srgb,var(--bg) 38%,transparent);color:var(--ink);border-radius:999px;height:var(--g34);padding:0 var(--g21);font-weight:700;transition:border-color .3s,background .3s,color .3s,transform .3s}
+.cat-filter:hover{border-color:var(--accd);transform:translateY(-1px)}
+.cat-filter[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#3d2a1c}
+.cat-count{margin-left:auto;color:var(--mut);font-variant-numeric:tabular-nums}
+.catalog .cat-list{border-top:0;margin-top:var(--g21);display:flex;flex-direction:column;gap:var(--g13)}
+.catalog .cat-item{grid-template-columns:1fr 233px;gap:var(--g34);align-items:stretch;padding:var(--g34);border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:var(--g21);background:color-mix(in srgb,var(--bg) 46%,transparent);box-shadow:0 13px 34px rgba(122,74,44,.10);transition:border-color .35s var(--ease),transform .35s var(--ease),box-shadow .35s var(--ease)}
+.catalog .cat-item:hover{border-color:color-mix(in srgb,var(--accd) 55%,transparent);transform:translateY(-2px);box-shadow:0 21px 34px rgba(122,74,44,.16)}
+.catalog .cat-item[hidden]{display:none}
+.cat-code{display:flex;flex-wrap:wrap;gap:var(--g8);align-items:center;margin-bottom:var(--g13);font-size:var(--g8);font-weight:700;letter-spacing:.18em;color:var(--accd)}
+.cat-code .grp{border:1px solid color-mix(in srgb,var(--accd) 45%,transparent);border-radius:999px;padding:2px var(--g8);letter-spacing:.1em}
+.catalog .cat-item h3{font-size:clamp(var(--g21),2.6vw,var(--g34));letter-spacing:-.015em}
+.catalog .cat-item .desc{font-size:var(--g13);max-width:38em}
+.cat-fit{margin:var(--g13) 0 0;color:var(--mut);max-width:38em}
+.cat-fit strong{color:var(--ink)}
+.cat-feats{list-style:none;margin:var(--g21) 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:var(--g8) var(--g21);max-width:42em}
+.cat-feats li{position:relative;padding-left:var(--g21);color:var(--mut)}
+.cat-feats li::before{content:"✓";position:absolute;left:0;top:0;color:var(--accd);font-weight:700}
+.catalog .cat-side{justify-content:center;text-align:center;align-items:stretch;gap:var(--g13);padding:var(--g21);border:1px solid color-mix(in srgb,var(--accd) 32%,transparent);border-radius:999px 999px var(--g21) var(--g21);background:radial-gradient(ellipse 90% 55% at 50% 0%,color-mix(in srgb,var(--acc) 42%,transparent),transparent 72%),color-mix(in srgb,var(--bg) 52%,transparent)}
+.cat-price-lbl{font-size:var(--g8);font-weight:700;letter-spacing:.18em;color:var(--mut)}
+.catalog .cat-price{font-size:var(--g34);line-height:1.1}
+.catalog .cat-price small{margin-top:var(--g5);letter-spacing:.14em}
+.catalog .cat-ask{justify-content:center;background:var(--acc);border-color:var(--acc);color:#3d2a1c}
+.catalog .cat-ask:hover{background:var(--accd);border-color:var(--accd);color:#FFF6E8}
+.cat-scope{font-size:var(--g8);line-height:1.5;color:var(--mut)}
+.cat-assure{margin-top:var(--g34);padding:var(--g34);border-radius:var(--g21);border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);background:color-mix(in srgb,var(--bg) 34%,transparent)}
+.cat-assure h3{margin:0 0 var(--g13);font-family:Montserrat;font-size:var(--g21);font-weight:600}
+.cat-assure ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:var(--g8) var(--g21)}
+.cat-assure li{position:relative;padding-left:var(--g21);color:var(--mut)}
+.cat-assure li::before{content:"✓";position:absolute;left:0;color:var(--accd);font-weight:700}
+.cat-assure li strong{color:var(--ink)}
+@media(max-width:760px){
+ .cat-hero{grid-template-columns:1fr}.cat-door{display:none}
+ .cat-guide{grid-template-columns:1fr;gap:var(--g13);padding:var(--g21)}
+ .cat-filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:var(--g8);scrollbar-width:none}
+ .cat-filters::-webkit-scrollbar{display:none}
+ .cat-filter{flex:0 0 auto}.cat-count{display:none}
+ .catalog .cat-item{grid-template-columns:1fr;gap:var(--g21);padding:var(--g21)}
+ .cat-feats{grid-template-columns:1fr}
+ .catalog .cat-side{flex-direction:column;align-items:stretch;text-align:center}
+ .cat-assure{padding:var(--g21)}.cat-assure ul{grid-template-columns:1fr}
+}
+
 /* loading + gerbang masuk: satu dunia yang sama — gelap gerbang larut ke latar fajar beranda,
    ikon gerbang terurai jadi partikel logo, wordmark mengalir ke header; tanpa potongan layar */
 #gate{position:fixed;inset:0;z-index:100;pointer-events:auto;color:#F7EAD2;overflow:hidden;transition:opacity .9s var(--ease),visibility 0s 3.8s}
@@ -396,8 +460,11 @@ body.entered header{transform:none;opacity:1;filter:blur(0)}
 </section>
 
 <section class="room catalog" id="katalog" aria-label="Katalog layanan Primovia" aria-hidden="true"><div class="room-in">
-<div class="room-head"><p id="catKicker">KATALOG PRIMOVIA</p><h2 id="catTitle">Katalog</h2><p class="sub" id="catSub"></p></div>
+<div class="cat-hero"><div class="room-head"><p id="catKicker">KATALOG PRIMOVIA</p><h2 id="catTitle">Katalog</h2><p class="sub" id="catSub"></p><div class="cat-meta" id="catMeta"></div></div><div class="cat-door" aria-hidden="true"></div></div>
+<div class="cat-guide" id="catGuide"></div>
+<div class="cat-filters" id="catFilters"></div>
 <div class="cat-list" id="catList"></div>
+<div class="cat-assure" id="catAssure"></div>
 <p class="room-note"><strong>Semua jual putus, tanpa bulanan wajib.</strong> Akun dan aset atas namamu. Biaya di luar jasa (domain, hosting, alat/sensor, layanan pihak ketiga) dibayar langsung ke penyedianya atas namamu. Mau dibantu rawat sesudah jadi? Perawatan <strong>Rp350.000/sesi</strong>, hanya kalau kamu minta.</p>
 <button class="room-back" id="catBack" tabindex="-1">← Kembali ke pintu</button>
 </div></section>
@@ -483,7 +550,7 @@ doors.addEventListener('pointerleave',()=>{doors.style.setProperty('--rx','0');d
 /* katalog tiap pintu: harga resmi katalog Primovia (disahkan Arief 25 Des 2026),
    jual putus; klik pintu masuk ruang katalognya, bukan langsung WhatsApp */
 const KATALOG={
-website:{judul:'Katalog Website',sub:'Pilih yang paling dekat dengan kebutuhan usahamu. Semua sekali bayar, jadi milikmu.',items:[
+website:{judul:'Katalog Website',sub:'Tujuh jenis website, harga jasa tertulis jelas. Pilih dari kebutuhan usahamu — bukan dari istilah teknis. Semua jual putus, sekali bayar, jadi milikmu.',items:[
 ['Landing Page','Satu halaman fokus: penawaranmu, bukti, dan tombol WhatsApp.','Rp899.000'],
 ['Company Profile','Profil usaha, layanan, galeri, kontak, dan peta lokasi.','Rp2.500.000'],
 ['Katalog Produk','Daftar produk rapi, pelanggan pesan lewat WhatsApp.','Rp2.500.000'],
@@ -504,17 +571,77 @@ iot:{judul:'Katalog Monitoring IoT',sub:'Kondisi alat dan lingkungan terbaca dar
 ['Standar — Air & Tanah','Kelembapan tanah dan level air terbaca dari jauh.','Rp2.500.000'],
 ['Terkendali','Pantau sekaligus kendalikan alat dari jauh.','Rp5.900.000']]}
 };
+
+/* rincian profesional katalog: cocok untuk siapa + isi utama, bahasa awam.
+   Harga tetap dari KATALOG di atas; ruang lingkup final tertulis di proposal. */
+const DETAIL={
+website:{
+ meta:['7 pilihan','Mulai Rp899.000','Jual putus · sekali bayar','Tanpa bulanan wajib'],
+ filters:[['semua','Semua'],['dikenal','Dikenal & dipercaya'],['jualan','Jualan'],['sistem','Jadwal & sistem']],
+ guide:[['Ceritakan kebutuhanmu','Ngobrol dulu gratis. Belum tahu jenis yang cocok? Itu tugas kami membantu memilih.'],['Proposal + rincian biaya','Lingkup kerja, harga, dan yang di luar paket tertulis sebelum mulai. Tidak ada biaya siluman.'],['Sepakat, DP 50%, dikerjakan','Update rapi tiap minggu, dicek bareng, lalu serah terima dengan panduan.']],
+ assure:['<strong>Ruang lingkup tertulis</strong> di proposal sebelum kerja dimulai','<strong>Update mingguan</strong>, kamu tahu persis sudah sampai mana','<strong>Cek bareng</strong> di HP dan desktop sebelum serah terima','<strong>Panduan + video tutorial</strong> supaya bisa kamu kelola sendiri','<strong>Berita acara serah terima</strong> dan garansi perbaikan bug tertulis','<strong>Akun atas namamu</strong> — domain, hosting, dan aset jadi milikmu'],
+ items:{
+ 'Landing Page':{code:'WEB-01',grp:'jualan',tag:'Satu penawaran, satu tujuan',fit:'promo, iklan, atau satu produk/jasa yang ingin langsung dipesan orang.',feats:['Satu halaman fokus, rapi di HP','Penawaran, bukti, dan harga jelas','Tombol WhatsApp / daftar yang menonjol','Dasar SEO: judul & deskripsi rapi']},
+ 'Company Profile':{code:'WEB-02',grp:'dikenal',tag:'Kenalan dulu, lalu percaya',fit:'jasa, klinik, bengkel, atau perusahaan yang ingin terlihat mapan dan dipercaya mitra.',feats:['Profil usaha dan cerita singkatnya','Daftar layanan dan keunggulan','Galeri foto pekerjaan / tempat','Lokasi, jam buka, tombol WhatsApp']},
+ 'Katalog Produk':{code:'WEB-03',grp:'jualan',tag:'Lihat dulu, pesan lewat chat',fit:'usaha dengan banyak produk, tapi pesanannya tetap nyaman lewat WhatsApp.',feats:['Daftar produk per kategori','Foto, harga, keterangan tiap produk','Tombol pesan WhatsApp per produk','Profil usaha dan kontak menyatu']},
+ 'Portal Berita':{code:'WEB-04',grp:'dikenal',tag:'Artikel & kabar yang terus hidup',fit:'media, komunitas, atau usaha yang rutin menerbitkan artikel dan pengumuman.',feats:['Artikel per kategori','Berita terbaru tampil di depan','Pencarian artikel','Mudah kamu perbarui sendiri']},
+ 'Booking / Reservasi':{code:'WEB-05',grp:'sistem',tag:'Pesan jadwal tanpa tabrakan',fit:'studio, salon, klinik, penginapan, atau jasa yang layanannya pakai jadwal.',feats:['Pelanggan pilih tanggal / jam','Data pemesan tercatat rapi','Anti dobel-booking dasar','Status pesanan untuk admin']},
+ 'Web Aplikasi Khusus':{code:'WEB-06',grp:'sistem',tag:'Mengikuti cara kerja usahamu',fit:'kebutuhan khas yang tidak muat di paket biasa — data pelanggan, laporan, alur internal.',feats:['Login untuk kamu dan tim','Dashboard dan laporan sesuai kebutuhan','Hak akses berbeda tiap pengguna','Ruang lingkup dibahas & tertulis dulu']},
+ 'Toko Online Checkout':{code:'WEB-07',grp:'jualan',tag:'Belanja selesai di website',fit:'usaha yang mau pelanggan memilih, checkout, dan pesanannya tercatat rapi.',feats:['Katalog produk dengan foto & harga','Keranjang belanja dan checkout','Pesanan masuk tercatat','Admin untuk mengatur produk']}
+ }},
+otomatisasi:{meta:['6 pilihan','Mulai Rp1.000.000','Jual putus · sekali bayar','Kamu tetap pegang kendali'],
+ guide:[['Ceritakan pekerjaan berulangnya','Yang paling menyita waktu dulu yang kita bereskan.'],['Proposal + rincian biaya','Alur, harga, dan batasnya tertulis sebelum mulai.'],['Sepakat, DP 50%, dikerjakan','Diuji bareng, panduan diserahkan, garansi bug tertulis.']],
+ assure:['<strong>Ruang lingkup tertulis</strong> di proposal sebelum kerja dimulai','<strong>Update mingguan</strong> selama pengerjaan','<strong>Diuji bareng</strong> sebelum serah terima','<strong>Panduan pakai</strong> supaya timmu bisa jalan sendiri','<strong>Manusia tetap memutuskan</strong> — AI membantu, bukan menggantikan penilaianmu','<strong>Tanpa bulanan wajib</strong> ke Primovia; perawatan per sesi hanya kalau diminta'],
+ items:{}},
+iot:{meta:['4 pilihan','Mulai Rp990.000','Jual putus · sekali bayar','Peringatan masuk ke HP'],
+ guide:[['Ceritakan yang mau dipantau','Alat, ruangan, atau lahan — mulai dari yang paling kritis.'],['Proposal + rincian biaya','Jasa dan peralatan dirinci terpisah, tertulis di awal.'],['Sepakat, DP 50%, dipasang & diuji','Dashboard diserahkan dengan panduan dan garansi bug tertulis.']],
+ assure:['<strong>Ruang lingkup tertulis</strong> di proposal sebelum kerja dimulai','<strong>Peralatan dirinci terpisah</strong> — tidak dicampur diam-diam ke harga jasa','<strong>Diuji bareng</strong> sebelum serah terima','<strong>Panduan pakai</strong> dashboard dan peringatannya','<strong>Akun atas namamu</strong>','<strong>Tanpa bulanan wajib</strong> ke Primovia; perawatan per sesi hanya kalau diminta'],
+ items:{}}
+};
 const catalogEl=document.getElementById('katalog'),journeyEl=document.getElementById('cara-pemesanan');
 let catalogKey=null,journeyOpener=null;
 const renderKatalog=key=>{
  const k=KATALOG[key];if(!k)return;
+ const d=DETAIL[key]||{meta:[],guide:[],assure:[],items:{}};
+ catalogEl.dataset.key=key;
  document.getElementById('catKicker').textContent='KATALOG PRIMOVIA · '+key.toUpperCase();
  document.getElementById('catTitle').textContent=k.judul;
  document.getElementById('catSub').textContent=k.sub;
- document.getElementById('catList').innerHTML=k.items.map((it,i)=>
-  `<div class="cat-item" style="--i:${i}"><div><h3>${it[0]}</h3><p class="desc">${it[1]}</p></div>`+
-  `<div class="cat-side"><div class="cat-price">${it[3]?`<small>${it[3].toUpperCase()}</small>`:''}${it[2]}</div>`+
-  `<a class="cat-ask wa" data-text="Halo Primovia, saya mau tanya ${it[0]} (${it[2]}${it[3]?' '+it[3]:''}) untuk usaha saya." target="_blank" rel="noopener" tabindex="-1">Tanya dulu</a></div></div>`).join('');
+ document.getElementById('catMeta').innerHTML=(d.meta||[]).map(m=>`<span>${m}</span>`).join('');
+ document.getElementById('catGuide').innerHTML=(d.guide||[]).map((g,i)=>`<div><span class="n">${i+1}</span><strong>${g[0]}</strong><span>${g[1]}</span></div>`).join('');
+ document.getElementById('catGuide').style.display=(d.guide&&d.guide.length)?'':'none';
+ const fEl=document.getElementById('catFilters');
+ if(d.filters&&d.filters.length){
+  fEl.style.display='';
+  fEl.innerHTML='<span class="lbl">PILIH KEBUTUHAN</span>'+d.filters.map((f,i)=>`<button class="cat-filter" data-filter="${f[0]}" aria-pressed="${i===0}" tabindex="-1">${f[1]}</button>`).join('')+`<span class="cat-count" id="catCount">${k.items.length} pilihan</span>`;
+ }else{fEl.style.display='none';fEl.innerHTML='';}
+ document.getElementById('catList').innerHTML=k.items.map((it,i)=>{
+  const x=(d.items&&d.items[it[0]])||{};
+  const code=x.code||((key==='website'?'WEB':key==='iot'?'IOT':'AI')+'-'+String(i+1).padStart(2,'0'));
+  return `<article class="cat-item" style="--i:${i}" data-grp="${x.grp||''}"><div>`+
+  `<div class="cat-code"><span>${code}</span>${x.tag?`<span class="grp">${x.tag}</span>`:''}</div>`+
+  `<h3>${it[0]}</h3><p class="desc">${it[1]}</p>`+
+  (x.fit?`<p class="cat-fit"><strong>Cocok untuk:</strong> ${x.fit}</p>`:'')+
+  (x.feats?`<ul class="cat-feats">${x.feats.map(f=>`<li>${f}</li>`).join('')}</ul>`:'')+
+  `</div><div class="cat-side"><div><div class="cat-price-lbl">HARGA JASA</div>`+
+  `<div class="cat-price">${it[2]}<small>${it[3]?it[3].toUpperCase():'SEKALI BAYAR · JUAL PUTUS'}</small></div></div>`+
+  `<a class="cat-ask wa" data-text="Halo Primovia, saya mau tanya ${it[0]} (${it[2]}${it[3]?' '+it[3]:''}) untuk usaha saya. Boleh dijelaskan isi paket dan langkah mulainya?" target="_blank" rel="noopener" tabindex="-1">Tanya paket ini</a>`+
+  `<div class="cat-scope">Ruang lingkup final tertulis di proposal. Biaya di luar jasa disebut di awal.</div></div></article>`;
+ }).join('');
+ document.getElementById('catAssure').innerHTML=(d.assure&&d.assure.length)?
+  `<h3>Standar pengerjaan Primovia</h3><ul>${d.assure.map(a=>`<li>${a}</li>`).join('')}</ul>`:'';
+ document.getElementById('catAssure').style.display=(d.assure&&d.assure.length)?'':'none';
+ fEl.querySelectorAll('.cat-filter').forEach(btn=>btn.addEventListener('click',()=>{
+  const f=btn.dataset.filter;
+  fEl.querySelectorAll('.cat-filter').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+  let n=0;
+  document.querySelectorAll('#catList .cat-item').forEach(el=>{
+   const show=f==='semua'||el.dataset.grp===f;
+   el.hidden=!show;if(show)n++;
+   el.querySelectorAll('a,button').forEach(a=>a.tabIndex=show&&catalogKey?0:-1);
+  });
+  const c=document.getElementById('catCount');if(c)c.textContent=n+' pilihan';
+ }));
  if(waAktif)document.querySelectorAll('#catList .wa').forEach(a=>a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(a.dataset.text));
 };
 const setCatalog=(key,opener)=>{
