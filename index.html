@@ -346,6 +346,60 @@ body.catalog-open #menuLayanan::after{right:0}
  .cat-assure{padding:var(--g21)}.cat-assure ul{grid-template-columns:1fr}
 }
 
+/* cara pemesanan menarik, senada dashboard utama: fajar pastel yang sama,
+   lengkung pintu jadi bahasa bentuk, cahaya bernapas + debu halus seperti
+   ruangan Layanan, jalur progres terisi mengikuti scroll peta perjalanan */
+.journey .room-in{max-width:1020px;position:relative;z-index:1}
+.journey::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 55% 45% at 61.8% 30%,color-mix(in srgb,var(--acc) 34%,transparent),transparent 70%),radial-gradient(ellipse 70% 34% at 50% 108%,color-mix(in srgb,var(--acc) 26%,transparent),transparent 72%);animation:jBreath 7s ease-in-out infinite alternate}
+.journey::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(circle,rgba(255,243,223,.85) .9px,transparent 1.7px),radial-gradient(circle,rgba(242,177,131,.65) 1.1px,transparent 2px);background-size:210px 250px,300px 340px;background-position:30px 60px,110px 140px;animation:jDust 26s linear infinite alternate}
+[data-theme=light] .journey::after{opacity:.4;background-image:radial-gradient(circle,rgba(180,95,45,.55) .9px,transparent 1.7px),radial-gradient(circle,rgba(205,118,66,.45) 1.1px,transparent 2px)}
+@keyframes jBreath{from{opacity:.55;transform:scale(1)}to{opacity:1;transform:scale(1.06)}}
+@keyframes jDust{from{background-position:30px 60px,110px 140px}to{background-position:30px -70px,110px -30px}}
+.j-hero{display:grid;grid-template-columns:1fr auto;gap:var(--g34);align-items:end}
+.journey .room-head h2{font-size:clamp(var(--g34),4.6vw,var(--g55));line-height:1.05}
+.j-doors{display:flex;align-items:flex-end;gap:var(--g13);padding-bottom:var(--g5)}
+.j-door{width:55px;aspect-ratio:227/335;border-radius:999px 999px var(--g8) var(--g8);background-repeat:no-repeat;background-size:100% 100%;background-position:center;box-shadow:0 13px 34px rgba(122,74,44,.30),0 0 34px color-mix(in srgb,var(--acc) 45%,transparent);animation:jFloat 5.5s ease-in-out infinite alternate}
+.j-door.d2{width:89px;animation-delay:.7s}.j-door.d3{animation-delay:1.4s}
+.j-door.d1{background-image:var(--pintu1-terang)}.j-door.d2{background-image:var(--pintu2-terang)}.j-door.d3{background-image:var(--pintu3-terang)}
+[data-theme=dark] .j-door.d1{background-image:var(--pintu1-gelap)}[data-theme=dark] .j-door.d2{background-image:var(--pintu2-gelap)}[data-theme=dark] .j-door.d3{background-image:var(--pintu3-gelap)}
+@keyframes jFloat{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+.j-phases{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--g13);margin-top:var(--g34)}
+.j-phase{appearance:none;text-align:left;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:999px 999px var(--g13) var(--g13);padding:var(--g21) var(--g13) var(--g13);background:radial-gradient(ellipse 90% 55% at 50% 0%,color-mix(in srgb,var(--acc) 36%,transparent),transparent 72%),color-mix(in srgb,var(--bg) 42%,transparent);color:var(--ink);transition:border-color .35s var(--ease),transform .35s var(--ease),box-shadow .35s var(--ease)}
+.j-phase:hover{border-color:color-mix(in srgb,var(--accd) 60%,transparent);transform:translateY(-2px);box-shadow:0 13px 34px rgba(122,74,44,.16)}
+.j-phase small{display:block;font-size:var(--g8);font-weight:700;letter-spacing:.18em;color:var(--accd);margin-bottom:var(--g5)}
+.j-phase strong{font-family:Montserrat;font-size:var(--g13);font-weight:600;line-height:1.35}
+.journey .journey-list{position:relative;margin-top:var(--g34);gap:var(--g13)}
+.journey .journey-list::before,.journey .journey-list::after{content:"";position:absolute;left:calc(var(--g34) + 27px);top:var(--g55);bottom:var(--g55);width:2px;border-radius:999px;background:color-mix(in srgb,var(--accd) 22%,transparent)}
+.journey .journey-list::after{bottom:auto;height:calc(var(--jprog,0)*(100% - var(--g89)));background:linear-gradient(180deg,var(--acc),var(--accd));box-shadow:0 0 13px color-mix(in srgb,var(--acc) 70%,transparent);transition:height .25s linear}
+.journey .j-step{grid-template-columns:var(--g55) 1fr;gap:var(--g21);align-items:start;padding:var(--g21) var(--g34);border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:var(--g21);background:color-mix(in srgb,var(--bg) 46%,transparent);box-shadow:0 13px 34px rgba(122,74,44,.10);transition:border-color .35s var(--ease),transform .35s var(--ease),box-shadow .35s var(--ease)}
+.journey .j-step::before{display:none}
+.journey .j-step:hover,.journey .j-step.active{border-color:color-mix(in srgb,var(--accd) 60%,transparent);transform:translateY(-2px);box-shadow:0 21px 34px rgba(122,74,44,.17)}
+.journey .j-num{width:var(--g55);height:89px;border-radius:999px 999px var(--g13) var(--g13);border:1px solid color-mix(in srgb,var(--accd) 45%,transparent);background:radial-gradient(ellipse 90% 55% at 50% 0%,color-mix(in srgb,var(--acc) 52%,transparent),transparent 74%),color-mix(in srgb,var(--bg) 52%,transparent);font-size:var(--g34);color:var(--accd);box-shadow:inset 0 0 21px color-mix(in srgb,var(--acc) 30%,transparent)}
+.j-phase-lbl{font-size:var(--g8);font-weight:700;letter-spacing:.18em;color:var(--accd)}
+.journey .j-step h3{margin-top:var(--g5);font-size:clamp(var(--g21),2.6vw,var(--g34));letter-spacing:-.015em}
+.journey .j-tag{background:color-mix(in srgb,var(--bg) 42%,transparent)}
+.journey .j-branch{max-width:none}
+.journey .j-branch div{border-radius:55px 55px var(--g21) var(--g21);padding:var(--g34) var(--g21) var(--g21);text-align:center;background:radial-gradient(ellipse 90% 55% at 50% 0%,color-mix(in srgb,var(--acc) 34%,transparent),transparent 72%),color-mix(in srgb,var(--bg) 42%,transparent)}
+.journey .j-branch div:last-child{border-color:color-mix(in srgb,var(--accd) 55%,transparent)}
+.j-cta{margin-top:var(--g34);padding:var(--g34);border:1px solid color-mix(in srgb,var(--accd) 40%,transparent);border-radius:var(--g21);text-align:center;background:radial-gradient(ellipse 70% 90% at 50% 0%,color-mix(in srgb,var(--acc) 46%,transparent),transparent 74%),color-mix(in srgb,var(--bg) 46%,transparent);box-shadow:0 21px 34px rgba(122,74,44,.14)}
+.j-cta h3{margin:0;font-family:Montserrat;font-size:clamp(var(--g21),3vw,var(--g34));font-weight:600;letter-spacing:-.015em}
+.j-cta p{margin:var(--g13) auto 0;color:var(--mut);max-width:36em}
+.j-cta .row{justify-content:center;margin-top:var(--g21)}
+.j-cta .btn{background:var(--acc);border-color:var(--acc);color:#3d2a1c}
+.j-cta .btn:hover{background:var(--accd);border-color:var(--accd);color:#FFF6E8}
+.j-cta .btn.ghost{background:transparent;color:var(--ink);border-color:color-mix(in srgb,var(--ink) 42%,transparent)}
+.j-cta .btn.ghost:hover{border-color:var(--accd);color:var(--accd)}
+@media(max-width:760px){
+ .j-hero{grid-template-columns:1fr;gap:var(--g21)}
+ .j-doors{justify-content:center;order:-1}
+ .j-door{width:34px}.j-door.d2{width:55px}
+ .j-phases{grid-template-columns:1fr 1fr}
+ .journey .journey-list::before,.journey .journey-list::after{left:calc(var(--g21) + 17px)}
+ .journey .j-step{grid-template-columns:var(--g34) 1fr;gap:var(--g13);padding:var(--g21)}
+ .journey .j-num{width:var(--g34);height:var(--g55);font-size:var(--g21)}
+ .j-cta{padding:var(--g21)}
+}
+
 /* loading + gerbang masuk: satu dunia yang sama — gelap gerbang larut ke latar fajar beranda,
    ikon gerbang terurai jadi partikel logo, wordmark mengalir ke header; tanpa potongan layar */
 #gate{position:fixed;inset:0;z-index:100;pointer-events:auto;color:#F7EAD2;overflow:hidden;transition:opacity .9s var(--ease),visibility 0s 3.8s}
@@ -469,16 +523,23 @@ body.entered header{transform:none;opacity:1;filter:blur(0)}
 <button class="room-back" id="catBack" tabindex="-1">← Kembali ke pintu</button>
 </div></section>
 <section class="room journey" id="cara-pemesanan" aria-label="Cara pemesanan Primovia" aria-hidden="true"><div class="room-in">
-<div class="room-head"><p>CARA PEMESANAN</p><h2>Peta perjalananmu.</h2><p class="sub">Tujuh langkah dari kenalan sampai bebas pilih. Semua tertulis, tidak ada yang disembunyikan di tengah jalan.</p></div>
-<div class="journey-list">
-<div class="j-step" style="--i:0"><div class="j-num">1</div><div><h3>Kenalan dulu</h3><p class="desc">Ngobrol kebutuhan usahamu dulu, gratis. Belum wajib lanjut apa-apa.</p></div></div>
-<div class="j-step" style="--i:1"><div class="j-num">2</div><div><h3>Pilih jalanmu</h3><p class="desc">Kebutuhanmu sudah jelas? Langsung proposal dan rincian biaya. Masih bingung? Kita wawancara dulu, dibantu kuesioner pilihan kalau perlu.</p><span class="j-tag">PROPOSAL + RAB</span></div></div>
-<div class="j-step" style="--i:2"><div class="j-num">3</div><div><h3>Sepakat &amp; DP 50%</h3><p class="desc">Lingkup kerja dan harga tertulis di perjanjian. Pengerjaan mulai sesudah DP masuk.</p><span class="j-tag">PERJANJIAN + INVOICE DP</span></div></div>
-<div class="j-step" style="--i:3"><div class="j-num">4</div><div><h3>Kami kerjakan</h3><p class="desc">Kamu dapat update rapi tiap minggu, tahu persis sudah sampai mana.</p><span class="j-tag">LAPORAN MINGGUAN</span></div></div>
-<div class="j-step" style="--i:4"><div class="j-num">5</div><div><h3>Cek bareng</h3><p class="desc">Hasilnya kita uji bersama di HP dan desktop sebelum serah terima.</p></div></div>
-<div class="j-step" style="--i:5"><div class="j-num">6</div><div><h3>Serah terima</h3><p class="desc">Pelunasan, panduan pakai plus video tutorial, berita acara serah terima, dan garansi perbaikan bug tertulis.</p><span class="j-tag">BERITA ACARA (BAST)</span></div></div>
-<div class="j-step" style="--i:6"><div class="j-num">7</div><div><h3>Bebas pilih</h3><p class="desc">Sesudah jadi, kamu yang pegang kendali. Tidak ada bulanan wajib ke Primovia.</p><div class="j-branch"><div><strong>Urus sendiri</strong>Akun dan aset atas namamu, bebas kamu kelola sendiri.</div><div><strong>Dibantu Primovia</strong>Perawatan per sesi Rp350.000, hanya saat kamu minta.</div></div></div></div>
+<div class="j-hero"><div class="room-head"><p>CARA PEMESANAN</p><h2>Peta perjalananmu.</h2><p class="sub">Tujuh langkah dari kenalan sampai bebas pilih. Semua tertulis, tidak ada yang disembunyikan di tengah jalan.</p><div class="cat-meta"><span>7 langkah</span><span>Mulai ngobrol gratis</span><span>DP 50% sesudah sepakat</span><span>Tanpa bulanan wajib</span></div></div><div class="j-doors" aria-hidden="true"><div class="j-door d1"></div><div class="j-door d2"></div><div class="j-door d3"></div></div></div>
+<div class="j-phases" aria-label="Fase perjalanan">
+<button class="j-phase" data-jump="0" tabindex="-1"><small>FASE 1 · LANGKAH 1–2</small><strong>Kenalan &amp; pilih jalan</strong></button>
+<button class="j-phase" data-jump="2" tabindex="-1"><small>FASE 2 · LANGKAH 3</small><strong>Sepakat tertulis</strong></button>
+<button class="j-phase" data-jump="3" tabindex="-1"><small>FASE 3 · LANGKAH 4–5</small><strong>Dikerjakan &amp; dicek</strong></button>
+<button class="j-phase" data-jump="5" tabindex="-1"><small>FASE 4 · LANGKAH 6–7</small><strong>Serah terima &amp; bebas</strong></button>
 </div>
+<div class="journey-list">
+<div class="j-step" style="--i:0"><div class="j-num">1</div><div><span class="j-phase-lbl">KENALAN &amp; PILIH JALAN</span><h3>Kenalan dulu</h3><p class="desc">Ngobrol kebutuhan usahamu dulu, gratis. Belum wajib lanjut apa-apa.</p><span class="j-tag">NGOBROL GRATIS</span></div></div>
+<div class="j-step" style="--i:1"><div class="j-num">2</div><div><span class="j-phase-lbl">KENALAN &amp; PILIH JALAN</span><h3>Pilih jalanmu</h3><p class="desc">Kebutuhanmu sudah jelas? Langsung proposal dan rincian biaya. Masih bingung? Kita wawancara dulu, dibantu kuesioner pilihan kalau perlu.</p><span class="j-tag">PROPOSAL + RAB</span></div></div>
+<div class="j-step" style="--i:2"><div class="j-num">3</div><div><span class="j-phase-lbl">SEPAKAT TERTULIS</span><h3>Sepakat &amp; DP 50%</h3><p class="desc">Lingkup kerja dan harga tertulis di perjanjian. Pengerjaan mulai sesudah DP masuk.</p><span class="j-tag">PERJANJIAN + INVOICE DP</span></div></div>
+<div class="j-step" style="--i:3"><div class="j-num">4</div><div><span class="j-phase-lbl">DIKERJAKAN &amp; DICEK</span><h3>Kami kerjakan</h3><p class="desc">Kamu dapat update rapi tiap minggu, tahu persis sudah sampai mana.</p><span class="j-tag">LAPORAN MINGGUAN</span></div></div>
+<div class="j-step" style="--i:4"><div class="j-num">5</div><div><span class="j-phase-lbl">DIKERJAKAN &amp; DICEK</span><h3>Cek bareng</h3><p class="desc">Hasilnya kita uji bersama di HP dan desktop sebelum serah terima.</p><span class="j-tag">UJI HP + DESKTOP</span></div></div>
+<div class="j-step" style="--i:5"><div class="j-num">6</div><div><span class="j-phase-lbl">SERAH TERIMA &amp; BEBAS</span><h3>Serah terima</h3><p class="desc">Pelunasan, panduan pakai plus video tutorial, berita acara serah terima, dan garansi perbaikan bug tertulis.</p><span class="j-tag">BERITA ACARA (BAST)</span></div></div>
+<div class="j-step" style="--i:6"><div class="j-num">7</div><div><span class="j-phase-lbl">SERAH TERIMA &amp; BEBAS</span><h3>Bebas pilih</h3><p class="desc">Sesudah jadi, kamu yang pegang kendali. Tidak ada bulanan wajib ke Primovia.</p><div class="j-branch"><div><strong>Urus sendiri</strong>Akun dan aset atas namamu, bebas kamu kelola sendiri.</div><div><strong>Dibantu Primovia</strong>Perawatan per sesi Rp350.000, hanya saat kamu minta.</div></div></div></div>
+</div>
+<div class="j-cta"><h3>Mulai dari ngobrol dulu.</h3><p>Ceritakan kebutuhan usahamu. Belum wajib lanjut apa-apa — kalau cocok, baru kita susun proposal dan rincian biayanya tertulis.</p><div class="row"><a class="btn wa" data-msg="hero" target="_blank" rel="noopener" tabindex="-1">Chat WhatsApp</a><button class="btn ghost" id="journeyServices" tabindex="-1">Lihat Layanan</button></div></div>
 <button class="room-back" id="journeyBack" tabindex="-1">← Kembali</button>
 </div></section>
 <div id="gate" role="dialog" aria-modal="true" aria-label="Gerbang masuk Primovia"><div class="gate-in">
@@ -659,7 +720,7 @@ const setJourney=(open,opener)=>{
  journeyEl.querySelectorAll('a,button').forEach(el=>el.tabIndex=open?0:-1);
  document.getElementById('menuCara').setAttribute('aria-expanded',String(open));
  if('inert' in mainEl)mainEl.inert=open||document.body.classList.contains('doors-open');
- if(open){journeyEl.scrollTop=0;setTimeout(()=>{if(document.body.classList.contains('journey-open'))document.getElementById('journeyBack').focus({preventScroll:true});},reduced?0:650);}
+ if(open){journeyEl.scrollTop=0;journeyEl.style.setProperty('--jprog','0');if(typeof jSteps!=='undefined')jSteps.forEach((el,i)=>el.classList.toggle('active',i===0));setTimeout(()=>{if(document.body.classList.contains('journey-open'))document.getElementById('journeyBack').focus({preventScroll:true});},reduced?0:650);}
 };
 document.querySelectorAll('.door').forEach(d=>d.addEventListener('click',e=>{
  e.preventDefault();if(document.getElementById('gate'))return;
@@ -670,6 +731,12 @@ document.getElementById('menuCara').onclick=e=>{
  e.preventDefault();if(document.getElementById('gate'))return;
  setCatalog(null);setJourney(true,e.currentTarget);history.pushState({cara:true},'','#cara-pemesanan');
 };
+/* peta perjalanan: jalur progres terisi + langkah aktif mengikuti scroll ruangan */
+const jSteps=[...journeyEl.querySelectorAll('.j-step')];let jTick=false;
+const jProgress=()=>{jTick=false;const max=journeyEl.scrollHeight-journeyEl.clientHeight;const pr=max>0?Math.min(1,Math.max(0,journeyEl.scrollTop/max)):0;journeyEl.style.setProperty('--jprog',pr.toFixed(3));const mid=journeyEl.scrollTop+journeyEl.clientHeight*.45;let act=0;jSteps.forEach((el,i)=>{if(el.offsetTop<=mid)act=i;});jSteps.forEach((el,i)=>el.classList.toggle('active',i===act));};
+journeyEl.addEventListener('scroll',()=>{if(!jTick){jTick=true;requestAnimationFrame(jProgress);}},{passive:true});
+journeyEl.querySelectorAll('.j-phase').forEach(b=>b.addEventListener('click',()=>{const el=jSteps[+b.dataset.jump];if(el)journeyEl.scrollTo({top:Math.max(0,el.offsetTop-89),behavior:reduced?'auto':'smooth'});}));
+document.getElementById('journeyServices').onclick=()=>{setJourney(false);setDoors(true);history.pushState({layanan:true},'','#layanan');};
 document.getElementById('journeyBack').onclick=()=>{
  setJourney(false);
  if(document.body.classList.contains('doors-open'))history.pushState({layanan:true},'','#layanan');
