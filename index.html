@@ -45,7 +45,7 @@ body.entered h1 .w>span{animation-play-state:running}
 .btn{display:inline-flex;align-items:center;justify-content:center;height:42px;padding:0 21px;border-radius:999px;background:var(--acc);color:#3d2a1c;font-weight:700;font-size:16px;text-decoration:none;border:1px solid var(--acc);transition:background .3s,border-color .3s}
 .btn:hover{background:var(--accd);border-color:var(--accd);color:#FFF6E8}
 .btn:active{transform:scale(.98)}
-.btn.ghost{background:none;border:0;border-bottom:2px solid var(--accd);border-radius:0;padding:0 5px;height:42px;color:var(--ink)}
+.btn.ghost{appearance:none;-webkit-appearance:none;background:transparent;box-shadow:none;border:0;border-bottom:2px solid var(--accd);border-radius:0;padding:0 5px;height:42px;color:var(--ink)}
 .btn.ghost:hover{color:var(--accd)}
 .small{color:var(--mut);font-size:13px;margin:21px 0 0}
 .fade{animation:fadeUp 1s var(--ease) both;animation-play-state:paused}
@@ -80,10 +80,10 @@ body.entered .fade{animation-play-state:running}
 #gateBtns{display:flex;flex-direction:column;gap:13px;align-items:center;opacity:0;transform:translateY(21px);pointer-events:none}
 #gate.ready .gate-load{opacity:0;transform:translateY(-13px);pointer-events:none}
 #gate.ready #gateBtns{opacity:1;transform:none;pointer-events:auto;transition-delay:.18s}
-#gateBtns .btn{min-width:260px;height:55px;background:linear-gradient(180deg,#8a5a3b,#5b3a26);border-color:rgba(246,194,155,.55);color:#FFF6E8;box-shadow:0 0 34px rgba(242,177,131,.28)}
+#gateBtns .btn{min-width:260px;height:55px;background:linear-gradient(180deg,#8a5a3b,#5b3a26);border-color:rgba(246,194,155,.55);color:#FFF6E8;box-shadow:0 13px 34px rgba(0,0,0,.32),0 0 21px rgba(242,177,131,.16)}
 #gateBtns .btn:hover{background:linear-gradient(180deg,#9c6a45,#6b4630);border-color:#F6C29B}
-#gateBtns .btn.ghost{background:none;border:0;border-bottom:1px solid rgba(247,234,210,.7);border-radius:0;padding:0 5px;height:34px;min-width:0;color:#F7EAD2}
-#gateBtns .btn.ghost:hover{border-color:#F6C29B;background:none;color:#F6C29B}
+#gateBtns .btn.ghost{appearance:none;-webkit-appearance:none;background:transparent;box-shadow:none;border:0;border-bottom:1px solid rgba(247,234,210,.55);border-radius:0;padding:0 2px 3px;height:34px;min-width:0;color:#F7EAD2;transition:color .3s,border-color .3s}
+#gateBtns .btn.ghost:hover,#gateBtns .btn.ghost:active,#gateBtns .btn.ghost:focus{border-color:#F6C29B;background:transparent;box-shadow:none;color:#F6C29B}
 /* buntut asap cahaya fajar: canvas partikel kecil terang di kursor, membesar menyebar memudar ke belakang */
 #smoke{position:fixed;inset:0;z-index:101;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;opacity:.95;transition:opacity 1.15s var(--ease)}
 body.entered #smoke{z-index:1;opacity:.5}
