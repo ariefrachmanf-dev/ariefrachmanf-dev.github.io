@@ -93,10 +93,10 @@ main{position:relative;z-index:3;height:100dvh;display:flex;flex-direction:colum
 /* zona teks = 61,8% pertama; zona logo partikel = 38,2% sisanya (diatur di layout() JS). */
 .txt{max-width:calc(var(--phi-major) - var(--g55))}
 .kicker{letter-spacing:.22em;font-size:var(--g13);font-weight:700;color:var(--accd);margin:0 0 var(--g21)}
-h1{font-family:Montserrat,sans-serif;font-size:clamp(var(--g34),5.5vw,var(--g89));font-weight:600;line-height:1.01;letter-spacing:-.022em;margin:0 0 var(--g21)}
+h1{font-family:Montserrat,sans-serif;font-size:clamp(var(--g34),5.5vw,var(--g89));font-weight:600;line-height:1.08;letter-spacing:-.022em;margin:0 0 var(--g21)}
 h1 .w:last-child>span{font-style:italic;font-weight:500;color:var(--accd)}
-h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom}
-h1 .w>span{display:inline-block;transform:translateY(115%) rotate(2.5deg);opacity:0;filter:blur(9px);animation:rise 1.5s var(--ease) forwards;animation-delay:calc(var(--i)*.2s + .72s);animation-play-state:paused}
+h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.04em .04em .16em;margin:-.04em -.04em -.16em}
+h1 .w>span{display:inline-block;transform:translateY(122%) rotate(2.5deg);opacity:0;filter:blur(9px);animation:rise 1.5s var(--ease) forwards;animation-delay:calc(var(--i)*.2s + .72s);animation-play-state:paused}
 body.entered h1 .w>span{animation-play-state:running}
 @keyframes rise{to{transform:none;opacity:1;filter:blur(0)}}
 .lead{font-size:var(--g13);max-width:34em;margin:0}
@@ -297,6 +297,7 @@ kontak:'Halo Primovia, saya mau ngobrol soal kebutuhan usaha saya.'};
 /* tautan WhatsApp SENGAJA belum punya alamat selama gerbang ada: klik Masuk
    mustahil tembus membuka WhatsApp. Alamat baru dipasang sesudah gerbang hilang
    + jeda 900ms, supaya klik kedua yang tidak sengaja pun tidak mengenai layanan. */
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let waAktif=false;
 const aktifkanWA=()=>{if(waAktif)return;waAktif=true;document.querySelectorAll('.wa').forEach(a=>a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(MSG[a.dataset.msg]||MSG.hero));};
 addEventListener('primovia:gerbang-hilang',()=>setTimeout(aktifkanWA,900));
@@ -306,7 +307,7 @@ document.addEventListener('click',e=>{
  if(!waAktif&&e.target.closest('.wa')){e.preventDefault();e.stopPropagation();}
 },true);
 const doors=document.getElementById('layanan'),doorsBack=document.getElementById('doorsBack'),mainEl=document.querySelector('main');
-let doorsOpener=null;
+let doorsOpener=null,doorsFocusTimer=0;
 const setDoors=(open,opener)=>{
  if(open===document.body.classList.contains('doors-open'))return;
  if(open)doorsOpener=opener||doorsOpener;
@@ -315,8 +316,9 @@ const setDoors=(open,opener)=>{
  doors.querySelectorAll('a,button').forEach(el=>el.tabIndex=open?0:-1);
  if('inert' in mainEl)mainEl.inert=open;
  document.getElementById('menuLayanan').setAttribute('aria-expanded',String(open));
- if(open)setTimeout(()=>doorsBack.focus({preventScroll:true}),reduced?0:2150);
- else if(doorsOpener)setTimeout(()=>doorsOpener.focus({preventScroll:true}),reduced?0:350);
+ clearTimeout(doorsFocusTimer);
+ if(open)doorsFocusTimer=setTimeout(()=>{if(document.body.classList.contains('doors-open'))doorsBack.focus({preventScroll:true});},reduced?0:2150);
+ else if(doorsOpener){const opener=doorsOpener;doorsFocusTimer=setTimeout(()=>{if(!document.body.classList.contains('doors-open'))opener.focus({preventScroll:true});},reduced?0:350);}
 };
 const keLayanan=e=>{e.preventDefault();if(document.getElementById('gate'))return;setDoors(true,e.currentTarget);history.pushState({layanan:true},'','#layanan');};
 document.getElementById('lihatLayanan').onclick=keLayanan;document.getElementById('menuLayanan').onclick=keLayanan;
@@ -326,11 +328,10 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.cont
 addEventListener('popstate',()=>setDoors(location.hash==='#layanan'&&!document.getElementById('gate')));
 addEventListener('primovia:gerbang-hilang',()=>{if(location.hash==='#layanan')setTimeout(()=>setDoors(true),350);});
 const root=document.documentElement,themeBtn=document.getElementById('theme');
-function setTheme(t){root.dataset.theme=t;try{localStorage.setItem('primovia-theme',t)}catch(e){}themeBtn.setAttribute('aria-pressed',t==='dark');themeBtn.dataset.tip=t==='dark'?'MODE TERANG':'MODE GELAP'}
+function setTheme(t){if(t!=='dark'&&t!=='light')t='light';root.dataset.theme=t;try{localStorage.setItem('primovia-theme',t)}catch(e){}themeBtn.setAttribute('aria-pressed',t==='dark');themeBtn.dataset.tip=t==='dark'?'MODE TERANG':'MODE GELAP'}
 setTheme((()=>{try{return localStorage.getItem('primovia-theme')}catch(e){return null}})()||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
 themeBtn.onclick=()=>setTheme(root.dataset.theme==='dark'?'light':'dark');
 document.querySelectorAll('h1').forEach(h=>{h.innerHTML=h.textContent.trim().split(/\s+/).map((w,i)=>`<span class="w"><span style="--i:${i}">${w}</span></span>`).join(' ');});
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let cv=document.getElementById('sky');
 /* Mesin partikel logo Primovia — fixed-timestep + interpolasi render.
    Typed arrays saja, tanpa alokasi per frame, tanpa garis momentum berduri.
@@ -358,6 +359,10 @@ wMX=new Float32Array(WAKE_N),wMY=new Float32Array(WAKE_N),wReach=new Float32Arra
 let wakeHead=0,wakeCount=0;
 const WAVE_N=4,vX=new Float32Array(WAVE_N),vY=new Float32Array(WAVE_N),vPow=new Float32Array(WAVE_N),vBirth=new Float64Array(WAVE_N);
 let waveHead=0,waveCount=0;
+/* daftar aktif wake/wave + konstanta per segmen, dihitung sekali per step (bukan per partikel) */
+const wakeActive=new Int8Array(WAKE_N),wDX=new Float32Array(WAKE_N),wDY=new Float32Array(WAKE_N),wLen2=new Float32Array(WAKE_N),wR2=new Float32Array(WAKE_N),wAgeK=new Float32Array(WAKE_N);
+const waveActive=new Int8Array(WAVE_N),vRadius=new Float32Array(WAVE_N),vAmp=new Float32Array(WAVE_N);
+let wakeActiveCount=0,waveActiveCount=0;
 /* grid kohesi */
 const CELL=24;let gCols=0,gRows=0,gSumX=null,gSumY=null,gCnt=null,gBlurX=null,gBlurY=null,gBlurC=null;
 function sampleLogo(img){
@@ -390,7 +395,7 @@ function layout(shift){
 }
 /* --- renderer WebGL titik lembut; fallback canvas 2d --- */
 let gl=null,ctx2=null,glProg=null,glBufPrev=null,glBufCurr=null,glBufStyle=null,glLoc=null;
-let bufPrev=null,bufCurr=null,bufStyle=null,buffersDirty=true,maxPoint=64;
+let bufPrev=null,bufCurr=null,bufStyle=null,buffersDirty=true,maxPoint=64,glBuffersReady=false;
 const PAL_DARK=[[1,.965,.91],[.965,.761,.608],[.949,.694,.514],[.706,.373,.18]];
 const PAL_LIGHT=[[.706,.373,.18],[.627,.29,.125],[.541,.29,.133],[.412,.204,.102]];
 function initGL(){
@@ -428,7 +433,7 @@ function initGL(){
   uMorph:gl.getUniformLocation(glProg,'uMorph'),uMaxPoint:gl.getUniformLocation(glProg,'uMaxPoint'),uDark:gl.getUniformLocation(glProg,'uDark'),
   uHot:gl.getUniformLocation(glProg,'uHot'),uEdge:gl.getUniformLocation(glProg,'uEdge'),
   pal:[0,1,2,3].map(i=>gl.getUniformLocation(glProg,'uPal'+i))};
- glBufPrev=gl.createBuffer();glBufCurr=gl.createBuffer();glBufStyle=gl.createBuffer();
+ glBufPrev=gl.createBuffer();glBufCurr=gl.createBuffer();glBufStyle=gl.createBuffer();glBuffersReady=false;
  gl.enable(gl.BLEND);gl.disable(gl.DEPTH_TEST);
 }
 const mkSprites=cols=>cols.map(rgb=>{
@@ -471,7 +476,7 @@ function build(){
  built=true;layout(false);
  for(let i=0;i<N;i++){X[i]=PX[i]=TX[i]+(Math.random()-.5)*26;Y[i]=PY[i]=TY[i]+(Math.random()-.5)*26;}
  initGL();
- if(!gl){sprDark=mkSprites(['255,246,232','246,194,155','242,177,131','180,95,45']);
+ if(!gl){qualityMax=Math.min(qualityMax,.4);quality=qualityTarget=qualityMax;/* fallback 2d: drawImage ribuan titik berat, kualitas diturunkan */sprDark=mkSprites(['255,246,232','246,194,155','242,177,131','180,95,45']);
   sprLight=mkSprites(['180,95,45','160,74,32','138,74,34','105,52,26']);
   sprHotDark=mkSprites(['255,243,223','255,236,205','255,226,188','246,206,168']);
   sprHotLight=mkSprites(['238,176,116','232,158,96','222,140,84','205,118,66']);}
@@ -479,18 +484,19 @@ function build(){
  if(!reduced)requestAnimationFrame(frame);
 }
 function writeBuffers(){
+ const pxA=PX,pyA=PY,xA=X,yA=Y,pszA=PSZ,depA=DEP,excA=EXC,abA=AB,qvA=QV,palA=PAL,bPrev=bufPrev,bCurr=bufCurr,bStyle=bufStyle;
  const dark=root.dataset.theme==='dark';
  const sizeComp=1+(1-quality)*.2;
  let morphK=1;
  const mt=(simNow-morphStart)/MORPH_DUR;
  if(mt>=0&&mt<1)morphK=sstep(0,1,mt);
  for(let i=0;i<N;i++){
-  const i2=i*2,i4=i*4,heat=EXC[i];
-  bufPrev[i2]=PX[i];bufPrev[i2+1]=PY[i];bufCurr[i2]=X[i];bufCurr[i2+1]=Y[i];
+  const i2=i*2,i4=i*4,heat=excA[i];
+  bPrev[i2]=pxA[i];bPrev[i2+1]=pyA[i];bCurr[i2]=xA[i];bCurr[i2+1]=yA[i];
   /* panas & ukuran dibatasi keras: tidak meledak putih, bentuk tetap terbaca */
-  bufStyle[i4]=PSZ[i]*3.15*(.78+.38*DEP[i])*(dark?1:1.1)*(1+heat*.3)*sizeComp; /* sebesar titik-titik, jumlah tetap padat */
-  bufStyle[i4+1]=Math.min(.97,AB[i]*(.68+.38*DEP[i])+heat*.18+(dark?0:.06))*QV[i];
-  bufStyle[i4+2]=heat;bufStyle[i4+3]=PAL[i];
+  bStyle[i4]=pszA[i]*3.15*(.78+.38*depA[i])*(dark?1:1.1)*(1+heat*.3)*sizeComp; /* sebesar titik-titik, jumlah tetap padat */
+  bStyle[i4+1]=Math.min(.97,abA[i]*(.68+.38*depA[i])+heat*.18+(dark?0:.06))*qvA[i];
+  bStyle[i4+2]=heat;bStyle[i4+3]=palA[i];
  }
  return morphK;
 }
@@ -510,17 +516,17 @@ function render(alpha){
   if(dark){gl.uniform3f(glLoc.uHot,1,.953,.875);gl.uniform3f(glLoc.uEdge,.706,.373,.18);}
   else{gl.uniform3f(glLoc.uHot,.933,.69,.455);gl.uniform3f(glLoc.uEdge,.412,.204,.102);}
   if(buffersDirty){
-   gl.bindBuffer(gl.ARRAY_BUFFER,glBufPrev);gl.bufferData(gl.ARRAY_BUFFER,bufPrev,gl.DYNAMIC_DRAW);
-   gl.bindBuffer(gl.ARRAY_BUFFER,glBufCurr);gl.bufferData(gl.ARRAY_BUFFER,bufCurr,gl.DYNAMIC_DRAW);
-   gl.bindBuffer(gl.ARRAY_BUFFER,glBufStyle);gl.bufferData(gl.ARRAY_BUFFER,bufStyle,gl.DYNAMIC_DRAW);
-   buffersDirty=false;
+   /* alokasi buffer + pasang atribut SEKALI; frame berikutnya bufferSubData saja
+      (bufferData tiap frame memaksa driver mengalokasi ulang = sumber patah-patah) */
+   const upload=(buf,data,loc,size)=>{gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+    if(glBuffersReady)gl.bufferSubData(gl.ARRAY_BUFFER,0,data);
+    else{gl.bufferData(gl.ARRAY_BUFFER,data,gl.DYNAMIC_DRAW);
+     gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,size,gl.FLOAT,false,0,0);}};
+   upload(glBufPrev,bufPrev,glLoc.aPrev,2);
+   upload(glBufCurr,bufCurr,glLoc.aCurr,2);
+   upload(glBufStyle,bufStyle,glLoc.aStyle,4);
+   glBuffersReady=true;buffersDirty=false;
   }
-  gl.bindBuffer(gl.ARRAY_BUFFER,glBufPrev);
-  gl.enableVertexAttribArray(glLoc.aPrev);gl.vertexAttribPointer(glLoc.aPrev,2,gl.FLOAT,false,0,0);
-  gl.bindBuffer(gl.ARRAY_BUFFER,glBufCurr);
-  gl.enableVertexAttribArray(glLoc.aCurr);gl.vertexAttribPointer(glLoc.aCurr,2,gl.FLOAT,false,0,0);
-  gl.bindBuffer(gl.ARRAY_BUFFER,glBufStyle);
-  gl.enableVertexAttribArray(glLoc.aStyle);gl.vertexAttribPointer(glLoc.aStyle,4,gl.FLOAT,false,0,0);
   gl.drawArrays(gl.POINTS,0,N);
  }else if(ctx2){
   ctx2.setTransform(DPR,0,0,DPR,0,0);ctx2.clearRect(0,0,W,H);
@@ -553,9 +559,12 @@ function explode(x,y,power){
  }
 }
 function step(dt){
+ const pxA=PX,pyA=PY,vxA=VX,vyA=VY,txA=TX,tyA=TY,nxA=NX,nyA=NY,sxA=SX,syA=SY,szA=SZ,skA=SK,dcA=DC,pszA=PSZ,phA=PH,zzA=ZZ,depA=DEP,excA=EXC,htA=HT,eaxA=EAX,eayA=EAY,qrA=QR,qvA=QV,hopA=HOP,abA=AB,coreA=CORE,palA=PAL,xA=X,yA=Y;
+ const gSumXA=gSumX,gSumYA=gSumY,gCntA=gCnt,gBlurXA=gBlurX,gBlurYA=gBlurY,gBlurCA=gBlurC;
  buffersDirty=true;
  simNow+=dt*1000;
  const entered=document.body.classList.contains('entered');
+ const interact=entered&&!document.body.classList.contains('doors-open'); /* di ruangan layanan, medan kursor beranda tidak dihitung */
  /* pointer halus: posisi mengejar dengan konstanta waktu, kecepatan dibatasi */
  if(ptrIn){
   if(smX<-9000){smX=ptrX;smY=ptrY;lastWakeX=ptrX;lastWakeY=ptrY;}
@@ -567,7 +576,7 @@ function step(dt){
   const kv=1-Math.exp(-dt*17);
   smVX+=(ivx-smVX)*kv;smVY+=(ivy-smVY)*kv;
   const sp=Math.sqrt(smVX*smVX+smVY*smVY);
-  if(entered&&sp>52&&simNow-lastWakeT>16){
+  if(interact&&sp>52&&simNow-lastWakeT>16){
    const segDx=smX-lastWakeX,segDy=smY-lastWakeY;
    if(segDx*segDx+segDy*segDy>64){
     const wi=wakeHead;wakeHead=(wakeHead+1)%WAKE_N;if(wakeCount<WAKE_N)wakeCount++;
@@ -581,7 +590,7 @@ function step(dt){
  }else{smVX*=Math.exp(-dt*6);smVY*=Math.exp(-dt*6);}
  /* aduk melingkar di sekitar logo menaikkan swirl; berhenti/melepas menurunkannya */
  let stirring=false;
- if(entered&&ptrIn&&smX>-9000&&!reduced){
+ if(interact&&ptrIn&&smX>-9000&&!reduced){
   const rx=smX-logoCX,ry=smY-logoCY,rr=Math.hypot(rx,ry);
   const sp=Math.hypot(smVX,smVY);
   if(rr>42&&rr<Math.max(logoBW,logoBH)*.95&&sp>110){
@@ -601,7 +610,7 @@ function step(dt){
  if(swirl>.015)ballAngle+=dt*(1.1+3.4*swirl)*swirlDir;
  /* grab massa saat kursor menyentuh area logo, lalu bebas ditarik ke mana saja */
  const ptrSp=Math.hypot(smVX,smVY);
- if(entered&&ptrIn&&smX>-9000&&!reduced){
+ if(interact&&ptrIn&&smX>-9000&&!reduced){
   const nearLogo=Math.hypot(smX-logoCX,smY-logoCY)<Math.max(logoBW,logoBH)*.74;
   if(!grabbed&&nearLogo&&ptrSp>70){grabbed=true;pathCount=0;pathHead=0;lastPathX=smX;lastPathY=smY;stillSince=0;}
   if(grabbed){
@@ -619,85 +628,90 @@ function step(dt){
  if(pullBlend<.002)pullBlend=0;
  /* berhenti mengacak: tarikan & pusaran mereda, pegas membawa partikel mengalir pulang ke logo */
  /* grid kohesi */
- gSumX.fill(0);gSumY.fill(0);gCnt.fill(0);
+ gSumXA.fill(0);gSumYA.fill(0);gCntA.fill(0);
  for(let i=0;i<N;i++){
-  if(QV[i]<.02&&QR[i]>=quality+.06)continue;
-  const gx=clamp((X[i]/CELL)|0,0,gCols-1),gy=clamp((Y[i]/CELL)|0,0,gRows-1);
-  const idx=gy*gCols+gx;gSumX[idx]+=X[i];gSumY[idx]+=Y[i];gCnt[idx]++;
+  if(qvA[i]<.02&&qrA[i]>=quality+.06)continue;
+  const gx=clamp((xA[i]/CELL)|0,0,gCols-1),gy=clamp((yA[i]/CELL)|0,0,gRows-1);
+  const idx=gy*gCols+gx;gSumXA[idx]+=xA[i];gSumYA[idx]+=yA[i];gCntA[idx]++;
  }
  /* blur grid sekali: kohesi 3x3 tanpa 9 lookup per partikel */
  for(let gy=0;gy<gRows;gy++)for(let gx=0;gx<gCols;gx++){
   let sx=0,sy=0,cn=0;
   for(let oy=-1;oy<=1;oy++){const yy=gy+oy;if(yy<0||yy>=gRows)continue;
    for(let ox=-1;ox<=1;ox++){const xx=gx+ox;if(xx<0||xx>=gCols)continue;
-    const idx=yy*gCols+xx;sx+=gSumX[idx];sy+=gSumY[idx];cn+=gCnt[idx];}}
-  const idx=gy*gCols+gx;gBlurX[idx]=sx;gBlurY[idx]=sy;gBlurC[idx]=cn;
+    const idx=yy*gCols+xx;sx+=gSumXA[idx];sy+=gSumYA[idx];cn+=gCntA[idx];}}
+  const idx=gy*gCols+gx;gBlurXA[idx]=sx;gBlurYA[idx]=sy;gBlurCA[idx]=cn;
  }
  const breathe=1+Math.sin(simNow*.00042)*.008;
  const rotY=Math.sin(simNow*.0003)*.16,cosY=Math.cos(rotY),sinY=Math.sin(rotY);
  const tilt=Math.sin(simNow*.0002)*.02,floatY=Math.sin(simNow*.00046)*3.2;
  const morphAge=simNow-morphStart,morphing=morphAge>=0&&morphAge<MORPH_DUR;
  const heatK=1-Math.exp(-dt*10),exciteDecay=Math.exp(-dt*1.65);
+ const ptrField=interact&&ptrIn&&smX>-9000;
+ const ptrSpeed=ptrField?Math.sqrt(smVX*smVX+smVY*smVY):0,ptrMoveK=sstep(28,430,ptrSpeed);
+ wakeActiveCount=0;waveActiveCount=0;
+ if(interact){
+  for(let wi=0;wi<wakeCount;wi++){const age=(simNow-wBirth[wi])/900;if(age>=1)continue;
+   wDX[wi]=wX2[wi]-wX1[wi];wDY[wi]=wY2[wi]-wY1[wi];wLen2[wi]=wDX[wi]*wDX[wi]+wDY[wi]*wDY[wi]||1;
+   const R=188+Math.min(82,wSp[wi]*.045);wR2[wi]=R*R;wAgeK[wi]=(1-age)*(1-age);
+   wakeActive[wakeActiveCount++]=wi;}
+  for(let wi=0;wi<waveCount;wi++){const age=(simNow-vBirth[wi])/1000;if(age>=.85)continue;
+   vRadius[wi]=age*900;vAmp[wi]=1-age/.85;waveActive[waveActiveCount++]=wi;}
+ }
+ const ballCa=Math.cos(ballAngle),ballSa=Math.sin(ballAngle),ballR=Math.min(logoBW,logoBH)*.46;
  for(let i=0;i<N;i++){
   /* kualitas adaptif tanpa pop: visibilitas memudar masuk/keluar pelan */
-  const qT=QR[i]<quality?1:0;
-  QV[i]+=clamp(qT-QV[i],-dt*1.7,dt*1.7);
-  if(QV[i]<.015&&QR[i]>=quality+.06){PX[i]=X[i];PY[i]=Y[i];continue;}
+  const qT=qrA[i]<quality?1:0;
+  qvA[i]+=clamp(qT-qvA[i],-dt*1.7,dt*1.7);
+  if(qvA[i]<.015&&qrA[i]>=quality+.06){pxA[i]=xA[i];pyA[i]=yA[i];continue;}
   let ax=0,ay=0,heatT=0;
-  const coreF=(CORE[i]?.64:1.58)*(1-.74*ballBlend)*(1-.42*pullBlend);
+  const coreF=(coreA[i]?.64:1.58)*(1-.74*ballBlend)*(1-.42*pullBlend);
   /* kohesi kawanan lembut, dibatasi */
-  const gx=clamp((X[i]/CELL)|0,0,gCols-1),gy=clamp((Y[i]/CELL)|0,0,gRows-1);
-  const gIdx=gy*gCols+gx,cn=gBlurC[gIdx];
+  const gx=clamp((xA[i]/CELL)|0,0,gCols-1),gy=clamp((yA[i]/CELL)|0,0,gRows-1);
+  const gIdx=gy*gCols+gx,cn=gBlurCA[gIdx];
   if(cn>8){
-   const cx=gBlurX[gIdx]/cn-X[i],cy=gBlurY[gIdx]/cn-Y[i],cd=Math.sqrt(cx*cx+cy*cy);
+   const cx=gBlurXA[gIdx]/cn-xA[i],cy=gBlurYA[gIdx]/cn-yA[i],cd=Math.sqrt(cx*cx+cy*cy);
    if(cd>6){const f=Math.min(85,(cd-6)*2.6)/cd;ax+=cx*f;ay+=cy*f;}
   }
-  if(entered){
+  if(interact){
    /* medan kursor langsung: gerakan pelan pun mengaduk logo, gerakan cepat menyeret ekor */
-   if(ptrIn&&smX>-9000){
-    const pdx=X[i]-smX,pdy=Y[i]-smY,pd2=pdx*pdx+pdy*pdy,PR=246;
+   if(ptrField){
+    const pdx=xA[i]-smX,pdy=yA[i]-smY,pd2=pdx*pdx+pdy*pdy,PR=246;
     if(pd2<PR*PR){
      const pd=Math.sqrt(pd2)||1,plin=1-pd/PR,pf=plin*plin*(3-2*plin);
-     const psp=Math.sqrt(smVX*smVX+smVY*smVY),moveK=sstep(28,430,psp);
-     const prate=8.2*pf*moveK*coreF;
-     ax+=(smVX*1.02-VX[i])*prate;ay+=(smVY*1.02-VY[i])*prate;
-     ax-=(pdx/pd)*pf*700*moveK*coreF;ay-=(pdy/pd)*pf*700*moveK*coreF;
+     const prate=8.2*pf*ptrMoveK*coreF;
+     ax+=(smVX*1.02-vxA[i])*prate;ay+=(smVY*1.02-vyA[i])*prate;
+     ax-=(pdx/pd)*pf*700*ptrMoveK*coreF;ay-=(pdy/pd)*pf*700*ptrMoveK*coreF;
      const pspin=(smVX*pdy-smVY*pdx)>=0?1:-1;
-     const pvort=pf*Math.min(760,psp*.9)*moveK*coreF;
+     const pvort=pf*Math.min(760,ptrSpeed*.9)*ptrMoveK*coreF;
      ax+=(-pdy/pd)*pspin*pvort;ay+=(pdx/pd)*pspin*pvort;
      if(pd<30){const pp=(1-pd/30)*(1-pd/30)*520;ax+=(pdx/pd)*pp;ay+=(pdy/pd)*pp;}
-     const ph=Math.min(.72,pf*(.2+psp/1400)*(.35+.65*moveK));
+     const ph=Math.min(.72,pf*(.2+ptrSpeed/1400)*(.35+.65*ptrMoveK));
      if(ph>heatT)heatT=ph;
     }
    }
-   for(let wi=0;wi<wakeCount;wi++){
-    const age=(simNow-wBirth[wi])/900;
-    if(age>=1)continue;
-    if(Math.abs(X[i]-wMX[wi])>wReach[wi]||Math.abs(Y[i]-wMY[wi])>wReach[wi])continue;
-    const abx=wX2[wi]-wX1[wi],aby=wY2[wi]-wY1[wi],len2=abx*abx+aby*aby||1;
-    let u=((X[i]-wX1[wi])*abx+(Y[i]-wY1[wi])*aby)/len2;u=clamp(u,0,1);
-    const qx=wX1[wi]+abx*u,qy=wY1[wi]+aby*u;
-    const dx=X[i]-qx,dy=Y[i]-qy;
-    const R=188+Math.min(82,wSp[wi]*.045);
+   for(let wa=0;wa<wakeActiveCount;wa++){const wi=wakeActive[wa];
+    if(Math.abs(xA[i]-wMX[wi])>wReach[wi]||Math.abs(yA[i]-wMY[wi])>wReach[wi])continue;
+    let u=((xA[i]-wX1[wi])*wDX[wi]+(yA[i]-wY1[wi])*wDY[wi])/wLen2[wi];u=clamp(u,0,1);
+    const qx=wX1[wi]+wDX[wi]*u,qy=wY1[wi]+wDY[wi]*u;
+    const dx=xA[i]-qx,dy=yA[i]-qy;
     const d2=dx*dx+dy*dy;
-    if(d2>R*R)continue;
-    const d=Math.sqrt(d2)||1;
-    const lin=1-d/R,fall=lin*lin*(3-2*lin)*(1-age)*(1-age);
+    if(d2>wR2[wi])continue;
+    const d=Math.sqrt(d2)||1,R=Math.sqrt(wR2[wi]);
+    const lin=1-d/R,fall=lin*lin*(3-2*lin)*wAgeK[wi];
     const rate=Math.min(9.5,fall*10.5)*coreF;
-    ax+=(wVX[wi]*.97-VX[i])*rate;ay+=(wVY[wi]*.97-VY[i])*rate;
+    ax+=(wVX[wi]*.97-vxA[i])*rate;ay+=(wVY[wi]*.97-vyA[i])*rate;
     ax-=(dx/d)*fall*820*coreF;ay-=(dy/d)*fall*820*coreF;
     const spin=(wVX[wi]*dy-wVY[wi]*dx)>=0?1:-1;
     const vort=fall*Math.min(920,wSp[wi]*1.05)*coreF;
     ax+=(-dy/d)*spin*vort;ay+=(dx/d)*spin*vort;
-    if(d<34){const pr=(1-d/34)*(1-d/34)*650*(1-age);ax+=(dx/d)*pr;ay+=(dy/d)*pr;}
+    if(d<34){const pr=(1-d/34)*(1-d/34)*650*Math.sqrt(wAgeK[wi]);ax+=(dx/d)*pr;ay+=(dy/d)*pr;}
     const h=Math.min(.72,fall*(.26+wSp[wi]/1500));
     if(h>heatT)heatT=h;
    }
-   for(let wi=0;wi<waveCount;wi++){
-    const age=(simNow-vBirth[wi])/1000;
-    if(age>=.85)continue;
-    const radius=age*900,dx=X[i]-vX[wi],dy=Y[i]-vY[wi],d=Math.sqrt(dx*dx+dy*dy)||1;
-    const bq=(d-radius)/85,band=Math.exp(-bq*bq)*(1-age/.85);
+   for(let wa=0;wa<waveActiveCount;wa++){const wi=waveActive[wa];
+    const dx=xA[i]-vX[wi],dy=yA[i]-vY[wi],d=Math.sqrt(dx*dx+dy*dy)||1;
+    const bq=(d-vRadius[wi])/85,band=Math.exp(-bq*bq)*vAmp[wi];
     if(band>.02){
      const f=band*vPow[wi]*1.15*coreF;
      ax+=(dx/d)*f+(-dy/d)*f*.22;ay+=(dy/d)*f+(dx/d)*f*.22;
@@ -705,82 +719,80 @@ function step(dt){
     }
    }
   }
-  if(EXC[i]>.02){
-   ax+=SIN[((Y[i]*1.95+simNow*.17+PH[i]*163)&1023)]*58*EXC[i];
-   ay+=SIN[((X[i]*1.79-simNow*.15+PH[i]*277+256)&1023)]*58*EXC[i];
+  if(excA[i]>.02){
+   ax+=SIN[((yA[i]*1.95+simNow*.17+phA[i]*163)&1023)]*58*excA[i];
+   ay+=SIN[((xA[i]*1.79-simNow*.15+phA[i]*277+256)&1023)]*58*excA[i];
   }
   /* batas layar lunak: pegas pulang, bukan pantulan teleport */
-  if(X[i]<24)ax+=(24-X[i])*16;else if(X[i]>W-24)ax-=(X[i]-W+24)*16;
-  if(Y[i]<24)ay+=(24-Y[i])*16;else if(Y[i]>H-24)ay-=(Y[i]-H+24)*16;
-  const eCap=CORE[i]?2300:3500,eSp=Math.sqrt(ax*ax+ay*ay);
+  if(xA[i]<24)ax+=(24-xA[i])*16;else if(xA[i]>W-24)ax-=(xA[i]-W+24)*16;
+  if(yA[i]<24)ay+=(24-yA[i])*16;else if(yA[i]>H-24)ay-=(yA[i]-H+24)*16;
+  const eCap=coreA[i]?2300:3500,eSp=Math.sqrt(ax*ax+ay*ay);
   if(eSp>eCap){ax*=eCap/eSp;ay*=eCap/eSp;}
-  EAX[i]=ax;EAY[i]=ay;HT[i]=heatT;
+  eaxA[i]=ax;eayA[i]=ay;htA[i]=heatT;
   /* panas mengejar target / mereda halus, selalu <= .72: menyala, tidak meledak putih */
-  if(heatT>EXC[i])EXC[i]+=(heatT-EXC[i])*heatK;
-  else EXC[i]*=exciteDecay;
-  if(EXC[i]>.72)EXC[i]=.72;
+  if(heatT>excA[i])excA[i]+=(heatT-excA[i])*heatK;
+  else excA[i]*=exciteDecay;
+  if(excA[i]>.72)excA[i]=.72;
   /* lompatan kutu sangat kecil & jarang: hidup, bukan glitch */
-  if(simNow>=HOP[i]){
-   const sp=Math.sqrt(VX[i]*VX[i]+VY[i]*VY[i]);
-   if(sp<125&&EXC[i]<.16&&!morphing&&ballBlend<.12){
+  if(simNow>=hopA[i]){
+   const sp=Math.sqrt(vxA[i]*vxA[i]+vyA[i]*vyA[i]);
+   if(sp<125&&excA[i]<.16&&!morphing&&ballBlend<.12){
     const a=Math.random()*TAU,f=11+Math.random()*19;
-    VX[i]+=Math.cos(a)*f;VY[i]+=Math.sin(a)*f-7;
+    vxA[i]+=Math.cos(a)*f;vyA[i]+=Math.sin(a)*f-7;
    }
-   HOP[i]=simNow+950+Math.random()*1650;
+   hopA[i]=simNow+950+Math.random()*1650;
   }
   /* rumah partikel + morph gerbang */
-  const rx=(TX[i]-logoCX)*breathe,ry=(TY[i]-logoCY)*breathe;
+  const rx=(txA[i]-logoCX)*breathe,ry=(tyA[i]-logoCY)*breathe;
   const z=rx*sinY;
-  DEP[i]=.5+.5*clamp(ZZ[i]*.8+z/(W*.24||1),-1,1);
-  let hx=logoCX+rx*cosY+ZZ[i]*26*sinY,hy=logoCY+floatY+ry+rx*tilt+ZZ[i]*5;
+  depA[i]=.5+.5*clamp(zzA[i]*.8+z/(W*.24||1),-1,1);
+  let hx=logoCX+rx*cosY+zzA[i]*26*sinY,hy=logoCY+floatY+ry+rx*tilt+zzA[i]*5;
   if(ballBlend>0){
-   const ca=Math.cos(ballAngle),sa=Math.sin(ballAngle),ct=.94,st=.34;
-   const x1=SX[i]*ca+SZ[i]*sa,z1=-SX[i]*sa+SZ[i]*ca;
-   const y1=SY[i]*ct-z1*st,z2=SY[i]*st+z1*ct;
-   const R=Math.min(logoBW,logoBH)*.46;
-   hx+=(logoCX+x1*R-hx)*ballBlend;
-   hy+=(logoCY+y1*R-hy)*ballBlend;
-   DEP[i]+=(.5+.5*z2-DEP[i])*ballBlend;
+   const x1=sxA[i]*ballCa+szA[i]*ballSa,z1=-sxA[i]*ballSa+szA[i]*ballCa;
+   const y1=syA[i]*.94-z1*.34,z2=syA[i]*.34+z1*.94;
+   hx+=(logoCX+x1*ballR-hx)*ballBlend;
+   hy+=(logoCY+y1*ballR-hy)*ballBlend;
+   depA[i]+=(.5+.5*z2-depA[i])*ballBlend;
   }
   if(pullBlend>0&&pathCount>2){
    /* tiap partikel menempati titik di sepanjang jalur gerakan: massa membentuk
       bentuk gerakan kursor apa pun, kepala padat di kursor, ekor menyebar */
-   const u=(QR[i]*7.13)%1;
+   const u=(qrA[i]*7.13)%1;
    const kf=u*(pathCount-1),k0=Math.floor(kf),k1=Math.min(pathCount-1,k0+1),fr=kf-k0;
    const i0=(pathHead-1-k0+PATH_N*2)%PATH_N,i1=(pathHead-1-k1+PATH_N*2)%PATH_N;
    let px=pathX[i0]+(pathX[i1]-pathX[i0])*fr,py=pathY[i0]+(pathY[i1]-pathY[i0])*fr;
    let txv=pathX[i0]-pathX[i1],tyv=pathY[i0]-pathY[i1];const tl=Math.hypot(txv,tyv)||1;txv/=tl;tyv/=tl;
-   const spread=(ZZ[i]*24+Math.sin(PH[i])*9)*(.3+u*1.15);
+   const spread=(zzA[i]*24+Math.sin(phA[i])*9)*(.3+u*1.15);
    px+=-tyv*spread;py+=txv*spread;
-   const pb=pullBlend*(CORE[i]?.8:.96)*(1-.86*ballBlend);
+   const pb=pullBlend*(coreA[i]?.8:.96)*(1-.86*ballBlend);
    hx+=(px-hx)*pb;hy+=(py-hy)*pb;
   }
   if(morphing){
    const mt=morphAge/MORPH_DUR;
-   const delay=NX[i]*.15+(1-NY[i])*.06;
+   const delay=nxA[i]*.15+(1-nyA[i])*.06;
    const e=sstep(0,1,clamp((mt-delay)/.79,0,1));
-   const sxp=morphRect.left+NX[i]*morphRect.width,syp=morphRect.top+NY[i]*morphRect.height;
+   const sxp=morphRect.left+nxA[i]*morphRect.width,syp=morphRect.top+nyA[i]*morphRect.height;
    hx=sxp+(hx-sxp)*e;hy=syp+(hy-syp)*e;
   }
-  const dx=hx-X[i],dy=hy-Y[i],dist=Math.sqrt(dx*dx+dy*dy);
+  const dx=hx-xA[i],dy=hy-yA[i],dist=Math.sqrt(dx*dx+dy*dy);
   /* pegas kontinu (tanpa lompatan ambang): dekat kencang, jauh tetap menahan bentuk */
   const near=sstep(175,28,dist);
-  let ks=(.78+.46*near)*(1-.4*EXC[i]);
-  ks*=(CORE[i]?1.04:.46)*(1-ballBlend)+ballBlend*1.42; /* halo bebas jadi ekor; saat bola semua partikel padat */
+  let ks=(.78+.46*near)*(1-.4*excA[i]);
+  ks*=(coreA[i]?1.04:.46)*(1-ballBlend)+ballBlend*1.42; /* halo bebas jadi ekor; saat bola semua partikel padat */
   ks*=1+pullBlend*1.15;
-  const cs=DC[i]*(1+.28*near)*(1-.14*EXC[i]);
-  let tax=dx*SK[i]*ks-VX[i]*cs+EAX[i];
-  let tay=dy*SK[i]*ks-VY[i]*cs+EAY[i];
-  const sp=Math.sqrt(VX[i]*VX[i]+VY[i]*VY[i]);
+  const cs=dcA[i]*(1+.28*near)*(1-.14*excA[i]);
+  let tax=dx*skA[i]*ks-vxA[i]*cs+eaxA[i];
+  let tay=dy*skA[i]*ks-vyA[i]*cs+eayA[i];
+  const sp=Math.sqrt(vxA[i]*vxA[i]+vyA[i]*vyA[i]);
   const drag=.55+.00035*sp;
-  tax-=VX[i]*drag;tay-=VY[i]*drag;
+  tax-=vxA[i]*drag;tay-=vyA[i]*drag;
   const aSp=Math.sqrt(tax*tax+tay*tay),aCap=5200;
   if(aSp>aCap){tax*=aCap/aSp;tay*=aCap/aSp;}
-  PX[i]=X[i];PY[i]=Y[i];
-  VX[i]+=tax*dt;VY[i]+=tay*dt;
-  const vCap=CORE[i]?1260:1520,vSp=Math.sqrt(VX[i]*VX[i]+VY[i]*VY[i]);
-  if(vSp>vCap){VX[i]*=vCap/vSp;VY[i]*=vCap/vSp;}
-  X[i]+=VX[i]*dt;Y[i]+=VY[i]*dt;
+  pxA[i]=xA[i];pyA[i]=yA[i];
+  vxA[i]+=tax*dt;vyA[i]+=tay*dt;
+  const vCap=coreA[i]?1260:1520,vSp=Math.sqrt(vxA[i]*vxA[i]+vyA[i]*vyA[i]);
+  if(vSp>vCap){vxA[i]*=vCap/vSp;vyA[i]*=vCap/vSp;}
+  xA[i]+=vxA[i]*dt;yA[i]+=vyA[i]*dt;
  }
 }
 /* parallax latar: transform langsung per lapisan, tanpa CSS variable per frame */
@@ -792,6 +804,7 @@ document.querySelectorAll('.bg-photo,.bg-video').forEach(el=>{
 let parTX=0,parTY=0,parX=0,parY=0,parAppliedX=99,parAppliedY=99;
 function frame(now){
  requestAnimationFrame(frame);
+ if(!document.body.classList.contains('entered')&&!document.body.classList.contains('welcoming')){lastT=now;acc=0;return;}
  if(!lastT){lastT=now;return;}
  let elapsed=(now-lastT)/1000;lastT=now;
  if(elapsed<=0)return;
@@ -814,9 +827,9 @@ function frame(now){
  const work=performance.now()-work0;
  workEma=workEma*.9+work*.1;
  /* target kualitas dari beban nyata; bergerak pelan, partikel memudar — tanpa pop */
- if(workEma>11||frameEma>25)qualityTarget=Math.max(.48,qualityTarget-.012);
- else if(workEma<6.4&&frameEma<19)qualityTarget=Math.min(qualityMax,qualityTarget+.004);
- const rate=qualityTarget<quality?.1:.035;
+ if(workEma>11||frameEma>25)qualityTarget=Math.max(Math.min(.48,qualityMax),qualityTarget-elapsed*.72);
+ else if(workEma<6.4&&frameEma<19)qualityTarget=Math.min(qualityMax,qualityTarget+elapsed*.24);
+ const rate=qualityTarget<quality?.3:.035;
  quality+=clamp(qualityTarget-quality,-elapsed*rate,elapsed*rate);
 }
 const logoImg=new Image();
@@ -832,7 +845,7 @@ addEventListener('pointermove',e=>{
 },{passive:true});
 addEventListener('pointerdown',e=>{
  ptrX=smX=lastWakeX=e.clientX;ptrY=smY=lastWakeY=e.clientY;ptrIn=true;smVX=smVY=0;lastWakeT=simNow;
- if(!reduced&&document.body.classList.contains('entered')&&!e.target.closest('a,button'))
+ if(!reduced&&document.body.classList.contains('entered')&&!document.body.classList.contains('doors-open')&&!e.target.closest('a,button'))
   explode(e.clientX,e.clientY,780);
 },{passive:true});
 addEventListener('pointerleave',()=>{ptrIn=false;},{passive:true});
@@ -872,15 +885,16 @@ const reducedG=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const cssVar=n=>{const v=getComputedStyle(document.documentElement).getPropertyValue(n).trim();const m=v.match(/url\(["']?(.+?)["']?\)/);return m?m[1]:v;};
 const assets=[document.querySelector('.brand img').src,document.querySelector('.bg-photo.terang').src,document.querySelector('.bg-photo.gelap').src,cssVar('--pintu-terang'),cssVar('--pintu-gelap')];
 const total=assets.length+1;
-let loaded=0,shown=0;const t0=performance.now();
+let loaded=0,shown=0,shownTampil=-1;const t0=performance.now();
 assets.forEach(src=>{const im=new Image();im.onload=im.onerror=()=>loaded++;im.src=src;});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>loaded++);else loaded++;
 const iv=setInterval(()=>{
  const real=loaded/total,time=Math.min(1,(performance.now()-t0)/(reducedG?60:1500));
  const target=Math.min(real,time)*100;
  shown+=(target-shown)*.14;if(target>=100&&shown>99.4)shown=100;
- pct.textContent=String(Math.floor(shown)).padStart(3,'0')+'%';
- fill.style.width=shown+'%';bar.setAttribute('aria-valuenow',Math.floor(shown));
+ if(Math.abs(shown-shownTampil)>.05||shown>=100){shownTampil=shown;
+  pct.textContent=String(Math.floor(shown)).padStart(3,'0')+'%';
+  fill.style.width=shown+'%';bar.setAttribute('aria-valuenow',Math.floor(shown));}
  if(shown>=100){clearInterval(iv);pct.textContent='100%';fill.style.width='100%';bar.setAttribute('aria-valuenow','100');
   setTimeout(()=>{gate.classList.add('ready');
 },reducedG?0:340);}
@@ -951,14 +965,14 @@ function enter(withSound){if(enteredOnce)return;enteredOnce=true;
  setTimeout(()=>{gate.remove();document.body.classList.remove('welcoming');bukaLatar();},3800);}
 document.getElementById('enterSound').onclick=e=>{e.preventDefault();e.stopPropagation();enter(true);};
 document.getElementById('enterSilent').onclick=e=>{e.preventDefault();e.stopPropagation();enter(false);};
-addEventListener('keydown',e=>{if(e.key==='Enter'&&gate.classList.contains('ready')&&document.body.contains(gate))enter(false);});
+addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.target.closest('button,a')&&gate.classList.contains('ready')&&document.body.contains(gate))enter(false);});
 })();
 </script><script id="cursor-js">
 (()=>{
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 const cv=document.getElementById('smoke'),c=cv.getContext('2d');
 let W,H;const size=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;};
-size();addEventListener('resize',size);
+size();let smokeRsz;addEventListener('resize',()=>{clearTimeout(smokeRsz);smokeRsz=setTimeout(size,120);});
 /* asap cahaya tipis di lapisan belakang semua konten: tidak menutupi logo/tulisan/tombol */
 const spr=document.createElement('canvas');spr.width=spr.height=128;
 {const g=spr.getContext('2d'),gr=g.createRadialGradient(64,64,0,64,64,64);
@@ -1000,7 +1014,7 @@ function loop(now){
   const f=pool[i];f.life+=dt;
   if(f.life>=f.ttl){active--;const t=pool[i];pool[i]=pool[active];pool[active]=t;continue;}
   const t=f.life/f.ttl;
-  f.x+=f.vx*dt/16+Math.sin(now*.0014+f.ph)*.16;
+  f.x+=f.vx*dt/16+Math.sin(now*.0014+f.ph)*.16*(dt/16.7);
   f.y+=f.vy*dt/16;
   const r=f.r0+(f.r1-f.r0)*(1-Math.pow(1-t,2));
   c.globalAlpha=f.a*Math.min(1,t*7)*Math.pow(1-t,1.5);
