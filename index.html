@@ -250,7 +250,7 @@ const spr=document.createElement('canvas');spr.width=spr.height=128;
  gr.addColorStop(1,'rgba(242,177,131,0)');
  g.fillStyle=gr;g.fillRect(0,0,128,128);}
 const MAX=innerWidth<760?130:220;
-let puffs=[],lx=null,ly=null,px=innerWidth*.3,py=innerHeight*.55,lastIdle=0;
+let puffs=[],lx=null,ly=null;
 function puff(x,y,speed){
  if(puffs.length>=MAX)puffs.shift();
  puffs.push({x:x+(Math.random()-.5)*5,y:y+(Math.random()-.5)*5,
@@ -261,19 +261,21 @@ function puff(x,y,speed){
   ph:Math.random()*6.283,a:.5+Math.random()*.3});
 }
 function emit(x,y){
- px=x;py=y;
- if(lx===null){lx=x;ly=y;puff(x,y,0);return;}
+ if(lx===null){lx=x;ly=y;return;}
  const dx=x-lx,dy=y-ly,dist=Math.hypot(dx,dy);
+ if(dist<3)return; /* gerakan sangat kecil/diam tidak spawn */
  const step=8,n=Math.min(14,Math.floor(dist/step));
  for(let i=1;i<=n;i++)puff(lx+dx*i/(n+1),ly+dy*i/(n+1),dist); /* mengikuti jalur gerakan */
  if(dist>=step){lx=x;ly=y;}
 }
 addEventListener('pointermove',e=>emit(e.clientX,e.clientY),{passive:true});
-addEventListener('pointerdown',e=>{lx=null;emit(e.clientX,e.clientY);for(let i=0;i<5;i++)puff(e.clientX,e.clientY,0);},{passive:true});
+addEventListener('pointerdown',()=>{lx=null;ly=null;},{passive:true});
+addEventListener('pointerup',()=>{lx=null;ly=null;},{passive:true});
+addEventListener('pointerleave',()=>{lx=null;ly=null;},{passive:true});
 let prev=performance.now();
 (function loop(now){
  const dt=Math.min(50,now-prev);prev=now;
- if(now-lastIdle>150){lastIdle=now;puff(px,py,0);} /* kepulan lembut saat diam */
+ /* diam: tidak spawn, sisa kepulan memudar sampai hilang total */
  c.clearRect(0,0,W,H);
  puffs=puffs.filter(f=>f.life<f.ttl);
  for(const f of puffs){
