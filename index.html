@@ -188,7 +188,8 @@ background:
 #gate.welcoming .gate-center img{opacity:0;transform:scale(1.22);filter:blur(3px) drop-shadow(0 0 26px rgba(246,194,155,.55))}
 .gate-brand,.gate-by{transition:transform 2.55s var(--ease),letter-spacing 2.55s var(--ease),color 2.55s var(--ease),opacity .75s var(--ease) 2.62s;will-change:transform}
 #gate.welcoming .gate-brand,#gate.welcoming .gate-by{opacity:0}
-#gate.welcoming #gate.welcoming .gate-bottom{opacity:0;transform:translateY(21px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+/* tombol Masuk hilang di gerbang: memudar turun di tempat, tidak ikut ke dashboard */
+#gate.welcoming .gate-bottom,#gate.welcoming #gateBtns{opacity:0!important;transform:translateY(21px);pointer-events:none!important;visibility:hidden;transition:opacity .35s var(--ease),transform .35s var(--ease),visibility 0s .35s}
 #gate.gone{opacity:0;visibility:hidden;pointer-events:none}
 .gate-in{position:relative;z-index:102;display:grid;grid-template-rows:61.8dvh 38.2dvh;text-align:center;width:100%;height:100dvh}
 .gate-center{margin:0;align-self:center;justify-self:center;padding:var(--g34) var(--g21) 0;display:flex;flex-direction:column;align-items:center;opacity:0;transform:translateY(13px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
@@ -957,6 +958,7 @@ function enter(withSound){if(enteredOnce)return;enteredOnce=true;
   el.style.letterSpacing=(parseFloat(getComputedStyle(target).letterSpacing)/scale)+'px';
   requestAnimationFrame(()=>{el.style.transform=`translate(${dx}px,${dy}px) scale(${scale})`;});
  };
+ const gateBtns=document.getElementById('gateBtns');if(gateBtns){gateBtns.inert=true;setTimeout(()=>gateBtns.remove(),400);}
  gate.classList.add('welcoming');document.body.classList.add('welcoming');
  fly(gate.querySelector('.gate-brand'),document.querySelector('.brand-name'));
  fly(gate.querySelector('.gate-by'),document.querySelector('.brand-by'));
