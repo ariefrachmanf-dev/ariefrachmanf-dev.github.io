@@ -60,25 +60,31 @@ body.entered .fade{animation-play-state:running}
 .svc p{margin:0;color:var(--mut);font-size:13px;line-height:1.618}
 .svc .go{margin-top:8px;font-size:13px;font-weight:700;color:var(--accd)}
 /* loading + gerbang masuk: satu layar aksen pastel, persen raksasa, lalu gerbang */
-#gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--acc);color:#3d2a1c;transition:opacity 1.15s var(--ease),visibility 0s 1.15s}
+#gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#1c1511;color:#F7EAD2;overflow:hidden}transition:opacity 1.15s var(--ease),visibility 0s 1.15s}
 #gate.gone{opacity:0;visibility:hidden;pointer-events:none}
-.gate-in{display:grid;text-align:center;padding:21px;width:min(92vw,715px);transition:transform 1.15s var(--ease)}
+.gate-in{position:relative;z-index:2;display:grid;text-align:center;padding:34px 21px;width:min(92vw,715px);height:100dvh;transition:transform 1.15s var(--ease)}
 #gate.gone .gate-in{transform:translateY(-13px)}
-.gate-load,.gate-enter{grid-area:1/1;align-self:center;transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.gate-load,.gate-enter{grid-area:1/1;align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .gate-enter{opacity:0;transform:translateY(21px);pointer-events:none}
 #gate.ready .gate-load{opacity:0;transform:translateY(-21px) scale(.98);pointer-events:none}
 #gate.ready .gate-enter{opacity:1;transform:none;pointer-events:auto;transition-delay:.18s}
 #gatePct{font-family:Montserrat,sans-serif;font-weight:300;font-size:clamp(110px,21vw,178px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:0}
 #gateMsg{font-size:13px;letter-spacing:.22em;margin:21px 0 0}
-.gate-enter img{height:68px;width:auto}
+.gate-enter img{height:68px;width:auto;margin-top:auto}
 .gate-brand{font-family:Montserrat;font-weight:300;letter-spacing:.34em;font-size:26px;margin:13px 0 0}
-.gate-by{font-size:16px;margin-top:5px}
-.gate-sub{letter-spacing:.22em;font-size:13px;font-weight:700;margin-top:13px}
-#gateBtns{display:flex;gap:13px;justify-content:center;flex-wrap:wrap;margin-top:34px}
-#gateBtns .btn{min-width:168px;background:#3d2a1c;border-color:#3d2a1c;color:#FFF6E8}
-#gateBtns .btn:hover{background:#4a3f35;border-color:#4a3f35}
-#gateBtns .btn.ghost{background:none;border:1px solid rgba(61,42,28,.45);border-radius:999px;padding:0 21px;color:#3d2a1c}
-#gateBtns .btn.ghost:hover{border-color:#3d2a1c;background:rgba(255,246,232,.28);color:#3d2a1c}
+.gate-by{font-size:16px;margin-top:5px;color:#cbb9a3}
+.gate-sub{letter-spacing:.22em;font-size:13px;font-weight:700;margin-top:13px;color:#e8d5bd;max-width:34em;line-height:1.618}
+#gateBtns{display:flex;flex-direction:column;gap:13px;align-items:center;margin-top:auto;padding-bottom:34px}
+#gateBtns .btn{min-width:260px;height:55px;background:linear-gradient(180deg,#8a5a3b,#5b3a26);border-color:rgba(246,194,155,.55);color:#FFF6E8;box-shadow:0 0 34px rgba(242,177,131,.28)}
+#gateBtns .btn:hover{background:linear-gradient(180deg,#9c6a45,#6b4630);border-color:#F6C29B}
+#gateBtns .btn.ghost{background:none;border:0;border-bottom:1px solid rgba(247,234,210,.7);border-radius:0;padding:0 5px;height:34px;min-width:0;color:#F7EAD2}
+#gateBtns .btn.ghost:hover{border-color:#F6C29B;background:none;color:#F6C29B}
+/* cahaya fajar besar mengikuti kursor, tertinggal halus */
+#glow{position:fixed;left:0;top:0;z-index:101;width:55vmin;height:72vmin;pointer-events:none;border-radius:50%;
+background:radial-gradient(ellipse at center,rgba(246,194,155,.85) 0%,rgba(242,177,131,.45) 34%,rgba(242,177,131,.14) 58%,transparent 72%);
+filter:blur(42px);mix-blend-mode:screen;opacity:.9;will-change:transform}
+body.entered #glow{z-index:1;opacity:.32}
+[data-theme=dark] body.entered #glow{opacity:.45}
 /* kursor mengikuti: titik + cincin tertinggal halus (desktop), jejak bulu (sentuh) */
 #cursorDot,#cursorRing,#trail{display:none}
 @media(pointer:fine){
@@ -87,9 +93,9 @@ body.entered .fade{animation-play-state:running}
  #cursorRing{width:34px;height:34px;border:1px solid var(--accd);transition:opacity .34s var(--ease),width .34s var(--ease),height .34s var(--ease),background .34s var(--ease)}
  #cursorRing.big{width:55px;height:55px;background:color-mix(in srgb,var(--acc) 21%,transparent)}
  #cursorRing.down{width:21px;height:21px}
- body:not(.entered) #cursorDot{background:#3d2a1c}
- body:not(.entered) #cursorRing{border-color:rgba(61,42,28,.55)}
- body:not(.entered) #cursorRing.big{background:rgba(255,246,232,.34)}
+ body:not(.entered) #cursorDot{background:#F6C29B}
+ body:not(.entered) #cursorRing{border-color:rgba(246,194,155,.65)}
+ body:not(.entered) #cursorRing.big{background:rgba(246,194,155,.18)}
 }
 @media(pointer:coarse){#trail{display:block;position:fixed;inset:0;z-index:199;pointer-events:none}}
 /* hero masuk pelan sesudah gerbang */
@@ -109,13 +115,13 @@ body.entered .services{opacity:1;transform:none}
  .services::-webkit-scrollbar{display:none}
  .svc{flex:0 0 72%;scroll-snap-align:start}
  .gate-in img{height:55px}
- #gateBtns .btn{min-width:0;flex:1 1 100%}
+ #gateBtns .btn{min-width:min(78vw,260px)} #gateBtns .btn.ghost{min-width:0}
 }
 @media(max-height:560px){.lead{display:none}.svc p:not(.go){display:none}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}h1 .w>span{transform:none;opacity:1}#sky,#cursorDot,#cursorRing,#trail{display:none!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}h1 .w>span{transform:none;opacity:1}#sky,#cursorDot,#cursorRing,#trail,#glow{display:none!important}}
 </style></head><body>
 <div id="world" aria-hidden="true"><canvas id="sky"></canvas></div>
-<canvas id="trail" aria-hidden="true"></canvas><div id="cursorRing" aria-hidden="true"></div><div id="cursorDot" aria-hidden="true"></div>
+<div id="glow" aria-hidden="true"></div><canvas id="trail" aria-hidden="true"></canvas><div id="cursorRing" aria-hidden="true"></div><div id="cursorDot" aria-hidden="true"></div>
 <div id="gate" role="dialog" aria-modal="true" aria-label="Gerbang masuk Primovia"><div class="gate-in">
 <div class="gate-load"><div id="gatePct" aria-live="polite">0%</div><p id="gateMsg">primovia sedang memuat…</p></div>
 <div class="gate-enter">
@@ -236,6 +242,13 @@ addEventListener('keydown',e=>{if(e.key==='Enter'&&gate.classList.contains('read
 (()=>{
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 const fine=matchMedia('(pointer:fine)').matches;
+{const glow=document.getElementById('glow');
+ let gx=innerWidth*.3,gy=innerHeight*.55,tx2=gx,ty2=gy;
+ addEventListener('pointermove',e=>{tx2=e.clientX;ty2=e.clientY;},{passive:true});
+ addEventListener('pointerdown',e=>{tx2=e.clientX;ty2=e.clientY;},{passive:true});
+ (function gloop(){gx+=(tx2-gx)*.045;gy+=(ty2-gy)*.045;
+  glow.style.transform=`translate(${gx}px,${gy}px) translate(-50%,-50%)`;
+  requestAnimationFrame(gloop);})();}
 const dot=document.getElementById('cursorDot'),ring=document.getElementById('cursorRing');
 if(fine){
  let tx=-99,ty=-99,dx=-99,dy=-99,rx=-99,ry=-99,seen=false;
