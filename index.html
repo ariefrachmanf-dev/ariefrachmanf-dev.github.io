@@ -156,8 +156,9 @@ background:
 #gateBtns .btn.ghost{appearance:none;-webkit-appearance:none;background:transparent;box-shadow:none;border:0;border-bottom:1px solid rgba(247,234,210,.55);border-radius:0;padding:0 2px 3px;height:34px;min-width:0;color:#F7EAD2;transition:color .3s,border-color .3s}
 #gateBtns .btn.ghost:hover,#gateBtns .btn.ghost:active,#gateBtns .btn.ghost:focus{border-color:#F6C29B;background:transparent;box-shadow:none;color:#F6C29B}
 /* buntut asap cahaya fajar: canvas partikel kecil terang di kursor, membesar menyebar memudar ke belakang */
-#smoke{position:fixed;inset:0;z-index:101;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;opacity:.95;transition:opacity 1.9s var(--ease)}
-body.welcoming #smoke,body.entered #smoke{opacity:0}
+/* efek kursor loading tetap hidup di beranda: asap cahaya panjang saat bergerak, hilang saat diam */
+#smoke{position:fixed;inset:0;z-index:101;width:100%;height:100%;pointer-events:none;opacity:.88}
+[data-theme=dark] #smoke{mix-blend-mode:screen}
 /* hero masuk pelan sesudah gerbang */
 header{transform:translateY(-100%);opacity:0;transition:transform 1.35s var(--ease) .95s,opacity 1.35s var(--ease) .95s}
 body.entered header{transform:none;opacity:1}
@@ -247,11 +248,14 @@ const wakes=[],waves=[]; /* jejak gerak kursor (arus fluida) + gelombang ledakan
 const mkSprites=cols=>cols.map(rgb=>{
  const c=document.createElement('canvas');c.width=c.height=32;const g=c.getContext('2d');
  const gr=g.createRadialGradient(16,16,0,16,16,16);
- gr.addColorStop(0,`rgba(${rgb},1)`);gr.addColorStop(.38,`rgba(${rgb},.88)`);
- gr.addColorStop(.72,`rgba(${rgb},.32)`);gr.addColorStop(1,`rgba(${rgb},0)`);
+ gr.addColorStop(0,`rgba(${rgb},1)`);gr.addColorStop(.52,`rgba(${rgb},.97)`);
+ gr.addColorStop(.78,`rgba(${rgb},.40)`);gr.addColorStop(1,`rgba(${rgb},0)`);
  g.fillStyle=gr;g.fillRect(0,0,32,32);return c;});
 const sprites=mkSprites(['255,246,232','246,194,155','242,177,131','180,95,45']);
 const spritesLight=mkSprites(['180,95,45','160,74,32','138,74,34','105,52,26']);
+/* terusik = memutih panas: inti hampir putih, di tema terang diberi tepi bara supaya tetap terbaca */
+const spritesHot=mkSprites(['255,255,252','255,249,234','255,239,216','255,227,198']);
+const spritesHotLight=mkSprites(['255,253,246','255,242,218','253,220,178','246,198,156']);
 const trailCols=['rgba(255,246,232,','rgba(246,194,155,','rgba(242,177,131,','rgba(180,95,45,'];
 const trailColsLight=['rgba(180,95,45,','rgba(160,74,32,','rgba(138,74,34,','rgba(105,52,26,'];
 /* bentuk partikel disampling langsung dari file logo P bulu asli: sama persis */
@@ -264,7 +268,7 @@ function sampleLogo(img){
  let data;try{data=g.getImageData(0,0,S,S).data;}catch(e){return null;}
  const pts=[];
  for(let y=0;y<S;y+=2)for(let x=0;x<S;x+=2){
-  if(data[(y*S+x)*4+3]>120)pts.push([x/S,y/S]);
+  if(data[(y*S+x)*4+3]>64)pts.push([x/S,y/S]);
  }
  return pts.length>400?pts:null;
 }
@@ -285,19 +289,19 @@ function layout(){
 }
 function build(){
  const weak=(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4;
- maxN=reduced?3200:(innerWidth<760?(weak?4800:6200):(weak?10600:14200)); /* jauh lebih banyak */
- minN=Math.round(maxN*.42);activeN=maxN;
+ maxN=reduced?4200:(innerWidth<760?(weak?6600:9000):(weak?13800:19800)); /* massa sangat padat seperti e Emotion */
+ minN=Math.round(maxN*.5);activeN=maxN;
  const now=performance.now();
  parts=Array.from({length:maxN},()=>{
   const pt=shapePts[(Math.random()*shapePts.length)|0];
   const om=5.4+Math.random()*1.8; /* frekuensi pegas beda tiap partikel: massa terasa beda */
-  return{nx:pt[0]+(Math.random()-.5)*.0045,ny:pt[1]+(Math.random()-.5)*.0045,tx:0,ty:0,
+  return{nx:pt[0]+(Math.random()+Math.random()-1)*.0105,ny:pt[1]+(Math.random()+Math.random()-1)*.0105,tx:0,ty:0,
    x:innerWidth*(.45+Math.random()*.55),y:innerHeight*(Math.random()*1.05),
    vx:(Math.random()-.5)*90,vy:(Math.random()-.5)*90,
    k:om*om,c:2*(.32+Math.random()*.14)*om, /* pegas redaman: kembali berosilasi halus, tidak kaku */
-   s:.85+Math.random()*1.35,ph:Math.random()*6.283,
+   s:.9+Math.random()*1.55,ph:Math.random()*6.283,z:Math.random()*2-1, /* kedalaman volume */
    spri:Math.random()<.3?0:Math.random()<.6?1:Math.random()<.88?2:3,
-   a:.36+Math.random()*.42,depth:1,excite:0,eax:0,eay:0,cax:0,cay:0,
+   a:.52+Math.random()*.44,depth:1,excite:0,eax:0,eay:0,cax:0,cay:0,
    hopAt:now+Math.random()*1400};});
  layout();
  if(reduced){parts.forEach(p=>{p.x=p.tx;p.y=p.ty;});draw(0);}
@@ -306,25 +310,31 @@ function draw(now){
  ctx.clearRect(0,0,W,H);
  const dark=root.dataset.theme==='dark';
  /* jejak arus untuk partikel cepat: garis pendek searah momentum, dibatch per warna */
- const paths=[new Path2D(),new Path2D(),new Path2D(),new Path2D()];
- let anyTrail=false;
+ const paths=[new Path2D(),new Path2D(),new Path2D(),new Path2D()],hotPath=new Path2D();
+ let anyTrail=false,anyHot=false;
  for(let i=0;i<activeN;i++){const p=parts[i];
   const sp2=p.vx*p.vx+p.vy*p.vy;
-  if(sp2>90000){const f=.032;paths[p.spri].moveTo(p.x-p.vx*f,p.y-p.vy*f);paths[p.spri].lineTo(p.x,p.y);anyTrail=true;}
+  if(sp2>42000){const f=.052,path=p.excite>.38?hotPath:paths[p.spri];
+   path.moveTo(p.x-p.vx*f,p.y-p.vy*f);path.lineTo(p.x,p.y);anyTrail=true;if(path===hotPath)anyHot=true;}
  }
- if(anyTrail){ctx.lineCap='round';ctx.lineWidth=dark?1.7:1.5;
-  for(let i=0;i<4;i++){ctx.strokeStyle=(dark?trailCols:trailColsLight)[i]+(dark?'.16)':'.20)');ctx.stroke(paths[i]);}}
+ if(anyTrail){ctx.lineCap='round';ctx.lineWidth=dark?2.2:1.9;
+  for(let i=0;i<4;i++){ctx.strokeStyle=(dark?trailCols:trailColsLight)[i]+(dark?'.20)':'.24)');ctx.stroke(paths[i]);}
+  if(anyHot){ctx.strokeStyle=dark?'rgba(255,250,238,.34)':'rgba(255,238,210,.5)';ctx.stroke(hotPath);}}
  ctx.globalCompositeOperation=dark?'lighter':'source-over';
- const set=dark?sprites:spritesLight;
+ const set=dark?sprites:spritesLight,hotSet=dark?spritesHot:spritesHotLight;
  /* selama morph titik tumbuh dari ukuran ikon gerbang ke ukuran logo beranda */
  let morphK=1;
  if(morphRect&&now&&now-morphT0<MORPH_DUR){const t=Math.max(0,(now-morphT0)/MORPH_DUR);morphK=t*t*t*(t*(t*6-15)+10);}
  for(let i=0;i<activeN;i++){const p=parts[i];
   const sp=Math.sqrt(p.vx*p.vx+p.vy*p.vy);
   /* TANPA kelap-kelip: terang tetap, hanya sedikit menyala karena kecepatan geraknya sendiri */
-  ctx.globalAlpha=Math.min(1,p.a*(dark?.94:1)*(.62+.38*p.depth)+Math.min(.22,sp/5200))*(.3+.7*morphK);
-  const d=p.s*4.9*(.78+.34*p.depth)*(dark?1:1.14)*(1+Math.min(.22,sp/4200))*(.16+.84*morphK); /* titik nyata lebih tebal */
-  ctx.drawImage(set[p.spri],p.x-d/2,p.y-d/2,d,d);
+  const heat=p.excite; /* 0 tenang -> 1 terusik memutih panas */
+  ctx.globalAlpha=Math.min(1,p.a*(dark?.98:1)*(.58+.42*p.depth)+heat*.4+Math.min(.2,sp/4600))*(.3+.7*morphK);
+  const d=p.s*6.7*(.72+.46*p.depth)*(dark?1:1.16)*(1+heat*.9+Math.min(.25,sp/3800))*(.16+.84*morphK); /* titik tebal bervolume, membengkak saat panas */
+  if(heat>.3){
+   if(!dark){ctx.globalAlpha*=.55;ctx.drawImage(spritesLight[1],p.x-d*.66,p.y-d*.66,d*1.32,d*1.32);ctx.globalAlpha=Math.min(1,p.a+heat*.4);}
+   ctx.drawImage(hotSet[p.spri],p.x-d/2,p.y-d/2,d,d);
+  }else ctx.drawImage(set[p.spri],p.x-d/2,p.y-d/2,d,d);
  }
  ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
 }
@@ -336,7 +346,7 @@ function explode(x,y,power){
   if(d<R){const f=Math.pow(1-d/R,1.6)*power*(0.65+Math.random()*.7);
    const tx=-dy/d,ty=dx/d; /* sebagian tangensial: ledakan berputar, bukan cuma menyebar */
    p.vx+=(dx/d)*f+tx*f*.38;p.vy+=(dy/d)*f+ty*f*.38;
-   p.excite=Math.min(1,p.excite+f/520);}
+   p.excite=Math.min(1,p.excite+f/380);}
  }
 }
 function frame(now){
@@ -352,15 +362,15 @@ function frame(now){
  }
  const entered=document.body.classList.contains('entered');
  /* bersihkan jejak arus + gelombang lama */
- while(wakes.length&&now-wakes[0].t>430)wakes.shift();
+ while(wakes.length&&now-wakes[0].t>980)wakes.shift(); /* jejak arus panjang */
  for(let i=waves.length-1;i>=0;i--)if(now-waves[i].t0>950)waves.splice(i,1);
  /* --- kohesi kawanan lewat grid pusat massa tetangga --- */
  gSumX.fill(0);gSumY.fill(0);gCnt.fill(0);
  for(let i=0;i<activeN;i++){const p=parts[i];
   const gx=Math.max(0,Math.min(gCols-1,(p.x/CELL)|0)),gy=Math.max(0,Math.min(gRows-1,(p.y/CELL)|0));
   const idx=gy*gCols+gx;gSumX[idx]+=p.x;gSumY[idx]+=p.y;gCnt[idx]++;}
- const breathe=1+Math.sin(now*.00045)*.011;
- const rotY=Math.sin(now*.00032)*.16;
+ const breathe=1+Math.sin(now*.00045)*.016;
+ const rotY=Math.sin(now*.00032)*.23;
  const cosY=Math.cos(rotY),sinY=Math.sin(rotY);
  const tilt=Math.sin(now*.00021)*.03;
  const floatY=Math.sin(now*.0005)*6;
@@ -373,27 +383,27 @@ function frame(now){
   for(let oy=-1;oy<=1;oy++)for(let ox=-1;ox<=1;ox++){
    const idx=(gy+oy)*gCols+(gx+ox);sx+=gSumX[idx];sy+=gSumY[idx];cn+=gCnt[idx];}
   if(cn>7){const cx=sx/cn-p.x,cy=sy/cn-p.y,cd=Math.sqrt(cx*cx+cy*cy);
-   if(cd>4){const f=Math.min(95,cd*2.6)/cd;ax+=cx*f;ay+=cy*f;}}
+   if(cd>4){const f=Math.min(155,cd*4.1)/cd;ax+=cx*f;ay+=cy*f;}} /* kohesi massa padat */
   if(entered){
    /* arus fluida dari jejak kursor: terseret (entrainment), berpusar, tertekan menjauh di inti */
    for(const s of wakes){
-    const age=1-(now-s.t)/430;if(age<=0)continue;
+    const age=1-(now-s.t)/980;if(age<=0)continue;
     if(Math.abs(p.x-s.mx)>s.reach||Math.abs(p.y-s.my)>s.reach)continue;
     const abx=s.x2-s.x1,aby=s.y2-s.y1,len2=abx*abx+aby*aby||1;
     let u=((p.x-s.x1)*abx+(p.y-s.y1)*aby)/len2;u=u<0?0:u>1?1:u;
     const qx=s.x1+abx*u,qy=s.y1+aby*u;
     const dx=p.x-qx,dy=p.y-qy,d=Math.sqrt(dx*dx+dy*dy)||1;
-    const R=150+Math.min(95,s.speed*.045);
+    const R=195+Math.min(155,s.speed*.07);
     if(d>R)continue;
-    const fall=Math.pow(1-d/R,2)*age;
-    const rate=fall*13; /* gesekan fluida menyeret partikel ikut kecepatan arus */
+    const fall=Math.pow(1-d/R,1.55)*age;
+    const rate=fall*23; /* terseret kuat mengikuti kursor jadi ekor panjang */
     ax+=(s.vx*fall-p.vx)*rate;ay+=(s.vy*fall-p.vy)*rate;
-    ax-=dx/d*fall*1500;ay-=dy/d*fall*1500; /* tertarik ke jalur kursor: mengikuti */
+    ax-=dx/d*fall*2700;ay-=dy/d*fall*2700; /* tertarik ke jalur kursor: mengalir mengikuti */
     const spin=(s.vx*dy-s.vy*dx)>=0?1:-1; /* arah pusaran dari arah gerak kursor */
-    const vort=fall*Math.min(2600,s.speed*1.7);
+    const vort=fall*Math.min(3700,s.speed*2.35); /* berputar seperti pusaran e */
     ax+=(-dy/d)*spin*vort;ay+=(dx/d)*spin*vort;
-    if(d<66){const pr=Math.pow(1-d/66,2)*4600*age;ax+=dx/d*pr;ay+=dy/d*pr;} /* inti kursor membuka lubang */
-    p.excite=Math.min(1,p.excite+fall*.5);
+    if(d<52){const pr=Math.pow(1-d/52,2)*3000*age;ax+=dx/d*pr;ay+=dy/d*pr;} /* inti kecil saja: massa tetap mengikuti, tidak terpental */
+    p.excite=Math.min(1,p.excite+fall*.9); /* makin terusik makin memutih */
    }
    /* gelombang ledakan klik yang merambat */
    for(const w of waves){
@@ -406,16 +416,16 @@ function frame(now){
   }
   /* turbulensi halus saat terusik, seperti pusaran kecil di air */
   if(p.excite>.02){
-   ax+=Math.sin(p.y*.012+now*.00115+p.ph)*150*p.excite;
-   ay+=Math.cos(p.x*.011-now*.00102+p.ph*1.7)*150*p.excite;
+   ax+=Math.sin(p.y*.012+now*.00115+p.ph)*230*p.excite;
+   ay+=Math.cos(p.x*.011-now*.00102+p.ph*1.7)*230*p.excite;
   }
   p.eax=ax;p.eay=ay;
-  p.excite*=Math.exp(-dt*1.5);
+  p.excite*=Math.exp(-dt*.6); /* panas + ekor bertahan, lalu menyatu kembali pelan */
   /* lompatan kecil seperti kutu: impuls acak berkala, lalu pegas+kohesi menariknya menyatu lagi */
   if(now>=p.hopAt){
    const sp=Math.sqrt(p.vx*p.vx+p.vy*p.vy);
-   if(sp<260){
-    const a=Math.random()*6.283,f=55+Math.random()*95;
+   if(sp<200){
+    const a=Math.random()*6.283,f=38+Math.random()*68;
     p.vx+=Math.cos(a)*f;p.vy+=Math.sin(a)*f-24; /* sedikit bias ke atas, seperti melompat */
    }
    p.hopAt=now+(300+Math.random()*950)/(1+p.excite*1.6);
@@ -427,8 +437,8 @@ function frame(now){
   for(let i=0;i<activeN;i++){const p=parts[i];
    const rx=(p.tx-logoCX)*breathe,ry=(p.ty-logoCY)*breathe;
    const z=rx*sinY;
-   p.depth=.5+.5*Math.max(-1,Math.min(1,z/(innerWidth*.16||1)));
-   let hx=logoCX+rx*cosY,hy=logoCY+floatY+ry+rx*tilt;
+   p.depth=.5+.5*Math.max(-1,Math.min(1,p.z*.82+z/(innerWidth*.22||1))); /* volume depan-belakang */
+   let hx=logoCX+rx*cosY+p.z*34*sinY,hy=logoCY+floatY+ry+rx*tilt+p.z*7;
    if(morphRect&&now-morphT0<MORPH_DUR){
     /* rumah partikel berjalan dari titik ikon gerbang ke titik logo beranda,
        berurutan menyapu bentuk bulu: ikon terurai, lalu menyatu lagi di kanan */
@@ -442,8 +452,8 @@ function frame(now){
    const dx=hx-p.x,dy=hy-p.y,dist=Math.sqrt(dx*dx+dy*dy);
    /* pegas nonlinear: jauh = longgar (boleh terlempar), dekat = kencang (bentuk logo jelas) */
    let ks=dist>150?.55:dist<30?1.4:1;
-   ks*=1-.55*p.excite;
-   const cs=p.c*(dist<30?1.5:1);
+   ks*=1-.8*p.excite; /* saat terseret pegas rumah melonggar jauh: ekor bisa panjang */
+   const cs=p.c*(dist<30?1.5:1)*(1-.35*p.excite);
    let ax=dx*p.k*ks-p.vx*cs+p.eax;
    let ay=dy*p.k*ks-p.vy*cs+p.eay;
    /* gesekan fluida: linear + kuadratik terhadap kecepatan */
@@ -478,8 +488,8 @@ addEventListener('pointermove',e=>{
    wakes.push({x1:pmx,y1:pmy,x2:e.clientX,y2:e.clientY,vx:cvx,vy:cvy,
     speed:Math.hypot(cvx,cvy),t:now,
     mx:(pmx+e.clientX)/2,my:(pmy+e.clientY)/2,
-    reach:260+segLen/2});
-   if(wakes.length>18)wakes.shift();
+    reach:390+segLen/2});
+   if(wakes.length>26)wakes.shift();
   }
  }
  pmx=mx=e.clientX;pmy=my=e.clientY;lastMove=now;
@@ -512,7 +522,7 @@ addEventListener('primovia:enter',e=>{
   p.y=morphRect.top+p.ny*morphRect.height+(Math.random()-.5)*2;
   const dx=p.tx-p.x,dy=p.ty-p.y,d=Math.hypot(dx,dy)||1;
   p.vx=dx*.4+(-dy/d)*26;p.vy=dy*.4+(dx/d)*26-14;
-  p.excite=.16;
+  p.excite=.38; /* menyala lembut saat mengalir dari gerbang ke beranda: senada */
   p.hopAt=morphT0+1900+Math.random()*1300; /* lompatan ditahan sampai logo menyatu */
  });
 });
@@ -605,19 +615,18 @@ const spr=document.createElement('canvas');spr.width=spr.height=128;
  gr.addColorStop(.68,'rgba(242,177,131,.22)');
  gr.addColorStop(1,'rgba(242,177,131,0)');
  g.fillStyle=gr;g.fillRect(0,0,128,128);}
-const MAX=innerWidth<760?130:220;
+const MAX=innerWidth<760?160:270;
 let puffs=[],lx=null,ly=null;
 function puff(x,y,speed){
  if(puffs.length>=MAX)puffs.shift();
  puffs.push({x:x+(Math.random()-.5)*5,y:y+(Math.random()-.5)*5,
   r0:7+Math.random()*7+Math.min(8,speed*.02),        /* dekat kursor: kecil */
-  r1:55+Math.random()*34,                            /* ke belakang: membesar menyebar */
-  life:0,ttl:1400+Math.random()*800,                 /* lalu fade out */
+  r1:64+Math.random()*44,                            /* ke belakang: membesar menyebar */
+  life:0,ttl:1500+Math.random()*900,                 /* lalu fade out */
   vx:(Math.random()-.5)*.22,vy:-.1-Math.random()*.16,/* melayang naik pelan */
-  ph:Math.random()*6.283,a:.5+Math.random()*.3});
+  ph:Math.random()*6.283,a:.42+Math.random()*.28});
 }
 function emit(x,y){
- if(document.body.classList.contains('entered'))return; /* dashboard: hanya partikel logo */
  if(lx===null){lx=x;ly=y;return;}
  const dx=x-lx,dy=y-ly,dist=Math.hypot(dx,dy);
  if(dist<3)return; /* gerakan sangat kecil/diam tidak spawn */
