@@ -82,6 +82,8 @@ padding:6px 10px;border-radius:6px;opacity:0;pointer-events:none;transition:opac
 main{position:relative;z-index:3;height:100dvh;display:flex;flex-direction:column;padding-top:68px}
 .hero{flex:1;display:flex;align-items:center;width:100%;max-width:1157px;margin:auto;padding:34px 21px}
 .txt{max-width:61.8%}
+/* tulisan hero digeser ke kiri sedikit: tidak memotong logo partikel di kanan */
+@media(min-width:761px){.hero{transform:translateX(-34px)}.txt{max-width:56%}}
 .kicker{letter-spacing:.22em;font-size:13px;font-weight:700;color:var(--accd);margin:0 0 21px}
 h1{font-family:Montserrat,sans-serif;font-size:clamp(52px,7.2vw,98px);font-weight:600;line-height:1.01;letter-spacing:-.022em;margin:0 0 21px}
 h1 .w:last-child>span{font-style:italic;font-weight:500;color:var(--accd)}
