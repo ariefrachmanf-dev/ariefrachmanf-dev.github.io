@@ -17,28 +17,28 @@ a{color:inherit}button{font:inherit;cursor:pointer}
 /* latar fajar pegunungan + air murni CSS, tanpa gambar logo statis */
 #world{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;filter:brightness(.6) saturate(.9);transition:filter 3.4s var(--ease);
 background:
- radial-gradient(circle 9vmin at 83% 63%,var(--sun) 0 58%,color-mix(in srgb,var(--sun) 45%,transparent) 72%,transparent 100%),
- radial-gradient(ellipse 72% 46% at 78% 68%,color-mix(in srgb,var(--acc) 52%,transparent),transparent 72%),
- linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 46%,var(--sky3) 74%,var(--water) 88%,var(--water) 100%)}
+ radial-gradient(circle 9vmin at 80.9% 61.8%,var(--sun) 0 58%,color-mix(in srgb,var(--sun) 45%,transparent) 72%,transparent 100%),
+ radial-gradient(ellipse 61.8% 38.2% at 80.9% 61.8%,color-mix(in srgb,var(--acc) 52%,transparent),transparent 72%),
+ linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 38.2%,var(--sky3) 61.8%,var(--water) 85.4%,var(--water) 100%)}
 body.entered #world{filter:brightness(1) saturate(1)}
-.mount{position:absolute;left:-4%;right:-4%;bottom:11%;height:34%;background:var(--mount);opacity:.55;filter:blur(1.5px);
+.mount{position:absolute;left:-4%;right:-4%;bottom:14.6%;height:38.2%;background:var(--mount);opacity:.55;filter:blur(1.5px);
 clip-path:polygon(0 78%,7% 62%,14% 72%,22% 50%,30% 66%,38% 44%,47% 62%,55% 40%,63% 58%,71% 36%,79% 54%,87% 42%,94% 58%,100% 48%,100% 100%,0 100%)}
-.mount.near{bottom:9.5%;height:24%;background:var(--mount2);opacity:.72;filter:blur(.6px);
+.mount.near{bottom:14.6%;height:23.6%;background:var(--mount2);opacity:.72;filter:blur(.6px);
 clip-path:polygon(0 66%,9% 48%,17% 62%,26% 38%,35% 58%,44% 34%,53% 54%,62% 30%,70% 50%,79% 34%,88% 52%,95% 42%,100% 54%,100% 100%,0 100%)}
-.water{position:absolute;left:0;right:0;bottom:0;height:11.5%;
+.water{position:absolute;left:0;right:0;bottom:0;height:14.6%;
 background:
- radial-gradient(ellipse 26% 90% at 83% 0%,color-mix(in srgb,var(--sun) 62%,transparent),transparent 70%),
+ radial-gradient(ellipse 23.6% 90% at 80.9% 0%,color-mix(in srgb,var(--sun) 62%,transparent),transparent 70%),
  repeating-linear-gradient(180deg,color-mix(in srgb,var(--sun) 16%,transparent) 0 1px,transparent 1px 9px),
  linear-gradient(180deg,color-mix(in srgb,var(--water) 72%,transparent),var(--water))}
-#world::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 34%,transparent) 52%,transparent 80%)}
+#world::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 34%,transparent) 61.8%,transparent 85.4%)}
 #sky{position:absolute;inset:0;z-index:2;width:100%;height:100%}
 /* latar hidup seperti Emotion: awan fajar melayang pelan, air beriak, parallax kursor */
 #world{--px:0;--py:0}
 .cloud{position:absolute;border-radius:50%;filter:blur(38px);pointer-events:none;will-change:transform;
 background:radial-gradient(ellipse at center,color-mix(in srgb,var(--sun) 34%,transparent),transparent 68%)}
-.cloud.c1{width:46vw;height:17vh;left:4%;top:7%;opacity:.75;animation:cloudDrift 74s ease-in-out infinite alternate}
-.cloud.c2{width:38vw;height:14vh;right:2%;top:16%;opacity:.6;animation:cloudDrift 96s ease-in-out infinite alternate-reverse}
-.cloud.c3{width:30vw;height:11vh;left:34%;top:3%;opacity:.45;animation:cloudDrift 118s ease-in-out infinite alternate}
+.cloud.c1{width:38.2vw;height:14.6vh;left:9%;top:9%;opacity:.75;animation:cloudDrift 74s ease-in-out infinite alternate}
+.cloud.c2{width:23.6vw;height:9vh;right:9%;top:23.6%;opacity:.6;animation:cloudDrift 96s ease-in-out infinite alternate-reverse}
+.cloud.c3{width:14.6vw;height:5.6vh;left:38.2%;top:5.6%;opacity:.45;animation:cloudDrift 118s ease-in-out infinite alternate}
 @keyframes cloudDrift{from{margin-left:-3.2vw}to{margin-left:3.2vw}}
 .mount{transform:translate3d(calc(var(--px)*-9px),calc(var(--py)*-5px),0)}
 .mount.near{transform:translate3d(calc(var(--px)*-16px),calc(var(--py)*-8px),0)}
@@ -55,7 +55,7 @@ animation:waterRipple 5.6s linear infinite}
 @media(prefers-reduced-motion:reduce){.cloud,.water::before,.water::after{animation:none!important}.mount,.mount.near,.cloud,.water{transform:none!important}}
 /* header transparan menyatu: logo kiri · menu tengah · ikon + pil kanan */
 header{position:fixed;top:0;left:0;right:0;z-index:40;background:transparent}
-nav{height:68px;padding:0 34px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:21px}
+nav{height:55px;padding:0 55px;display:grid;grid-template-columns:38.2% 23.6% 38.2%;align-items:center;gap:0}
 .brand{display:flex;align-items:center;gap:13px;justify-self:start;text-decoration:none}
 .brand img{height:34px;width:auto}
 .brand-txt{display:flex;flex-direction:column;line-height:1.1}
@@ -65,10 +65,10 @@ nav{height:68px;padding:0 34px;display:grid;grid-template-columns:1fr auto 1fr;a
 .menu a{position:relative;text-decoration:none;font-size:13px;font-weight:700;letter-spacing:.14em;padding:8px 0}
 .menu a::after{content:"";position:absolute;left:0;right:100%;bottom:3px;height:1.5px;background:var(--accd);transition:right .45s var(--ease)}
 .menu a:hover::after{right:0}
-.hact{display:flex;align-items:center;gap:34px;justify-self:end}
+.hact{display:flex;align-items:center;gap:21px;justify-self:end}
 .iconbtn{appearance:none;background:transparent;border:0;box-shadow:none;color:var(--ink);width:34px;height:34px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;transition:color .3s,transform .3s}
 .iconbtn:hover{color:var(--accd);transform:translateY(-1px)}
-.iconbtn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.iconbtn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 /* ikon tema menunjukkan posisi sekarang: terang = matahari, gelap = bulan */
 #theme .moon{display:none}[data-theme=dark] #theme .moon{display:block}[data-theme=dark] #theme .sun{display:none}
 /* tooltip ikon header seperti Emotion: pil hitam kecil huruf kapital */
@@ -78,15 +78,15 @@ background:#16110e;color:#F7EAD2;font-size:10px;font-weight:700;letter-spacing:.
 padding:6px 10px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .28s var(--ease),transform .28s var(--ease);z-index:60}
 .iconbtn:hover::after,.iconbtn:focus-visible::after{opacity:1;transform:translate(-50%,0)}
 #soundBtn .waves{display:none}#soundBtn.on .waves{display:block}#soundBtn.on .mute{display:none}
-.pill{background:color-mix(in srgb,var(--bg) 42%,transparent);backdrop-filter:blur(8px);border:1px solid color-mix(in srgb,var(--ink) 42%,transparent);border-radius:999px;color:var(--ink);height:42px;padding:0 21px;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:10px;text-decoration:none;transition:border-color .3s,background .3s,transform .3s}
+.pill{background:color-mix(in srgb,var(--bg) 42%,transparent);backdrop-filter:blur(8px);border:1px solid color-mix(in srgb,var(--ink) 42%,transparent);border-radius:999px;color:var(--ink);height:34px;padding:0 21px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:10px;text-decoration:none;transition:border-color .3s,background .3s,transform .3s}
 .pill:hover{border-color:var(--accd);background:color-mix(in srgb,var(--acc) 34%,transparent);transform:translateY(-1px)}
-.pill svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pill svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 /* hero */
-main{position:relative;z-index:2;height:100dvh;display:flex;flex-direction:column;padding-top:68px}
-.hero{flex:1;display:flex;align-items:center;width:100%;max-width:1157px;margin:auto;padding:34px 21px}
-.txt{max-width:61.8%}
+main{position:relative;z-index:2;height:100dvh;display:grid;grid-template-rows:minmax(0,61.8fr) minmax(0,38.2fr);padding-top:55px}
+.hero{display:grid;grid-template-columns:61.8% 38.2%;align-items:center;width:100%;max-width:1157px;margin:0 auto;padding:34px 21px 21px}
+.txt{max-width:100%;padding-right:34px}
 .kicker{letter-spacing:.22em;font-size:13px;font-weight:700;color:var(--accd);margin:0 0 21px}
-h1{font-family:Montserrat,sans-serif;font-size:clamp(52px,7.2vw,98px);font-weight:600;line-height:1.01;letter-spacing:-.022em;margin:0 0 21px}
+h1{font-family:Montserrat,sans-serif;font-size:clamp(55px,6.18vw,89px);font-weight:600;line-height:1.01;letter-spacing:-.022em;margin:0 0 21px}
 h1 .w:last-child>span{font-style:italic;font-weight:500;color:var(--accd)}
 h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom}
 h1 .w>span{display:inline-block;transform:translateY(115%) rotate(2.5deg);opacity:0;filter:blur(9px);animation:rise 1.5s var(--ease) forwards;animation-delay:calc(var(--i)*.24s + 1.05s);animation-play-state:paused}
@@ -94,7 +94,7 @@ body.entered h1 .w>span{animation-play-state:running}
 @keyframes rise{to{transform:none;opacity:1;filter:blur(0)}}
 .lead{font-size:16px;max-width:34em;margin:0}
 .row{display:flex;align-items:center;gap:21px;flex-wrap:wrap;margin-top:34px}
-.btn{display:inline-flex;align-items:center;justify-content:center;height:42px;padding:0 21px;border-radius:999px;background:var(--acc);color:#3d2a1c;font-weight:700;font-size:16px;text-decoration:none;border:1px solid var(--acc);transition:background .3s,border-color .3s}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:42px;padding:0 34px;border-radius:999px;background:var(--acc);color:#3d2a1c;font-weight:700;font-size:16px;text-decoration:none;border:1px solid var(--acc);transition:background .3s,border-color .3s}
 .btn:hover{background:var(--accd);border-color:var(--accd);color:#FFF6E8}
 .btn:active{transform:scale(.98)}
 .btn.ghost{appearance:none;-webkit-appearance:none;background:transparent;box-shadow:none;border:0;border-bottom:2px solid var(--accd);border-radius:0;padding:0 5px;height:42px;color:var(--ink)}
@@ -104,12 +104,12 @@ body.entered h1 .w>span{animation-play-state:running}
 body.entered .fade{animation-play-state:running}
 @keyframes fadeUp{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:none}}
 /* layanan: daftar editorial, garis atas */
-.services{width:100%;max-width:1157px;margin:auto;padding:0 21px 21px;display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+.services{width:100%;max-width:1157px;margin:0 auto;align-self:center;padding:21px; display:grid;grid-template-columns:1.618fr 1fr 1fr;gap:34px}
 .svc{border-top:1px solid var(--line);padding:21px 0 8px;text-decoration:none;transition:border-color .3s}
 .svc:hover{border-top-color:var(--accd)}
 .svc .disc{font-family:Montserrat;font-size:13px;letter-spacing:.2em;font-weight:600;color:var(--accd)}
 .svc h2{font-family:Montserrat;font-size:21px;font-weight:600;margin:5px 0}
-.svc p{margin:0;color:var(--mut);font-size:13px;line-height:1.618}
+.svc p{margin:0;color:var(--mut);font-size:13px;line-height:1.618;max-width:21em}
 .svc .go{margin-top:8px;font-size:13px;font-weight:700;color:var(--accd)}
 /* loading + gerbang masuk: layar gelap, lockup di tengah, bar tipis + teks tersebar di bawah, lalu tombol di bawah */
 #gate{position:fixed;inset:0;z-index:100;background:#16110e;color:#F7EAD2;overflow:hidden;transition:opacity 2.3s var(--ease) .65s,visibility 0s 3s}
@@ -129,14 +129,14 @@ body.welcoming #vignette{animation:vignette 3.6s var(--ease) forwards}
 #gate.welcoming .gate-bottom{opacity:0;transform:translateY(34px);transition:opacity .55s var(--ease),transform .55s var(--ease)}
 #gate.welcoming .gate-sub,#gate.welcoming .gate-by{opacity:0;transition:opacity .5s var(--ease)}
 #gate.gone{opacity:0;visibility:hidden;pointer-events:none}
-.gate-in{position:relative;z-index:2;display:flex;flex-direction:column;text-align:center;width:100%;height:100dvh;transition:transform 1.15s var(--ease)}
+.gate-in{position:relative;z-index:2;display:grid;grid-template-rows:minmax(0,61.8fr) minmax(0,38.2fr);text-align:center;width:100%;height:100dvh;transition:transform 1.15s var(--ease)}
 #gate.gone .gate-in{transform:translateY(-13px)}
-.gate-center{margin:auto;padding:34px 21px 0;display:flex;flex-direction:column;align-items:center}
-.gate-center img{height:68px;width:auto}
-.gate-brand{font-family:Montserrat;font-weight:300;letter-spacing:.34em;font-size:26px;margin:13px 0 0;text-indent:.34em}
+.gate-center{align-self:center;padding:0 21px;display:flex;flex-direction:column;align-items:center}
+.gate-center img{height:89px;width:auto}
+.gate-brand{font-family:Montserrat;font-weight:300;letter-spacing:.34em;font-size:34px;margin:13px 0 0;text-indent:.34em}
 .gate-by{font-size:16px;margin-top:5px;color:#cbb9a3}
 .gate-sub{letter-spacing:.22em;font-size:13px;font-weight:700;margin-top:13px;color:#e8d5bd;max-width:34em;line-height:1.618}
-.gate-bottom{display:grid;padding:0 55px 34px}
+.gate-bottom{display:grid;align-self:start;padding:34px 89px 0}
 .gate-load,#gateBtns{grid-area:1/1;transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .gate-load{align-self:end;padding-bottom:13px}
 #gateBar{height:2px;background:rgba(247,234,210,.16);overflow:hidden}
@@ -147,7 +147,7 @@ body.welcoming #vignette{animation:vignette 3.6s var(--ease) forwards}
 #gateBtns{display:flex;flex-direction:column;gap:13px;align-items:center;opacity:0;transform:translateY(21px);pointer-events:none}
 #gate.ready .gate-load{opacity:0;transform:translateY(-13px);pointer-events:none}
 #gate.ready #gateBtns{opacity:1;transform:none;pointer-events:auto;transition-delay:.18s}
-#gateBtns .btn{min-width:260px;height:55px;background:linear-gradient(180deg,#8a5a3b,#5b3a26);border-color:rgba(246,194,155,.55);color:#FFF6E8;box-shadow:0 13px 34px rgba(0,0,0,.32),0 0 21px rgba(242,177,131,.16)}
+#gateBtns .btn{min-width:233px;height:55px;background:linear-gradient(180deg,#8a5a3b,#5b3a26);border-color:rgba(246,194,155,.55);color:#FFF6E8;box-shadow:0 13px 34px rgba(0,0,0,.32),0 0 21px rgba(242,177,131,.16)}
 #gateBtns .btn:hover{background:linear-gradient(180deg,#9c6a45,#6b4630);border-color:#F6C29B}
 #gateBtns .btn.ghost{appearance:none;-webkit-appearance:none;background:transparent;box-shadow:none;border:0;border-bottom:1px solid rgba(247,234,210,.55);border-radius:0;padding:0 2px 3px;height:34px;min-width:0;color:#F7EAD2;transition:color .3s,border-color .3s}
 #gateBtns .btn.ghost:hover,#gateBtns .btn.ghost:active,#gateBtns .btn.ghost:focus{border-color:#F6C29B;background:transparent;box-shadow:none;color:#F6C29B}
@@ -160,24 +160,24 @@ body.entered header{transform:none;opacity:1}
 .services{opacity:0;transform:translateY(21px);transition:opacity 1.2s var(--ease) 2.9s,transform 1.2s var(--ease) 2.9s}
 .kicker.fade{animation-delay:.95s}
 body.entered .services{opacity:1;transform:none}
-@media(max-width:980px){.menu{gap:21px}.hact{gap:16px}nav{padding:0 21px}}
+@media(max-width:980px){.menu{gap:21px}.hact{gap:13px}nav{padding:0 21px}}
 @media(max-width:760px){
- #world::after{background:linear-gradient(0deg,var(--bg) 8%,color-mix(in srgb,var(--bg) 32%,transparent) 58%,transparent 90%)}
- nav{padding:0 13px;gap:8px;height:55px;grid-template-columns:1fr auto}.brand{gap:8px}.brand img{height:26px}
+ #world::after{background:linear-gradient(0deg,var(--bg) 8%,color-mix(in srgb,var(--bg) 32%,transparent) 61.8%,transparent 85.4%)}
+ nav{padding:0 13px;gap:8px;height:55px;grid-template-columns:61.8% 38.2%}.brand{gap:8px}.brand img{height:26px}
  .brand-name{font-size:16px}.brand-by{display:none}
  .menu{display:none}.hact{gap:5px}.iconbtn{width:30px;height:30px}
  .pill{padding:0 13px;height:36px;font-size:13px;gap:6px}
- .hero{padding:21px 13px;align-items:flex-end}
- .txt{max-width:100%}h1{font-size:42px}
+ .hero{grid-template-columns:100%;padding:21px 13px;align-items:end}
+ .txt{max-width:100%;padding-right:0}h1{font-size:42px}
  .row{gap:13px}
  .services{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 13px 13px;gap:21px;scrollbar-width:none}
  .services::-webkit-scrollbar{display:none}
  .svc{flex:0 0 72%;scroll-snap-align:start}
  .gate-center img{height:55px}
- .gate-bottom{padding:0 21px 34px}
+ .gate-bottom{padding:21px 21px 0}
  .gate-spread{font-size:10px;letter-spacing:.08em;gap:8px}
  .gate-spread .opt{display:none}
- #gateBtns .btn{min-width:min(78vw,260px)} #gateBtns .btn.ghost{min-width:0}
+ #gateBtns .btn{min-width:min(78vw,233px)} #gateBtns .btn.ghost{min-width:0}
 }
 @media(max-height:560px){.lead{display:none}.svc p:not(.go){display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}h1 .w>span{transform:none;opacity:1;filter:none}#smoke,#sunrise,#vignette{display:none!important}#world{transform:none;filter:none}}
@@ -270,8 +270,9 @@ function layout(){
  gSumX=new Float32Array(gCols*gRows);gSumY=new Float32Array(gCols*gRows);gCnt=new Float32Array(gCols*gRows);
  /* kotak logo sama posisi/ukuran logo statis kanan yang dihapus */
  let bx,by,bw,bh;
- if(innerWidth<760){bw=W*.66;bh=bw*(840/768);bx=(W-bw)/2;by=H*.07;}
- else{bh=H*.78;bw=bh*(768/840);bx=W*.985-bw;by=H*.09;}
+ /* golden ratio: logo mengisi zona kanan 38,2%, pusatnya di titik fokus emas (80,9% x 38,2%) */
+ if(innerWidth<760){bh=H*.382;bw=Math.min(bh*(768/840),W*.809);bh=bw*(840/768);bx=(W-bw)/2;by=H*.236-bh/2;}
+ else{bh=Math.min(H*.618,W*.418);bw=bh*(768/840);bx=W*.809-bw/2;by=H*.382-bh/2;}
  const imgH=bh/.82,imgW=imgH;
  const x0=bx-.125*imgW,y0=by-.09*imgH;
  logoCX=bx+bw/2;logoCY=by+bh/2;
