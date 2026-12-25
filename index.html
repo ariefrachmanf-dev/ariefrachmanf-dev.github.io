@@ -150,6 +150,64 @@ body.doors-open .doors-head,body.doors-open .doors-back{opacity:1;transform:none
 .door{position:absolute;z-index:2;top:30%;width:16%;aspect-ratio:227/335;border-radius:999px 999px var(--g13) var(--g13);text-decoration:none;transition:background .45s var(--ease),box-shadow .45s var(--ease),transform .45s var(--ease)}
 .door.d1{left:13%}.door.d2{left:42%}.door.d3{left:71%}
 .door:hover,.door:focus-visible{background:radial-gradient(ellipse at 50% 38%,rgba(255,243,223,.34),transparent 68%);box-shadow:0 0 34px rgba(242,177,131,.38),inset 0 0 0 1px rgba(255,243,223,.45);transform:translateY(-3px)}
+
+/* ruangan Layanan lebih hidup: cahaya fajar bernapas + debu cahaya melayang +
+   pintu berpendar/bernapas + parallax kursor — latar tetap polos, pintu tetap bersih
+   tanpa air/pinggiran gambar sisa */
+.doors{--rx:0;--ry:0}
+.doors::before{content:"";position:absolute;inset:-12%;z-index:0;pointer-events:none;opacity:.55;
+background:radial-gradient(ellipse 34% 42% at 21% 58%,color-mix(in srgb,var(--acc) 34%,transparent),transparent 70%),
+radial-gradient(ellipse 38% 46% at 50% 52%,color-mix(in srgb,var(--sun) 42%,transparent),transparent 72%),
+radial-gradient(ellipse 34% 42% at 79% 58%,color-mix(in srgb,var(--acc) 34%,transparent),transparent 70%)}
+body.doors-open .doors::before{animation:roomBreath 7s ease-in-out infinite alternate}
+@keyframes roomBreath{from{opacity:.38;transform:scale(.985)}to{opacity:.72;transform:scale(1.03)}}
+.doors::after{content:"";position:absolute;inset:-14% -6%;z-index:0;pointer-events:none;opacity:.5;
+background:
+ radial-gradient(circle,color-mix(in srgb,var(--accd) 55%,transparent) 1.1px,transparent 1.8px),
+ radial-gradient(circle,color-mix(in srgb,var(--sun) 80%,transparent) 1.4px,transparent 2.2px),
+ radial-gradient(circle,color-mix(in srgb,var(--acc) 70%,transparent) .9px,transparent 1.6px);
+background-size:190px 230px,270px 310px,140px 170px;background-position:20px 40px,90px 120px,50px 10px}
+body.doors-open .doors::after{animation:dustFloat 26s ease-in-out infinite alternate}
+@keyframes dustFloat{from{transform:translate3d(-14px,16px,0)}to{transform:translate3d(18px,-26px,0)}}
+[data-theme=dark] .doors::after{opacity:.75}
+.doors-stage{z-index:1}
+.doors-stage::before{content:"";position:absolute;left:6%;right:6%;bottom:9%;height:15%;z-index:0;pointer-events:none;border-radius:50%;
+background:radial-gradient(ellipse at center,color-mix(in srgb,var(--acc) 30%,transparent),transparent 68%)}
+body.doors-open .doors-stage::before{animation:poolBreath 5.6s ease-in-out infinite alternate}
+@keyframes poolBreath{from{opacity:.45;transform:scaleX(.96)}to{opacity:.9;transform:scaleX(1.04)}}
+.door-rise{transition:opacity .75s var(--ease),transform 1.2s var(--ease),translate .9s var(--ease);
+translate:calc(var(--rx)*var(--depth,0)*1px) calc(var(--ry)*var(--depth,0)*1px)}
+.door{transition:background .45s var(--ease),box-shadow .45s var(--ease),transform .45s var(--ease),translate .9s var(--ease);
+translate:calc(var(--rx)*var(--depth,0)*1px) calc(var(--ry)*var(--depth,0)*1px)}
+.door-rise.r1,.door.d1{--depth:5}.door-rise.r2,.door.d2{--depth:9}.door-rise.r3,.door.d3{--depth:5}
+.door-rise::before{content:"";position:absolute;inset:-16% -24% -6%;z-index:-1;pointer-events:none;border-radius:50%;
+background:radial-gradient(ellipse at 50% 46%,color-mix(in srgb,var(--acc) 46%,transparent),transparent 68%);opacity:.5}
+body.doors-open .door-rise::before{animation:doorGlow 4.8s ease-in-out infinite alternate}
+body.doors-open .door-rise.r2::before{animation-delay:1.2s}
+body.doors-open .door-rise.r3::before{animation-delay:2.4s}
+@keyframes doorGlow{from{opacity:.34;transform:scale(.94)}to{opacity:.78;transform:scale(1.06)}}
+.door-rise::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;mix-blend-mode:screen;
+background:linear-gradient(115deg,transparent 42%,rgba(255,243,223,.30) 50%,transparent 58%);
+background-size:260% 100%;background-position:130% 0}
+body.doors-open .door-rise::after{animation:doorShine 8.5s var(--ease) infinite}
+body.doors-open .door-rise.r1::after{animation-delay:2.6s}
+body.doors-open .door-rise.r2::after{animation-delay:4.4s}
+body.doors-open .door-rise.r3::after{animation-delay:6.2s}
+@keyframes doorShine{0%{background-position:130% 0}22%,100%{background-position:-130% 0}}
+body.doors-open .door-rise{animation:doorBreath 4.8s ease-in-out infinite alternate}
+body.doors-open .door-rise.r1{animation-delay:2.2s}
+body.doors-open .door-rise.r2{animation-delay:2.9s}
+body.doors-open .door-rise.r3{animation-delay:3.6s}
+@keyframes doorBreath{from{filter:brightness(1) saturate(1) drop-shadow(0 16px 20px rgba(122,74,44,.20))}
+to{filter:brightness(1.06) saturate(1.07) drop-shadow(0 21px 26px rgba(122,74,44,.30))}}
+body.doors-open .doors-stage:has(.door:hover) .door-rise,body.doors-open .doors-stage:has(.door:focus-visible) .door-rise{transition-duration:.75s,.45s,.9s}
+body.doors-open .doors-stage:has(.d1:hover) .r1,body.doors-open .doors-stage:has(.d1:focus-visible) .r1,
+body.doors-open .doors-stage:has(.d2:hover) .r2,body.doors-open .doors-stage:has(.d2:focus-visible) .r2,
+body.doors-open .doors-stage:has(.d3:hover) .r3,body.doors-open .doors-stage:has(.d3:focus-visible) .r3{transform:translateY(-6px) scale(1.02)}
+.doors-stage:has(.d1:hover) .r1 .door-label strong,.doors-stage:has(.d2:hover) .r2 .door-label strong,
+.doors-stage:has(.d3:hover) .r3 .door-label strong{color:var(--accd)}
+.door-label strong{transition:color .35s var(--ease)}
+@media(max-width:760px){.doors::after{opacity:.34}}
 /* loading + gerbang masuk: satu dunia yang sama — gelap gerbang larut ke latar fajar beranda,
    ikon gerbang terurai jadi partikel logo, wordmark mengalir ke header; tanpa potongan layar */
 #gate{position:fixed;inset:0;z-index:100;pointer-events:auto;color:#F7EAD2;overflow:hidden;transition:opacity .9s var(--ease),visibility 0s 3.8s}
@@ -314,6 +372,19 @@ document.querySelector('.brand').addEventListener('click',e=>{if(document.body.c
 addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('doors-open')){setDoors(false);history.pushState({},'',location.pathname+location.search);}});
 addEventListener('popstate',()=>setDoors(location.hash==='#layanan'&&!document.getElementById('gate')));
 addEventListener('primovia:gerbang-hilang',()=>{if(location.hash==='#layanan')setTimeout(()=>setDoors(true),350);});
+
+/* parallax ruangan Layanan: pintu bergeser halus mengikuti kursor/sentuhan,
+   kedalaman beda per pintu; berhenti total saat ruangan tertutup/reduced-motion */
+let roomRaf=0,roomX=0,roomY=0;
+doors.addEventListener('pointermove',e=>{
+ if(reduced||!document.body.classList.contains('doors-open'))return;
+ roomX=(e.clientX/innerWidth-.5)*2;roomY=(e.clientY/innerHeight-.5)*2;
+ if(roomRaf)return;
+ roomRaf=requestAnimationFrame(()=>{roomRaf=0;
+  doors.style.setProperty('--rx',roomX.toFixed(3));
+  doors.style.setProperty('--ry',(roomY*.62).toFixed(3));});
+},{passive:true});
+doors.addEventListener('pointerleave',()=>{doors.style.setProperty('--rx','0');doors.style.setProperty('--ry','0');});
 const root=document.documentElement,themeBtn=document.getElementById('theme');
 function setTheme(t){if(t!=='dark'&&t!=='light')t='light';root.dataset.theme=t;try{localStorage.setItem('primovia-theme',t)}catch(e){}themeBtn.setAttribute('aria-pressed',t==='dark');themeBtn.dataset.tip=t==='dark'?'MODE TERANG':'MODE GELAP'}
 setTheme((()=>{try{return localStorage.getItem('primovia-theme')}catch(e){return null}})()||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
