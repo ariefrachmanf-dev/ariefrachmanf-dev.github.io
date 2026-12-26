@@ -1549,6 +1549,27 @@ html[data-theme="dark"] .login-pilihan[aria-pressed="true"] span{color:#ddd2bd}
 .kontak-kartu .fas-ikon svg{width:30px;height:30px;stroke-width:2}
 .fasilitas-card .kontak-kartu .kontak-panah{color:#F8F4EC;font-size:18px;opacity:1}
 .fasilitas-card .kontak-kartu.utama .kontak-panah{color:#446135}
+
+/* ===== Kartu lokasi CRS Room (26 Des): peta + alamat + rute, pastel CRS ===== */
+.lokasi-kartu{overflow:hidden;padding:0;background:var(--card)}
+.lokasi-peta{position:relative;background:var(--pastel-sage,#dce8d2)}
+.lokasi-peta iframe{display:block;width:100%;height:340px;border:0}
+.lokasi-isi{display:grid;gap:18px;padding:28px}
+.lokasi-isi h3{font-family:var(--serif);font-size:28px;font-weight:400;margin:0}
+.lokasi-alamat{margin:0;color:var(--muted);font-size:16px;line-height:1.65}
+.lokasi-alamat strong{color:var(--ink)}
+.lokasi-aksi{display:flex;flex-wrap:wrap;gap:10px}
+.lokasi-aksi a{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 20px;border-radius:999px;font-weight:700;text-decoration:none}
+.lokasi-aksi .utama{background:var(--primary-bg);color:var(--primary-ink)}
+.lokasi-aksi .kedua{border:1.5px solid var(--ink);color:var(--ink);background:transparent}
+.lokasi-wa{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lokasi-wa a{display:flex;flex-direction:column;gap:2px;min-height:64px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--pastel-peach,#f7e3c8);color:#23281F;text-decoration:none}
+.lokasi-wa a:nth-child(2){background:var(--pastel-blush,#f6ddd8)}
+.lokasi-wa b{font-size:15px}.lokasi-wa span{font-size:14px}
+html[data-theme="dark"] .lokasi-wa a{background:#4d4130;color:#f8f4ec}
+html[data-theme="dark"] .lokasi-wa a:nth-child(2){background:#4a3833}
+@media(min-width:860px){.lokasi-isi{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start}.lokasi-wa{grid-template-columns:1fr}}
+@media(max-width:560px){.lokasi-peta iframe{height:300px}.lokasi-isi{padding:22px}.lokasi-aksi a{width:100%}.lokasi-wa{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1559,7 +1580,7 @@ html[data-theme="dark"] .login-pilihan[aria-pressed="true"] span{color:#ddd2bd}
   <h1><span id="bizName">CRS ROOM</span><span class="demo">DEMO</span></h1>
   </div>
   <nav class="mainnav" aria-label="Navigasi halaman">
-    <a href="#kamar">Kamar</a><a href="#reservasi">Reservasi</a><a href="#tentang">Tentang</a><a href="#faq">FAQ</a>
+    <a href="#kamar">Kamar</a><a href="#reservasi">Reservasi</a><a href="#lokasi">Lokasi</a><a href="#faq">FAQ</a>
   </nav>
   <nav class="sosmed-header" aria-label="Pintasan media sosial CRS Room">
     <a class="sosmed-ikon" href="https://www.instagram.com/crsroom_id/" target="_blank" rel="noopener" aria-label="Instagram CRS Room @crsroom_id" title="Instagram @crsroom_id"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a>
@@ -1651,6 +1672,26 @@ html[data-theme="dark"] .login-pilihan[aria-pressed="true"] span{color:#ddd2bd}
       <div class="cerita-aksi"><a class="act" href="#kamar">Lihat Kamar</a><a class="btn" href="https://wa.me/6285719494023" target="_blank" rel="noopener">Tanya via WhatsApp</a></div>
     </div></div>
 
+
+    <div class="sec" data-sec="lokasi"><p class="kicker">Lokasi</p><h2 id="lokasi">Temukan CRS Room</h2>
+    <div class="card lokasi-kartu">
+      <div class="lokasi-peta"><iframe title="Peta lokasi CRS Room di Margonda Residence 3, Depok" src="https://www.google.com/maps?q=-6.38677198,106.82613272&amp;z=17&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+      <div class="lokasi-isi">
+        <div>
+          <h3>Margonda Residence 3, belakang D'Mall</h3>
+          <p class="lokasi-alamat"><strong>Jl. Margonda Raya Kav. 88, Kemiri Muka, Beji, Depok 16423.</strong><br>Pin peta tepat di CRS Room. Titik temu dan penjemputan dikonfirmasi admin lewat WhatsApp.</p>
+          <div class="lokasi-aksi">
+            <a class="utama" href="https://share.google/LnOdYE7AelOC11ROo" target="_blank" rel="noopener">Buka di Google Maps</a>
+            <a class="kedua" href="https://www.google.com/maps/dir/?api=1&amp;destination=-6.38677198,106.82613272" target="_blank" rel="noopener">Rute ke Sini</a>
+          </div>
+        </div>
+        <div class="lokasi-wa" aria-label="WhatsApp admin CRS Room">
+          <a href="https://wa.me/6281282759493" target="_blank" rel="noopener"><b>WhatsApp Adm 1</b><span>0812-8275-9493</span></a>
+          <a href="https://wa.me/6285719494023" target="_blank" rel="noopener"><b>WhatsApp Adm 2</b><span>0857-1949-4023</span></a>
+        </div>
+      </div>
+    </div></div>
+
     <div class="sec" data-sec="faq"><p class="kicker">FAQ</p><h2 id="faq">Pertanyaan tamu</h2>
     <div id="faqList"></div></div>
   </section>
@@ -1672,6 +1713,7 @@ html[data-theme="dark"] .login-pilihan[aria-pressed="true"] span{color:#ddd2bd}
     <li><a href="#galeri">Galeri</a></li>
     <li><a href="#fasilitas">Fasilitas</a></li>
     <li><a href="#reservasi">Reservasi</a></li>
+    <li><a href="#lokasi">Lokasi</a></li>
    </ul>
   </nav>
   <div class="footer-kolom">
@@ -1735,15 +1777,15 @@ const CONFIG = {
       judulCara:"Empat langkah", judulFasilitas:"Fasilitas, seperti di rumah",
       judulGaleri:"Galeri kamar, apa adanya", judulKamar:"Pilih kamar",
       judulReservasi:"Reservasi lewat WhatsApp", judulAturan:"Aturan",
-      judulTentang:"Tentang CRS Room", judulFaq:"Pertanyaan tamu",
+      judulTentang:"Tentang CRS Room", judulLokasi:"Temukan CRS Room", judulFaq:"Pertanyaan tamu",
       cerita1:"Tiga huruf, satu warisan. CRS Room bermula dari seorang ayah yang menitipkan ilmu dan namanya kepada tiga anaknya, lalu diteruskan bersama sebagai usaha keluarga.",
       cerita2:"Karena itu, ruangnya dibuat seperti rumah yang menunggu kepulangan: hangat, lembut, dan homey. Ada sayang yang tak selalu pandai berkata-kata; ia hadir lewat hal-hal kecil — kamar yang rapi, foto yang apa adanya, kopi dan teh yang disiapkan, sambutan yang tenang.",
       ceritaPenutup:"Singgahlah sebentar. Pulanglah dengan hati yang lebih ringan.",
       footerBrand:"CRS Room by Primovia",
       footerDesc:"Cynthia · Raynaldi · Satria — hangat seperti rumah, di Margonda Residence 3, Depok."
     },
-    tampil:{cara:true,fasilitas:true,galeri:true,kamar:true,reservasi:true,aturan:true,tentang:true,faq:true},
-    urutan:["cara","fasilitas","galeri","kamar","reservasi","aturan","tentang","faq"],
+    tampil:{cara:true,fasilitas:true,galeri:true,kamar:true,reservasi:true,aturan:true,tentang:true,lokasi:true,faq:true},
+    urutan:["cara","fasilitas","galeri","kamar","reservasi","aturan","tentang","lokasi","faq"],
     seo:{judul:"CRS Room Margonda Residence 3 Depok — Staycation Homey Mulai Rp100 Ribu",deskripsi:"CRS Room di Margonda Residence 3, belakang D'Mall Depok. Staycation dan transit homey, full furnished, WiFi, TV Android Netflix, mulai Rp100.000. Demo Primovia."},
     editVisual:{teks:{},gambar:{},gambarMeta:{},sembunyi:[],tambahan:[]} // editor visual Owner (DEMO, perangkat ini)
   },
@@ -1820,7 +1862,8 @@ cfg.tampilan={...structuredClone(CONFIG.tampilan),...cfg.tampilan,
   teks:{...CONFIG.tampilan.teks,...(cfg.tampilan.teks||{})},
   seo:{...CONFIG.tampilan.seo,...(cfg.tampilan.seo||{})},
   tampil:{...CONFIG.tampilan.tampil,...(cfg.tampilan.tampil||{})}};
-if(!Array.isArray(cfg.tampilan.urutan)||cfg.tampilan.urutan.length!==8) cfg.tampilan.urutan=[...CONFIG.tampilan.urutan];
+if(!Array.isArray(cfg.tampilan.urutan)||cfg.tampilan.urutan.length<8||cfg.tampilan.urutan.length>9) cfg.tampilan.urutan=[...CONFIG.tampilan.urutan];
+if(!cfg.tampilan.urutan.includes("lokasi")){ const iFaq=cfg.tampilan.urutan.indexOf("faq"); cfg.tampilan.urutan.splice(iFaq<0?cfg.tampilan.urutan.length:iFaq,0,"lokasi"); } // kartu lokasi 26 Des: config lama tetap dapat bagian Lokasi sebelum FAQ
 if(!cfg.tampilan.editVisual||typeof cfg.tampilan.editVisual!=="object") cfg.tampilan.editVisual=structuredClone(CONFIG.tampilan.editVisual);
 if(Array.isArray(cfg.admins)&&cfg.admins.length&&cfg.admins.every(a=>/contoh/i.test(a.nama||""))&&cfg.admins.some(a=>/Rani|Bimo|Sari/.test(a.nama||""))) cfg.admins=structuredClone(CONFIG.admins);
 if(!Array.isArray(cfg.galeri)||cfg.galeri.some(x=>!x||typeof x!=="object"||/^https?:/.test(x.src||"")||!(x.alt||"").includes("Margonda")&&!(x.alt||"").includes("Depok"))) cfg.galeri=CONFIG.galeri; // galeri lama (listing/Unsplash) diganti foto CRS Room
@@ -2438,7 +2481,7 @@ function terapkanTampilan(){
   set("heroKicker",teks.heroKicker); set("heroNote",teks.heroNote); set("heroCaption",teks.heroCaption);
   set("alur",teks.judulCara); set("fasilitas",teks.judulFasilitas); set("judulGaleri",teks.judulGaleri);
   set("kamar",teks.judulKamar); set("reservasi",teks.judulReservasi); set("aturan",teks.judulAturan);
-  set("tentang",teks.judulTentang); set("faq",teks.judulFaq);
+  set("tentang",teks.judulTentang); set("lokasi",teks.judulLokasi); set("faq",teks.judulFaq);
   set("cerita1",teks.cerita1); set("cerita2",teks.cerita2); set("ceritaPenutup",teks.ceritaPenutup);
   set("footerBrand",teks.footerBrand); set("footerDesc",teks.footerDesc);
   const seo=t.seo||{};
@@ -3710,7 +3753,7 @@ function simpanTulisan(){
   simpanTampilan("Berhasil! Tulisan web tamu sudah diperbarui.");
 }
 const NAMA_SECTION={cara:"Cara pesan",fasilitas:"Fasilitas",galeri:"Galeri",kamar:"Kamar",
-  reservasi:"Reservasi",aturan:"Aturan",tentang:"Cerita kami",faq:"Pertanyaan tamu"};
+  reservasi:"Reservasi",aturan:"Aturan",tentang:"Cerita kami",lokasi:"Lokasi",faq:"Pertanyaan tamu"};
 function panelTampilanHTML(){
   const t=cfg.tampilan;
   return `<div class="admin-panel-head"><div><h3>Tampilan Web Tamu</h3>
@@ -3799,7 +3842,7 @@ function editorKotor(){
 function opsiTargetEditor(){
   const dasar=[["hero","Bagian atas (hero)"],["cara","Cara pesan"],["fasilitas","Fasilitas"],
     ["galeri","Galeri"],["kamar","Kamar"],["reservasi","Reservasi"],["aturan","Aturan"],
-    ["tentang","Cerita kami"],["faq","Pertanyaan tamu"],["footer","Bawah halaman (footer)"]];
+    ["tentang","Cerita kami"],["lokasi","Lokasi"],["faq","Pertanyaan tamu"],["footer","Bawah halaman (footer)"]];
   const custom=(pastikanEditorDraft().editVisual.tambahan||[])
     .filter(x=>x.jenis==="section").map(x=>["custom:"+x.id,"Bagian baru: "+(x.judul||"Tanpa judul")]);
   return [...dasar,...custom].map(([id,label])=>
@@ -4369,7 +4412,7 @@ function panelEditWebHTML(){
     ["logo","Logo & Warna","Identitas CRS Room tetap rapi","kamera"],
     ["seo","Judul di Google","SEO sederhana + samakan kanal","cari"]];
   const lompat=[["hero","Atas"],["cara","Cara Pesan"],["fasilitas","Fasilitas"],["galeri","Galeri"],
-    ["kamar","Kamar"],["reservasi","Reservasi"],["tentang","Cerita"],["faq","FAQ"],["footer","Footer"]];
+    ["kamar","Kamar"],["reservasi","Reservasi"],["tentang","Cerita"],["lokasi","Lokasi"],["faq","FAQ"],["footer","Footer"]];
   const metaPilihan=pilihan&&pilihan.jenis==="gambar"
     ?(pilihan.key.startsWith("tambahan:")
       ?(()=>{const it=ev.tambahan.find(x=>x.id===pilihan.key.split(":")[1]);
