@@ -698,19 +698,7 @@ body.entered .hact{animation-delay:.36s}
  .menu a .menu-txt::after{bottom:-5px}
 }
 
-/* Ikon Primovia di judul ruangan 2026-12-28: satu ikon bulu-P resmi
-   menggantikan tiga pintu kecil bercahaya (Cara Pemesanan) dan pintu kecil
-   dekorasi Katalog. Tanpa kotak/pil, menyatu dengan latar ruangan.
-   Pintu layanan utama yang bisa diklik di Layanan tidak berubah. */
-.room-logo{width:89px;height:auto;display:block;filter:drop-shadow(0 10px 24px rgba(122,74,44,.28));animation:jFloat 5.5s ease-in-out infinite alternate}
-.room-logo-wrap{justify-self:end;padding-bottom:var(--g5)}
-.cat-logo{width:72px;justify-self:end}
-@media(max-width:760px){
- .room-logo{width:64px}
- .room-logo-wrap{order:-1;justify-self:center;padding-bottom:0}
- .cat-logo{width:56px;order:-1;justify-self:center}
- .cat-hero{row-gap:13px}
-}
+/* Ikon Primovia judul ruangan dihapus atas permintaan Arief 2026-12-28 */
 /* Header HP ramping 2026-12-28: menu satu baris ringkas tanpa pil gelap,
    latar transparan menyatu, tidak menimpa logo partikel (logo mulai y=96),
    tetap terbaca (teks ink + bayangan halus latar) dan sel sentuh lebar. */
@@ -803,7 +791,7 @@ body.entered .hact{animation-delay:.36s}
 </section>
 
 <section class="room catalog" id="katalog" aria-label="Katalog layanan Primovia" aria-hidden="true"><div class="room-in">
-<div class="cat-hero"><div class="room-head"><p id="catKicker">KATALOG PRIMOVIA</p><h2 id="catTitle">Katalog</h2><p class="sub" id="catSub"></p><div class="cat-meta" id="catMeta"></div></div><img class="room-logo cat-logo" alt="" aria-hidden="true"></div>
+<div class="cat-hero"><div class="room-head"><p id="catKicker">KATALOG PRIMOVIA</p><h2 id="catTitle">Katalog</h2><p class="sub" id="catSub"></p><div class="cat-meta" id="catMeta"></div></div></div>
 <div class="cat-guide" id="catGuide"></div>
 <div class="cat-filters" id="catFilters"></div>
 <div class="cat-list" id="catList"></div>
@@ -812,7 +800,7 @@ body.entered .hact{animation-delay:.36s}
 <button class="room-back" id="catBack" tabindex="-1">← Kembali ke pintu</button>
 </div></section>
 <section class="room journey" id="cara-pemesanan" aria-label="Cara pemesanan Primovia" aria-hidden="true"><div class="room-in">
-<div class="j-hero"><div class="room-head"><p>CARA PEMESANAN</p><h2>Peta perjalananmu.</h2><p class="sub">Tujuh langkah dari kenalan sampai bebas pilih. Semua tertulis, tidak ada yang disembunyikan di tengah jalan.</p><div class="cat-meta"><span>7 langkah</span><span>Mulai ngobrol gratis</span><span>DP 50% sesudah sepakat</span><span>Tanpa bulanan wajib</span></div></div><div class="room-logo-wrap" aria-hidden="true"><img class="room-logo" alt=""></div></div>
+<div class="j-hero"><div class="room-head"><p>CARA PEMESANAN</p><h2>Peta perjalananmu.</h2><p class="sub">Tujuh langkah dari kenalan sampai bebas pilih. Semua tertulis, tidak ada yang disembunyikan di tengah jalan.</p><div class="cat-meta"><span>7 langkah</span><span>Mulai ngobrol gratis</span><span>DP 50% sesudah sepakat</span><span>Tanpa bulanan wajib</span></div></div></div>
 <div class="j-phases" aria-label="Fase perjalanan">
 <button class="j-phase" data-jump="0" tabindex="-1"><small>FASE 1 · LANGKAH 1–2</small><strong>Kenalan &amp; pilih jalan</strong></button>
 <button class="j-phase" data-jump="2" tabindex="-1"><small>FASE 2 · LANGKAH 3</small><strong>Sepakat tertulis</strong></button>
@@ -1804,7 +1792,4 @@ function loop(now){
   document.addEventListener(nama,function(e){if(!diForm(e))e.preventDefault();});
  });
 })();
-/* ikon bulu-P dekorasi judul ruangan: sumber sama persis dengan ikon brand header */
-(function(){var b=document.querySelector('.brand img');if(!b)return;
- document.querySelectorAll('.room-logo').forEach(function(el){el.src=b.src;});})();
 </script></body></html>
