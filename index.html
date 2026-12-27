@@ -13,6 +13,10 @@
 [data-theme=dark]{--bg:#241d18;--ink:#F7EAD2;--mut:#cbb9a3;--acc:#F6C29B;--accd:#F6C29B;--line:#A89C8D;--sky1:#16110e;--sky2:#2b1f16;--sky3:#7a4a2c;--mount:#241a13;--mount2:#171008;--water:#3a2718;--sun:#ffe9c9}
 *{box-sizing:border-box}html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 body{margin:0;position:fixed;inset:0;background:var(--bg);color:var(--ink);font:var(--g13)/1.618 "Plus Jakarta Sans",sans-serif;transition:background .9s var(--ease),color .9s var(--ease)}
+/* teks isi web tidak bisa diseleksi/disalin (penghalang kasual saja);
+   kolom form dikecualikan supaya tetap bisa diisi dan disalin normal */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 ::selection{background:var(--acc);color:#3d2a1c}:focus{outline:none}:focus-visible{outline:1.5px solid var(--acc);outline-offset:4px;border-radius:999px}
 a{color:inherit}button{font:inherit;cursor:pointer}
 /* satu dunia latar */
@@ -1557,5 +1561,15 @@ function loop(now){
  if(active>0)requestAnimationFrame(loop);
  else{running=false;c.clearRect(0,0,W,H);}
 }
+})();
+<script>
+/* anti copy-paste kasual: cegah copy/cut teks isi web.
+   Ini hanya penghalang kasual, bukan pengaman: teks tetap ada di source halaman.
+   Kolom form dikecualikan; klik menu, tombol, dan WhatsApp tidak terpengaruh. */
+(function(){
+ function diForm(e){var t=e.target;return t&&t.closest&&t.closest('input,textarea,select,[contenteditable]');}
+ ['copy','cut'].forEach(function(nama){
+  document.addEventListener(nama,function(e){if(!diForm(e))e.preventDefault();});
+ });
 })();
 </script></body></html>
