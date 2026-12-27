@@ -141,11 +141,12 @@ background-repeat:no-repeat;background-size:100% 100%;background-position:center
 .door-label strong{display:block;font-family:Montserrat;font-size:clamp(var(--g13),1.6vw,var(--g21));font-weight:600;line-height:1.15}
 .door-label span{display:block;margin-top:var(--g5);font-size:var(--g13);line-height:1.35;color:var(--mut)}
 body.doors-open .door-rise{opacity:1;transform:translateY(0)}
-body.doors-open .door-rise.r1{transition-delay:.55s}
-body.doors-open .door-rise.r2{transition-delay:.95s}
-body.doors-open .door-rise.r3{transition-delay:1.35s}
+body.doors-entering .door-rise.r1{transition-delay:.35s}
+body.doors-entering .door-rise.r2{transition-delay:.65s}
+body.doors-entering .door-rise.r3{transition-delay:.95s}
 .doors-head,.doors-back{opacity:0;transform:translateY(21px);transition:opacity .8s var(--ease),transform .8s var(--ease),border-color .3s,background .3s}
-body.doors-open .doors-head,body.doors-open .doors-back{opacity:1;transform:none;transition-delay:1.75s}
+body.doors-open .doors-head,body.doors-open .doors-back{opacity:1;transform:none}
+body.doors-entering .doors-head,body.doors-entering .doors-back{transition-delay:1.25s}
 .doors-head{position:absolute;z-index:2;left:var(--g34);top:calc(var(--g55) + var(--g21));max-width:34em;pointer-events:none}
 .doors-head p{margin:0 0 var(--g5);font-size:var(--g13);font-weight:700;letter-spacing:.22em;color:var(--accd)}
 .doors-head h2{margin:0;font-family:Montserrat;font-size:clamp(var(--g21),3.4vw,var(--g34));font-weight:600;line-height:1.08;letter-spacing:-.015em}
@@ -233,6 +234,21 @@ background-size:190px 230px,270px 310px,140px 170px;background-position:20px 40p
 [data-theme=light] .door-rise::before{background:radial-gradient(ellipse at 50% 46%,color-mix(in srgb,var(--accd) 58%,transparent),transparent 68%)}
 @media(max-width:760px){[data-theme=light] .doors::after{opacity:.5}}
 
+/* Perbaikan animasi pintu Layanan 2026-12-28: delay masuk hanya selama fase
+   masuk (doors-entering) supaya hover/parallax/tombol Kembali tidak tertunda
+   .35-1.75s sesudah pintu tiba; area klik pintu mati sampai pintunya tiba dan
+   selama ruangan menutup, jadi klik kosong tidak membuka katalog; lapisan
+   klik bergerak persis sama dengan gambar pintunya; hover tidak lengket di
+   layar sentuh; pendaran mulai dari keadaan awalnya, tidak melompat. */
+.doors{pointer-events:none}
+body.doors-open .doors{pointer-events:auto}
+body.doors-entering .door,body.doors-entering .doors-back{pointer-events:none}
+.door:hover,.door:focus-visible{transform:translateY(-6px) scale(1.02)}
+body.doors-open .door-rise::before,body.doors-open .door-rise::after,body.doors-open .door-rise{animation-fill-mode:backwards}
+@media(hover:none){
+ .door:hover{background:none;box-shadow:none;transform:none}
+ body.doors-open .doors-stage:has(.d1:hover) .r1,body.doors-open .doors-stage:has(.d2:hover) .r2,body.doors-open .doors-stage:has(.d3:hover) .r3{transform:none}
+}
 /* katalog tiap pintu + cara pemesanan: ruangan sendiri sesudah pintu,
    daftar rapi satu kolom, harga jelas, satu tombol tanya per item */
 body.catalog-open main,body.journey-open main,body.contact-open main{opacity:0;transform:translateY(-34px) scale(1.14);filter:blur(9px);pointer-events:none}
@@ -872,17 +888,21 @@ document.addEventListener('click',e=>{
  if(!waAktif&&e.target.closest('.wa')){e.preventDefault();e.stopPropagation();}
 },true);
 const doors=document.getElementById('layanan'),doorsBack=document.getElementById('doorsBack'),mainEl=document.querySelector('main');
-let doorsOpener=null,doorsFocusTimer=0;
+let doorsOpener=null,doorsFocusTimer=0,doorsEnterTimer=0;
 const setDoors=(open,opener)=>{
  if(open===document.body.classList.contains('doors-open'))return;
  if(open)doorsOpener=opener||doorsOpener;
  document.body.classList.toggle('doors-open',open);
+ clearTimeout(doorsEnterTimer);
+ doors.style.setProperty('--rx','0');doors.style.setProperty('--ry','0');
+ if(open&&!reduced){document.body.classList.add('doors-entering');doorsEnterTimer=setTimeout(()=>document.body.classList.remove('doors-entering'),2150);}
+ else document.body.classList.remove('doors-entering');
  doors.setAttribute('aria-hidden',String(!open));
  doors.querySelectorAll('a,button').forEach(el=>el.tabIndex=open?0:-1);
  if('inert' in mainEl)mainEl.inert=open;
  document.getElementById('menuLayanan').setAttribute('aria-expanded',String(open));
  clearTimeout(doorsFocusTimer);
- if(open)doorsFocusTimer=setTimeout(()=>{if(document.body.classList.contains('doors-open'))doorsBack.focus({preventScroll:true});},reduced?0:2150);
+ if(open)doorsFocusTimer=setTimeout(()=>{if(document.body.classList.contains('doors-open'))doorsBack.focus({preventScroll:true});},reduced?0:2200);
  else if(doorsOpener){const opener=doorsOpener;doorsFocusTimer=setTimeout(()=>{if(!document.body.classList.contains('doors-open'))opener.focus({preventScroll:true});},reduced?0:350);}
 };
 const keLayanan=e=>{e.preventDefault();if(document.getElementById('gate'))return;if(typeof setCatalog==='function')setCatalog(null);if(typeof setJourney==='function')setJourney(false);if(typeof setContact==='function')setContact(false);if(typeof setWorks==='function')setWorks(false);setDoors(true,e.currentTarget);history.pushState({layanan:true},'','#layanan');};
@@ -897,7 +917,7 @@ addEventListener('primovia:gerbang-hilang',()=>{if(location.hash)setTimeout(sync
    kedalaman beda per pintu; berhenti total saat ruangan tertutup/reduced-motion */
 let roomRaf=0,roomX=0,roomY=0;
 doors.addEventListener('pointermove',e=>{
- if(reduced||!document.body.classList.contains('doors-open'))return;
+ if(reduced||!document.body.classList.contains('doors-open')||document.body.classList.contains('doors-entering'))return;
  roomX=(e.clientX/innerWidth-.5)*2;roomY=(e.clientY/innerHeight-.5)*2;
  if(roomRaf)return;
  roomRaf=requestAnimationFrame(()=>{roomRaf=0;
